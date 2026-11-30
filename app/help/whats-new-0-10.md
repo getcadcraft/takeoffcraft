@@ -2,7 +2,7 @@
 title: What's new in 0.10 (earlier)
 summary: Faster sheet switching and no freeze on dense sheets in big sets, a measurement method per project, bricks, blocks and mortar from the wall type, gross and net stated once, office schedule layouts, estimates with your rates and a named sign-off.
 section: start
-order: 7
+order: 8
 keywords: whats new 0.10, earlier release, whats new, what's new, 0.10, release notes, changelog, changes, version, new features, faster, big sets, 2000 sheets, sheet list, memory, dense sheet, snap index, freeze, measurement method, openings, junctions, reveals, bricks, blocks, mortar, wall type, gross and net, openings deducted, schedules, totals, headings, office standard, default policies, xlsx, google sheets, csv, finish quantities, room, wall, zone, estimate, rates, missing rates, sign-off, sign off, live model, tender, construction stage, pro layouts, trackpad, swipe, tour
 ---
 

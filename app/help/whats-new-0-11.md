@@ -2,7 +2,7 @@
 title: What's new in 0.11 (earlier)
 summary: Take quantities off a building model (IFC), check the takeoff in 3D where a click finds the row, each PDF page's size and paper name, and buildings per parcel from Land records.
 section: start
-order: 6
+order: 7
 keywords: whats new 0.11, earlier release, whats new, what's new, 0.11, release notes, changelog, changes, version, new features, model takeoff, ifc, building model, quantities, 3d, check in 3d, click an element, find its row, page size, paper name, ansi, arch, a series, mixed set, land records, buildings per parcel, footprint, floor area, coverage, measure readouts, square feet, meters, path tool, esc, cancel, dock, interface style, icons, theme
 ---
 
