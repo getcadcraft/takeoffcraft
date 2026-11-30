@@ -26,13 +26,15 @@ import { el } from './ui-util.js';
 
 // the well-known actions (titlebar, File menu, options bar) → TakeoffCraft's registry
 const MAP = { open: 'file.open-pdf', save: 'file.save', undo: 'edit.undo', redo: 'edit.redo', select: 'takeoff.select', clear: 'edit.select-none', fit: 'view.fit-page' };
-const TOOLBOX = [
-  ['measure', ['takeoff.select', 'takeoff.linear', 'takeoff.area', 'takeoff.count', 'takeoff.circle', 'takeoff.room', 'takeoff.path', 'takeoff.autocount']],
+const TOOLBOX = [   // ORS4 menu (owner 2026-11-27): File, Edit and View first, then the tools
+  ['file', ['file.new', 'file.open-pdf', 'file.open-project', 'file.save']],
+  ['edit', ['edit.undo', 'edit.redo', 'edit.cut', 'edit.copy', 'edit.paste', 'edit.delete']],
+  ['view', ['view.fit-page', 'view.fit-width', 'view.3d', 'view.compare']],
+  ['measure',['takeoff.select', 'takeoff.linear', 'takeoff.area', 'takeoff.count', 'takeoff.circle', 'takeoff.room', 'takeoff.path', 'takeoff.autocount']],
   ['shape', ['takeoff.arc', 'takeoff.deduct', 'takeoff.cutout']],
   ['scale', ['scale.calibrate', 'scale.check']],
   ['drawing', ['takeoff.cad-count', 'takeoff.cad-geom']],
   ['notes', ['markup.note', 'markup.cloud', 'markup.highlight']],
-  ['view', ['view.fit-page', 'view.fit-width', 'view.3d', 'view.compare']],
 ];
 // the app's tool name (app.tool) → its command
 const TOOL_CMD = { select: 'takeoff.select', linear: 'takeoff.linear', area: 'takeoff.area', circle: 'takeoff.circle', room: 'takeoff.room', path: 'takeoff.path', cutout: 'takeoff.cutout',
@@ -162,6 +164,7 @@ export async function mountTakeoffcraftWorkspace(host) {
       token: () => (host.hasFiles() ? 'takeoff' : null),
       initial: () => host.current() || listViews()[0]?.id || null,
     },
+    viewports: { flat: true, set: (layout) => host.setViews?.(layout === 'four' ? 'four' : 'single') },   // 0.12 FX.306 (the 3D check view stays single)
     showProperties: () => ctx?.palette('properties'),
     entered(c) {
       ctx = c;

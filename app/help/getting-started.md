@@ -37,7 +37,7 @@ This walk-through measures one wall type and prices it. It takes a few minutes o
 8. In the item editor under {{ui:Items}}, type `9'-0"` in {{ui:Height}}, `0.85` in {{ui:Material $/LF}} and `1.20` in {{ui:Labor $/LF}}.
    The {{ui:Quantities}} table at the bottom shows the length, the extended material and labor, and the {{ui:Job total}}.
 9. Choose {{ui:Save takeoff}} (or press {{key:Mod+S}}).
-   Your browser downloads a `.takeoff.json` file. It holds your items, scales and marks, and reopens on top of the same PDFs.
+   Your browser downloads a `.takeoffcraft` file. It holds your items, scales and marks, and reopens on top of the same PDFs.
 10. Open the {{ui:Export}} menu in the toolbar and choose {{ui:XLSX}} to download the estimate as a spreadsheet.
 
 :::tip

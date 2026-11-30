@@ -2,7 +2,7 @@
 title: Yeniliklər 0.9-da (əvvəlki)
 summary: Uzunluqların metrlə, santimetrlə və ya millimetrlə oxunması, m2 ilə metrik sahələr və divar sahəsi, 1:75 və 1:150 miqyas hazır şablonları, çəki və temperatur vahidləri, on üsulla Qövs, canlı kursorlar, İzlə və iştirakçılar siyahısı.
 keywords: yeniliklər 0.9, əvvəlki buraxılış, nə yenidir, yeniliklər, buraxılış qeydləri, dəyişikliklər jurnalı, 0.9, uzunluqları belə göstər, metr, santimetr, millimetr, metrik, qlobalı izlə, vahidlər, göstərilən vahidlər, m2, kvadrat metr, divar sahəsi, miqyas hazır şablonları, 1:75, 1:150, çəki, kiloqram, kq, tonna, ton, lb, temperatur, selsi, farenheyt, qövs, qövs üsulları, 3 nöqtəli qövs, radius, canlı, kursorlar, izlə, iştirakçılar siyahısı, sinif, alət ipucları, tərtibat, yeniliklər, dəyişikliklər, 0.8, 0.8.1, versiya, yeni xüsusiyyətlər, hər şeyi say, legenda, simvol legendası, bütün dəst, qiymət yaddaşı, keçmiş işlər, son iş, tipik qiymət, təchizatçı, anbar, çatdırılma müddəti, geri sifariş, sifariş siyahısı, çatışmazlıq, problemlər paneli, köməkçi, dillər, giriş cihazları, alət paneli sətirləri, dwg
-from: f4322ba2
+from: c803b862
 ---
 
 Bu, 0.8.1 ilə müqayisədə TakeoffCraft 0.9-da nəyin dəyişdiyidir. Bu, bu tətbiq üçün kiçik bir buraxılışdır: uzunluqlar indi metrlə, santimetrlə və ya millimetrlə oxuna bilər, sahələr və miqyaslar metrik iş üçün düzgün işləyir və qövsü on müxtəlif üsulla çəkmək olar. Canlı sessiyalarda da kimin harada olduğu görünür.

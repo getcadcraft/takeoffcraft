@@ -153,6 +153,13 @@ tr.is-alt td { font-style: italic; }
 .tc-stage { grid-area: stage; position: relative; min-width: 0; min-height: 0; overflow: hidden; background: color-mix(in srgb, var(--ink) 10%, var(--sheet)); }
 .tc-canvases { position: absolute; inset: 0; }
 .tc-canvas { position: absolute; inset: 0; width: 100%; height: 100%; display: block; }
+/* 0.12 FX.306 Multi-view: the split sheet (viewports-takeoffcraft.js) */
+.tc-mv-pane { position: absolute; cursor: pointer; overflow: hidden; background: color-mix(in srgb, var(--ink) 10%, var(--sheet)); }
+.tc-mv-pane canvas { display: block; width: 100%; height: 100%; }
+.tc-mv-pane:focus-visible { outline: 2px solid var(--action); outline-offset: -2px; }
+.tc-mv-frame { position: absolute; pointer-events: none; box-shadow: inset 0 0 0 2px var(--action); z-index: 3; }
+.tc-mv-label { position: absolute; z-index: 3; pointer-events: none; font-size: .75rem; font-weight: 600; color: var(--ink-2, var(--ink)); background: color-mix(in srgb, var(--sheet) 80%, transparent); padding: 0 .35rem; border-radius: 3px; }
+.tc-mv-label.is-active { color: var(--action); }
 .tc-over { cursor: crosshair; touch-action: none; }
 .tc-over[data-tool="select"] { cursor: default; }
 .tc-over.is-panning { cursor: grabbing; }

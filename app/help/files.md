@@ -3,7 +3,7 @@ title: Files TakeoffCraft opens and saves
 summary: PDFs in, a takeoff project file, spreadsheets and marked PDFs out - what each holds, where it goes, and what changes online, offline and between browsers.
 section: start
 order: 30
-keywords: files, formats, pdf, takeoff.json, project file, xlsx, csv, marked pdf, download, save, open, offline
+keywords: files, formats, pdf, takeoffcraft, takeoff.json, project file, xlsx, csv, marked pdf, download, save, open, offline
 ---
 
 ## What it opens
@@ -11,7 +11,7 @@ keywords: files, formats, pdf, takeoff.json, project file, xlsx, csv, marked pdf
 | File | How | Notes |
 |---|---|---|
 | PDF (`.pdf`) | {{ui:Open plans}}, {{key:Mod+O}}, or drop on the page | Several at once. Each page becomes a sheet. |
-| Takeoff project (`.takeoff.json`) | {{ui:Open takeoff}}, or drop on the page | Your items, scales and marks. You can drop it together with its PDFs. |
+| Takeoff project (`.takeoffcraft`, or an older `.takeoff.json`) | {{ui:Open takeoff}}, or drop on the page | Your items, scales and marks. You can drop it together with its PDFs. Both names hold the same thing; the older one opens as it always did. |
 
 Other files dropped on the page are skipped, and the status bar names them.
 
@@ -22,11 +22,13 @@ Other files dropped on the page are skipped, and the status bar names them.
 
 ## What it saves
 
+{{ui:Close}} in the {{ui:File}} group closes the open takeoff and its plans and goes back to the start, asking first when there are unsaved changes.
+
 Every save is a download. Nothing is written back into your PDFs.
 
 | You choose | You get | What is in it |
 |---|---|---|
-| {{ui:Save takeoff}} | `(name).takeoff.json` | Items, assemblies, rates, sheet scales and every mark, keyed to each PDF by its contents. No PDF pages. |
+| {{ui:Save takeoff}} | `(name).takeoffcraft` | Items, assemblies, rates, sheet scales and every mark, keyed to each PDF by its contents. No PDF pages. |
 | {{ui:XLSX}} | `(name).xlsx` | Four worksheets: Estimate (with live formulas), By sheet, Marks, Scales. |
 | {{ui:CSV}} | `(name).csv` | The estimate as plain values, one row per item and component. |
 | {{ui:Marked PDF}} | `(PDF name) (takeoff).pdf` | A copy of each open PDF that has marks, with the takeoff drawn on its pages and a legend. One file per PDF. |
@@ -49,7 +51,7 @@ Safari saves to Downloads unless you changed the download location in Safari Set
 
 ## Why the project file and the PDFs are separate
 
-The `.takeoff.json` file holds only your takeoff. It finds its PDFs again by their contents (a fingerprint of each file), so:
+The `.takeoffcraft` file holds only your takeoff. It finds its PDFs again by their contents (a fingerprint of each file), so:
 
 - Renaming or moving a PDF does not matter.
 - A PDF that was changed or saved again by another program counts as a different file, even with the same name.
@@ -99,4 +101,4 @@ The CSV is plain values with a byte order mark, so spreadsheet programs read cha
 From 0.5 the desktop app is CadCraft Studio: TakeoffCraft and the other seven apps in one install. There is no separate TakeoffCraft installer.
 :::
 
-Cloud saving is not available yet. Keep your `.takeoff.json` files with the job's PDFs, and back them up like any other file. See [Where your files go](common:your-files).
+Cloud saving is not available yet. Keep your `.takeoffcraft` files with the job's PDFs, and back them up like any other file. See [Where your files go](common:your-files).

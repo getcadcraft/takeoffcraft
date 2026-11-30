@@ -2,7 +2,7 @@
 title: Novidades na 0.9 (anteriores)
 summary: Lonxitudes en metros, centímetros ou milímetros, superficies métricas en m2 con superficie de muro, predefinidos de escala 1:75 e 1:150, unidades de peso e temperatura, Arco con dez métodos, e cursores en vivo, Seguir e unha lista de persoas.
 keywords: novidades 0.9, versión anterior, novidades, notas de publicación, rexistro de cambios, 0.9, mostrar lonxitudes como, metros, centímetros, milímetros, métrico, seguir o global, unidades, unidades de visualización, m2, metros cadrados, superficie de muro, predefinidos de escala, 1:75, 1:150, peso, quilogramos, kg, tonelada, ton, lb, temperatura, celsius, fahrenheit, arco, métodos de arco, arco de 3 puntos, raio, en vivo, cursores, seguir, lista de persoas, clase, axuda emerxente, disposición, novidades, notas de publicación, cambios, 0.8, 0.8.1, versión, novas funcións, contar todo, lenda, lenda de símbolos, conxunto completo, memoria de prezos, traballos anteriores, último traballo, prezo típico, provedor, existencias, prazo de entrega, pendente de servir, lista de pedido, falta, panel de problemas, asistente, idiomas, dispositivos de entrada, filas da barra de ferramentas, dwg
-from: f4322ba2
+from: c803b862
 ---
 
 Estes son os cambios en TakeoffCraft 0.9, comparados coa 0.8.1. É unha versión pequena para esta aplicación: as lonxitudes xa se poden ler en metros, centímetros ou milímetros, as áreas e as escalas seguen o traballo métrico como debe ser, e Arco ten dez xeitos de debuxar. As sesións en vivo tamén mostran onde está cada persoa.

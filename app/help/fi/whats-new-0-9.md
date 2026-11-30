@@ -2,7 +2,7 @@
 title: Mitä uutta versiossa 0.9 (aiemmin)
 summary: Lue pituudet metreinä, senttimetreinä tai millimetreinä, metriset pinta-alat m2-yksikössä seinäpinta-alan kanssa, mittakaavan esiasetukset 1:75 ja 1:150, paino- ja lämpötilayksiköt, Kaari kymmenellä menetelmällä sekä Live-kursorit, Seuraa ja henkilöluettelo.
 keywords: mitä uutta 0.9, aiempi julkaisu, mitä uutta, julkaisutiedot, muutosloki, muutokset, 0.9, näytä pituudet muodossa, metriä, senttimetriä, millimetriä, metrinen, seuraa yleisasetusta, yksiköt, näyttöyksiköt, m2, neliömetriä, seinäpinta-ala, mittakaavan esiasetukset, 1:75, 1:150, paino, kilogrammaa, kg, tonni, ton, lb, lämpötila, celsius, fahrenheit, kaari, kaaren menetelmät, kolmen pisteen kaari, säde, live, kursorit, seuraa, henkilöluettelo, luokka, työkaluvihjeet, asettelu, 0.8, 0.8.1, versio, uudet ominaisuudet, laske kaikki, selite, symbolien selite, koko sarja, hintamuisti, aiemmat työt, viimeisin työ, tyypillinen hinta, toimittaja, varasto, toimitusaika, takatilaus, tilauslista, puute, ongelmat-paneeli, tekoälyavustaja, kielet, syöttölaitteet, työkalurivin rivit, dwg
-from: f4322ba2
+from: c803b862
 ---
 
 Tämä on muutokset TakeoffCraft 0.9:ssä verrattuna versioon 0.8.1. Tämä on tälle sovellukselle pieni julkaisu: pituudet voidaan nyt lukea metreinä, senttimetreinä tai millimetreinä, pinta-alat ja mittakaavat seuraavat metristä työtä kunnolla, ja Kaari voi piirtää kymmenellä tavalla. Live-istunnot näyttävät myös, kuka on missä.

@@ -78,7 +78,7 @@ export function mountArcMode(ctx) {
   }
 
   /** Back to the empty state (asks first when there is unsaved work). Not a page reload. */
-  async function newTakeoff() {
+  async function newTakeoff(closing = false) {   // closing: File › Close (0.12 FX.666, m-1711): the same way back to the empty state, its own words
     if (!(await confirmDiscard('new'))) return;
     cancelAutoCount(); discardAutoCount(); endPaste(true); closeCompare();
     for (const f of files) { try { f.doc.destroy(); } catch { /* already gone */ } }
@@ -96,7 +96,8 @@ export function mountArcMode(ctx) {
     if (app.deduct) toggleDeduct(false);
     rebuildSheets();
     refresh();
-    status(t('new.done'));
+    status(t(closing === true ? 'close.done' : 'new.done'));
+    window.dispatchEvent(new CustomEvent('cc-doc-new'));   // DI.1: the shell starts the document's details today (created = today, author = the signed-in name)
   }
 
   return { toggleDeduct, toggleArc, arcSign, arcPending, arcRole, arcPrompt, arcStep, newTakeoff };

@@ -11,7 +11,7 @@ import { matchFiles } from './pdfset.js';
 import { olderCopy } from './model.js';
 
 export function mountProject(ctx) {
-  const { ST, ui, model, files, app, view, status, busy, rebuildSheets, showSheet, host, PROJECT_TYPES, root } = ctx;
+  const { ST, ui, model, files, app, view, status, busy, rebuildSheets, showSheet, host, PROJECT_TYPES, PROJECT_SAVE_TYPES, root } = ctx;   // DC.130
 
   // ---- project files ----
   /** Ask before work is thrown away. `what`: open | new | leave (+ fills, e.g. {file}). */
@@ -26,13 +26,13 @@ export function mountProject(ctx) {
     return choice === 'discard';
   }
 
-  async function openProject(file) {
+  async function openProject(file, opts = {}) {   // opts.onRefused(file): the file could not be opened (files-ui.js)
     let json;
-    try { json = JSON.parse(await file.text()); } catch { status(t('open.notjson', { file: file.name }), 10000); return; }
+    try { json = JSON.parse(await file.text()); } catch { status(t('open.notjson', { file: file.name }), 10000); await opts.onRefused?.(file); return; }   // Owner 2026-11-28: a file this app could not open leaves Recent files (host.recent.refused)
     if (isQuantities(json)) { importQuantityFile(json, file.name); return; }     // TK.5+: quantities from another app join this takeoff
     if (!(await confirmDiscard('open', { file: file.name }))) return;
     const r = await loadProject(json);
-    if (!r.ok) { status(r.error, 10000); return; }
+    if (!r.ok) { status(r.error, 10000); await opts.onRefused?.(file); return; }   // Owner 2026-11-28: a file this app could not open leaves Recent files (host.recent.refused)
     const m = matchFiles(model.state.files, files);
     const msg = [t('open.project.done', { file: file.name, items: t('n.items', { n: model.state.items.length }), marks: t('n.marks', { n: model.state.marks.length }) })];
     if (m.missing.length || m.changed.length) msg.push(t('open.project.pdfs'));
@@ -40,7 +40,7 @@ export function mountProject(ctx) {
     status(msg.join(' '), 12000);
   }
   /** 0.8 SU.882: an IFC 4.3 file (roads, rails, bridges, earthworks …) becomes a quantities file: a count per class and predefined type, and the lengths, areas and volumes the file states. */
-  async function importIfcFile(f) {
+  async function importIfcFile(f, opts = {}) {
     busy(t('open.busy', { file: f.name }));
     try {
       const [{ IfcFile }, I43] = await Promise.all([import('./ifc/model.js'), import('./ifc/ifc43.js')]);
@@ -53,6 +53,7 @@ export function mountProject(ctx) {
       importQuantityFile(I43.quantitiesFile(r, { project: f.name.replace(/\.ifc$/i, ''), app: 'IFC' }), f.name);   // i18n-ignore: the origin label
     } catch (err) {
       status(t('ifc43.failed', { file: f.name, error: String(err?.message || err) }), 12000);
+      await opts.onRefused?.(f);   // Owner 2026-11-28: a file this app could not open leaves Recent files (host.recent.refused)
     } finally { busy(null); }
   }
 
@@ -86,8 +87,8 @@ export function mountProject(ctx) {
 
   /** Save the takeoff (host.save: in place on the desktop, a download in the browser). → true when it was saved. */
   async function saveProject() {
-    const name = safeName(model.state.name || 'Takeoff') + '.takeoff.json';   // i18n-ignore: a file name
-    const r = await host.save({ target: ST.projectTarget, data: JSON.stringify(model.toJSON(), null, 1), name, types: PROJECT_TYPES, type: 'application/json' });
+    const name = safeName(model.state.name || 'Takeoff') + '.takeoffcraft';   // i18n-ignore: a file name   // DC.130: was .takeoff.json; the content is the same JSON
+    const r = await host.save({ target: ST.projectTarget, data: JSON.stringify(model.toJSON(), null, 1), name, types: PROJECT_SAVE_TYPES, type: 'application/json' });
     if (!r.ok) { if (!r.cancelled) status(t('file.save_failed', { error: String(r.error?.message || r.error || '') }), 12000); return false; }
     if (r.target?.writable) ST.projectTarget = r.target;
     model.markSaved();
@@ -101,8 +102,8 @@ export function mountProject(ctx) {
   async function saveOlder() {
     let data;
     try { data = olderCopy(model.toJSON()); } catch { status(t('file.older.full'), 12000); return false; }
-    const name = safeName(model.state.name || 'Takeoff') + ' (0.10).takeoff.json';   // i18n-ignore: a file name
-    const r = await host.save({ target: null, data: JSON.stringify(data, null, 1), name, types: PROJECT_TYPES, type: 'application/json' });
+    const name = safeName(model.state.name || 'Takeoff') + ' (0.10).takeoffcraft';   // i18n-ignore: a file name   // DC.130
+    const r = await host.save({ target: null, data: JSON.stringify(data, null, 1), name, types: PROJECT_SAVE_TYPES, type: 'application/json' });
     if (!r.ok) { if (!r.cancelled) status(t('file.save_failed', { error: String(r.error?.message || r.error || '') }), 12000); return false; }
     status(t('file.older.saved', { file: r.path || r.name || name }), 12000);
     return true;

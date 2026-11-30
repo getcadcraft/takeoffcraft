@@ -2,7 +2,7 @@
 title: Okusha ku-0.9 (kwangaphambili)
 summary: Funda ubude ngamamitha, amasentimitha noma amamilimitha, izindawo ze-metric ngo-m2 nendawo yodonga, izilungiselelo zesikali ka-1:75 no-1:150, amayunithi wesisindo nokushisa, i-Arc enezindlela eziyishumi, nezikhombi zabanye ezikhanyayo, Landela nohlu lwabantu.
 keywords: okusha ku-0.9, ukukhishwa kwangaphambili, okusha, amanothi wokukhishwa, izinguquko, 0.9, bonisa ubude njenge, amamitha, amasentimitha, amamilimitha, metric, landela jikelele, amayunithi, amayunithi okubonisa, m2, amamitha ayisikwele, indawo yodonga, izilungiselelo zesikali, 1:75, 1:150, isisindo, amakhilogremu, kg, itoni, lb, izinga lokushisa, celsius, fahrenheit, arc, izindlela ze-arc, 3-point arc, iradius, live, izikhombi, landela, uhlu lwabantu, amathiphu, ukwakheka, izinguqulo, 0.8, 0.8.1, inguqulo, izinto ezintsha, bala konke, ukhiye wezimpawu, isethi yonke, inkumbulo yamanani, imisebenzi edlule, umsebenzi wokugcina, amanani ajwayelekile, umhlinzeki, impahla, isikhathi sokufika, odolo olusalindile, uhlu lokuyala, ukushoda, iphaneli yezinkinga, umsizi, izilimi, amadivayisi okufaka, imigqa yebha yamathuluzi, dwg
-from: f4322ba2
+from: c803b862
 ---
 
 Lokhu kuguquke ku-TakeoffCraft 0.9, uma kuqhathaniswa no-0.8.1. Ikhishwa elincane kule app: manje ubude bungafundwa ngamamitha, ngamasentimitha noma ngamamilimitha, izindawo nezikali zilandela kahle umsebenzi we-metric, futhi i-Arc inezindlela ezilishumi zokudweba. Izikhathi ze-Live ziphinde zibonise ukuthi ubani ukuphi.

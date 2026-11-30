@@ -8,6 +8,7 @@ import { t } from './i18n.js';
 import * as U from './units.js';
 import { TYPES, TYPE_LABELS, csiOk, itemVars, VARS, VAR_HELP } from './model.js';
 import { el, icon, ask } from './ui-util.js';
+import { originText } from './fixedqty.js';
 
 export function mountItemProps(ctx) {
   const { ST, ui, model, app, status, fieldUnit, lenField, lenHint, ftIn, keepFocus, fieldRow, textInput, refresh, root } = ctx;
@@ -50,6 +51,7 @@ export function mountItemProps(ctx) {
     const typed = it.type === 'fixed';
     if (typed) rows.push(...ctx.fixedFields(it, commit, fail));                 // TK.5+: typed, not drawn
     else rows.push(el('span', { className: 'k', id: 'tc-i-also-l' }, t('item.f.also')), ctx.condFields(it));
+    if (it.type === 'count' && it.given !== undefined) rows.push(el('span', { className: 'k' }), el('p', { className: 'tc-note', dataset: { itemGiven: '' } }, t('item.given.note', { n: it.given, from: it.origin ? originText(it.origin) : '' }) + (it.note ? ' ' + it.note : '')));   // 0.12 CL: a count that came from a file
     if (it.type !== 'count' && !typed) {
       const fu = fieldUnit(lu), hv = it.heightFt ? lenField(it.heightFt, fu) : '';
       const applyHeight = (v, n) => {

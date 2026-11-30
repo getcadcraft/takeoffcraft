@@ -70,7 +70,7 @@ export function mountItemList(ctx) {
   const qtyLabel = (it) => {
     const tq0 = ST.qmap.get(it.id);
     if (!tq0) return '';
-    const main = U.fixed(itemQty(it, tq0), it.type === 'count' ? 0 : 2) + ' ' + U.UNITS[it.unit].label;
+    const main = U.fixed(itemQty(it, tq0), it.type === 'count' ? 0 : 2) + ' ' + U.UNITS[it.unit].label + (it.type === 'count' && it.given !== undefined ? ' ' + t('item.given.tag') : '');   // 0.12 CL: a count from a file
     // T8: a second condition's quantity follows the main one ("120.00 SF + 4 EA")
     const wall = it.type === 'linear' && it.heightFt > 0 && tq0.lengthFt > 0 ? ' · ' + t('qty.wall.short', { area: areaShow(wallArea(it, tq0).net, it) }) : '';
     return [main + wall, ...(it.conds || []).map((c) => U.fixed(condQty(c, tq0.conds?.[c.kind]), c.kind === 'count' ? 0 : 2) + ' ' + U.UNITS[c.unit].label)].join(' + ');

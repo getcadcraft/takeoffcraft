@@ -193,9 +193,9 @@ export function mountLearn(ctx) {
     const list = await ctx.host.openFile({ types: ctx.projectTypes });
     if (!list?.length) return;
     let json;
-    try { const f = await list[0].file(); json = JSON.parse(await f.text()); } catch { ctx.status(t('open.notjson', { file: list[0].name }), 10000); return; }
+    try { const f = await list[0].file(); json = JSON.parse(await f.text()); } catch { ctx.status(t('open.notjson', { file: list[0].name }), 10000); await ctx.host.recent.refused(list[0]); return; }   // Owner 2026-11-28: a file this app could not open leaves Recent files (host.recent.refused)
     const r = readProject(json);
-    if (!r.ok) { ctx.status(r.error, 10000); return; }
+    if (!r.ok) { ctx.status(r.error, 10000); await ctx.host.recent.refused(list[0]); return; }
     const other = r.state, ol = other.learn;
     const plan = setPlan({ items: other.items.map(setItem) }, model.state.items);
     const cItems = el('input', { type: 'checkbox', checked: plan.add.length > 0, disabled: !plan.add.length });

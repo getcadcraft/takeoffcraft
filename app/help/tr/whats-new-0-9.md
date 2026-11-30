@@ -2,7 +2,7 @@
 title: 0.9 sürümündeki yenilikler (önceki)
 summary: Uzunlukları metre, santimetre veya milimetre olarak okuyun, metrik alanları m2 ve duvar alanıyla, 1:75 ve 1:150 ölçek ön ayarlarını, ağırlık ve sıcaklık birimlerini, on yöntemli Yay'ı, canlı imleçleri, Takip et özelliğini ve bir kişi listesini görün.
 keywords: 0.9 sürümü, önceki sürüm, ne yeni, neler yeni, sürüm notları, değişiklik günlüğü, 0.9, uzunlukları şöyle göster, metre, santimetre, milimetre, metrik, genel'i izle, birimler, görüntüleme birimleri, m2, metrekare, duvar alanı, ölçek ön ayarları, 1:75, 1:150, ağırlık, kilogram, kg, ton, lb, sıcaklık, santigrat, fahrenheit, yay, yay yöntemleri, 3 noktalı yay, yarıçap, canlı, imleçler, takip et, kişi listesi, sınıf, ipuçları, düzen, 0.8, 0.8.1, sürüm, yeni özellikler, hepsini say, açıklama, sembol açıklaması, tüm takım, fiyat hafızası, geçmiş işler, son iş, tipik fiyat, tedarikçi, stok, teslim süresi, geri sipariş, sipariş listesi, eksik, sorunlar paneli, asistan, diller, giriş aygıtları, araç çubuğu satırları, dwg
-from: f4322ba2
+from: c803b862
 ---
 
 Bu, TakeoffCraft 0.9 sürümünde 0.8.1'e göre neyin değiştiğidir. Bu uygulama için küçük bir sürümdür: uzunluklar artık metre, santimetre ya da milimetre olarak okunabilir, alanlar ve ölçekler metrik işlere düzgünce uyar ve Yay on farklı biçimde çizilebilir. Canlı oturumlar ayrıca kimin nerede olduğunu gösterir.

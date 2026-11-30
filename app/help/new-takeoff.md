@@ -21,7 +21,7 @@ What is cleared:
 - the undo history (you cannot undo {{ui:New}}),
 - arc mode, and any auto count search or review.
 
-Your files on disk are not touched. To pick up the old takeoff again, open its `.takeoff.json` and PDFs: see [Save and reopen a takeoff](topic:save-and-reopen).
+Your files on disk are not touched. To pick up the old takeoff again, open its `.takeoffcraft` file and PDFs: see [Save and reopen a takeoff](topic:save-and-reopen).
 
 :::note
 Each new takeoff starts with no items. To bring items over, copy them first: {{ui:Copy item}} under Items (or copy marks, which carry their items), then {{ui:Paste}} in the new takeoff. See [Copy, paste and duplicate marks](topic:copy-paste). For items you use on every job, keep them in your [price library](topic:price-library) and add them from there, or add a [trade pack](topic:trade-packs).

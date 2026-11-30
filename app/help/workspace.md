@@ -11,7 +11,7 @@ TakeoffCraft fills the browser window under the CadCraft app bar. From top to bo
 | Part | Where | What it is for |
 |---|---|---|
 | App bar | Very top | The app name, the version, {{ui:About TakeoffCraft}}, {{ui:Help}} ({{key:F1}}), {{ui:Save for offline}}, {{ui:Settings}} ({{key:Mod+,}}), the {{ui:Full screen}} button and the {{ui:Paper}} / {{ui:Model}} theme switch. |
-| Toolbar | Under the app bar | Every command, in groups: {{ui:File}}, {{ui:Export}}, {{ui:Scale}}, {{ui:Takeoff}}, {{ui:Edit}}, {{ui:View}}. |
+| Toolbar | Under the app bar | Every command, in groups: {{ui:File}}, {{ui:Edit}}, {{ui:View}}, {{ui:Export}}, {{ui:Scale}}, {{ui:Takeoff}}. |
 | Sheets | Left | Every page of every open PDF, with a thumbnail, its scale and its mark count. |
 | The sheet | Middle | The open page. You measure here. |
 | Items | Right | Your takeoff items, the selected item's settings, and the selected mark. |
@@ -24,7 +24,7 @@ Hover over any button to see what it does and its key.
 
 | Group | Buttons |
 |---|---|
-| {{ui:File}} | {{ui:New}} (empty takeoff), {{ui:Open PDFs}} ({{key:Mod+O}}), {{ui:Open takeoff}} (a `.takeoff.json` project), {{ui:Save takeoff}} ({{key:Mod+S}}) |
+| {{ui:File}} | {{ui:New}} (empty takeoff), {{ui:Open PDFs}} ({{key:Mod+O}}), {{ui:Open takeoff}} (a `.takeoffcraft` project, or an older `.takeoff.json`), {{ui:Save takeoff}} ({{key:Mod+S}}) |
 | {{ui:Export}} | One menu: {{ui:XLSX}}, {{ui:CSV}}, {{ui:Marked PDF}} |
 | {{ui:Scale}} | {{ui:Calibrate}} ({{key:K}}), {{ui:Check}} ({{key:D}}), and the {{ui:Preset}} list |
 | {{ui:Takeoff}} | {{ui:Select}} ({{key:V}}), {{ui:Linear}} ({{key:L}}), {{ui:Area}} ({{key:A}}), {{ui:Circle}} ({{key:O}}), {{ui:Arc}} ({{key:R}}, an on/off switch), {{ui:Deduct}} ({{key:E}}, an on/off switch), {{ui:Cut-out}} ({{key:X}}), {{ui:Count}} ({{key:C}}), {{ui:Auto count}} ({{key:S}}) |

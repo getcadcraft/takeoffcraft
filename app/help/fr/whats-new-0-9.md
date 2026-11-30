@@ -2,7 +2,7 @@
 title: Nouveautés de la version 0.9 (antérieure)
 summary: Lire les longueurs en mètres, centimètres ou millimètres, les aires métriques en m2 avec la surface des murs, les préréglages d'échelle 1:75 et 1:150, les unités de poids et de température, l'arc selon dix méthodes, ainsi que les curseurs en direct, le suivi et la liste des personnes.
 keywords: nouveautés 0.9, version antérieure, nouveautés, notes de version, journal des modifications, 0.9, afficher les longueurs en, mètres, centimètres, millimètres, métrique, suivre général, unités, unités d'affichage, m2, mètres carrés, surface de mur, préréglages d'échelle, 1:75, 1:150, poids, kilogrammes, kg, tonne, t, lb, température, celsius, fahrenheit, arc, méthodes d'arc, arc à 3 points, rayon, direct, live, curseurs, suivi, liste des personnes, classe, info-bulles, présentation, 0.8, 0.8.1, version, nouvelles fonctions, tout compter, légende, légende des symboles, jeu complet, mémoire des prix, anciens métrés, dernier métré, prix typique, fournisseur, stock, délai de livraison, commande en attente, liste de commande, rupture, panneau des problèmes, assistant, langues, périphériques de saisie, lignes de la barre d'outils, dwg
-from: f4322ba2
+from: c803b862
 ---
 
 Voici ce qui a changé dans TakeoffCraft 0.9, par rapport à la 0.8.1. C'est une petite version pour cette application : les longueurs peuvent maintenant être lues en mètres, centimètres ou millimètres, les aires et les échelles suivent correctement le travail métrique, et Arc propose dix façons de tracer. Les sessions en direct montrent aussi qui se trouve où.

@@ -2,7 +2,7 @@
 title: Kas naujo 0.9 versijoje (ankstesnė)
 summary: Ilgius skaitykite metrais, centimetrais ar milimetrais, metrinius plotus m2 su sienų plotu, mastelio nustatymus 1:75 ir 1:150, svorio ir temperatūros vienetus, lanką su dešimčia metodų, gyvus žymeklius, sekimą ir dalyvių sąrašą.
 keywords: kas naujo 0.9, ankstesnis leidimas, kas naujo, what's new, leidimo pastabos, keitimų žurnalas, 0.9, rodyti ilgius kaip, metrai, centimetrai, milimetrai, metrinis, sekti visuotinius, vienetai, rodymo vienetai, m2, kvadratiniai metrai, sienų plotas, mastelio nustatymai, 1:75, 1:150, svoris, kilogramai, kg, tona, t, lb, temperatūra, celsijus, farenheitas, lankas, lanko metodai, trijų taškų lankas, spindulys, gyvi, žymekliai, sekti, dalyvių sąrašas, klasė, pagalbiniai patarimai, maketas, kas naujo, leidimo pastabos, keitimų žurnalas, pakeitimai, 0.8, 0.8.1, versija, naujos funkcijos, suskaičiuoti viską, legenda, simbolių legenda, visas rinkinys, kainų atmintis, ankstesni darbai, paskutinis darbas, įprasta kaina, tiekėjas, atsargos, pristatymo terminas, atsilikimas, užsakymų sąrašas, trūkumas, problemų skydelis, asistentas, kalbos, įvesties įrenginiai, įrankių juostos eilutės, dwg
-from: f4322ba2
+from: c803b862
 ---
 
 Tai, kas pasikeitė TakeoffCraft 0.9 versijoje, lyginant su 0.8.1. Tai nedidelis šios programos leidimas: ilgius dabar galima skaityti metrais, centimetrais ar milimetrais, plotai ir mastelis tinkamai veikia metriniuose darbuose, o lankas turi dešimt braižymo būdų. Tiesioginės sesijos taip pat rodo, kas kur yra.

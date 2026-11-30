@@ -2,7 +2,7 @@
 title: Kaj je novega v 0.9 (prejšnja izdaja)
 summary: Berite dolžine v metrih, centimetrih ali milimetrih, metrične površine v m2 s površino stene, prednastavitve meril 1:75 in 1:150, enote za težo in temperaturo, lok z desetimi načini ter kazalce v živo, sledenje in seznam ljudi.
 keywords: kaj je novega 0.9, prejšnja izdaja, kaj je novega, opombe ob izdaji, dnevnik sprememb, 0.9, prikaži dolžine kot, metri, centimetri, milimetri, metrično, splošno sledenje, enote, prikazne enote, m2, kvadratni metri, površina stene, prednastavitve merila, 1:75, 1:150, teža, kilogrami, kg, tona, t, lb, temperatura, stopinje Celzija, Fahrenheit, lok, načini loka, lok s tremi točkami, polmer, v živo, kazalci, sledenje, seznam ljudi, razred, namigi, postavitev, kaj je novega, opombe ob izdaji, dnevnik sprememb, spremembe, 0.8, 0.8.1, različica, nove funkcije, preštej vse, legenda, legenda simbolov, ves niz, pomnjenje cen, zadnje delo, običajna cena, dobavitelj, zaloga, dobavni rok, zaostanek naročila, seznam naročila, pomanjkanje, podokno težav, pomočnik, jeziki, vhodne naprave, vrstice orodne vrstice, dwg
-from: f4322ba2
+from: c803b862
 ---
 
 To so spremembe v TakeoffCraft 0.9 v primerjavi z 0.8.1. Gre za majhno izdajo za to aplikacijo: dolžine lahko zdaj berete v metrih, centimetrih ali milimetrih, površine in merila pravilno sledijo metričnim delom, lok pa ima deset načinov risanja. Seje v živo zdaj prikazujejo tudi, kdo je kje.

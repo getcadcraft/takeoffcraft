@@ -2,7 +2,7 @@
 title: Čo je nové vo verzii 0.9 (staršie)
 summary: Čítanie dĺžok v metroch, centimetroch alebo milimetroch, metrických plôch v m2 s plochou steny, predvoľby mierky 1:75 a 1:150, jednotky hmotnosti a teploty, oblúk s desiatimi metódami a kurzory naživo, sledovanie a zoznam ľudí.
 keywords: čo je nové 0.9, staršie vydanie, čo je nové, poznámky k vydaniu, changelog, 0.9, zobrazovať dĺžky ako, metre, centimetre, milimetre, metrické, podľa globálneho nastavenia, jednotky, zobrazované jednotky, m2, štvorcové metre, plocha steny, predvoľby mierky, 1:75, 1:150, hmotnosť, kilogramy, kg, tona, ton, lb, teplota, celzius, fahrenheit, oblúk, metódy oblúka, oblúk z 3 bodov, polomer, naživo, kurzory, sledovanie, zoznam ľudí, trieda, tooltipy, rozloženie, čo je nové, poznámky k vydaniu, changelog, zmeny, 0.8, 0.8.1, verzia, nové funkcie, spočítať všetko, legenda, legenda symbolov, celá sada, pamäť cien, minulé práce, posledná práca, typická cena, dodávateľ, zásoby, dodacia lehota, nedodané, zoznam objednávky, nedostatok, panel problémov, asistent, jazyky, vstupné zariadenia, riadky panela nástrojov, dwg
-from: f4322ba2
+from: c803b862
 ---
 
 Toto sa zmenilo vo verzii TakeoffCraft 0.9 v porovnaní s verziou 0.8.1. Ide o malé vydanie pre túto aplikáciu: dĺžky sa teraz dajú čítať v metroch, centimetroch alebo milimetroch, plochy a mierky správne nasledujú metrickú prácu a oblúk má desať spôsobov kreslenia. Relácie naživo teraz tiež ukazujú, kto je kde.

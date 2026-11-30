@@ -2,7 +2,7 @@
 title: Što je novo u 0.9 (ranije)
 summary: Duljine u metrima, centimetrima ili milimetrima, metričke površine u m2 s površinom zida, predlošci mjerila 1:75 i 1:150, jedinice težine i temperature, Luk s deset načina, kursori uživo, Prati i popis osoba.
 keywords: što je novo 0.9, ranije izdanje, što je novo, bilješke o izdanju, dnevnik promjena, 0.9, prikaz duljina kao, metri, centimetri, milimetri, metrički, prati globalne postavke, jedinice, prikaz jedinica, m2, četvorni metri, površina zida, predlošci mjerila, 1:75, 1:150, težina, kilogrami, kg, tona, t, lb, TON, temperatura, celzij, fahrenheit, luk, načini luka, luk s 3 točke, radijus, uživo, kursori, prati, popis osoba, oznake, savjeti, raspored, 0.8, 0.8.1, verzija, nove značajke, broji sve, legenda, legenda simbola, cijeli set, memorija cijena, prošli poslovi, zadnji posao, tipična cijena, dobavljač, zaliha, rok isporuke, čekanje, popis za narudžbu, nedostatak, ploča problema, asistent, jezici, ulazni uređaji, redci alatne trake, dwg
-from: f4322ba2
+from: c803b862
 ---
 
 Ovo je što se promijenilo u TakeoffCraft 0.9 u odnosu na 0.8.1. Riječ je o maloj verziji za ovu aplikaciju: duljine se sada mogu čitati u metrima, centimetrima ili milimetrima, površine i mjerila pravilno prate metrički rad, a Luk ima deset načina crtanja. Sesije uživo također prikazuju tko je gdje.

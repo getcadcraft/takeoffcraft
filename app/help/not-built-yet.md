@@ -43,7 +43,7 @@ TakeoffCraft is in development. This list is what the current build does not do,
 | Measuring 3D polylines, meshes, solids and regions | Count them by layer and type, or measure the plan view with the Linear and Area tools. |
 | Text in a marked PDF from a drawing in scripts other than Latin | Characters Helvetica has no glyph for print as "?" in the marked PDF; the drawing on screen is unaffected. |
 | A hand-over of a drawing to another app from the sheet bar | Open the same file in that app. |
-| A drawing that carries the takeoff inside it, as {{ui:PDF with the takeoff inside}} does for PDFs | {{ui:Save takeoff}}: the `.takeoff.json` reopens on the same drawing, found by its contents. |
+| A drawing that carries the takeoff inside it, as {{ui:PDF with the takeoff inside}} does for PDFs | {{ui:Save takeoff}}: the `.takeoffcraft` file reopens on the same drawing, found by its contents. |
 | Drawing or counting PDF underlays, images and OLE objects placed in a drawing | Images show as a frame only. Open the underlay PDF itself as a sheet. |
 
 ## Auto count

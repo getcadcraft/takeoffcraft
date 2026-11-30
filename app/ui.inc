@@ -31,9 +31,10 @@ $__tools = [   // group key => [kind, key, icon, label key, title key]; group na
     'File' => [   // i18n-ignore: the group's key (data-tb-key); its name is Lang 'group.*'
         ['act', 'new-takeoff', 'file-earmark-plus', 'tool.new-takeoff', 'tool.new-takeoff.title'],
         ['act', 'open-pdf', 'folder2-open', 'tool.open-pdf', 'tool.open-pdf.title'],
-        ['act', 'open-project', 'file-earmark-arrow-up', 'tool.open-project', 'tool.open-project.title'],
+        ['act', 'open-project', 'file-earmark-arrow-up', 'tool.open-project', 'tool.open-project.title.native'],   // DC.130: new key (the old title names .takeoff.json)
         ['act', 'save-project', 'download', 'tool.save-project', 'tool.save-project.title'],
         ['act', 'save-older', 'clock-history', 'tool.save-older', 'tool.save-older.title'],   // 0.11 DC.27: a copy for 0.10 and older (Save itself writes the large ids)
+        ['act', 'close-takeoff', 'x-square', 'tool.close-takeoff', 'tool.close-takeoff.title'],   // 0.12 FX.666 (m-1711)
     ],
     'Export' => [   // i18n-ignore: the group's key (data-tb-key); its name is Lang 'group.*'
         ['act', 'export-xlsx', 'file-earmark-spreadsheet', 'tool.export-xlsx', 'tool.export-xlsx.title'],
@@ -66,6 +67,7 @@ $__tools = [   // group key => [kind, key, icon, label key, title key]; group na
         ['act', 'carbon', 'cloud', 'eg14.tool', 'eg14.tool.title'],   // 0.8 EG.14 + EG.17 (takeoff_PART_3): embodied carbon and the 5D price table (carbon-ui.js)
         ['act', 'tagqty', 'tags', 'eg915.tool', 'eg915.tool.title'],   // 0.8 SU.915 (takeoff_PART_3): a tag schedule from the building model as quantities (tagqty-ui.js)
         ['act', 'model-takeoff', 'box', 'mt.tool', 'mt.tool.title'],   // 0.11 MT.1: quantities from a building model, IFC (and .rvt in the lab) (modeltakeoff-takeoff.js)
+        ['act', 'my-objects', 'box-seam', 'myobj.tool', 'myobj.tool.title'],   // 0.12 PO.3: My objects (the person's own private Library objects; myobjects/my-objects.js)
         ['act', 'prices', 'currency-dollar', 'eg68.tool', 'eg68.tool.title'],   // 0.8 EG.68 (takeoff_PART_2): price memory (prices-ui.js)
         ['act', 'learned', 'lightbulb', 'sx.su811.tool', 'sx.su811.tool.title'],   // 0.8 SU.811 (sx-learn): what it learned (learn-ui.js)
     ],
@@ -88,6 +90,7 @@ $__tools = [   // group key => [kind, key, icon, label key, title key]; group na
   <h1 class="visually-hidden"><?= Lang::e('ui.h1', ['app' => $app['name']]) ?></h1>
 
   <div class="tc-tools" role="toolbar" aria-label="<?= Lang::e('ui.tools') ?>">
+    <?php $__tools = array_merge(array_flip(['File', 'Edit', 'View']), $__tools); // ORS4 menu (owner 2026-11-27): File first, then Edit and View; each group keeps its key ?>
     <?php foreach ($__tools as $__group => $__items): ?>
       <?php $__gname = Lang::t('group.' . strtolower($__group)); /* the English name stays the group's key (data-tb-key): saved toolbar arrangements survive a language change */ ?>
       <div class="tc-tool-group" role="group" data-tb-key="<?= e($__group) ?>" aria-label="<?= e($__gname) ?>">
@@ -135,7 +138,7 @@ $__tools = [   // group key => [kind, key, icon, label key, title key]; group na
       </div>
     <?php endforeach; ?>
     <input type="file" class="visually-hidden" accept=".pdf,.dwg,.dxf,.ifc,.rvt,.ccbundle,.zip,application/pdf" multiple tabindex="-1" aria-hidden="true" data-file-pdf>
-    <input type="file" class="visually-hidden" accept=".json,application/json" tabindex="-1" aria-hidden="true" data-file-project>
+    <input type="file" class="visually-hidden" accept=".takeoffcraft,.json,application/json" tabindex="-1" aria-hidden="true" data-file-project>
     <input type="file" class="visually-hidden" accept=".ifc,.rvt" tabindex="-1" aria-hidden="true" data-file-model>
   </div>
 
@@ -171,7 +174,7 @@ $__tools = [   // group key => [kind, key, icon, label key, title key]; group na
       <p class="tc-hint-sample"><button type="button" class="btn-line btn-sm-cc" data-hint-sample><i class="bi bi-lightning-charge" aria-hidden="true"></i> <?= Lang::e('hint.trysample') ?></button></p>
       <div data-recent-files data-max="6"></div>
     </div>
-    <div class="tc-drop" data-drop hidden><span><i class="bi bi-box-arrow-in-down-right" aria-hidden="true"></i> <?= Lang::e('drop.hint') ?></span></div>
+    <div class="tc-drop" data-drop hidden><span><i class="bi bi-box-arrow-in-down-right" aria-hidden="true"></i> <?= Lang::e('drop.hint.native') ?></span></div>
     <div class="tc-busy" data-busy hidden><span data-busy-text><?= Lang::e('busy') ?></span></div>
     <div class="tc-acbar" data-acbar hidden role="region" aria-label="<?= Lang::e('tool.autocount') ?>">
       <div class="tc-acbar-row" data-ac-start>

@@ -13,7 +13,7 @@ TakeoffCraft gets quicker the more takeoffs you do with it. It learns **only fro
 - the assemblies you use (once per job),
 - the patterns of marks you repeat on every page.
 
-It is plain matching on your own sheets, the same search Auto count runs. It is not a trained model. Everything it learns is kept **in this takeoff's file** (`.takeoff.json`), and nothing is sent anywhere. To carry it to the next job, use [Same as last job](topic:what-it-learned#same-as-last-job).
+It is plain matching on your own sheets, the same search Auto count runs. It is not a trained model. Everything it learns is kept **in this takeoff's file** (`.takeoffcraft`), and nothing is sent anywhere. To carry it to the next job, use [Same as last job](topic:what-it-learned#same-as-last-job).
 
 Choose {{ui:Learned}} on the toolbar (the light bulb, next to {{ui:Auto count}}) to see all of it.
 
@@ -39,7 +39,7 @@ A set keeps a takeoff's conditions (items with their units, rates, waste and ass
 Your last job's file holds what it learned. To start a new job from it:
 
 1. Open the new plans, then choose {{ui:Learned}} › {{ui:Same as last job…}}.
-2. Pick the last job's `.takeoff.json`.
+2. Pick the last job's `.takeoffcraft` file (an older `.takeoff.json` works too).
 3. Tick what to bring in: its conditions (only the ones this takeoff does not have), and what it learned (symbols, sets, assemblies, patterns). Then {{ui:Bring them in}}.
 
 Its conditions are also kept as a set named after that job. Its marks and quantities stay in its own file. The whole thing is one undo step.

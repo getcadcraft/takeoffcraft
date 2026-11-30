@@ -2,7 +2,7 @@
 title: Nytt i 0.9 (tidigare)
 summary: Läs längder i meter, centimeter eller millimeter, metriska areor i m2 med väggarea, skalförval 1:75 och 1:150, vikt- och temperaturenheter, Båge med tio metoder samt live-markörer, Följ och en personlista.
 keywords: nytt i 0.9, tidigare version, vad är nytt, versionsinformation, ändringslogg, 0.9, visa längder som, meter, centimeter, millimeter, metriskt, följ global, enheter, visningsenheter, m2, kvadratmeter, väggarea, skalförval, 1:75, 1:150, vikt, kilogram, kg, ton, lb, temperatur, celsius, fahrenheit, båge, bågmetoder, 3-punktsbåge, radie, live, markörer, följ, personlista, klass, verktygstips, layout, nytt i, ändringar, 0.8, 0.8.1, version, nya funktioner, räkna allt, teckenförklaring, hela setet, prisminne, tidigare jobb, senaste jobb, typiskt pris, leverantör, lager, leveranstid, restorder, beställningslista, brist, problempanelen, assistent, språk, indataenheter, verktygsfältsrader, dwg
-from: f4322ba2
+from: c803b862
 ---
 
 Det här är vad som ändrats i TakeoffCraft 0.9, jämfört med 0.8.1. Det är en liten version för den här appen: längder kan nu läsas i meter, centimeter eller millimeter, areor och skalor följer metriskt arbete ordentligt, och Båge har tio sätt att rita. Live-sessioner visar dessutom var alla befinner sig.

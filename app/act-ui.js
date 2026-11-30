@@ -36,6 +36,7 @@ export function mountActions(ctx) {
     'fit-page': () => view.fit('page'),
     'fit-width': () => view.fit('width'),
     'new-takeoff': newTakeoff,
+    'close-takeoff': () => newTakeoff(true),   // 0.12 FX.666 (m-1711)
     arc: () => toggleArc(),
     deduct: () => toggleDeduct(),
     compare: openCompare,

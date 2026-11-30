@@ -2,7 +2,7 @@
 title: 0.9 တွင် အသစ်များ (ယခင်)
 summary: အလျားများကို မီတာ၊ ဆင်တီမီတာ သို့မဟုတ် မီလီမီတာဖြင့် ဖတ်နိုင်ခြင်း၊ m2 ဖြင့် မက်ထရစ် ဧရိယာနှင့် နံရံဧရိယာ၊ 1:75 နှင့် 1:150 စကေး ကြိုတင်သတ်မှတ်ချက်များ၊ အလေးချိန်နှင့် အပူချိန် ယူနစ်များ၊ နည်းလမ်း ဆယ်ခုပါသော Arc၊ တိုက်ရိုက် ကာဆာများ၊ Follow နှင့် လူစာရင်း။
 keywords: 0.9 အသစ်များ, ယခင် ထုတ်ဝေမှု, အသစ်များ, what's new, ထုတ်ဝေမှု မှတ်စု, changelog, 0.9, show lengths as, meters, centimeters, millimeters, metric, follow global, units, display units, m2, square meters, wall area, scale presets, 1:75, 1:150, weight, kilograms, kg, tonne, ton, lb, temperature, celsius, fahrenheit, arc, arc methods, 3-point arc, radius, live, cursors, follow, people list, class, tooltips, layout, what's new, release notes, changelog, changes, 0.8, 0.8.1, version, new features, count everything, legend, symbol legend, whole set, price memory, past jobs, last job, typical price, supplier, stock, lead time, backorder, order list, shortage, problems panel, assistant, languages, input devices, toolbar rows, dwg
-from: f4322ba2
+from: c803b862
 ---
 
 ဤသည်မှာ TakeoffCraft 0.9 တွင် 0.8.1 နှင့် နှိုင်းယှဉ်၍ ပြောင်းလဲခဲ့သည့်အချက်များ ဖြစ်ပါသည်။ ဤထုတ်ဝေမှုသည် ဤအက်ပ်အတွက် သေးငယ်သော ထုတ်ဝေမှု ဖြစ်ပါသည်- အလျားများကို မီတာ၊ ဆင်တီမီတာ သို့မဟုတ် မီလီမီတာဖြင့် ယခု ဖတ်နိုင်ပြီဖြစ်ပြီး ဧရိယာနှင့် စကေးများသည် မက်ထရစ်အလုပ်ကို မှန်ကန်စွာ လိုက်နာပါသည်။ Arc ဖြင့် ဆွဲနိုင်သော နည်းလမ်း ဆယ်ခု ရှိပါသည်။ တိုက်ရိုက် session များတွင် ဘယ်သူ ဘယ်မှာ ရှိနေသည်ကိုလည်း ပြသပါသည်။

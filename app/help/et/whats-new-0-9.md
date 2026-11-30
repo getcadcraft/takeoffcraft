@@ -2,7 +2,7 @@
 title: Mis on uut versioonis 0.9 (varasem)
 summary: Pikkused meetrites, sentimeetrites või millimeetrites, meetrilised pindalad m2 kujul koos seinapindalaga, 1:75 ja 1:150 mõõtkavaeelseaded, kaal- ja temperatuuriühikud, kaar kümne meetodiga ning reaalajas kursorid, jälgimine ja osalejate loend.
 keywords: mis on uut 0.9, varasem väljalase, mis on uut, väljalaskemärkmed, muutelogi, 0.9, näita pikkusi kujul, meetrid, sentimeetrid, millimeetrid, meetriline, järgi üldsätet, ühikud, kuvaühikud, m2, ruutmeetrid, seinapindala, mõõtkava eelseaded, 1:75, 1:150, kaal, kilogrammid, kg, tonn, lb, temperatuur, Celsius, Fahrenheit, kaar, kaare meetodid, 3-punktiline kaar, raadius, reaalajas, kursorid, jälgimine, osalejate loend, klass, tööriistavihjed, paigutus, 0.8, 0.8.1, versioon, uued funktsioonid, loenda kõik, legend, sümbolilegend, terve komplekt, hinnamälu, varasemad tööd, viimane töö, tüüpiline hind, tarnija, laoseis, tarneaeg, ettetellimus, tellimisloend, puudus, probleemide paneel, assistent, keeled, sisendseadmed, tööriistariba read, dwg
-from: f4322ba2
+from: c803b862
 ---
 
 See on, mis muutus TakeoffCraft 0.9 versioonis, võrreldes versiooniga 0.8.1. See on selle rakenduse jaoks väike väljalase: pikkusi saab nüüd lugeda meetrites, sentimeetrites või millimeetrites, pindalad ja mõõtkavad järgivad meetrilist tööd korrektselt ning kaart saab joonistada kümmel viisil. Reaalajas seansid näitavad ka seda, kes on kus.

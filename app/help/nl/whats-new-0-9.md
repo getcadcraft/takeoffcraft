@@ -2,7 +2,7 @@
 title: Wat is er nieuw in 0.9 (eerder)
 summary: Lengten lezen in meter, centimeter of millimeter, metrische oppervlakten in m2 met wandoppervlak, schaalvoorinstellingen 1:75 en 1:150, gewichts- en temperatuureenheden, Boog met tien methoden, en live cursors, Volgen en een lijst met personen.
 keywords: whats new 0.9, eerdere uitgave, wat is er nieuw, release notes, changelog, 0.9, lengten tonen als, meter, centimeter, millimeter, metrisch, volg algemeen, eenheden, weergave-eenheden, m2, vierkante meter, wandoppervlak, schaalvoorinstellingen, 1:75, 1:150, gewicht, kilogram, kg, ton, lb, temperatuur, celsius, fahrenheit, boog, boogmethoden, 3-puntsboog, straal, live, cursors, volgen, lijst met personen, klas, tooltips, indeling, wijzigingen, 0.8, 0.8.1, versie, nieuwe functies, alles tellen, legenda, symboollegenda, hele set, prijsgeheugen, eerdere klussen, laatste klus, typische prijs, leverancier, voorraad, levertijd, nabestelling, bestellijst, tekort, problemenpaneel, assistent, talen, invoerapparaten, werkbalkrijen, dwg
-from: f4322ba2
+from: c803b862
 ---
 
 Dit is wat er is veranderd in TakeoffCraft 0.9, vergeleken met 0.8.1. Het is een kleine uitgave voor deze app: lengten kunnen nu worden gelezen in meter, centimeter of millimeter, oppervlakten en schalen volgen goed het metrische werk, en Boog heeft tien manieren om te tekenen. Live-sessies tonen ook wie waar is.

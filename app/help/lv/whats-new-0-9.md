@@ -2,7 +2,7 @@
 title: Kas jauns 0.9 versijā (agrāk)
 summary: Garumus var lasīt metros, centimetros vai milimetros, metriskos laukumus m2 ar sienu laukumu, mēroga iepriekšējos iestatījumus 1:75 un 1:150, svara un temperatūras mērvienības, loku ar desmit metodēm, kā arī reāllaika kursorus, sekošanu un dalībnieku sarakstu.
 keywords: kas jauns 0.9, agrāks laidiens, kas jauns, izlaiduma piezīmes, izmaiņu žurnāls, 0.9, rādīt garumus kā, metri, centimetri, milimetri, metriski, sekot Global, mērvienības, rādāmās mērvienības, m2, kvadrātmetri, sienas laukums, mēroga iepriekšējie iestatījumi, 1:75, 1:150, svars, kilogrami, kg, tonna, t, lb, temperatūra, Celsijs, Fārenheits, loks, loka metodes, 3 punktu loks, rādiuss, reāllaiks, kursori, sekot, dalībnieku saraksts, klase, rīku padomi, izkārtojums, kas jauns, izmaiņas, 0.8, 0.8.1, versija, jaunas funkcijas, uzskaitīt visu, leģenda, simbolu leģenda, visa kopa, cenu atmiņa, iepriekšējie darbi, pēdējais darbs, tipiska cena, piegādātājs, krājums, piegādes laiks, iepriekšpasūtījums, pasūtījuma saraksts, trūkums, problēmu panelis, palīgs, valodas, ievades ierīces, rīkjoslas rindas, dwg
-from: f4322ba2
+from: c803b862
 ---
 
 Šis ir tas, kas mainījās TakeoffCraft 0.9 versijā salīdzinājumā ar 0.8.1. Tā ir neliela versija šai lietotnei: garumus tagad var lasīt metros, centimetros vai milimetros, laukumi un mērogi metriskam darbam darbojas pareizi, un Loks ir ar desmit veidiem, kā zīmēt. Tiešsaistes sesijās tagad redzams arī, kur atrodas katrs dalībnieks.

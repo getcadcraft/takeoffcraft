@@ -2,7 +2,7 @@
 title: Novità della 0.9 (precedenti)
 summary: Leggere le lunghezze in metri, centimetri o millimetri, aree metriche in m2 con area delle pareti, preimpostazioni di scala 1:75 e 1:150, unità di peso e temperatura, Arco con dieci metodi, cursori in tempo reale, Segui e un elenco di persone.
 keywords: novità 0.9, versione precedente, novità, note di rilascio, changelog, 0.9, mostra le lunghezze come, metri, centimetri, millimetri, metrico, segui globale, unità, unità di visualizzazione, m2, metri quadrati, area delle pareti, preimpostazioni di scala, 1:75, 1:150, peso, chilogrammi, kg, tonnellata, t, lb, temperatura, celsius, fahrenheit, arco, metodi arco, arco a 3 punti, raggio, dal vivo, cursori, segui, elenco persone, classe, suggerimenti, layout, modifiche, 0.8, 0.8.1, versione, nuove funzioni, conta tutto, legenda, legenda dei simboli, intero set, memoria dei prezzi, lavori passati, ultimo lavoro, prezzo tipico, fornitore, scorte, tempo di consegna, arretrato, elenco d'ordine, carenza, pannello dei problemi, assistente, lingue, dispositivi di input, righe della barra degli strumenti, dwg
-from: f4322ba2
+from: c803b862
 ---
 
 Questo è ciò che è cambiato in TakeoffCraft 0.9, rispetto alla 0.8.1. È una versione piccola per questa app: ora le lunghezze si possono leggere in metri, centimetri o millimetri, le aree e le scale seguono correttamente il lavoro metrico, e Arco ha dieci modi per disegnare. Anche le sessioni dal vivo mostrano dove si trova ciascuno.

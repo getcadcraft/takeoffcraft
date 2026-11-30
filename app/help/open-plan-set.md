@@ -15,7 +15,7 @@ A plan set is often several PDFs: architectural, structural, mechanical. Takeoff
 3. Choose Open.
    A "Opening (name)…" message shows while each file is read. Then every page appears under {{ui:Sheets}} and the first page of the first new PDF opens.
 
-You can also drag the PDFs from {{pick:mac=Finder|windows=File Explorer|linux=your file manager}} and drop them anywhere on TakeoffCraft. A "Drop PDFs, DWG or DXF drawings, or a .takeoff.json" frame appears while you drag.
+You can also drag the PDFs from {{pick:mac=Finder|windows=File Explorer|linux=your file manager}} and drop them anywhere on TakeoffCraft. A "Drop PDFs, DWG or DXF drawings, or a .takeoffcraft project" frame appears while you drag.
 
 To add more PDFs later, do the same again. PDFs that are already open are skipped.
 

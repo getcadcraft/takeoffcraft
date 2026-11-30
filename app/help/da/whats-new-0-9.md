@@ -2,7 +2,7 @@
 title: Nyheder i 0.9 (tidligere)
 summary: Læs længder i meter, centimeter eller millimeter, metriske arealer i m2 med vægareal, målestoksforudindstillinger 1:75 og 1:150, vægt- og temperaturenheder, Bue med ti metoder samt live-markører, Følg og en deltagerliste.
 keywords: nyheder 0.9, tidligere udgivelse, nyheder, udgivelsesnoter, ændringslog, 0.9, vis længder som, meter, centimeter, millimeter, metrisk, følg global, enheder, visningsenheder, m2, kvadratmeter, vægareal, målestoksforudindstillinger, 1:75, 1:150, vægt, kilogram, kg, tonne, ton, lb, temperatur, celsius, fahrenheit, bue, buemetoder, 3-punktsbue, radius, live, markører, følg, deltagerliste, klasse, værktøjstip, layout, ændringer, 0.8, 0.8.1, version, nye funktioner, tæl alt, symbolforklaring, hele sættet, prishukommelse, tidligere mængdeudtræk, sidste mængdeudtræk, typisk pris, leverandør, lager, leveringstid, restordre, bestillingsliste, mangel, problempanel, assistent, sprog, inputenheder, værktøjslinjens rækker, dwg
-from: f4322ba2
+from: c803b862
 ---
 
 Dette er ændringerne i TakeoffCraft 0.9 sammenlignet med 0.8.1. Det er en lille udgivelse for denne app: længder kan nu læses i meter, centimeter eller millimeter, arealer og målestoksforholdet følger metrisk arbejde ordentligt, og Bue har ti måder at tegne på. Live-sessioner viser også, hvem der er hvor.

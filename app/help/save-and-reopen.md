@@ -1,20 +1,20 @@
 ---
 title: Save and reopen a takeoff
-summary: Save the takeoff as a .takeoff.json project, reopen it with the same PDFs, and what happens when a PDF is missing or has changed.
+summary: Save the takeoff as a .takeoffcraft project, reopen it with the same PDFs, and what happens when a PDF is missing or has changed.
 section: tasks
 order: 110
-keywords: takeoff inside pdf, embed, attachment, save, open, reopen, project, takeoff.json, resume, continue, revised pdf, changed pdf, missing pdf, backup, autosave, recover, crash
+keywords: takeoff inside pdf, embed, attachment, save, open, reopen, project, takeoffcraft, takeoff.json, resume, continue, revised pdf, changed pdf, missing pdf, backup, autosave, recover, crash
 ---
 
-A takeoff is saved as a small project file, `(name).takeoff.json`. It holds your items, assemblies, rates, every sheet's scale and every mark. It does **not** hold the PDFs; it finds them again by their contents.
+A takeoff is saved as a small project file, `(name).takeoffcraft`. (Older versions saved `(name).takeoff.json`; those files open the same way and hold the same thing.) It holds your items, assemblies, rates, every sheet's scale and every mark. It does **not** hold the PDFs; it finds them again by their contents.
 
 ## Save
 
 1. Choose {{ui:Save takeoff}} in the {{ui:File}} group, or press {{key:Mod+S}}.
-   Your browser downloads `(name).takeoff.json`. The status bar says "Saved (name).takeoff.json. It reopens on top of the same PDFs (they are matched by their contents)."
+   Your browser downloads `(name).takeoffcraft`. The status bar says "Saved (name).takeoffcraft. It reopens on top of the same PDFs (they are matched by their contents)."
 2. Move the file next to the job's PDFs, so the two stay together.
 
-Each save downloads a new file. Your browser may name the second one `(name) (1).takeoff.json`; keep the newest.
+Each save downloads a new file. Your browser may name the second one `(name) (1).takeoffcraft`; keep the newest.
 
 The name comes from the first PDF you opened in this takeoff.
 
@@ -24,11 +24,11 @@ Save takeoff is still the only way to keep a takeoff as a file. While you work, 
 
 ## Keep the takeoff inside the PDF
 
-{{ui:Export}} › {{ui:PDF with the takeoff inside}} downloads a copy of each open PDF, named like `Plans (with takeoff).pdf`, that carries the whole takeoff as an attachment: items, marks, scales, bid areas, everything the `.takeoff.json` holds. Its pages are untouched, so it looks and prints like the original, and other PDF readers list the takeoff under their attachments.
+{{ui:Export}} › {{ui:PDF with the takeoff inside}} downloads a copy of each open PDF, named like `Plans (with takeoff).pdf`, that carries the whole takeoff as an attachment: items, marks, scales, bid areas, everything the `.takeoffcraft` file holds. Its pages are untouched, so it looks and prints like the original, and other PDF readers list the takeoff under their attachments.
 
-Open that PDF in TakeoffCraft (any way you open PDFs) and it asks **This PDF has a takeoff inside**: choose {{ui:Open the takeoff}} to get it back, or {{ui:Just the PDF}} to only open the drawing. The copy stands for the PDF it was made from, so a `.takeoff.json` saved from either opens on both.
+Open that PDF in TakeoffCraft (any way you open PDFs) and it asks **This PDF has a takeoff inside**: choose {{ui:Open the takeoff}} to get it back, or {{ui:Just the PDF}} to only open the drawing. The copy stands for the PDF it was made from, so a `.takeoffcraft` file saved from either opens on both.
 
-With several PDFs, each copy carries the whole takeoff; open them together. Saving again from a copy replaces the takeoff inside it, it does not add a second one. The `.takeoff.json` is still the file to keep: it is small, and it is what autosave and the desktop app write.
+With several PDFs, each copy carries the whole takeoff; open them together. Saving again from a copy replaces the takeoff inside it, it does not add a second one. The `.takeoffcraft` file is still the file to keep: it is small, and it is what autosave and the desktop app write.
 
 ## If the tab or the browser stops
 
@@ -39,7 +39,7 @@ If the tab crashes, the browser or computer stops, or you leave with unsaved cha
 ## Reopen
 
 1. Open TakeoffCraft.
-2. Drop the `.takeoff.json` file and its PDFs on the page together. Or choose {{ui:Open plans}} for the PDFs and {{ui:Open takeoff}} for the project, in either order.
+2. Drop the `.takeoffcraft` file (or an older `.takeoff.json`) and its PDFs on the page together. Or choose {{ui:Open plans}} for the PDFs and {{ui:Open takeoff}} for the project, in either order.
    The status bar says "Opened (name): 12 items, 340 marks." Every sheet gets its scale back and the marks appear on their sheets.
 
 The order of the PDFs does not matter, and neither do their file names or folders. TakeoffCraft recognizes each PDF by a fingerprint of its contents.

@@ -2,7 +2,7 @@
 title: What's new in 0.9 (earlier)
 summary: Read lengths in meters, centimeters or millimeters, metric areas in m2 with wall area, 1:75 and 1:150 scale presets, weight and temperature units, Arc with ten methods, and live cursors, Follow and a people list.
 section: start
-order: 6
+order: 8
 keywords: whats new 0.9, earlier release, whats new, what's new, release notes, changelog, 0.9, show lengths as, meters, centimeters, millimeters, metric, follow global, units, display units, m2, square meters, wall area, scale presets, 1:75, 1:150, weight, kilograms, kg, tonne, ton, lb, temperature, celsius, fahrenheit, arc, arc methods, 3-point arc, radius, live, cursors, follow, people list, class, tooltips, layout, whats new, what's new, release notes, changelog, changes, 0.8, 0.8.1, version, new features, count everything, legend, symbol legend, whole set, price memory, past jobs, last job, typical price, supplier, stock, lead time, backorder, order list, shortage, problems panel, assistant, languages, input devices, toolbar rows, dwg
 ---
 

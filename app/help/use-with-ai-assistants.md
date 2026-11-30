@@ -52,13 +52,21 @@ A browser tab can't open a connection for an assistant: in the browser apps the 
 
 With **Edit** ticked, an assistant adds items and marks (each call one undo step); it cannot move, change or delete marks that are already there.
 
-The same quantities and estimate are available without opening TakeoffCraft: the CadCraft MCP server opens a `.takeoff.json` file in a folder you name (`takeoff_open`, `takeoff_quantities`, `takeoff_estimate`, `takeoff_export`), and `cadcraft info Job.takeoff.json` prints them on the command line. It also opens a DWG or DXF as a new takeoff on its sheets (scaled from the drawing as TakeoffCraft scales them), counts and measures on it with the same `cad_*` tools, adds items and saves the takeoff (`takeoff_save`); `cadcraft count plan.dwg --block SHELF-18X48 --sheet K-101` counts from the command line.
+The same quantities and estimate are available without opening TakeoffCraft: the CadCraft MCP server opens a `.takeoffcraft` file (or an older `.takeoff.json`) in a folder you name (`takeoff_open`, `takeoff_quantities`, `takeoff_estimate`, `takeoff_export`), and `cadcraft info Job.takeoff.json` prints them on the command line. It also opens a DWG or DXF as a new takeoff on its sheets (scaled from the drawing as TakeoffCraft scales them), counts and measures on it with the same `cad_*` tools, adds items and saves the takeoff (`takeoff_save`); `cadcraft count plan.dwg --block SHELF-18X48 --sheet K-101` counts from the command line.
 
 ## If something doesn't work
 
 - **The assistant sees no TakeoffCraft tools:** check that the switch is on in this window, and that the window is open in Studio.
 - **"needs the export permission":** tick **Export** under {{ui:Assistants}}, then ask again.
 - **"401" or "token" errors:** the token changed (Studio restarted, or {{ui:New token}}). Copy the new one into the assistant's settings.
+
+## Start with what it can do, and long jobs
+
+Before it begins, an assistant connected through Studio can ask for an overview: which apps are open and taking assistants, what you allowed in each, what each app's tools can read, change, save or export (one line on each), which of them only check, the units the app works in, the ready-made workflows that go with it, and which tools go together (for example: try a change with a preview first, then run a check). It is made from what the apps and your allowed add-ons offer right now, so it is never out of date.
+
+The assistant also hears when that list changes. When you open an app, switch assistants on or off, change what is allowed, or allow or take back an add-on's tools, an assistant connected with Studio's connect command is told within a few seconds and asks for the new list by itself. One that connects by address and token sees the change the next time it asks.
+
+Long jobs say how far they are and can be stopped. When an assistant gives up waiting for a long call, Studio stops waiting too and tells the app to stop. A change that is already being made is finished, never left half done, so it is still one step you can undo. The progress notes reach assistants that run the command-line server; through Studio they do not yet.
 
 ## See also
 

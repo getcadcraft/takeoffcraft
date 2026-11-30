@@ -211,7 +211,7 @@ export function buildScene(state, sheet, opts = {}) {
           add(thick ? solidWall(part, thick, z0, z0 + h) : wallMesh(part, h, sp.pts.map(F.at), z0));
           anchor ??= [(part[0][0] + part[1][0]) / 2, (part[0][1] + part[1][1]) / 2, z0 + h / 2];
         }
-        const wallSqft = r.lengthFt * h;
+        const wallSqft = r.lengthFt * h + (head ? r.headSqft || 0 : 0);   // plus the wall kept above each opening head, as the quantities count it
         totals.wallSqft += wallSqft; t.wallSqft += wallSqft; totals.walls++;
         o = { ...base, kind: 'wall', tris, lines, anchor, measure: { lengthFt: r.lengthFt, heightFt: h, wallSqft, thickFt: thick, baseFt: z0, headFt: head } };
       } else {

@@ -2,7 +2,7 @@
 title: Noutăți în 0.9 (versiune anterioară)
 summary: Citiți lungimile în metri, centimetri sau milimetri, suprafețe metrice în m2 cu suprafața peretelui, presetări de scară 1:75 și 1:150, unități de greutate și temperatură, Arc cu zece metode, precum și cursoare live, urmărire și o listă de persoane.
 keywords: noutăți 0.9, versiune anterioară, noutăți, ce este nou, note de lansare, jurnal de modificări, 0.9, afișarea lungimilor ca, metri, centimetri, milimetri, metric, urmează global, unități, unități de afișare, m2, metri pătrați, suprafața peretelui, presetări de scară, 1:75, 1:150, greutate, kilograme, kg, tonă metrică, ton, lb, temperatură, celsius, fahrenheit, arc, metode arc, arc în 3 puncte, rază, live, cursoare, urmărire, listă de persoane, clasă, tooltip-uri, aranjare în pagină, noutăți, ce este nou, note de lansare, jurnal de modificări, modificări, 0.8, 0.8.1, versiune, funcții noi, numărare totală, legendă, legendă de simboluri, tot setul, memoria prețurilor, lucrări anterioare, ultima lucrare, preț tipic, furnizor, stoc, termen de livrare, restanță, listă de comandă, lipsă, panoul probleme, asistent, limbi, dispozitive de intrare, rânduri ale barei de instrumente, DWG
-from: f4322ba2
+from: c803b862
 ---
 
 Iată ce s-a schimbat în TakeoffCraft 0.9, comparativ cu 0.8.1. Este o versiune mică pentru această aplicație: lungimile pot fi citite acum în metri, centimetri sau milimetri, suprafețele și scările urmează corect lucrul metric, iar Arc are zece moduri de desenare. Sesiunile live arată și cine unde se află.

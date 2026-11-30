@@ -71,9 +71,9 @@ export function mountPrices(ctx) {
     const list = await ctx.host.openFile({ types: ctx.projectTypes });
     if (!list?.length) return;
     let json;
-    try { const f = await list[0].file(); json = JSON.parse(await f.text()); } catch { ctx.status(t('open.notjson', { file: list[0].name }), 10000); return; }
+    try { const f = await list[0].file(); json = JSON.parse(await f.text()); } catch { ctx.status(t('open.notjson', { file: list[0].name }), 10000); await ctx.host.recent.refused(list[0]); return; }   // Owner 2026-11-28: a file this app could not open leaves Recent files (host.recent.refused)
     const r = readProject(json);
-    if (!r.ok) { ctx.status(r.error, 10000); return; }
+    if (!r.ok) { ctx.status(r.error, 10000); await ctx.host.recent.refused(list[0]); return; }
     const key = jobKey(r.state) || ('j' + [...keyOf(r.state.name + list[0].name)].reduce((h, c) => (Math.imul(h ^ c.charCodeAt(0), 16777619) >>> 0), 2166136261).toString(16).padStart(8, '0') + '00000000');
     const was = count(store);
     const out = recordJob(load(), r.state, key);

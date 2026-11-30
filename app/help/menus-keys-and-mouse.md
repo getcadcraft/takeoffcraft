@@ -12,7 +12,7 @@ TakeoffCraft's commands are the same whichever way you reach them. A **menu styl
 
 | Style | What you get |
 |---|---|
-| {{ui:TakeoffCraft}} | TakeoffCraft's own toolbar: File, Export, Scale, Takeoff, Edit and View, with the single-letter tool keys. The start. |
+| {{ui:TakeoffCraft}} | TakeoffCraft's own toolbar: File, Edit, View, Export, Scale and Takeoff, with the single-letter tool keys. The start. |
 | {{ui:Takeoff desk}} | A menu bar ({{ui:File}}, {{ui:Edit}}, {{ui:View}}, {{ui:Scale}}, {{ui:Takeoff}}, {{ui:Items}}, {{ui:Markup}}, {{ui:Export}}) over one row of the takeoff tools, the way on-screen takeoff programs lay theirs out. Items are called conditions on the row. The same keys, plus {{key:N}} for a new item. The scale presets move to the sheet bar, beside the sheet's scale. |
 | {{ui:Takeoff ribbon}} | Ribbon tabs named for the work: {{ui:Takeoff}} (measure, shape, scale, from the drawing, conditions), {{ui:Edit}}, {{ui:View}}, {{ui:Markup}} and {{ui:Estimate}} (the workbook, marked PDFs, the bid), with a {{ui:File}} menu and a quick row for open, save, undo and redo. The tools you use all day are large, their neighbours small and stacked. The same keys; the scale presets move to the sheet bar. |
 

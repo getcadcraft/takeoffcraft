@@ -2,7 +2,7 @@
 title: Ano ang bago sa 0.9 (mas maaga)
 summary: Basahin ang mga haba sa metro, sentimetro o milimetro, metric na lawak sa m2 kasama ang lawak ng pader, mga preset na scale na 1:75 at 1:150, mga unit ng timbang at temperatura, Arc na may sampung paraan, at live cursor, Follow at listahan ng mga tao.
 keywords: whats new 0.9, naunang release, whats new, what's new, release notes, changelog, 0.9, ipakita ang haba bilang, metro, sentimetro, milimetro, metric, follow global, mga unit, ipakita ang mga unit, m2, square meters, lawak ng pader, mga preset ng scale, 1:75, 1:150, timbang, kilogram, kg, tonne, ton, lb, temperatura, celsius, fahrenheit, arc, mga paraan ng arc, 3-point arc, radius, live, cursor, follow, listahan ng mga tao, class, tooltip, layout, whats new, what's new, release notes, changelog, mga pagbabago, 0.8, 0.8.1, bersyon, mga bagong feature, bilangin lahat, legend, legend ng simbolo, buong set, alaala ng presyo, mga nakaraang trabaho, huling trabaho, karaniwang presyo, supplier, stock, lead time, backorder, order list, kakulangan, panel ng problema, assistant, mga wika, mga input device, mga row ng toolbar, dwg
-from: f4322ba2
+from: c803b862
 ---
 
 Ito ang mga pagbabago sa TakeoffCraft 0.9, kumpara sa 0.8.1. Maliit na release ito para sa app na ito: maaari nang basahin ang mga haba sa metro, sentimetro o milimetro, tama nang sumusunod sa metric na trabaho ang mga lawak at scale, at may sampung paraan na ang Arc para gumuhit. Ipinapakita rin ng mga live session kung sino ang nasaan.

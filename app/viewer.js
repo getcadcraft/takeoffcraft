@@ -29,7 +29,7 @@ export class PageView {
   }
 
   resize() {
-    const r = this.base.parentElement.getBoundingClientRect();
+    const r = (this.sizeEl || this.base.parentElement).getBoundingClientRect();   // 0.12 FX.306: the active pane while the sheet is split
     const dpr = window.devicePixelRatio || 1;
     const w = Math.max(1, Math.round(r.width)), h = Math.max(1, Math.round(r.height));
     if (w === this.w && h === this.h && dpr === this.dpr) return;
@@ -137,6 +137,7 @@ export class PageView {
     if (!this.info) return;
     ctx.setTransform(this.dpr, 0, 0, this.dpr, 0, 0);
     this.onOverlay(ctx, this);
+    this.panes?.draw();   // 0.12 FX.306: the other panes of a split sheet (viewports-takeoffcraft.js)
   }
 
   /** Render the visible part of the page sharp. */

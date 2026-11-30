@@ -2,7 +2,7 @@
 title: Mba'épa ojeporu 0.9 (ymaguare)
 summary: Ohecha longitudes en metro, centímetro o milímetro, superficies métricas en m2 con área de muro, preajustes de escala 1:75 y 1:150, unidades de peso y temperatura, Arco con diez métodos, y cursores en vivo, Seguir y lista de personas.
 keywords: novedades 0.9, versión anterior, novedades, notas de versión, registro de cambios, 0.9, mostrar longitudes como, metros, centímetros, milímetros, métrico, seguir global, unidades, unidades de visualización, m2, metros cuadrados, área de muro, preajustes de escala, 1:75, 1:150, peso, kilogramos, kg, tonelada, ton, lb, temperatura, celsius, fahrenheit, arco, métodos de arco, arco de 3 puntos, radio, en vivo, cursores, seguir, lista de personas, clase, descripciones emergentes, disposición, novedades, notas de versión, cambios, 0.8, 0.8.1, versión, nuevas funciones, contar todo, leyenda, leyenda de símbolos, conjunto completo, memoria de precios, trabajos pasados, último trabajo, precio típico, proveedor, stock, plazo de entrega, pedido pendiente, lista de pedido, faltante, panel de problemas, asistente, idiomas, dispositivos de entrada, filas de la barra, dwg
-from: f4322ba2
+from: c803b862
 ---
 
 Kóva ojejuhu mba'épa ojeporu TakeoffCraft 0.9-pe, 0.8.1 rehe. Ha'e peteĩ versión michĩ ko aplicación-pe: longitudes ikatu ohecha metro, centímetro térã milímetro, superficies métricas ojeporu porã, ha Arco oguereko diez tape. Sesión en vivo-pe ohechauka avei máva oĩ mávape.

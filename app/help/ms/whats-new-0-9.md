@@ -2,7 +2,7 @@
 title: Perkara baharu dalam 0.9 (terdahulu)
 summary: Baca panjang dalam meter, sentimeter atau milimeter, luas metrik dalam m2 dengan luas dinding, pratetap skala 1:75 dan 1:150, unit berat dan suhu, Lengkok dengan sepuluh kaedah, serta kursor langsung, Ikut dan senarai orang.
 keywords: perkara baharu 0.9, keluaran terdahulu, perkara baharu, what's new, nota keluaran, changelog, 0.9, tunjukkan panjang sebagai, meter, sentimeter, milimeter, metrik, ikut global, unit, unit paparan, m2, meter persegi, luas dinding, pratetap skala, 1:75, 1:150, berat, kilogram, kg, tan, t, lb, suhu, celsius, fahrenheit, lengkok, kaedah lengkok, lengkok 3 titik, jejari, langsung, kursor, ikut, senarai orang, kelas, tip alat, susun atur, 0.8, 0.8.1, versi, ciri baharu, kira semua, petunjuk, petunjuk simbol, set penuh, ingatan harga, kerja lepas, harga biasa, pembekal, stok, masa penghantaran, pesanan balik, kekurangan, panel masalah, pembantu, bahasa, peranti input, baris bar alat, dwg
-from: f4322ba2
+from: c803b862
 ---
 
 Ini ialah perubahan dalam TakeoffCraft 0.9, berbanding 0.8.1. Ia keluaran kecil bagi aplikasi ini: panjang kini boleh dibaca dalam meter, sentimeter atau milimeter, luas dan skala metrik diurus dengan betul, dan Lengkok mempunyai sepuluh cara untuk melukis. Sesi Live juga menunjukkan siapa berada di mana.

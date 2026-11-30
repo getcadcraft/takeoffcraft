@@ -2,7 +2,7 @@
 title: Nini kipya katika 0.9 (cha awali)
 summary: Soma urefu kwa mita, sentimita au milimita, maeneo ya metriki kwa m2 pamoja na eneo la ukuta, mipangilio ya kipimo 1:75 na 1:150, vitengo vya uzito na halijoto, Tao lenye mbinu kumi, pamoja na viashiria vya moja kwa moja, Fuata na orodha ya watu.
 keywords: nini kipya 0.9, toleo la awali, nini kipya, maelezo ya toleo, rekodi ya mabadiliko, 0.9, onyesha urefu kama, mita, sentimita, milimita, metriki, fuata global, vitengo, vitengo vya kuonyesha, m2, mita za mraba, eneo la ukuta, mipangilio ya kipimo, 1:75, 1:150, uzito, kilogramu, kg, tani, ton, lb, halijoto, selsiasi, fahrenheit, tao, mbinu za tao, tao la pointi 3, radius, moja kwa moja, viashiria, fuata, orodha ya watu, darasa, vidokezo, mpangilio, 0.8, 0.8.1, toleo, vipengele vipya, hesabu kila kitu, alama ya hadithi, seti nzima, kumbukumbu ya bei, kazi za awali, kazi ya mwisho, bei ya kawaida, msambazaji, stoo, muda wa kuletwa, oda iliyosubiri, orodha ya kuagiza, upungufu, paneli ya matatizo, msaidizi, lugha, vifaa vya kuingiza, safu za upau wa zana, dwg
-from: f4322ba2
+from: c803b862
 ---
 
 Hii ndiyo iliyobadilika katika TakeoffCraft 0.9, ikilinganishwa na 0.8.1. Ni toleo dogo kwa programu hii: urefu sasa unaweza kusomwa kwa mita, sentimita au milimita, maeneo na kipimo vinafuata kazi ya metriki ipasavyo, na Tao lina njia kumi za kuchora. Vipindi vya moja kwa moja pia vinaonyesha nani yuko wapi.

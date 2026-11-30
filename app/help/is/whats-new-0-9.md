@@ -2,7 +2,7 @@
 title: Nýtt í 0.9 (eldra)
 summary: Lesa lengdir í metrum, sentímetrum eða millimetrum, flatarmál í m2 með veggfleti, 1:75 og 1:150 mælikvarðaforstillingar, þyngdar- og hitaeiningar, Bogi með tíu aðferðum, lifandi bendlar, Fylgja og listi yfir fólk.
 keywords: nýtt í 0.9, eldri útgáfa, nýtt, hvað er nýtt, útgáfuskýrslur, breytingaskrá, 0.9, sýna lengdir sem, metrar, sentímetrar, millimetrar, metrakerfi, fylgja almennt, einingar, birtingareiningar, m2, fermetrar, veggflötur, mælikvarðaforstillingar, 1:75, 1:150, þyngd, kílógrömm, kg, tonn, ton, lb, hitastig, celsíus, fahrenheit, bogi, bogaaðferðir, 3 punkta bogi, radíus, lifandi, bendlar, fylgja, listi yfir fólk, flokkur, verkfæraábendingar, skipulag, breytingar, 0.8, 0.8.1, útgáfa, nýir eiginleikar, telja allt, skýring, heil mengi, verðminni, fyrri verk, síðasta verk, dæmigert verð, birgir, lager, afhendingartími, biðpöntun, pöntunarlisti, skortur, vandamálaspjald, aðstoðarmaður, tungumál, inntakstæki, línur tækjastikunnar, dwg
-from: f4322ba2
+from: c803b862
 ---
 
 Þetta er það sem breyttist í TakeoffCraft 0.9, miðað við 0.8.1. Þetta er lítil útgáfa fyrir þetta forrit: lengdir má nú lesa í metrum, sentímetrum eða millimetrum, flatarmál og mælikvarðar fylgja metrakerfinu almennilega og Bogi hefur tíu leiðir til að teikna. Lifandi lotur sýna einnig hvar allir eru.

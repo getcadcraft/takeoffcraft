@@ -2,7 +2,7 @@
 title: Co nowego w 0.9 (wcześniej)
 summary: Długości w metrach, centymetrach lub milimetrach, pola w m2 z powierzchnią ścian, gotowe skale 1:75 i 1:150, jednostki masy i temperatury, łuk na dziesięć sposobów oraz kursory na żywo, Podążaj i lista uczestników.
 keywords: co nowego 0.9, wcześniejsze wydanie, co nowego, notatki o wydaniu, dziennik zmian, 0.9, pokaż długości jako, metry, centymetry, milimetry, metryczne, zgodnie z ustawieniami ogólnymi, jednostki, jednostki wyświetlania, m2, metry kwadratowe, powierzchnia ścian, gotowe skale, 1:75, 1:150, masa, kilogramy, kg, tona, ton, lb, temperatura, celsjusz, fahrenheit, łuk, metody łuku, łuk 3-punktowy, promień, na żywo, kursory, podążaj, lista uczestników, klasa, podpowiedzi, układ, co nowego, notatki o wydaniu, zmiany, 0.8, 0.8.1, wersja, nowe funkcje, policz wszystko, legenda, legenda symboli, cały zestaw, pamięć cen, poprzednie zlecenia, ostatnie zlecenie, typowa cena, dostawca, zapas, czas dostawy, zaległe zamówienie, lista zamówienia, brak, panel problemów, asystent, języki, urządzenia wejściowe, wiersze paska narzędzi, dwg
-from: f4322ba2
+from: c803b862
 ---
 
 To jest to, co zmieniło się w TakeoffCraft 0.9 w porównaniu z 0.8.1. To niewielkie wydanie dla tej aplikacji: długości można teraz odczytywać w metrach, centymetrach lub milimetrach, pola i skale działają poprawnie przy pracy metrycznej, a łuk ma dziesięć sposobów rysowania. Sesje Live pokazują też, kto gdzie jest.

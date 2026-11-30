@@ -11,6 +11,10 @@
  * `key` names the quantity in the app that sent it; units are TakeoffCraft's (LS EA CY m³ LF m SF SY m²). Each item becomes a
  * typed quantity (item type `fixed`) with `origin` { app, project, key, at }. Opening a newer file from the same app and
  * project updates those items' quantities (names, rates, waste and assemblies stay the estimator's) instead of adding more.
+ *
+ * 0.12 CL: an item may say `"as": "count"` (optional; absent = a typed quantity, exactly as before). It then becomes a true count item
+ * (type `count`, unit EA, whole-number qty kept as `given`, no marks needed; marks added later count on top), with its `note` kept on the item.
+ * Sending again updates the count, the note and, for these items only, the name.
  */
 
 import { normalItem, PALETTE, LIMITS, cleanOrigin } from './model.js';
@@ -43,11 +47,12 @@ export function readQuantities(json) {
   const list = Array.isArray(json.items) ? json.items : [];
   for (const raw of list.slice(0, QTY_MAX_ITEMS)) {
     const key = typeof raw?.key === 'string' && KEY_RE.test(raw.key) ? raw.key : null;
-    const unit = UNITS_FOR.fixed.includes(raw?.unit) ? raw.unit : null;
-    const qty = typeof raw?.qty === 'number' && Number.isFinite(raw.qty) && raw.qty >= 0 && raw.qty <= LIMITS.qty ? raw.qty : null;
+    const asCount = raw?.as === 'count';
+    const unit = asCount ? (raw.unit === undefined || raw.unit === 'EA' ? 'EA' : null) : UNITS_FOR.fixed.includes(raw?.unit) ? raw.unit : null;
+    const qty = typeof raw?.qty === 'number' && Number.isFinite(raw.qty) && raw.qty >= 0 && raw.qty <= LIMITS.qty && (!asCount || Number.isInteger(raw.qty)) ? raw.qty : null;
     if (!key || keys.has(key.toLowerCase()) || !unit || qty === null) { skipped++; continue; }
     keys.add(key.toLowerCase());
-    items.push({ key, name: str(raw.name) || key, unit, qty, note: str(raw.note, 400) });
+    items.push({ key, name: str(raw.name) || key, unit, qty, note: str(raw.note, 400), ...(asCount ? { as: 'count' } : {}) });
   }
   skipped += Math.max(0, list.length - QTY_MAX_ITEMS);
   if (!items.length) return { ok: false, error: t('qty.in.err.empty') };
@@ -56,7 +61,7 @@ export function readQuantities(json) {
 
 /** The typed quantity a file's item already became in this takeoff (same app, project and key), or null. */
 export function findImported(state, app, project, key) {
-  return state.items.find((it) => it.type === 'fixed' && it.origin && it.origin.app === app && it.origin.project === project && it.origin.key.toLowerCase() === key.toLowerCase()) || null;
+  return state.items.find((it) => (it.type === 'fixed' || (it.type === 'count' && it.given !== undefined)) && it.origin && it.origin.app === app && it.origin.project === project && it.origin.key.toLowerCase() === key.toLowerCase()) || null;
 }
 
 /**
@@ -73,6 +78,17 @@ export function importQuantities(model, file) {
       const old = findImported(s, file.app, file.project, q.key);
       if (old) {
         out.ids.push(old.id);
+        if (q.as === 'count') {                        // 0.12 CL: a true count item; the count, the note and the name follow the file
+          const now = old.type === 'count' ? old.given : old.qty;
+          const same = old.type === 'count' && now === q.qty && (old.note || '') === q.note && old.name === q.name;
+          if (same) { out.same++; continue; }
+          const next = normalItem({ ...old, type: 'count', unit: 'EA', name: q.name, note: q.note, given: q.qty, origin });
+          delete next.qty; delete next.area;
+          for (const k of ['qty', 'area', 'note']) if (!(k in next)) delete old[k];
+          Object.assign(old, next);
+          out.updated++; n++;
+          continue;
+        }
         if (old.qty === q.qty && old.unit === q.unit) { out.same++; continue; }
         if (old.unit !== q.unit) out.unitChanged.push(old.name);
         Object.assign(old, normalItem({ ...old, qty: q.qty, unit: q.unit, origin }));
@@ -81,7 +97,9 @@ export function importQuantities(model, file) {
       }
       if (s.items.length >= LIMITS.items) throw new Error(t('err.items.many'));
       const id = model.nextId('i');
-      s.items.push(normalItem({ id, name: q.name, type: 'fixed', unit: q.unit, qty: q.qty, origin, color: PALETTE[s.items.length % PALETTE.length] }));
+      s.items.push(normalItem(q.as === 'count'
+        ? { id, name: q.name, type: 'count', unit: 'EA', given: q.qty, origin, note: q.note, color: PALETTE[s.items.length % PALETTE.length] }
+        : { id, name: q.name, type: 'fixed', unit: q.unit, qty: q.qty, origin, color: PALETTE[s.items.length % PALETTE.length] }));
       out.ids.push(id);
       out.added++; n++;
     }

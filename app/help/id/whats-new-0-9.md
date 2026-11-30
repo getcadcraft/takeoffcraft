@@ -2,7 +2,7 @@
 title: Yang baru di 0.9 (sebelumnya)
 summary: Baca panjang dalam meter, sentimeter, atau milimeter, luas metrik dalam m2 dengan luas dinding, preset skala 1:75 dan 1:150, satuan berat dan suhu, Busur dengan sepuluh metode, serta kursor Live, Ikuti, dan daftar orang.
 keywords: yang baru 0.9, rilis sebelumnya, yang baru, what's new, catatan rilis, changelog, 0.9, show lengths as, tampilkan panjang sebagai, meter, sentimeter, milimeter, metrik, ikuti global, satuan, satuan tampilan, m2, meter persegi, luas dinding, preset skala, 1:75, 1:150, berat, kilogram, kg, ton, t, lb, suhu, celsius, fahrenheit, busur, metode busur, busur 3 titik, radius, live, kursor, ikuti, daftar orang, tooltip, tata letak, catatan rilis, changelog, perubahan, 0.8, 0.8.1, versi, fitur baru, hitung semuanya, legenda, legenda simbol, seluruh set, memori harga, proyek sebelumnya, proyek terakhir, harga umum, pemasok, stok, waktu tunggu, pesanan tertunda, daftar pesanan, kekurangan, panel masalah, asisten, bahasa, perangkat input, baris bilah alat, dwg
-from: f4322ba2
+from: c803b862
 ---
 
 Ini yang berubah di TakeoffCraft 0.9, dibandingkan dengan 0.8.1. Ini rilis kecil untuk aplikasi ini: panjang kini dapat dibaca dalam meter, sentimeter, atau milimeter, luas dan skala mengikuti pekerjaan metrik dengan benar, dan Busur memiliki sepuluh cara untuk menggambar. Sesi Live juga menampilkan siapa berada di mana.

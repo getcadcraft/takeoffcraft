@@ -51,7 +51,7 @@ export const writeStore = (s) => JSON.parse(JSON.stringify(s));
 /** Items worth remembering: priced, and used (a mark, or a typed quantity above zero). */
 export function usedPriced(state) {
   const marked = new Set(state.marks.map((m) => m.item));
-  return state.items.filter((it) => (it.mat > 0 || it.lab > 0) && (marked.has(it.id) || (it.type === 'fixed' && it.qty > 0)));
+  return state.items.filter((it) => (it.mat > 0 || it.lab > 0) && (marked.has(it.id) || it.given > 0 || (it.type === 'fixed' && it.qty > 0)));
 }
 
 /** This takeoff (one job, `jobKey` from learn.js: its plan files) becomes observations; saving it again replaces its own. */

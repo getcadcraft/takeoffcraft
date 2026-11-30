@@ -2,7 +2,7 @@
 title: Waxa cusub ee 0.9 (hore)
 summary: Akhri dherarka mitir, sentimitir ama millimitir, bal-ballaca m2 ee metric oo leh balaadhinta darbiga, cabbirrada miisaanka 1:75 iyo 1:150, unit-yada culeyska iyo heerkulka, Qaanso oo leh toban habood, iyo cursor-yada nool, Raac iyo liiska dadka.
 keywords: waxa cusub 0.9, nooca hore, waxa cusub, what's new, sheekada siidaynta, changelog, 0.9, show lengths as, mitir, sentimitir, millimitir, metric, follow global, units, display units, m2, mitir laba jibbaaran, balaadhinta darbiga, cabbirrada miisaanka, 1:75, 1:150, culeyska, kilogram, kg, tonne, ton, lb, heerkulka, celsius, fahrenheit, arc, habooyinka qaansada, 3-point arc, radius, live, cursor-yada, raac, liiska dadka, class, tooltips, layout, waxa cusub, changelog, isbeddel, 0.8, 0.8.1, nooca, astaamaha cusub, tiri wax kasta, legend, calaamadda sharaxaadda, set-ka oo dhan, xusuusta qiimaha, shuqullada hore, shuqulkii ugu dambeeyay, qiimaha caadiga, bixiye, kaydka, waqtiga sugidda, backorder, liiska dalabka, yaraan, panelka dhibaatooyinka, caawiye, luuqadaha, aaladaha gelinta, safafka qalabka, dwg
-from: f4322ba2
+from: c803b862
 ---
 
 Tani waa waxa isbeddelay TakeoffCraft 0.9, marka la barbar dhigo 0.8.1. Waa sii deyn yar oo barnaamijkan: dherarka hadda waxaa laga akhrin karaa mitir, sentimitir ama millimitir, cabbirrada iyo miisaanada metric-ka si sax ah ayay u raacaan shuqullada, Qaanso waxa ay leedahay toban habood oo lagu sawiro. Kulamada tooska ah waxa kale oo ay muujiyaan qofka halka uu joogo.

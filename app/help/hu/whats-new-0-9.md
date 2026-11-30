@@ -2,7 +2,7 @@
 title: Újdonságok a 0.9 verzióban (korábbi)
 summary: Hosszúságok olvasása méterben, centiméterben vagy milliméterben, metrikus területek m2-ben falfelülettel, 1:75 és 1:150 méretarány-előbeállítások, tömeg- és hőmérsékletegységek, tíz módszerrel rajzolható ív, valamint élő kurzorok, követés és résztvevőlista.
 keywords: újdonságok 0.9, korábbi kiadás, újdonságok, what's new, kiadási megjegyzések, változásnapló, 0.9, hosszúságok megjelenítése, méter, centiméter, milliméter, metrikus, globális beállítás követése, egységek, megjelenítési egységek, m2, négyzetméter, falfelület, méretarány-előbeállítások, 1:75, 1:150, tömeg, kilogramm, kg, tonna, font, lb, hőmérséklet, celsius, fahrenheit, ív, ívrajzolási módok, 3 pontos ív, sugár, élő, kurzorok, követés, résztvevőlista, osztály, súgószövegek, elrendezés, változások, 0.8, 0.8.1, verzió, új funkciók, mindent megszámol, jelmagyarázat, szimbólumjelmagyarázat, teljes készlet, ármemória, korábbi munkák, utolsó munka, tipikus ár, beszállító, készlet, szállítási idő, visszarendelés, hiány, rendelési lista, problémák panel, asszisztens, nyelvek, beviteli eszközök, eszköztársorok, dwg
-from: f4322ba2
+from: c803b862
 ---
 
 Ez a változás a TakeoffCraft 0.9 verziójában történt, a 0.8.1 verzióhoz képest. Ez egy kis kiadás ebben az alkalmazásban: a hosszúságokat most méterben, centiméterben vagy milliméterben lehet olvasni, a területek és a méretarányok megfelelően követik a metrikus munkát, az Ív pedig tíz módon rajzolható. Az élő munkamenetek azt is megmutatják, ki hol van.

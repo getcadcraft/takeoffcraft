@@ -14,9 +14,9 @@ If you know PlanSwift or On-Screen Takeoff, pick the {{ui:Takeoff desk}} menu st
 
 | You are used to | In TakeoffCraft |
 |---|---|
-| Opening a job or project that stores the plans (PlanSwift) | Open the PDFs and the `.takeoff.json` project side by side. The project stores only the takeoff; the PDFs stay your own files. |
+| Opening a job or project that stores the plans (PlanSwift) | Open the PDFs and the `.takeoffcraft` project side by side. The project stores only the takeoff; the PDFs stay your own files. |
 | A markups list with notes, clouds and highlights (Bluebeam) | {{ui:Markup}} on the sheet bar: notes, clouds and highlights with a status (Open, Answered, Closed), listed under **Markups**, drawn in the marked PDF. See [Notes, clouds and highlights](topic:markups). |
-| Measurements saved as markups inside the PDF (Bluebeam) | The takeoff lives in the `.takeoff.json` file. {{ui:Marked PDF}} writes a copy with the takeoff drawn in, for sharing; {{ui:PDF with the takeoff inside}} writes a copy that carries the takeoff, to reopen in TakeoffCraft. |
+| Measurements saved as markups inside the PDF (Bluebeam) | The takeoff lives in the `.takeoffcraft` file. {{ui:Marked PDF}} writes a copy with the takeoff drawn in, for sharing; {{ui:PDF with the takeoff inside}} writes a copy that carries the takeoff, to reopen in TakeoffCraft. |
 | Takeoff items (PlanSwift), custom measurement tools saved in the Tool Chest (Bluebeam) | **Items** under {{ui:Items}}: name, type, color, unit, height or depth, waste, rates. |
 | Parts and assemblies with formulas (PlanSwift) | The item's {{ui:Assembly}}: components with a formula using `L H A N P`. |
 | Setting the page scale, or calibrating (both) | {{ui:Preset}} list or {{ui:Calibrate}} in the {{ui:Scale}} group, per sheet. {{ui:Check}} measures a known dimension. |
@@ -38,7 +38,7 @@ If you know PlanSwift or On-Screen Takeoff, pick the {{ui:Takeoff desk}} menu st
 
 ## Differences that trip people up
 
-**The takeoff is not inside your PDF.** Nothing you do changes your PDFs. Save the `.takeoff.json` file and keep it with the drawings. Sending someone the marked PDF does not send them an editable takeoff: send the project file and the original PDFs, or a [PDF with the takeoff inside](topic:save-and-reopen#keep-the-takeoff-inside-the-pdf).
+**The takeoff is not inside your PDF.** Nothing you do changes your PDFs. Save the `.takeoffcraft` file and keep it with the drawings. Sending someone the marked PDF does not send them an editable takeoff: send the project file and the original PDFs, or a [PDF with the takeoff inside](topic:save-and-reopen#keep-the-takeoff-inside-the-pdf).
 
 **PDFs are matched by contents, not by name.** A revised sheet saved over the old file name is a new file to TakeoffCraft, with no scale and no marks. Your old marks stay on the old version and keep counting. See [Save and reopen a takeoff](topic:save-and-reopen#when-a-pdf-has-changed).
 

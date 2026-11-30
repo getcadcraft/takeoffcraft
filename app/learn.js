@@ -214,7 +214,7 @@ export function jobKey(state) {
 /** Items of this takeoff that count as an assembly used: assembly parts and a quantity (a mark, or a typed quantity). */
 export function usedAssemblies(state) {
   const marked = new Set(state.marks.map((m) => m.item));
-  return state.items.filter((it) => it.components?.length && (marked.has(it.id) || (it.type === 'fixed' && it.qty > 0)));
+  return state.items.filter((it) => it.components?.length && (marked.has(it.id) || it.given > 0 || (it.type === 'fixed' && it.qty > 0)));
 }
 /**
  * The assembly list with this takeoff counted (pure: returns a new list). Each item with parts and a quantity adds one use

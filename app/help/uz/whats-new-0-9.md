@@ -2,7 +2,7 @@
 title: 0.9 versiyasidagi yangiliklar (oldingi)
 summary: Uzunliklarni metrda, santimetrda yoki millimetrda oʻqish, metrik maydonlarni m2 da va devor maydoni bilan, 1:75 va 1:150 masshtab oldindan sozlamalari, vazn va harorat birliklari, oʻnta usul bilan Yoy, jonli kursorlar, Kuzatish va ishtirokchilar roʻyxati.
 keywords: 0.9 yangiliklari, oldingi reliz, yangiliklar, nima yangi, relizlar tarixi, oʻzgarishlar jurnali, 0.9, uzunliklarni koʻrsatish, metr, santimetr, millimetr, metrik, global boʻyicha, birliklar, koʻrsatish birliklari, m2, kvadrat metr, devor maydoni, masshtab oldindan sozlamalari, 1:75, 1:150, vazn, kilogramm, kg, tonna, t, lb, harorat, selsiy, farengeyt, yoy, yoy usullari, 3 nuqtali yoy, radius, jonli, kursorlar, kuzatish, ishtirokchilar roʻyxati, sinf, maslahat matnlari, joylashuv, 0.8, 0.8.1, versiya, yangi imkoniyatlar, hammasini sanash, legenda, belgi legendasi, butun toʻplam, narx xotirasi, oʻtgan ishlar, oxirgi ish, odatiy narx, taʼminotchi, zaxira, yetkazib berish muddati, buyurtma roʻyxati, yetishmovchilik, muammolar paneli, yordamchi, tillar, kiritish qurilmalari, asboblar paneli qatorlari, dwg
-from: f4322ba2
+from: c803b862
 ---
 
 Bu TakeoffCraft 0.9 versiyasida oldingi 0.8.1 bilan solishtirganda nima oʻzgargani. Bu ushbu ilova uchun kichik reliz: uzunliklarni metrda, santimetrda yoki millimetrda oʻqish mumkin, maydonlar va masshtablar metrik ishda toʻgʻri ishlaydi va Yoy oʻnta usulda chizilishi mumkin. Jonli seanslarda ham kim qayerdaligi koʻrinadi.

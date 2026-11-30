@@ -2,7 +2,7 @@
 title: Çfarë të reja në 0.9 (më herët)
 summary: Lexo gjatësitë në metra, centimetra ose milimetra, sipërfaqet metrike në m2 me sipërfaqen e murit, paravendosjet e shkallëve 1:75 dhe 1:150, njësitë e peshës dhe të temperaturës, Hark me dhjetë metoda, kursorë live, Ndiq dhe një listë personash.
 keywords: çfarë të reja 0.9, version i mëparshëm, çfarë të reja, shënime versioni, ndryshimet, 0.9, shfaq gjatësitë si, metra, centimetra, milimetra, metrik, ndiq global, njësitë, njësitë e shfaqjes, m2, metra katrorë, sipërfaqja e murit, paravendosjet e shkallës, 1:75, 1:150, pesha, kilogramë, kg, tonë, ton, lb, temperatura, celsius, fahrenheit, hark, metodat e harkut, hark 3 pikësh, rreze, live, kursorë, ndiq, lista e personave, klasë, tooltip, paraqitja, shënime versioni, ndryshime, 0.8, 0.8.1, version, veçori të reja, numëro gjithçka, legjendë, legjendë simbolesh, i tërë seti, memoria e çmimeve, punët e kaluara, puna e fundit, çmim tipik, furnitor, stok, afati i furnizimit, porosi në pritje, lista e porosisë, mungesë, paneli i problemeve, asistentë, gjuhët, pajisjet hyrëse, rreshtat e shiritit të veglave, dwg
-from: f4322ba2
+from: c803b862
 ---
 
 Ky është ndryshimi në TakeoffCraft 0.9, krahasuar me 0.8.1. Është një version i vogël për këtë aplikacion: gjatësitë tani mund të lexohen në metra, centimetra ose milimetra, sipërfaqet dhe shkallët ndjekin siç duhet punën metrike, dhe Hark ka dhjetë mënyra vizatimi. Sesionet Live tregojnë gjithashtu kush është ku.

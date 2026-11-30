@@ -61,7 +61,7 @@ A linear item with a height stands as a thin strip. To see it as a real wall, gi
 - **Base height**: the wall starts that far above the floor (a soffit, an upper cabinet run). Area items have it too: a ceiling at 9'-0".
 - **Opening head**: a deducted segment (a door, [Deduct a part of a run](topic:measure-linear#deduct-a-part-of-a-run)) keeps the wall above that height, so a door shows as a door. Without it, a deducted segment leaves a gap to the top.
 
-These only shape the 3D view: the quantities (length, wall area, costs) stay as they were.
+Thickness and base height only shape the 3D view: the quantities stay as they were. The opening head is also counted: the wall left above each deducted segment (its length times the wall height less the head) is added to the item's wall area, so it reaches the totals, the Items list, the estimate and its exports.
 
 ## Stack the floors
 

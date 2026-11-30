@@ -2,7 +2,7 @@
 title: O que há de novo na 0.9 (anterior)
 summary: Ler comprimentos em metros, centímetros ou milímetros, áreas métricas em m2 com área de parede, predefinições de escala 1:75 e 1:150, unidades de peso e de temperatura, Arco com dez métodos, e cursores, Seguir e uma lista de pessoas em sessões Live.
 keywords: o que há de novo 0.9, versão anterior, o que há de novo, novidades, notas de lançamento, registo de alterações, 0.9, mostrar comprimentos em, metros, centímetros, milímetros, métrico, seguir o global, unidades, unidades de visualização, m2, metros quadrados, área de parede, predefinições de escala, 1:75, 1:150, peso, quilogramas, kg, tonelada, ton, lb, temperatura, celsius, fahrenheit, arco, métodos de arco, arco de 3 pontos, raio, Live, cursores, seguir, lista de pessoas, classe, sugestões, layout, o que há de novo, novidades, notas de lançamento, alterações, 0.8, 0.8.1, versão, novas funcionalidades, contar tudo, legenda, legenda de símbolos, conjunto inteiro, memória de preços, trabalhos anteriores, último trabalho, preço habitual, fornecedor, existências, prazo de entrega, encomenda pendente, lista de encomenda, falta, painel de problemas, assistente, idiomas, dispositivos de entrada, linhas da barra de ferramentas, dwg
-from: f4322ba2
+from: c803b862
 ---
 
 Esta é a lista do que mudou no TakeoffCraft 0.9, em comparação com a 0.8.1. É uma versão pequena para esta aplicação: os comprimentos podem agora ser lidos em metros, centímetros ou milímetros, as áreas e as escalas passam a seguir corretamente o trabalho métrico, e o Arco tem dez formas de desenhar. As sessões Live também mostram quem está onde.

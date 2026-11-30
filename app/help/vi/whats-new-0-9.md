@@ -2,7 +2,7 @@
 title: Có gì mới trong 0.9 (cũ hơn)
 summary: Đọc chiều dài theo mét, xentimét hoặc milimét, diện tích hệ mét theo m2 cùng diện tích tường, các tỷ lệ đặt sẵn 1:75 và 1:150, đơn vị khối lượng và nhiệt độ, Cung tròn với mười phương pháp, cùng con trỏ trực tiếp, theo dõi và danh sách người tham gia.
 keywords: có gì mới 0.9, phiên bản cũ, có gì mới, ghi chú phát hành, nhật ký thay đổi, 0.9, hiển thị chiều dài theo, theo chung, đơn vị, đơn vị hiển thị, m2, mét vuông, diện tích tường, tỷ lệ đặt sẵn, 1:75, 1:150, khối lượng, kilôgam, kg, tấn, lb, nhiệt độ, độ C, độ F, cung tròn, phương pháp cung tròn, cung 3 điểm, bán kính, trực tiếp, con trỏ, theo dõi, danh sách người, lớp, chú giải công cụ, bố cục, 0.8, 0.8.1, phiên bản, tính năng mới, đếm tất cả, chú giải ký hiệu, toàn bộ bộ bản vẽ, bộ nhớ giá, công việc trước, công việc gần nhất, giá thường gặp, nhà cung cấp, tồn kho, thời gian giao hàng, thiếu hàng, danh sách đặt hàng, thiếu, bảng cảnh báo, trợ lý, ngôn ngữ, thiết bị nhập, số hàng thanh công cụ, dwg
-from: f4322ba2
+from: c803b862
 ---
 
 Đây là những thay đổi trong TakeoffCraft 0.9 so với 0.8.1. Đây là một bản phát hành nhỏ cho ứng dụng này: chiều dài giờ có thể đọc theo mét, xentimét hoặc milimét, diện tích và tỷ lệ theo hệ mét được xử lý đúng hơn, và Cung tròn có mười cách vẽ. Các phiên làm việc trực tiếp cũng hiển thị mọi người đang ở đâu.

@@ -2,7 +2,7 @@
 title: Wat is nuut in 0.9 (vroeër)
 summary: Lees lengtes in meter, sentimeter of millimeter, metriese oppervlaktes in m2 met muuroppervlakte, skaalvoorinstellings 1:75 en 1:150, gewig- en temperatuureenhede, Boog met tien metodes, en lewendige wysers, Volg en 'n lys van mense.
 keywords: wat is nuut 0.9, vroeëre vrystelling, wat is nuut, vrystellingsnotas, veranderinglys, 0.9, wys lengtes as, meter, sentimeter, millimeter, metries, volg globaal, eenhede, vertooneenhede, m2, vierkante meter, muuroppervlakte, skaalvoorinstellings, 1:75, 1:150, gewig, kilogram, kg, tonne, ton, lb, temperatuur, celsius, fahrenheit, boog, boogmetodes, 3-punt-boog, radius, lewendig, wysers, volg, lys van mense, klas, nutswenke, uitleg, wat is nuut, vrystellingsnotas, veranderinglys, 0.8, 0.8.1, weergawe, nuwe funksies, tel alles, legende, simbooldlegende, hele stel, prysgeheue, vorige werk, laaste werk, tipiese prys, verskaffer, voorraad, lewertyd, agterstand, bestellys, tekort, probleempaneel, assistent, tale, invoertoestelle, werkbalkrye, dwg
-from: f4322ba2
+from: c803b862
 ---
 
 Dit is wat in TakeoffCraft 0.9 verander het, vergeleke met 0.8.1. Dit is 'n klein vrystelling vir hierdie program: lengtes kan nou in meter, sentimeter of millimeter gelees word, oppervlaktes en skale volg metriese werk behoorlik, en Boog het tien maniere om te teken. Lewendige sessies wys ook wie waar is.

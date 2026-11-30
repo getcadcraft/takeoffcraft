@@ -14,7 +14,9 @@ import * as U from './units.js';
 export function mountFiles(ctx) {
   const { ST, ui, urls, model, files, CAD_RE, isCad, snaps, status, busy, ready, refresh, root } = ctx;
 
-  async function openFiles(list) {
+  /** opts.onRefused(file): called for a file this app could not open (takeoffcraft.js openHostFiles passes host.recent.refused). */
+  async function openFiles(list, opts = {}) {
+    const refused = async (f) => { try { await opts.onRefused?.(f); } catch { /* the list stays */ } };
     await ready;
     if (!ST.pdfjs) return;
     let all = [...list];
@@ -25,11 +27,12 @@ export function mountFiles(ctx) {
     }
     const cads = all.filter((f) => CAD_RE.test(f.name));
     const pdfs = all.filter((f) => !cads.includes(f) && (/\.pdf$/i.test(f.name) || f.type === 'application/pdf'));
-    const projects = all.filter((f) => /\.json$/i.test(f.name));
+    const projects = all.filter((f) => /\.(takeoffcraft|json)$/i.test(f.name));   // DC.130: the new name or an older .json; loadProject checks the content
     const ifcs = all.filter((f) => /\.ifc$/i.test(f.name));     // 0.8 SU.882: an IFC file's infrastructure quantities join the takeoff as typed quantities
     const rvts = all.filter((f) => /\.rvt$/i.test(f.name));     // 0.11 MT.2: an .rvt project goes to model takeoff (read in the lab only; elsewhere the status line asks for an IFC export)
     const other = all.filter((f) => !pdfs.includes(f) && !cads.includes(f) && !projects.includes(f) && !ifcs.includes(f) && !rvts.includes(f));
-    if (other.length) status(t('open.skipped', { files: other.map((f) => f.name).join(', ') }));
+    if (other.length) status(t('open.skipped.native', { files: other.map((f) => f.name).join(', ') }));
+    for (const f of other) await refused(f);   // Owner 2026-11-28: a file this app could not open leaves Recent files (host.recent.refused)
     let first = null, embedded = null;
     for (const f of [...pdfs, ...cads]) {
       busy(t('open.busy', { file: f.name }));
@@ -63,6 +66,7 @@ export function mountFiles(ctx) {
       } catch (err) {
         console.error(err);
         status(err.message, 12000);
+        await refused(f);   // Owner 2026-11-28: a file this app could not open leaves Recent files (host.recent.refused)
       }
     }
     busy(null);
@@ -74,9 +78,9 @@ export function mountFiles(ctx) {
       if (first && (!ST.cur || !projects.length)) await ctx.showSheet(first);
       if (files.length) ui.hint.hidden = true;
     }
-    for (const f of ifcs) await ctx.importIfcFile(f);
+    for (const f of ifcs) await ctx.importIfcFile(f, { onRefused: refused });
     if (rvts.length) await ST.modelUi?.openFile(rvts[0]);
-    if (projects.length) await ctx.openProject(projects[0]);
+    if (projects.length) await ctx.openProject(projects[0], { onRefused: refused });
     else if (embedded) await openEmbedded(embedded);
     refresh();
   }

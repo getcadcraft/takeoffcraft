@@ -1088,7 +1088,24 @@ section('Quantities, wall area, waste and cost');
     const vol = S3x.meshVolume(w.tris);
     const want = (16 + 10) * 10 * (2 / 3) + 4 * 3 * (2 / 3);
     ok(near(Math.abs(vol), want, 1e-9), `a thick wall is a closed solid: 16' + 10' of wall × 10' × 8" plus the lintel over the 4' door (3' × 8") = ${want.toFixed(4)} cu ft (got ${Math.abs(vol).toFixed(4)}; mitred corner, no overlap)`);
-    eq(w.measure.wallSqft, 26 * 10, 'the wall area stays length × height (the 3D shape changes no quantity)');
+    eq(w.measure.wallSqft, 26 * 10 + 4 * 3, 'the 3D wall area is the same as the quantities: length x height plus the wall above the 4\' door\'s head (4\' x 3\')');
+    // FX: the opening head is in the totals. 26' counted x 10' = 260 SF, + 4' x (10' - 7') = 12 SF above the door; two such runs add up.
+    {
+      const sc1 = M.measureMark(tz.mark(run), 1 / 18, tz.item(wall));
+      ok(near(sc1.headSqft, 12) && near(M.wallArea(tz.item(wall), sc1).gross, 272) && near(M.wallArea(tz.item(wall), sc1).net, 272) && near(M.wallArea(tz.item(wall), sc1).head, 12), 'one run: wall above the head 12 SF in the gross and the net');
+      const run2 = tz.addMark({ item: wall, sheet: k1, pts: [{ x: 0, y: 36 }, { x: 144, y: 36 }, { x: 288, y: 36 }], deducts: [1] });   // 8' counted, 8' deducted
+      const q = M.quantities(tz.state).get(wall);
+      ok(near(q.lengthFt, 34) && near(q.headSqft, 12 + 8 * 3), 'the item total adds the head wall of every run: 36 SF', q.headSqft);
+      const wa = M.wallArea(tz.item(wall), q);
+      ok(near(wa.gross, 34 * 10 + 36) && near(wa.net, 376) && near(wa.head, 36), 'wall area total = 340 + 36 = 376 SF');
+      const sh = [...q.bySheet.values()][0];
+      ok(near(sh.headSqft, 36) && near(M.wallArea(tz.item(wall), sh).net, 376), 'the sheet breakdown carries it too');
+      tz.updateMark(run2, { opens: [[3, 7]] });
+      ok(near(M.wallArea(tz.item(wall), M.quantities(tz.state).get(wall)).net, 376 - 21), 'with openings carried too: net = gross less the openings', M.wallArea(tz.item(wall), M.quantities(tz.state).get(wall)).net);
+      tz.updateItem(wall, { headFt: 0 });
+      ok(near(M.wallArea(tz.item(wall), M.quantities(tz.state).get(wall)).net, 340 - 21) && !M.wallArea(tz.item(wall), M.quantities(tz.state).get(wall)).head, 'no head set: the wall area is what it was (counted length x height)');
+      tz.undo(); tz.undo(); tz.undo();
+    }
     const slabIt = tz.addItem({ name: 'Ceiling', type: 'area', heightFt: 0.5, baseFt: 9 });
     const ce = tz.addMark({ item: slabIt, sheet: k1, pts: [{ x: 0, y: 0 }, { x: 90, y: 0 }, { x: 90, y: 90 }, { x: 0, y: 90 }] });
     const co = S3x.buildScene(tz.state, k1).objects.find((o) => o.id === ce);
@@ -3162,7 +3179,7 @@ async function browserTest() {
     await T(() => window.takeoffcraft.model.undo());
     const fp = await dl('[data-act="save-project"]');
     const proj = JSON.parse(fs.readFileSync(fp, 'utf8'));
-    ok(fp.endsWith('.takeoff.json') && proj.format === 'takeoffcraft-project' && proj.marks.length === 5, 'project file downloads (5 marks)');
+    ok(fp.endsWith('.takeoffcraft') && proj.format === 'takeoffcraft-project' && proj.marks.length === 5, 'project file downloads (5 marks)');
     const fpdf = await dl('[data-act="export-pdf"]');
     ok(/Pages:\s+1/.test(execFileSync('pdfinfo', [fpdf], { encoding: 'utf8' })), 'marked PDF copy downloads and opens');
     // reopen the project file → identical quantities

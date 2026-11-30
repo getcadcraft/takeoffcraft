@@ -337,7 +337,7 @@ export class Takeoff {
       if (next.type !== it.type && s.marks.some((m) => m.item === id && m.kind === it.type)) throw new Error(t('err.item.type'));
       if (s.marks.some((m) => m.item === id && !kinds.has(m.kind))) throw new Error(t('err.item.cond'));
       if (next.type === 'fixed' && next.area && !(s.areas || []).some((a) => a.id === next.area)) delete next.area;
-      for (const k of ['tempK', 'backout', 'backoutOf', 'pitch', 'slope', 'thickFt', 'baseFt', 'headFt', 'conds', 'crew', 'xd', 'csi', 'qty', 'area', 'origin']) if (!(k in next)) delete it[k];     // turned off: the fields go
+      for (const k of ['tempK', 'backout', 'backoutOf', 'pitch', 'slope', 'thickFt', 'baseFt', 'headFt', 'conds', 'crew', 'xd', 'csi', 'qty', 'area', 'origin', 'given', 'note']) if (!(k in next)) delete it[k];     // turned off: the fields go
       Object.assign(it, next);
     });
   }
@@ -796,7 +796,15 @@ export function normalItem(f) {
     ...(csiOk(f.csi) ? { csi: f.csi } : {}),                          // a CSI MasterFormat number (0.5 TK.4: the estimate by division)
     ...(type === 'area' && f.backout === true ? { backout: true, backoutOf: [...new Set((Array.isArray(f.backoutOf) ? f.backoutOf : []).filter((x) => typeof x === 'string' && x !== String(f.id)).slice(0, LIMITS.items))] } : {}),
     ...(type === 'fixed' ? fixedFields(f) : {}),
+    ...(typeof f.note === 'string' && str(f.note, 400) ? { note: str(f.note, 400) } : {}),            // 0.12: a free note on the item (the designators of a parts list)
+    ...(type === 'count' ? givenFields(f) : {}),
   };
+}
+/** A count item whose count came from a file with no marks (0.12 CL): `given` (whole number ≥ 0) and where it came from. Marks added later count on top. */
+function givenFields(f) {
+  if (!(Number.isInteger(f.given) && f.given >= 0 && f.given <= LIMITS.qty)) return {};
+  const g = cleanOrigin(f.origin);
+  return { given: f.given, ...(g ? { origin: g } : {}) };
 }
 /** A typed quantity's own fields (0.6 TK.5+): qty ≥ 0, a bid area id, where it came from. */
 function fixedFields(f) {
@@ -967,7 +975,10 @@ export function measureMark(m, ftPerUnit, it = null, rule = null) {
     let openSqft = 0, openN = 0, openKeptSqft = 0;
     for (const o of m.opens || []) { const a = o[0] * o[1]; if (rule && !deducts(a, rule)) openKeptSqft += a; else { openSqft += a; openN++; } }
     const juncSqft = rule && m.junc ? (rule.junction === 'face' ? m.junc[0] : rule.junction === 'overlap' ? m.junc[1] : 0) : 0;
-    return { lengthFt: len, grossFt: len + cut, deductFt: cut, planFt: plan, segmentsFt: segs, slopedFt: sloped, slopes: kinds, deducts: [...ded], openSqft, openN, openKeptSqft, juncSqft };
+    // The opening head (T5, item.headFt): the wall left above a deducted segment (a doorway drawn in the run) is real wall, so its area
+    // (the deducted length x (wall height - head)) belongs in the wall area, the same face the 3D view builds there.
+    const headSqft = it?.type === 'linear' && it.headFt > 0 && it.headFt < it.heightFt ? cut * (it.heightFt - it.headFt) : 0;
+    return { lengthFt: len, grossFt: len + cut, deductFt: cut, planFt: plan, segmentsFt: segs, slopedFt: sloped, slopes: kinds, deducts: [...ded], openSqft, openN, openKeptSqft, juncSqft, headSqft };
   }
   const a = areaWithHoles(m.pts, m.holes);
   const k2 = ftPerUnit * ftPerUnit, f = slopeFactor(pitch);
@@ -988,11 +999,12 @@ export function segSlope(m, it, i) {
 export function quantities(state, { area, exclude } = {}) {
   const out = new Map();
   for (const it of state.items) {
-    const q = { item: it, lengthFt: 0, areaSqft: 0, perimeterFt: 0, count: 0, marks: 0, unscaled: 0, backoutSqft: 0, openSqft: 0, juncSqft: 0, bySheet: new Map() };
+    const q = { item: it, lengthFt: 0, areaSqft: 0, perimeterFt: 0, count: 0, marks: 0, unscaled: 0, backoutSqft: 0, openSqft: 0, juncSqft: 0, headSqft: 0, bySheet: new Map() };
     if (it.type === 'fixed') {                             // a typed quantity (TK.5+): in its bid area like a mark would be
       const a = it.area || null;
       q.fixed = (area !== undefined && a !== area) || (exclude && a && exclude.has(a)) ? 0 : it.qty || 0;
     }
+    if (it.type === 'count' && it.given !== undefined) q.count = area !== undefined && area !== null ? 0 : it.given;   // 0.12: a count from a file (no bid area), marks add on top
     out.set(it.id, q);
   }
   const bo = backouts(state);
@@ -1008,7 +1020,7 @@ export function quantities(state, { area, exclude } = {}) {
     const r = measureMark(m, sc?.ftPerUnit, q.item, rule);
     if (!r) { q.unscaled++; continue; }
     let s = q.bySheet.get(m.sheet);
-    if (!s) q.bySheet.set(m.sheet, (s = { lengthFt: 0, areaSqft: 0, perimeterFt: 0, count: 0, marks: 0, openSqft: 0, juncSqft: 0 }));
+    if (!s) q.bySheet.set(m.sheet, (s = { lengthFt: 0, areaSqft: 0, perimeterFt: 0, count: 0, marks: 0, openSqft: 0, juncSqft: 0, headSqft: 0 }));
     s.marks++;
     const k = rep.get(m.group) || 1;                       // a typical group's mark (T16) counts `repeat` times
     if (m.kind !== q.item.type) {                          // a second condition (T8): its own totals, measured plainly
@@ -1018,7 +1030,7 @@ export function quantities(state, { area, exclude } = {}) {
       continue;
     }
     if (m.kind === 'count') { q.count += k; s.count += k; }
-    else if (m.kind === 'linear') { q.lengthFt += r.lengthFt * k; s.lengthFt += r.lengthFt * k; q.count += k; s.count += k; q.openSqft += (r.openSqft || 0) * k; s.openSqft += (r.openSqft || 0) * k; q.juncSqft += (r.juncSqft || 0) * k; s.juncSqft += (r.juncSqft || 0) * k; }
+    else if (m.kind === 'linear') { q.lengthFt += r.lengthFt * k; s.lengthFt += r.lengthFt * k; q.count += k; s.count += k; q.openSqft += (r.openSqft || 0) * k; s.openSqft += (r.openSqft || 0) * k; q.juncSqft += (r.juncSqft || 0) * k; s.juncSqft += (r.juncSqft || 0) * k; q.headSqft += (r.headSqft || 0) * k; s.headSqft += (r.headSqft || 0) * k; }
     else {
       const cut = bo.cut(m, sc.ftPerUnit) * r.factor;     // back-outs (T14) that cover part of it, on the slope (T15)
       const a = Math.max(0, r.areaSqft - cut);
@@ -1070,7 +1082,9 @@ export function backouts(state) {
  * net = gross less deductions. → { gross, deductions, net }; all 0 without a height.
  */
 export function wallArea(it, t) {
-  return wallSide({ length: t?.lengthFt || 0, height: it?.type === 'linear' ? it.heightFt || 0 : 0, openings: [{ area: t?.openSqft || 0 }], ...(t?.juncSqft > 0 ? { cut: t.juncSqft } : {}) });
+  const head = t?.headSqft > 0 ? t.headSqft : 0;   // the wall above the opening head of every deducted segment: part of the gross, so of the net
+  const w = wallSide({ length: t?.lengthFt || 0, height: it?.type === 'linear' ? it.heightFt || 0 : 0, ...(head ? { gross: (t?.lengthFt || 0) * (it?.heightFt || 0) + head } : {}), openings: [{ area: t?.openSqft || 0 }], ...(t?.juncSqft > 0 ? { cut: t.juncSqft } : {}) });
+  return head ? { ...w, head } : w;
 }
 /**
  * 0.10 BK.42 (bk-measure-10): the measurement method a takeoff carries. state.method = { id, name, file? } (file: an office's own
@@ -1142,10 +1156,12 @@ export function estimate(state, q = quantities(state)) {
     if (t.backoutSqft > 0) row.backout = { value: sqftTo(t.backoutSqft, it.unit), unit: UNITS[it.unit].label };
     if (it.type === 'linear' && it.heightFt > 0) {
       const wa = wallArea(it, t), au = areaUnitOf(it.unit);
-      row.wallArea = { value: vars.A, unit: au, ...(wa.deductions > 0 ? { gross: sqftTo(wa.gross, au), deductions: sqftTo(wa.deductions, au) } : {}), ...(wa.junctions > 0 ? { junctions: sqftTo(wa.junctions, au) } : {}) };   // 0.10 BK.11: net, and what was taken out; BK.42: what the junctions took off the gross
+      row.wallArea = { value: vars.A, unit: au, ...(wa.deductions > 0 ? { gross: sqftTo(wa.gross, au), deductions: sqftTo(wa.deductions, au) } : {}), ...(wa.junctions > 0 ? { junctions: sqftTo(wa.junctions, au) } : {}), ...(wa.head > 0 ? { head: sqftTo(wa.head, au) } : {}) };   // 0.10 BK.11: net, and what was taken out; BK.42: what the junctions took off the gross
     }
     if (it.type === 'area') row.perimeter = { value: vars.P, unit: lengthUnitOf(it.unit) === 'm' ? 'm' : 'LF' };
     if (it.type === 'fixed' && it.origin) row.origin = it.origin;
+    if (it.type === 'count' && it.given !== undefined) { row.given = it.given; if (it.origin) row.origin = it.origin; }
+    if (it.note) row.note = it.note;
     unscaled += t.unscaled;
     rows.push(row);
     mat += row.matExt; lab += row.labExt;
@@ -1211,7 +1227,7 @@ export function signoffHolds(state) {
 export function areaEstimates(state) {
   const out = [];
   const used = new Set(state.marks.map((m) => m.area || null));
-  for (const it of state.items) if (it.type === 'fixed' && it.qty > 0) used.add(it.area || null);   // typed quantities (TK.5+) too
+  for (const it of state.items) if ((it.type === 'fixed' && it.qty > 0) || it.given > 0) used.add(it.area || null);   // typed quantities (TK.5+) too
   for (const a of state.areas || []) if (used.has(a.id)) out.push({ area: a, est: estimate(state, quantities(state, { area: a.id })) });
   if (used.has(null) && (state.areas || []).length) out.push({ area: null, est: estimate(state, quantities(state, { area: null })) });
   return out;
@@ -1243,7 +1259,7 @@ export function alternates(state) {
   for (const a of state.areas || []) {
     if (!a.alt) continue;
     const est = estimate(state, quantities(state, { area: a.id }));
-    const live = new Set(est.rows.filter((r) => (r.kind === 'item' || r.kind === 'condition') && (r.marks > 0 || (r.type === 'fixed' && r.qty > 0))).map((r) => r.itemId));
+    const live = new Set(est.rows.filter((r) => (r.kind === 'item' || r.kind === 'condition') && (r.marks > 0 || r.given > 0 || (r.type === 'fixed' && r.qty > 0))).map((r) => r.itemId));
     const rows = est.rows.filter((r) => live.has(r.itemId));
     const total = rows.reduce((n, r) => n + (r.error ? 0 : r.total), 0);
     out.push({ area: a, alt: a.alt, est: { ...est, rows, total, matTotal: rows.reduce((n, r) => n + (r.error ? 0 : r.matExt), 0), labTotal: rows.reduce((n, r) => n + (r.error ? 0 : r.labExt), 0) }, amount: a.alt === 'add' ? total : -total });

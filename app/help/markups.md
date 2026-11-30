@@ -34,4 +34,4 @@ A note's pin is orange while open, blue once answered and grey when closed; a cl
 
 - {{ui:Marked PDF}} draws them on the pages: highlights, clouds and pins, each with a box giving its status in capitals (OPEN, ANSWERED, CLOSED) and its text. A page with markups but no takeoff marks is included too.
 - {{ui:XLSX}} adds a **Markups** worksheet: sheet, kind, status and text, one row each.
-- They are saved in the `.takeoff.json` and in a [PDF with the takeoff inside](topic:save-and-reopen#keep-the-takeoff-inside-the-pdf).
+- They are saved in the `.takeoffcraft` file and in a [PDF with the takeoff inside](topic:save-and-reopen#keep-the-takeoff-inside-the-pdf).

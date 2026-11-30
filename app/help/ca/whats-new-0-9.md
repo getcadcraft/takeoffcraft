@@ -2,7 +2,7 @@
 title: Novetats de la 0.9 (anteriors)
 summary: Llegeix les longituds en metres, centímetres o mil·límetres, les àrees mètriques en m2 amb àrea de paret, els predefinits d'escala 1:75 i 1:150, les unitats de pes i de temperatura, Arc amb deu mètodes, i els cursors en directe, Segueix i una llista de persones.
 keywords: novetats 0.9, versió anterior, novetats, notes de la versió, registre de canvis, 0.9, mostra les longituds com a, metres, centímetres, mil·límetres, mètric, segueix global, unitats, unitats de visualització, m2, metres quadrats, àrea de paret, predefinits d'escala, 1:75, 1:150, pes, quilograms, kg, tona, t, lb, temperatura, celsius, fahrenheit, arc, mètodes d'arc, arc de 3 punts, radi, en directe, cursors, segueix, llista de persones, classe, consells emergents, disposició, novetats, notes de la versió, registre de canvis, canvis, 0.8, 0.8.1, versió, noves funcions, compta-ho tot, llegenda, llegenda de símbols, joc complet, memòria de preus, treballs anteriors, darrer treball, preu típic, proveïdor, estoc, termini de lliurament, comanda pendent, llista de comanda, falta, tauler de problemes, assistent, idiomes, dispositius d'entrada, files de la barra d'eines, DWG
-from: f4322ba2
+from: c803b862
 ---
 
 Això és el que ha canviat a TakeoffCraft 0.9, respecte de la 0.8.1. És una versió petita per a aquesta aplicació: les longituds es poden llegir ara en metres, centímetres o mil·límetres, les àrees i les escales segueixen bé el treball mètric, i Arc té deu maneres de dibuixar. Les sessions en directe també mostren qui és on.

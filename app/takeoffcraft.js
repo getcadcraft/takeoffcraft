@@ -24,6 +24,7 @@
 
 import { safeName } from './ui-util.js';
 import { PageView } from './viewer.js';
+import { createViewports } from './viewports-takeoffcraft.js';   // 0.12 FX.306
 import { Takeoff, sheetKey, quantities, baseEstimate } from './model.js';
 import * as U from './units.js';
 import * as G from './geom.js';
@@ -37,6 +38,7 @@ import { installAgents } from './agents.js';
 import { mountTakeoffShell } from './shell-mount.js';   // 0.8 round 3: the shell's seven modules (calc, reasons, totals, lessons, Suggest, activity, Ask)
 import { calcCarbon } from './carbon.js';
 import { mountCarbon } from './carbon-ui.js';
+import { mountMyObjects } from './myobjects/my-objects.js';   // 0.12 PO.3: My objects (lib/myobjects, synced)
 import { mountModelTakeoff } from './modeltakeoff-takeoff.js';   // 0.11 MT.1: quantities from a building model (IFC; .rvt in the lab)
 import { mountTagQty } from './tagqty-ui.js';   // 0.8 EG.14
 import { startAddons, columnsNow } from './addons/takeoffcraft-api.js';
@@ -248,6 +250,8 @@ function init(root) {
     onView: (v) => { if (ST.cur) views.set(ST.cur.key, v); ui.zoom.textContent = ST.cur ? Math.round(v.z / (96 / 72) * 100) + '%' : ''; },
   });
 
+  const viewports = createViewports({ stage: ui.base.parentElement, base: ui.base, over: ui.over, view, t });   // 0.12 FX.306: the Multi-view style's four views of the sheet
+
   // ---- theme colours for the overlay (read from the tokens) ----
   ST.colors = {};
   const readColors = () => {
@@ -304,13 +308,19 @@ function init(root) {
   // Saving the takeoff writes it in place on the desktop (the .takeoff.json it was opened from) and downloads in the browser.
   const host = getHost({ app: 'takeoffcraft' });
   const PDF_TYPES = [{ description: 'PDF, DWG, DXF', extensions: ['.pdf', '.dwg', '.dxf'] }];                       // i18n-ignore: a file type the OS shows
-  const PROJECT_TYPES = [{ description: 'TakeoffCraft', extensions: ['.json'] }];          // i18n-ignore: a file type the OS shows
+  const PROJECT_TYPES = [{ description: 'TakeoffCraft', extensions: ['.takeoffcraft', '.json'] }];          // i18n-ignore: a file type the OS shows   // DC.130: Open takes the new name and the older .json
+  const PROJECT_SAVE_TYPES = [{ description: 'TakeoffCraft', extensions: ['.takeoffcraft'] }];   // DC.130: Save writes .takeoffcraft (the same JSON inside)   // i18n-ignore: a file type the OS shows
   ST.projectTarget = null;      // the HostFile the takeoff was opened from, when it can be written in place
   async function openHostFiles(list) {
-    const named = await Promise.all(list.map(async (hf) => { const f = await hf.file(); return f instanceof File ? f : new File([f], hf.name, { type: hf.type || '' }); }));
-    const proj = list.find((hf) => /\.json$/i.test(hf.name));
+    const handed = new Map();   // the File made from each HostFile, to tell the host which one was refused
+    const named = [];
+    for (const hf of list) {
+      try { const f = await hf.file(); const file = f instanceof File ? f : new File([f], hf.name, { type: hf.type || '' }); handed.set(file, hf); named.push(file); }
+      catch (err) { await host.recent.refused(hf); throw err; }   // Owner 2026-11-28: a file this app could not open leaves Recent files (host.recent.refused)
+    }
+    const proj = list.find((hf) => /\.(takeoffcraft|json)$/i.test(hf.name));   // DC.130
     const before = model.version;
-    await openFiles(named);
+    await openFiles(named, { onRefused: (f) => (handed.has(f) ? host.recent.refused(handed.get(f)) : null) });
     if (proj && model.version !== before && !model.dirty) ST.projectTarget = proj.writable ? proj : null;   // opened (not refused)
   }
   ui.filePdf.addEventListener('change', () => { const l = [...ui.filePdf.files]; ui.filePdf.value = ''; if (l.length) host.fromDrop(l).then(openHostFiles); });
@@ -340,7 +350,7 @@ function init(root) {
   });
 
   const { confirmDiscard, openProject, importIfcFile, importQuantityFile, loadProject, saveProject, saveOlder, renderMissing } = mountProject({
-    ST, ui, model, files, app, view, status, busy, rebuildSheets, showSheet, host, PROJECT_TYPES, root,
+    ST, ui, model, files, app, view, status, busy, rebuildSheets, showSheet, host, PROJECT_TYPES, PROJECT_SAVE_TYPES, root,   // DC.130
     get itemList() { return itemList; },
     get setActive() { return setActive; },
     get renderSheetBar() { return renderSheetBar; },
@@ -547,7 +557,7 @@ function init(root) {
     const hasSel = !!app.sel || selMore.size > 0;
     for (const b of root.querySelectorAll('[data-act]')) {
       const a = b.dataset.act;
-      if (a === 'new-takeoff') b.disabled = !(hasWork || st.marks.length || model.dirty);
+      if (a === 'new-takeoff' || a === 'close-takeoff') b.disabled = !(hasWork || st.marks.length || model.dirty);
       else if (NEEDS_SHEET.has(a)) b.disabled = !ST.cur;
       else if (NEEDS_SELECTION.has(a)) b.disabled = !hasSel;
       else if (NEEDS_PDF.has(a)) b.disabled = !hasPdf;
@@ -655,7 +665,7 @@ function init(root) {
     if (NEEDS_WORK.has(a) || b.closest('[data-export-menu]')) return t('ws.why.work');
     if (a === 'undo') return t('ws.why.undo');
     if (a === 'redo') return t('ws.why.redo');
-    if (a === 'new-takeoff') return t('ws.why.new');
+    if (a === 'new-takeoff' || a === 'close-takeoff') return t('ws.why.new');
     return '';
   }
   // ---- SC.5 (sc-r5-select): the pick is announced to the page (SuperCad Studio hears `cc-pick` and keeps one selection across its panels) and a pick from
@@ -712,6 +722,7 @@ function init(root) {
   (window.ccPickers = window.ccPickers || {}).takeoffcraft = { apply: pickApply, clear: pickClear, get: () => { const refs = pickRefs(); return { ids: refs.map((r) => r.id), refs }; } };
 
   const wsHost = {
+    setViews: (l) => viewports.set(l),   // 0.12 FX.306
     root, stage: ui.stage, panels: { left: $('.tc-left'), right: $('.tc-right') }, status: ui.status,
     say: (text, bad) => status(text || '', bad ? 8000 : 6000),
     sheets: () => ST.sheets.map((s) => { const sc = model.scaleOf(s.key); return { key: s.key, title: s.title, cad: isCad(s.file), scale: sc ? scaleText(sc, s.info.userUnit, true) : '' }; }),
@@ -745,7 +756,7 @@ function init(root) {
 
   // ---- API for tests and the console ----
   window.takeoffcraft = {
-    model, view,
+    model, view, viewports, get myObjects() { return ST.myObjects; },
     importQuantities: (json, name) => importQuantityFile(json, String(name || 'quantities.json')) === true,   // 0.11 MT.4: another app's quantities file (SuperCad Studio's Model takeoff) joins this takeoff in place
     files, openFiles, status: (s) => status(s),   // Studio Live (live.js): the PDFs a joiner gets, opening them, its messages
     ready: false,
@@ -834,6 +845,13 @@ function init(root) {
   // 0.8 SU.915 (takeoff_PART_3, tagqty-ui.js): a tag schedule from the building model as typed quantities
   // 0.11 MT.1 / MT.2 (modeltakeoff-takeoff.js): quantities from a building model; feet unless lengths show metric
   ST.modelUi = mountModelTakeoff({ root, model, status, busy, importFile: importQuantityFile, units: () => (lenMode() !== 'ftin' ? 'metric' : 'imperial') });
+  // 0.12 PO.3: My objects. "Add as an item" makes a count item named after the object (maker and model after it), ready to count and price.
+  ST.myObjects = mountMyObjects({ app: 'takeoffcraft', t, status, uses: [{ id: 'item', label: t('myobj.use.item'), title: t('myobj.use.item.title'), run: async (card) => {
+    const name = card.name + (card.maker || card.model ? ' (' + [card.maker, card.model].filter(Boolean).join(' ') + ')' : '');
+    model.addItem({ name, type: 'count' });
+    return t('myobj.use.item.done', { name });
+  } }] });
+  root.querySelector('[data-act="my-objects"]')?.addEventListener('click', () => ST.myObjects.open());
   ST.tagQtyUi = mountTagQty({ root, model, status, importFile: importQuantityFile });
 
   // ---- AI assistants and scripts (0.4 part 2 X.7, session agents; agents.js on host.js's control channel): off until Settings › Assistants ----

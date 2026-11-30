@@ -51,6 +51,7 @@ export function mountMarkProps(ctx) {
         rows.push(...kv(t('mark.f.wall'), areaShow(wa.net, it)));
         if (wa.deductions > 0) rows.push(...kv(t('mark.f.wallgross'), areaShow(wa.gross, it)), ...kv(t('mark.f.wallopens', { n: r.openN }), areaShow(wa.deductions, it)));
         if (r.openKeptSqft > 0) rows.push(...kv(t('mark.f.wallkept', { n: m.opens.length - r.openN }), areaShow(r.openKeptSqft, it)));   // 0.10 BK.42: openings the method does not deduct
+        if (wa.head > 0) rows.push(...kv(t('mark.f.wallhead'), areaShow(wa.head, it)));   // the wall kept above the opening head of each deducted stretch
         if (wa.junctions > 0) rows.push(...kv(t('mark.f.walljunc'), areaShow(wa.junctions, it)));
         const mn = methodNote(model.state); if (mn) rows.push(...kv(t('mark.f.method'), mn));
       }
