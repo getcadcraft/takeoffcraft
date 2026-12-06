@@ -12,9 +12,17 @@ Measure the drawings. Count the work. Price the job.
 
 TakeoffCraft is the quantity takeoff & estimating app in the [CadCraft](https://getcadcraft.com) family: Calibrated linear, area and count takeoff from PDF plans, with assemblies, cost columns and quantities that export.
 
-## Use it
+## Try it in a minute
 
-Use it now at https://getcadcraft.com/use/takeoffcraft, or install CadCraft Studio, which carries all eight apps. Your files stay on your computer either way.
+Nothing to install: it runs in the browser, and your files stay on your computer.
+
+1. Open [getcadcraft.com/use/takeoffcraft](https://getcadcraft.com/use/takeoffcraft).
+2. Click **Try a sample file** on the start screen to open a kitchen plan with a takeoff already made.
+3. Read the length, count or area of each item and the **Job total** in the **Quantities** table at the bottom.
+
+## Get it
+
+CadCraft Studio carries all eight apps on the desktop. The browser edition is the same app as plain files for your own server.
 
 | Platform | Status |
 |---|---|
@@ -23,6 +31,10 @@ Use it now at https://getcadcraft.com/use/takeoffcraft, or install CadCraft Stud
 | [macOS](macos/) | In [CadCraft Studio 0.12.1](https://github.com/getcadcraft/studio/releases/tag/studio-v0.12.1) (universal disk image, signed and notarized by Apple) |
 | [Android](android/) | The Studio APK, on the [download page](https://getcadcraft.com/download#studio) |
 | [iPad](ios/) | From the App Store when it is released; not in the store yet |
+
+## The rest of the family
+
+TakeoffCraft is one of eight apps that share one desktop program, [CadCraft Studio](https://github.com/getcadcraft/studio): [CadCraft](https://github.com/getcadcraft/cadcraft), [BimCraft](https://github.com/getcadcraft/bimcraft), [ModelCraft](https://github.com/getcadcraft/modelcraft), [MarkupCraft](https://github.com/getcadcraft/markupcraft), [CivilCraft](https://github.com/getcadcraft/civilcraft), [DetailCraft](https://github.com/getcadcraft/detailcraft) and [PartCraft](https://github.com/getcadcraft/partcraft).
 
 ## Work on it
 
