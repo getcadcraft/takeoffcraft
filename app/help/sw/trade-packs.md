@@ -2,7 +2,7 @@
 title: Vifurushi vya biashara
 summary: Ongeza mikusanyiko isiyolipishwa ya biashara kwenye maktaba yako ya bei, iondoe kwa hatua moja, na ushiriki maktaba yako mwenyewe kama kifurushi.
 keywords: kifurushi cha biashara, kifurushi, mikusanyiko, violezo, vipengee vya kuanzia, umeme, drywall, fremu, kupaka rangi, zege, sakafu, uashi, paa, siding, useremala, mabomba, hvac, insulation, mandhari, decking, mkandarasi mkuu, csi, masterformat, cc0, ongeza, ondoa, shiriki
-from: d3c036be
+from: 0c4fb518
 ---
 
 **Kifurushi cha biashara** ni seti ya vipengee vilivyotengenezwa tayari kwa biashara moja: kila kimoja kikiwa na kitengo chake, urefu au kina chake, upotevu wake na **mkusanyiko** wake, yaani sehemu na fomula zinazogeuza mstari, eneo au hesabu iliyopimwa kuwa vifaa. Kizigawanyo cha drywall, kwa mfano, kinaleta reli yake, vijiti vya fremu, karatasi, skrubu, mkanda na kiunganishi.

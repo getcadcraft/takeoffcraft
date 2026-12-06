@@ -2,7 +2,7 @@
 title: Dhulka shaqada iyo dhererka barta
 summary: Calaamadi dhererka barta ee sawirka goobta, u gudbi CivilCraft si ay u samayso dusha iyo jarista iyo buuxinta, oo halkan ka qaado tirooyinka fudud ee keenista.
 keywords: dhulka shaqada, keenis, jar, buuxin, jar iyo buuxin, sawirka dhulka, dhererka barta, dhererka, topo, dusha, saddex-geesood, civilcraft, barta, pnezd, god khadka
-from: a898e508
+from: b7ccbc98
 ---
 
 TakeoffCraft wuxuu qiyaasaa waxa lagu rejeeyay sawirka. Dhulka shaqadu waxay u baahan tahay dusha dhulka, sidaas darteed waxay la wadaagtaa CivilCraft, kaas oo ka dhisa duushaha barta, u sinaysa, oo xisaabiya jarista, buuxinta iyo gaadiidka.

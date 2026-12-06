@@ -2,7 +2,7 @@
 title: Bawa masuk kuantiti daripada fail IFC 4.3
 summary: Buka fail IFC 4.3 jalan, landasan kereta api, jambatan atau kerja tanah dan dapatkan kiraan setiap kelas, dengan panjang, luas dan isipadu yang dinyatakan fail, sebagai kuantiti ditaip.
 keywords: ifc, ifc4x3, ifc 4.3, jalan, landasan kereta api, jambatan, turapan, kerb, lapisan, kerja tanah, galas, infrastruktur, kuantiti, bim, awam, kuantiti ditaip
-from: 6b08c2c4
+from: 5899ae41
 ---
 
 Fail IFC 4.3 boleh memuatkan jalan, landasan kereta api, jambatan, kerja marin dan bahagian yang membentuknya: turapan, lapisan, kerb, rel, kerja tanah, galas, cerucuk dan banyak lagi. TakeoffCraft membacanya dan menukarkannya kepada kuantiti ditaip yang boleh anda harga.

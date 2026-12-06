@@ -2,7 +2,7 @@
 title: Medir áreas com recortes
 summary: Delimite pavimentos, tetos e lajes, recorte furos neles, acrescente arestas curvas, círculos e recortes redondos, e leia a área e o perímetro.
 keywords: preenchimento de compartimento, preenchimento por inundação, balde de tinta, clicar dentro de um compartimento, área automática, subtração, back-out, backout, pilar, poço, deduzir de vários artigos, área, polígono, contorno, pés quadrados, sf, recorte, furo, deduzir, círculo, redondo, arco, perímetro, pavimento, teto, laje
-from: 34648db7
+from: e7982336
 ---
 
 Um artigo de área mede a área fechada. Cada contorno pode ter furos recortados (um poço, um pilar, uma floreira), e as suas arestas podem ser retas ou curvas.

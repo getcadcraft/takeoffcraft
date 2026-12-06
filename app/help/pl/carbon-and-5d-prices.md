@@ -2,7 +2,7 @@
 title: Węgiel wbudowany i tabela cen 5D
 summary: Węgiel sumuje węgiel wbudowany przedmiaru z ilości każdej pozycji i otwartej tabeli współczynników, a stawki przedmiaru wysyła do BimCraft jako tabelę cen dla kosztów 5D.
 keywords: węgiel, węgiel wbudowany, kgCO2e, co2, współczynniki, A1-A3, transport, naddatek, 5d, tabela cen, koszt, bimcraft, EPD
-from: f4bff3b8
+from: 0256651f
 ---
 
 {{ui:Węgiel}} na pasku narzędzi sumuje węgiel wbudowany tego, co zmierzyłeś, i zamienia twoje stawki w tabelę cen, której może użyć model budynku. To szacunek, a nie ocena.

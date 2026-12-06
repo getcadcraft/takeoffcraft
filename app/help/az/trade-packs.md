@@ -2,7 +2,7 @@
 title: Peşə paketləri
 summary: Bir peşə üçün pulsuz yığımları qiymət kitabxananıza əlavə edin, onları bir addımda silin və öz kitabxananızı paket kimi paylaşın.
 keywords: peşə paketi, paket, yığımlar, şablonlar, başlanğıc elementləri, elektrik, quru divar, karkas, boyama, beton, döşəmə, kərpic, dam örtüyü, fasad örtüyü, dülgərlik, santexnika, HVAC, izolyasiya, landşaft, taxta döşəmə, baş podratçı, CSI, MasterFormat, CC0, əlavə et, sil, paylaş
-from: d3c036be
+from: 0c4fb518
 ---
 
 **Peşə paketi** bir peşə üçün hazır elementlər toplusudur: hər biri öz vahidi, hündürlüyü və ya dərinliyi, tullantısı və **yığımı** ilə, yəni ölçülmüş xətti, sahəni və ya sayı materiallara çevirən detallar və düsturlarla. Məsələn, quru divar bölməsi öz profilini, karkas dirəklərini, təbəqələrini, vintlərini, lentini və şpaklyasını gətirir.

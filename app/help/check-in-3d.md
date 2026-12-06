@@ -57,7 +57,7 @@ One finger orbits; two fingers pinch to zoom and move to pan. A tap selects.
 
 A linear item with a height stands as a thin strip. To see it as a real wall, give the item its shape under **In 3D** in its settings:
 
-- **Wall thickness** (8", 0.2 m): the wall becomes a solid, centred on the line you drew, with mitred corners.
+- **Wall thickness** (8", 0.2 m): the wall becomes a solid, centered on the line you drew, with mitered corners.
 - **Base height**: the wall starts that far above the floor (a soffit, an upper cabinet run). Area items have it too: a ceiling at 9'-0".
 - **Opening head**: a deducted segment (a door, [Deduct a part of a run](topic:measure-linear#deduct-a-part-of-a-run)) keeps the wall above that height, so a door shows as a door. Without it, a deducted segment leaves a gap to the top.
 
@@ -77,7 +77,7 @@ Choose {{ui:PNG}} on the 3D bar for a picture of the view as it is on screen (`�
 
 ## Save the 3D view as a model
 
-Choose {{ui:GLB}} on the 3D bar. You get a `.glb` file (glTF, binary) of what the view shows — the floor on screen, or every stacked floor — that other 3D programs open: one object per mark, named after its item, in the item's colour, in metres with Y up. The sheet itself and the outlines are not in it.
+Choose {{ui:GLB}} on the 3D bar. You get a `.glb` file (glTF, binary) of what the view shows — the floor on screen, or every stacked floor — that other 3D programs open: one object per mark, named after its item, in the item's color, in meters with Y up. The sheet itself and the outlines are not in it.
 
 ## Select a mark from 3D
 

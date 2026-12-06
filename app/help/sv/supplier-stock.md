@@ -2,7 +2,7 @@
 title: Kontrollera leverantörslager och leveranstider
 summary: Lägg till en leverantörs lagerlista (CSV eller kalkylblad) så kontrollerar TakeoffCraft vad mängdavtagningen behöver, inklusive spill, mot den: om det finns tillräckligt i lager och hur lång väntan är. Brist och långa väntetider visas i Problem-panelen.
 keywords: leverantör, lager, i lager, leveranstid, tillgänglighet, brist, restnotering, beställningslista, csv, sku, leverantör, material, leverans, problem
-from: f11160fb
+from: c169eb9c
 ---
 
 {{ui:Leverans}} i verktygsfältet (lastbilen) kontrollerar vad din mängdavtagning behöver mot en leverantörs lagerlista. De relevanta raderna från leverantören sparas i mängdavtagningens egen fil. Ingenting skickas någonstans och ingen frågar en leverantör: du tar med filen.

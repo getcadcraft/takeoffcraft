@@ -2,7 +2,7 @@
 title: Sayfa boyutları ve kâğıt adları
 summary: Her sayfanın boyutunu milimetre ve inç olarak ve kâğıt adını (A, B ve C serileri, ANSI, ARCH) görün; karışık bir takımı boyuta göre gruplayarak tuhaf sayfaları bulun.
 keywords: sayfa boyutu, kâğıt boyutu, kâğıt adı, a0, a1, a2, a3, a4, b serisi, c serisi, ansi, arch, mimari, mm, inç, özel boyut, boyuta göre, tuhaf boyut, karışık takım, ölçek, plan takımı, mediabox, döndürme
-from: 9c061c07
+from: 3a2af738
 ---
 
 Ölçek, yalnızca doğru kâğıtta bir anlam taşır. {{ui:TakeoffCraft}} her PDF sayfasının boyutunu okur ve kâğıdın adını söyler; böylece farklı bir boyutta basılmış bir sayfayı, ona dayanarak bir ölçüme güvenmeden önce görebilirsiniz.

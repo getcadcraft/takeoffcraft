@@ -2,7 +2,7 @@
 title: Jarðvinna og hæðarkótar
 summary: Merktu hæðarkóta á lóðarblað, sendu þá til CivilCraft fyrir yfirborðið og skurð og fyllingu, og reiknaðu einfalt uppgröftarmagn hér.
 keywords: jarðvinna, uppgröftur, skurður, fylling, skurður og fylling, landmótun, hæðarkóti, kótar, landlíkan, yfirborð, þríhyrningun, civilcraft, punktar, pnezd, skurðgröftur
-from: a898e508
+from: b7ccbc98
 ---
 
 TakeoffCraft mælir það sem er teiknað á blað. Jarðvinna þarf yfirborð lands, þess vegna er hún sameiginleg með CivilCraft, sem býr til yfirborð úr punktum, mótar það og reiknar skurð, fyllingu og flutning.

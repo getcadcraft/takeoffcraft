@@ -2,7 +2,7 @@
 title: A 3D-ellenőrzési nézet exportálása USD-ként
 summary: A 3D-ellenőrzési nézet falait, födémeit, lemezeit és futásait USD-csomagként írja ki, mindegyiket a tételével és mennyiségével együtt.
 keywords: usd, usdz, openusd, export, 3d, ellenőrzési nézet, falak, födémek, renderelés
-from: 55bd10c6
+from: dccb3e28
 ---
 
 A 3D-ellenőrzési nézetben válassza a {{ui:USD package (.usdz)}} lehetőséget a {{ui:GLB}} mellett.

@@ -2,7 +2,7 @@
 title: Ammattipaketit
 summary: Lisää ammattialan ilmaisia kokoonpanoja hintakirjastoosi, poista ne yhdellä askeleella ja jaa oma kirjastosi pakettina.
 keywords: ammattipaketti, paketti, kokoonpanot, mallipohjat, aloitusnimikkeet, sähkö, kipsilevy, runko, maalaus, betoni, lattia, muuraus, katto, vaneriverhous, puuseppä, putki, lvi, eristys, piha, terassi, pääurakoitsija, csi, masterformat, cc0, lisää, poista, jaa
-from: d3c036be
+from: 0c4fb518
 ---
 
 **Ammattipaketti** on joukko valmiita nimikkeitä yhtä ammattialaa varten: jokaisella on oma yksikkö, korkeus tai syvyys, hukka ja sen **kokoonpano**, eli osat ja kaavat, jotka muuttavat mitatun pituuden, pinta-alan tai lukumäärän materiaaleiksi. Kipsilevyseinä tuo esimerkiksi mukanaan ulokkeen, runkotolpat, levyt, ruuvit, teipin ja saumamassan.

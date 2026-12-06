@@ -2,7 +2,7 @@
 title: Paquetes de oficio
 summary: Añada a su biblioteca de precios ensamblajes gratuitos para un oficio, elimínelos en un solo paso y comparta su propia biblioteca como paquete.
 keywords: paquete de oficio, paquete, ensamblajes, plantillas, partidas de inicio, electricidad, pladur, entramado, pintura, hormigón, pavimentos, albañilería, cubiertas, revestimiento exterior, carpintería, fontanería, hvac, aislamiento, paisajismo, tarima exterior, contratista general, csi, masterformat, cc0, añadir, quitar, compartir
-from: d3c036be
+from: 0c4fb518
 ---
 
 Un **paquete de oficio** es un conjunto de partidas listas para usar de un mismo oficio: cada una con su unidad, su altura o profundidad, su desperdicio y su **ensamblaje**, es decir, las partes y fórmulas que convierten un tramo, área o recuento medido en materiales. Por ejemplo, un tabique de pladur incluye su canal, montantes, placas, tornillos, cinta y masilla.

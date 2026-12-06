@@ -2,7 +2,7 @@
 title: Importer un tableau de repères en quantités
 summary: Un tableau de repères exporté du modèle du bâtiment (CSV) devient des quantités typées dans le métré, une par repère, pour que les comptages et surfaces du modèle figurent à côté de ce que vous avez mesuré.
 keywords: repères, tableau de repères, modèle du bâtiment, bimcraft, ifc, quantités, csv, tableau, import, quantité typée
-from: a60c19b6
+from: 8e45c4a3
 ---
 
 {{ui:Repères}} dans la barre d'outils importe un tableau de repères que BimCraft a enregistré au format CSV. Chaque repère distinct devient une quantité typée, du même type que celles de déblai et remblai de CivilCraft.

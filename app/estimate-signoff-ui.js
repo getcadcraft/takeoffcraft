@@ -44,7 +44,7 @@ export function mountSignoff({ root, model, status, estimate, selectMarks, selec
     if (!has) return;
     bar.dataset.state = so ? 'signed' : 'open';
     bar.replaceChildren(
-      miss ? el('span', { className: 'tc-flag', dataset: { norateCount: String(miss) } }, t('signoff.norate.count', { n: miss })) : null,
+      ...(miss ? [el('span', { className: 'tc-flag', dataset: { norateCount: String(miss) } }, t('signoff.norate.count', { n: miss }))] : []),   // replaceChildren prints a null as the word "null"
       so ? el('span', { className: 'tc-signoff-text', dataset: { signoffBy: so.by } }, icon('patch-check'), ' ', t('signoff.line', { by: so.by + (so.role ? ', ' + so.role : ''), when: when(so.at), total: formatCents(so.total) }) + (so.missing ? ' ' + t('signoff.line.missing', { n: so.missing }) : ''))
         : el('span', { className: 'tc-signoff-text' }, t('signoff.none')),
       so ? el('button', { type: 'button', className: 'btn-line btn-sm-cc', dataset: { signoffClear: '' }, onclick: () => { model.clearSignoff(); status(t('signoff.removed')); } }, t('signoff.remove'))

@@ -2,7 +2,7 @@
 title: Comprova l'estoc del proveïdor i els terminis de lliurament
 summary: Afegeix la llista d'estoc d'un proveïdor (CSV o full de càlcul) i TakeoffCraft hi comprova el que necessita l'amidament, amb la pèrdua inclosa: n'hi ha prou en estoc i quant triga. Les mancances i les esperes llargues es mostren al tauler de Problemes.
 keywords: proveïdor, estoc, en estoc, termini de lliurament, disponibilitat, mancança, comanda pendent, llista de comanda, csv, SKU, venedor, materials, subministrament, problemes
-from: f11160fb
+from: c169eb9c
 ---
 
 {{ui:Proveïment}} a la barra d'eines (el camió) comprova el que necessita el teu amidament amb la llista d'estoc d'un proveïdor. Les files del proveïdor que importen es guarden al fitxer del mateix amidament. No s'envia res enlloc i no es consulta cap proveïdor: tu portes el fitxer.

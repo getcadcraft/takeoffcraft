@@ -2,7 +2,7 @@
 title: Bala amanani emodelini yesakhiwo
 summary: Vula imodeli ye-IFC yomklami, bona kwi-3D, khetha izindonga, amaphansi, izimnyango nezinye ngohlobo, impahla yokwakha, ungqimba noma usayizi, bese ulethela ibalo izinani, ubude, izindawo kanye nevolumu. Ikhophi entsha yemodeli ibuyekeza izinani ezifanayo.
 keywords: imodeli, ukubala amanani emodelini, ukubuka nge-3D, chofoza ingxenye, thola umugqa, impahla yokwakha, ungqimba, izendlalelo zodonga, drywall, insulation, usayizi wezimnyango, usayizi wamawindi, uhlu lwezimbobo, csv, 3d, bim, ifc, rvt, imodeli yesakhiwo, amanani, izindonga, amaphansi, izimnyango, amawindi, insika, amagumbi, ngohlobo, ngezinga, buyekeza, imodeli entsha, ukuthuthukiswa kwedizayini
-from: 8c4c12c9
+from: 7cf2b127
 ---
 
 Akudingeki ulinde isethi elandelayo yemidwebo. Uma umklami ethumela imodeli yesakhiwo, yivule lapha bese uthatha amanani ngqo kuyo. Imodeli ifundwa kukhompyutha yakho; akukho okuthunyelwa noma kanjani.

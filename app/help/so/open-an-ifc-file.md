@@ -2,7 +2,7 @@
 title: Ka soo geli tirooyinka faylka IFC 4.3
 summary: Fur fayl IFC 4.3 oo jid, waddo, buul ama shaqada dhulka ah oo hel tiro sida fasal kasta, oo leh dherer, aag iyo mug sida faylku sheego, oo ah tirooyin nooca la qoray.
 keywords: ifc, ifc4x3, ifc 4.3, waddo, jidka tareenka, buul, dusha waddada, dhinaca-jidka, lakabyada, shaqada dhulka, qaabka ku xidha, dhismaha dhulka, tirooyinka, bim, civil, tirooyin nooca la qoray
-from: 6b08c2c4
+from: 5899ae41
 ---
 
 Fayl IFC 4.3 wuxuu hayaa waddo, jid tareen, buul, shaqada badda iyo qaybaha ay ka sameysan yihiin: dusha waddada, lakabyada, dhinaca-jidka, jidadka, shaqada dhulka, qaabka ku xidha, tiirarka dhulka iyo wax kale oo badan. TakeoffCraft wuxuu akhriyaa kuwaas wuxuuna u beddelaa tirooyin nooca la qoray oo aad qiimayn kartid.

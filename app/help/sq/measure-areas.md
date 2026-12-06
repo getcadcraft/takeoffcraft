@@ -2,7 +2,7 @@
 title: Mat sipërfaqet me hapje
 summary: Konturo dyshemetë, tavanet dhe soletat, pritu vrima nga to, shto kurba, rrethe dhe hapje rrethore, dhe lexo sipërfaqen dhe perimetrin.
 keywords: mbushje dhome, mbushje e rrjedhshme, mbushje me bojë, klikim brenda një dhome, sipërfaqe automatike, back-out, kolonë, shaft, zbritje nga disa artikuj, sipërfaqe, poligon, kontur, këmbë katrore, sf, hapje, vrimë, zbrit, rreth, hark, perimetër, dysheme, tavan, soletë
-from: 34648db7
+from: e7982336
 ---
 
 Një artikull sipërfaqeje mat sipërfaqen e mbyllur. Çdo kontur mund të ketë vrima të prera prej tij (një shaft, një kolonë, një vazo), dhe buzët e tij mund të jenë të drejta ose të lakuara.

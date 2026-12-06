@@ -2,7 +2,7 @@
 title: Tööpaketid
 summary: Lisa ühe ala tasuta koosteid oma hinnateeki, eemalda need ühe sammuga ja jaga oma teeki paketina.
 keywords: tööpakett, pakett, koosted, mallid, algustarvikud, elekter, kipsplaat, karkass, värvimine, betoon, põrandakatted, müüritis, katusetööd, fassaad, puusepatöö, torutööd, hvac, soojustus, aiandus, terrass, üldtöövõtja, csi, masterformat, cc0, lisa, eemalda, jaga
-from: d3c036be
+from: 0c4fb518
 ---
 
 **Tööpakett** on komplekt valmis kirjeid ühe ala jaoks: igaühel on oma ühik, kõrgus või sügavus, jäätmed ja **koost** ehk osad ja valemid, mis muudavad mõõdetud lõigu, pindala või loenduse materjalideks. Kipsseina jaoks tuleb näiteks kaasa profiil, vardad, plaadid, kruvid, teip ja spaatlimass.

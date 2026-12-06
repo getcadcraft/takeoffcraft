@@ -2,7 +2,7 @@
 title: Esportare la vista di controllo 3D come USD
 summary: Scrive i muri, le solette, le piastre e i tratti della vista di controllo 3D come pacchetto USD, ciascuno con la sua voce e la sua quantità.
 keywords: usd, usdz, openusd, esportazione, 3d, vista di controllo, muri, solette, render
-from: 55bd10c6
+from: dccb3e28
 ---
 
 Nella vista di controllo 3D, scegliere {{ui:Pacchetto USD (.usdz)}} accanto a {{ui:GLB}}.

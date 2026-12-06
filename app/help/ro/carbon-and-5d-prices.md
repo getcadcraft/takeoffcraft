@@ -2,7 +2,7 @@
 title: Carbon încorporat și un tabel de prețuri 5D
 summary: Carbon adună carbonul încorporat al extragerii din cantitatea fiecărui articol și dintr-un tabel deschis de factori, iar trimite ratele extragerii către BimCraft ca tabel de prețuri pentru costuri 5D.
 keywords: carbon, carbon încorporat, kgCO2e, co2, factori, a1-a3, transport, pierderi, 5d, tabel de prețuri, cost, bimcraft, epd
-from: f4bff3b8
+from: 0256651f
 ---
 
 {{ui:Carbon}} din bara de instrumente adună carbonul încorporat din ce ați măsurat și transformă ratele dvs. într-un tabel de prețuri pe care îl poate folosi modelul clădirii. Este o estimare, nu o evaluare.

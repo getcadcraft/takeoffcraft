@@ -47,6 +47,15 @@ Click an item in the list. It becomes the item new marks go to, and its marks ar
 
 Clicking a mark with the {{ui:Select}} tool also makes its item the current one.
 
+## Change an item's color or name in the list
+
+You can change these two without opening the item editor:
+
+- **Color:** click the colored square at the start of the item's row and pick a color. Its marks change color on every sheet.
+- **Name:** double-click the item, or select it and press {{key:F2}}. Type the new name and press {{key:Enter}}. Press {{key:Esc}} to keep the old name.
+
+Each change is one step you can undo. The other settings, the unit among them, are in the item editor below the list.
+
 ## Set up the item
 
 The item editor (**Item: (name)**) has these fields. Each one is saved when you leave the field or press {{key:Enter}}, and each change can be undone.

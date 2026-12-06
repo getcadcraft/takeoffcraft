@@ -2,7 +2,7 @@
 title: Sæktu magntölur úr IFC 4.3-skrá
 summary: Opnaðu IFC 4.3-skrá af vegi, járnbraut, brú eða jarðvinnu og fáðu talningu eftir flokki, með lengdum, flatarmálum og rúmmálum sem skráin gefur upp, sem tiltekin magntölur.
 keywords: ifc, ifc4x3, ifc 4.3, vegur, járnbraut, brú, slitlag, kantsteinn, lag, jarðvinna, legur, innviðir, magntölur, bim, mannvirki, tiltekin magntölur
-from: 6b08c2c4
+from: 5899ae41
 ---
 
 IFC 4.3-skrá getur haldið vegum, járnbrautum, brúm, sjávarmannvirkjum og þeim hlutum sem þau eru gerð úr: slitlögum, lögum, kantsteinum, teinum, jarðvinnu, legum, staurum og fleiru. TakeoffCraft les þá og breytir þeim í tiltekin magntölur sem þú getur verðlagt.

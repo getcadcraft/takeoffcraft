@@ -2,7 +2,7 @@
 title: Ingebedde koolstof en een 5D-prijstabel
 summary: Koolstof telt de ingebedde koolstof van de opmeting op uit de hoeveelheid van elke post en een open factorentabel, en stuurt de tarieven van de opmeting naar BimCraft als prijstabel voor 5D-kosten.
 keywords: koolstof, ingebedde koolstof, kgco2e, co2, factoren, a1-a3, transport, verlies, 5d, prijstabel, kosten, bimcraft, epd
-from: f4bff3b8
+from: 0256651f
 ---
 
 {{ui:Koolstof}} op de werkbalk telt de ingebedde koolstof op van wat u hebt opgemeten, en zet uw tarieven om in een prijstabel die het gebouwmodel kan gebruiken. Het is een raming, geen beoordeling.

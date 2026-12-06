@@ -2,7 +2,7 @@
 title: Jordarbeten och höjdkotor
 summary: Markera höjdkotor på en platsplan, skicka dem till CivilCraft för ytan samt schakt och fyllning, och ta enkla schaktmängder här.
 keywords: jordarbeten, schakt, urschakt, fyllning, schakt och fyllning, planering, höjdkota, höjder, topografi, yta, triangulering, civilcraft, punkter, pnezd, ledningsschakt
-from: a898e508
+from: b7ccbc98
 ---
 
 TakeoffCraft mäter det som är ritat på ett blad. Jordarbeten kräver en markyta, så den delas med CivilCraft, som bygger ytor av punkter, planerar dem och räknar ut schakt, fyllning och transport.

@@ -2,7 +2,7 @@
 title: Mennyiségek betöltése egy IFC 4.3 fájlból
 summary: Nyisson meg egy út-, vasút-, híd- vagy földmunka IFC 4.3 fájlt, és kapjon osztályonkénti darabszámot a fájl által megadott hosszakkal, területekkel és térfogatokkal, típusos mennyiségként.
 keywords: ifc, ifc4x3, ifc 4.3, út, vasút, híd, burkolat, szegély, pályaszerkezeti réteg, földmunka, támasz, cölöp, infrastruktúra, mennyiségek, bim, építőmérnöki, típusos mennyiségek
-from: 6b08c2c4
+from: 5899ae41
 ---
 
 Egy IFC 4.3 fájl tartalmazhat utakat, vasutakat, hidakat, tengeri műveket és azok részeit: burkolatokat, pályaszerkezeti rétegeket, szegélyeket, sínt, földmunkát, támaszokat, cölöpöket és még sok mást. A TakeoffCraft ezeket beolvassa, és árazható típusos mennyiségekké alakítja.

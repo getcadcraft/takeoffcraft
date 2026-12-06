@@ -2,7 +2,7 @@
 title: Vtelený uhlík a cenová tabuľka 5D
 summary: Uhlík spočíta vtelený uhlík merania z množstva každej položky a otvorenej tabuľky faktorov a pošle sadzby merania do BimCraft ako cenovú tabuľku pre náklady 5D.
 keywords: uhlík, vtelený uhlík, kgco2e, co2, faktory, a1-a3, doprava, odpad, 5d, cenová tabuľka, náklady, bimcraft, epd
-from: f4bff3b8
+from: 0256651f
 ---
 
 {{ui:Uhlík}} na paneli nástrojov spočíta vtelený uhlík toho, čo ste odmerali, a premení vaše sadzby na cenovú tabuľku, ktorú model budovy môže použiť. Je to odhad, nie posúdenie.

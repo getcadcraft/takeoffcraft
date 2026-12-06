@@ -2,7 +2,7 @@
 title: Import množstiev zo súboru IFC 4.3
 summary: Otvorte súbor IFC 4.3 cesty, železnice, mosta alebo zemných prác a získajte počet podľa triedy s dĺžkami, plochami a objemami, ktoré súbor uvádza, ako typované množstvá.
 keywords: ifc, ifc4x3, ifc 4.3, cesta, železnica, most, vozovka, obrubník, vrstva, zemné práce, ložisko, infraštruktúra, množstvá, bim, civil, typované množstvá
-from: 6b08c2c4
+from: 5899ae41
 ---
 
 Súbor IFC 4.3 môže obsahovať cesty, železnice, mosty, vodné stavby a časti, z ktorých sú zložené: vozovky, vrstvy, obrubníky, koľajnice, zemné práce, ložiská, piloty a ďalšie. TakeoffCraft ich číta a mení na typované množstvá, ktoré môžete oceniť.

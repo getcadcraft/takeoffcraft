@@ -2,7 +2,7 @@
 title: Carbono incorporado y tabla de precios 5D
 summary: Carbono suma el carbono incorporado de la medición a partir de la cantidad de cada partida y de una tabla abierta de factores, y envía las tarifas de la medición a BimCraft como tabla de precios para costes 5D.
 keywords: carbono, carbono incorporado, kgco2e, CO2, factores, A1-A3, transporte, desperdicio, 5D, tabla de precios, coste, bimcraft, DAP
-from: f4bff3b8
+from: 0256651f
 ---
 
 {{ui:Carbono}} en la barra de herramientas suma el carbono incorporado de lo que ha medido, y convierte sus tarifas en una tabla de precios que el modelo del edificio puede usar. Es una estimación, no una evaluación.

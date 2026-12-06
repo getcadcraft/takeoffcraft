@@ -2,7 +2,7 @@
 title: Voorraad en levertijden van leverancier controleren
 summary: Voeg de voorraadlijst van een leverancier toe (CSV of spreadsheet) en TakeoffCraft controleert wat de opmeting nodig heeft, inclusief verlies, daarmee: genoeg op voorraad en hoe lang de wachttijd is. Tekorten en lange wachttijden verschijnen in het paneel Problemen.
 keywords: leverancier, voorraad, op voorraad, levertijd, beschikbaarheid, tekort, nabestelling, bestellijst, csv, sku, verkoper, materialen, levering, problemen
-from: f11160fb
+from: c169eb9c
 ---
 
 {{ui:Levering}} op de werkbalk (de vrachtwagen) controleert wat uw opmeting nodig heeft tegen de voorraadlijst van een leverancier. De rijen van de leverancier die ertoe doen, worden bewaard in het eigen bestand van de opmeting. Er wordt niets verstuurd en niemand wordt door de app bij een leverancier gevraagd: u brengt het bestand aan.

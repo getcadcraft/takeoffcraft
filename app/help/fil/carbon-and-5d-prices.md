@@ -2,7 +2,7 @@
 title: Embodied carbon at 5D price table
 summary: Pinagsasama ng Carbon ang embodied carbon ng takeoff mula sa dami ng bawat item at isang bukas na factor table, at ipinapadala ang mga rate ng takeoff sa BimCraft bilang price table para sa 5D cost.
 keywords: carbon, embodied carbon, kgco2e, co2, factors, a1-a3, transport, waste, 5d, price table, cost, bimcraft, epd
-from: f4bff3b8
+from: 0256651f
 ---
 
 Ang {{ui:Carbon}} sa toolbar ay pinagsasama ang embodied carbon ng mga nasukat mo na, at ginagawang price table ang mga rate mo na magagamit ng building model. Tinatayang halaga ito, hindi assessment.

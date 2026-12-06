@@ -2,7 +2,7 @@
 title: Exportar a vista de conferência 3D como USD
 summary: Grava as paredes, lajes, chapas e trechos da vista de conferência 3D como um pacote USD, cada um com seu item e quantidade.
 keywords: usd, usdz, openusd, exportar, 3d, vista de conferência, paredes, lajes, renderização
-from: 55bd10c6
+from: dccb3e28
 ---
 
 Na vista de conferência 3D, escolha {{ui:Pacote USD (.usdz)}} ao lado de {{ui:GLB}}.

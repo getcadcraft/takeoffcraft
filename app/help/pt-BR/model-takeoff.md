@@ -2,7 +2,7 @@
 title: Levantar quantitativos de um modelo de edifício
 summary: Abra o modelo IFC do arquiteto, veja-o em 3D, escolha paredes, lajes, portas e o restante por tipo, material, camada ou tamanho, e leve suas contagens, comprimentos, áreas e volumes para o levantamento. Uma cópia mais nova do modelo atualiza as mesmas quantidades.
 keywords: modelo, levantamento de quantitativos do modelo, vista 3D, clicar em uma peça, localizar a linha, material, camada, camadas de parede, drywall, isolamento, tamanhos de porta, tamanhos de janela, tabela de vãos, csv, 3d, bim, ifc, rvt, modelo de edifício, quantidades, paredes, lajes, portas, janelas, pilares, ambientes, por tipo, por nível, atualização, modelo mais novo, desenvolvimento de projeto
-from: 8c4c12c9
+from: 7cf2b127
 ---
 
 Você não precisa esperar pelo próximo conjunto de desenhos. Quando o arquiteto enviar o modelo do edifício, abra-o aqui e tire as quantidades diretamente dele. O modelo é lido no seu computador; nada é enviado a lugar nenhum.

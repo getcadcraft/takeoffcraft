@@ -2,7 +2,7 @@
 title: Bladgroottes en papiernames
 summary: Sien elke blad se grootte in millimeter en duim en sy papiernaam (A-, B- en C-reeks, ANSI, ARCH), en groepeer 'n gemengde stel volgens grootte om die vreemde blaaie te vind.
 keywords: bladgrootte, papiergrootte, papiernaam, a0, a1, a2, a3, a4, b-reeks, c-reeks, ansi, arch, argitektonies, mm, duim, pasgemaakte grootte, volgens grootte, vreemde grootte, gemengde stel, skaal, planstel, mediabox, rotasie
-from: 9c061c07
+from: 3a2af738
 ---
 
 'n Skaal beteken net iets op die regte papier. {{ui:TakeoffCraft}} lees elke PDF-blad se grootte en noem die papier, sodat jy 'n blad wat op 'n ander grootte gedruk is, kan sien voordat jy 'n meting daarop vertrou.

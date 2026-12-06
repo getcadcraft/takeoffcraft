@@ -2,7 +2,7 @@
 title: Paquetes por especialidad
 summary: Agregue a su biblioteca de precios conjuntos gratuitos para una especialidad, quítelos en un solo paso y comparta su biblioteca como paquete.
 keywords: paquete por especialidad, paquete, conjuntos, plantillas, partidas iniciales, eléctrico, tablaroca, entramado, pintura, concreto, pisos, albañilería, techado, recubrimiento, carpintería, plomería, hvac, aislamiento, paisajismo, entarimado, contratista general, csi, masterformat, cc0, agregar, quitar, compartir
-from: d3c036be
+from: 0c4fb518
 ---
 
 Un **paquete por especialidad** es un conjunto de partidas listas para una especialidad: cada una con su unidad, su altura o profundidad, su desperdicio y su **conjunto**, las piezas y fórmulas que convierten un tramo, área o conteo medido en materiales. Un muro divisorio de tablaroca, por ejemplo, incluye su canal, postes, placas, tornillos, cinta y pasta.

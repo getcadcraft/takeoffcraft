@@ -2,7 +2,7 @@
 title: Exportera 3D-kontrollvyn som USD
 summary: Skriv väggarna, bjälklagen, plåtarna och löporna i 3D-kontrollvyn som ett USD-paket, var och en med sin post och mängd.
 keywords: usd, usdz, openusd, export, 3d, kontrollvy, väggar, bjälklag, rendering
-from: 55bd10c6
+from: dccb3e28
 ---
 
 I 3D-kontrollvyn väljer du {{ui:USD-paket (.usdz)}} bredvid {{ui:GLB}}.

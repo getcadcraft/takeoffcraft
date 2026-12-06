@@ -2,7 +2,7 @@
 title: Exporter la vue de contrôle 3D en USD
 summary: Écrit les murs, dalles, plaques et tronçons de la vue de contrôle 3D dans un paquet USD, chacun avec son poste et sa quantité.
 keywords: usd, usdz, openusd, export, 3d, vue de contrôle, murs, dalles, rendu
-from: 55bd10c6
+from: dccb3e28
 ---
 
 Dans la vue de contrôle 3D, choisissez {{ui:Paquet USD (.usdz)}} à côté de {{ui:GLB}}.

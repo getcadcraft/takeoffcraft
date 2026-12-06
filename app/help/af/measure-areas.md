@@ -2,7 +2,7 @@
 title: Meet oppervlaktes met uitsnydings
 summary: Omlyn vloere, plafonne en blaaie, sny gate daaruit, voeg geboë rande, sirkels en ronde uitsnydings by, en lees oppervlakte en omtrek.
 keywords: vertrekvul, vloeivul, verfemmer, klik binne ’n vertrek, outo-oppervlakte, terugtrekking, back-out, kolom, skag, aftrek van verskeie items, oppervlakte, veelhoek, buitelyn, vierkante voet, sf, uitsnyding, gat, aftrek, sirkel, rond, boog, omtrek, vloer, plafon, blad
-from: 34648db7
+from: e7982336
 ---
 
 ’n Oppervlakte-item meet ingeslote oppervlakte. Elke buitelyn kan gate daaruit gesny hê (’n skag, ’n kolom, ’n plantbak), en sy rande kan reguit of geboë wees.

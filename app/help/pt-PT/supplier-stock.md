@@ -2,7 +2,7 @@
 title: Verificar o stock e os prazos de entrega do fornecedor
 summary: Adicione a lista de stock de um fornecedor (CSV ou folha de cálculo) e o TakeoffCraft verifica contra ela o que a medição precisa, com o desperdício: se há stock suficiente e quanto tempo dura a espera. As faltas e as esperas longas aparecem no painel Problemas.
 keywords: fornecedor, stock, em stock, prazo de entrega, disponibilidade, falta, encomenda pendente, lista de encomenda, csv, sku, vendedor, materiais, fornecimento, problemas
-from: f11160fb
+from: c169eb9c
 ---
 
 {{ui:Fornecimento}} na barra de ferramentas (o camião) verifica o que a sua medição precisa contra a lista de stock de um fornecedor. As linhas do fornecedor que interessam ficam guardadas no próprio ficheiro da medição. Nada é enviado para lado nenhum e nenhum fornecedor é consultado: o ficheiro tem de ser fornecido.

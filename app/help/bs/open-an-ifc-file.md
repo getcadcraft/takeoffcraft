@@ -2,7 +2,7 @@
 title: Uvoz količina iz IFC 4.3 datoteke
 summary: Otvorite IFC 4.3 datoteku puta, željeznice, mosta ili zemljanih radova i dobijte brojanje po klasi, sa dužinama, površinama i zapreminama koje datoteka navodi, kao tipizirane količine.
 keywords: ifc, ifc4x3, ifc 4.3, put, cesta, željeznica, most, kolovoz, sloj, ivičnjak, zemljani radovi, ležište, infrastruktura, količine, bim, građevina, tipizirane količine
-from: 6b08c2c4
+from: 5899ae41
 ---
 
 Datoteka IFC 4.3 može sadržavati ceste, željeznice, mostove, morske građevine i dijelove od kojih se one sastoje: kolovoze, slojeve, ivičnjake, šine, zemljane radove, ležišta, pilote i još mnogo toga. TakeoffCraft ih čita i pretvara u tipizirane količine koje možete cijeniti.

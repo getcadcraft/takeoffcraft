@@ -19,7 +19,7 @@ You do not have to wait for the next drawing set. When the architect sends the b
 
 ## See the model in 3D
 
-{{ui:Show the model in 3D}} draws the model above the table, one colour for each row (the colour chip beside the row's name). Drag to turn it, hold {{key:Shift}} and drag to move it, use the wheel to zoom, and choose {{ui:Fit}} or {{ui:Reset}} to come back.
+{{ui:Show the model in 3D}} draws the model above the table, one color for each row (the color chip beside the row's name). Drag to turn it, hold {{key:Shift}} and drag to move it, use the wheel to zoom, and choose {{ui:Fit}} or {{ui:Reset}} to come back.
 
 - **Click a part** in the picture and its row is selected in the table, with all the parts of that row lit and the rest pale. Click the same part again and, if it sits in several rows (a wall in its layers), the next row is selected.
 - **Click a row** in the table to light its parts. Click it again, or click empty space in the picture, to clear it.

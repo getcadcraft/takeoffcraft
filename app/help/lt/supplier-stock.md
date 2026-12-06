@@ -2,7 +2,7 @@
 title: Tikrinti tiekėjo atsargas ir pristatymo terminus
 summary: Pridėkite tiekėjo atsargų sąrašą (CSV ar skaičiuoklės failą), o TakeoffCraft patikrina, ko reikia kiekių skaičiavimui, įskaitant atliekas: ar pakanka sandėlyje ir kiek tenka laukti. Trūkumai ir ilgi laukimai rodomi Problemų skydelyje.
 keywords: tiekėjas, atsargos, yra sandėlyje, pristatymo laikas, prieinamumas, trūkumas, užsakyta iš naujo, užsakymų sąrašas, csv, sku, pardavėjas, medžiagos, tiekimas, problemos
-from: f11160fb
+from: c169eb9c
 ---
 
 {{ui:Tiekimas}} įrankių juostoje (sunkvežimis) patikrina, ko reikia jūsų kiekių skaičiavimui, pagal tiekėjo atsargų sąrašą. Svarbios tiekėjo eilutės saugomos paties kiekių skaičiavimo faile. Niekas niekur nesiunčiama ir niekas nesikreipia į tiekėją: failą pateikiate jūs.

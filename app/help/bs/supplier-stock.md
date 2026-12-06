@@ -2,7 +2,7 @@
 title: Provjeri zalihe dobavljača i rokove čekanja
 summary: Dodajte listu zaliha dobavljača (CSV ili tabelu) i TakeoffCraft provjerava šta predmjer traži, uključujući otpad, u odnosu na nju: ima li dovoljno na zalihi i koliko traje čekanje. Manjkovi i dugi rokovi prikazuju se u panelu Problemi.
 keywords: dobavljač, zalihe, na zalihi, rok čekanja, dostupnost, manjak, zaostatak narudžbe, lista narudžbe, csv, sku, prodavac, materijali, nabavka, problemi
-from: f11160fb
+from: c169eb9c
 ---
 
 {{ui:Nabavka}} na alatnoj traci (kamion) provjerava šta vaš predmjer traži u odnosu na listu zaliha dobavljača. Redovi dobavljača koji su bitni čuvaju se u vlastitoj datoteci predmjera. Ništa se ne šalje nigdje i ništa ne pita dobavljača: vi donosite datoteku.

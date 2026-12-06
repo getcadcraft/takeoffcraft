@@ -2,7 +2,7 @@
 title: Tomar cantidades dun modelo do edificio
 summary: Abra o modelo IFC do arquitecto, véxao en 3D, escolla muros, chans, portas e o resto por tipo, material, capa ou tamaño, e leve os seus conteos, lonxitudes, áreas e volumes á medición. Unha copia máis nova do modelo actualiza as mesmas cantidades.
 keywords: modelo, medición de modelo, vista 3D, facer clic nunha peza, buscar a fila, material, capa, capas de muro, pladur, illamento, tamaños de porta, tamaños de xanela, cadro de portas e xanelas, csv, 3d, bim, ifc, rvt, modelo do edificio, cantidades, muros, chans, portas, xanelas, piares, cuartos, por tipo, por nivel, actualizar, modelo máis novo, desenvolvemento do deseño
-from: 8c4c12c9
+from: 7cf2b127
 ---
 
 Non ten que esperar pola seguinte serie de debuxos. Cando o arquitecto envíe o modelo do edificio, ábrao aquí e tome as cantidades directamente del. O modelo lese no seu computador; non se envía nada a ningures.

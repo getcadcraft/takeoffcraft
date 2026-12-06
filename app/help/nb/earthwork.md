@@ -2,7 +2,7 @@
 title: Jordarbeid og kotehøyder
 summary: Merk kotehøyder på et situasjonskart, gi dem til CivilCraft for terrengmodellen og for skjæring og fylling, og tell enkle utgravingsmengder her.
 keywords: jordarbeid, utgraving, skjæring, fylling, skjæring og fylling, terrengforming, kotehøyde, kote, topo, terrengmodell, triangulering, civilcraft, punkter, pnezd, grøft
-from: a898e508
+from: b7ccbc98
 ---
 
 TakeoffCraft måler det som er tegnet på et ark. Jordarbeid trenger en terrengmodell, og den deles derfor med CivilCraft, som bygger terrengmodeller fra punkter, former terrenget og beregner skjæring, fylling og transport.

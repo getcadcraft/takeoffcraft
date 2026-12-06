@@ -2,7 +2,7 @@
 title: Koguste arvestus ehitusmudelist
 summary: Ava arhitekti IFC-mudel, vaata seda 3D-vaates, vali seinad, põrandad, uksed ja muu tüübi, materjali, kihi või mõõdu järgi ning too nende arvud, pikkused, pindalad ja mahud koguste arvestusse. Mudeli uuem koopia uuendab samu koguseid.
 keywords: mudel, mudeli koguste arvestus, 3D-vaade, kliki detailil, leia rida, materjal, kiht, seina kihid, kipsplaat, soojustus, ukse mõõdud, akna mõõdud, uste ja akende loend, csv, 3d, bim, ifc, rvt, ehitusmudel, kogused, seinad, põrandad, uksed, aknad, postid, ruumid, tüübi järgi, korruse järgi, uuendus, uuem mudel, põhiprojekt
-from: 8c4c12c9
+from: 7cf2b127
 ---
 
 Sa ei pea ootama järgmist joonisekomplekti. Kui arhitekt saadab ehitusmudeli, ava see siin ja võta kogused otse sellest. Mudel loetakse sinu arvutis; midagi ei saadeta kuhugi.

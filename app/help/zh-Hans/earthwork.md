@@ -2,7 +2,7 @@
 title: 土方与高程点
 summary: 在场地图纸上标注高程点，交给 CivilCraft 生成曲面并计算挖填方，并在此计算简单的挖方工程量。
 keywords: 土方, 挖方, 挖填, 填方, 挖填方, 场地平整, 高程点, 标高, 地形, 曲面, 三角网, civilcraft, 点, PNEZD, 沟槽
-from: a898e508
+from: b7ccbc98
 ---
 
 TakeoffCraft 测量图纸上绘制的内容。土方需要地面曲面，因此与 CivilCraft 共用：CivilCraft 根据点生成曲面、进行场地平整，并计算挖方、填方和土方调配。

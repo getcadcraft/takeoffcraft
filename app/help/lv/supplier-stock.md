@@ -2,7 +2,7 @@
 title: Pārbaudīt piegādātāja krājumus un piegādes laikus
 summary: Pievienojiet piegādātāja krājumu sarakstu (CSV vai izklājlapu), un TakeoffCraft pārbauda, ko apjomu aprēķins prasa, ieskaitot atkritumus, pret to: vai ir pietiekami krājumā un cik ilgs ir gaidīšanas laiks. Trūkumi un ilgi gaidīšanas laiki tiek rādīti Problēmu panelī.
 keywords: piegādātājs, krājumi, noliktavā, piegādes laiks, pieejamība, trūkums, atpakaļpasūtījums, pasūtījuma saraksts, csv, sku, pārdevējs, materiāli, piegāde, problēmas
-from: f11160fb
+from: c169eb9c
 ---
 
 {{ui:Piegāde}} rīkjoslā (kravas auto) pārbauda, ko jūsu apjomu aprēķins prasa, pret piegādātāja krājumu sarakstu. Piegādātāja rindas, kas ir svarīgas, tiek glabātas paša apjomu aprēķina failā. Nekas nekur netiek nosūtīts un nekas neprasa piegādātājam: jūs pievienojat failu.

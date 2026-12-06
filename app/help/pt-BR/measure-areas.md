@@ -2,7 +2,7 @@
 title: Medir áreas com recortes
 summary: Contorne pisos, forros e lajes, recorte furos neles, adicione bordas curvas, círculos e recortes redondos, e leia a área e o perímetro.
 keywords: preenchimento de ambiente, preenchimento por inundação, balde de tinta, clique dentro de um ambiente, área automática, subtração, back-out, coluna, shaft, poço, deduzir de vários itens, área, polígono, contorno, pés quadrados, sf, recorte, furo, deduzir, círculo, redondo, arco, perímetro, piso, forro, laje
-from: 34648db7
+from: e7982336
 ---
 
 Um item de área mede a área fechada. Cada contorno pode ter furos recortados (um shaft, uma coluna, um jardim elevado), e as bordas podem ser retas ou curvas.

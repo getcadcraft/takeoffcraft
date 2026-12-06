@@ -2,7 +2,7 @@
 title: Udtræk mængder fra en bygningsmodel
 summary: Åbn arkitektens IFC-model, se den i 3D, vælg vægge, dæk, døre og resten efter type, materiale, lag eller størrelse, og før deres antal, længder, arealer og volumener ind i mængdeudtrækket. En nyere kopi af modellen opdaterer de samme mængder.
 keywords: model, mængdeudtræk fra model, 3d-visning, klik på en del, find rækken, materiale, lag, væglag, gipsplade, isolering, dørstørrelser, vinduesstørrelser, åbningsoversigt, csv, 3d, bim, ifc, rvt, bygningsmodel, mængder, vægge, dæk, døre, vinduer, søjler, rum, efter type, efter niveau, opdatering, nyere model, design development
-from: 8c4c12c9
+from: 7cf2b127
 ---
 
 Du behøver ikke vente på næste tegningssæt. Når arkitekten sender bygningsmodellen, så åbn den her og tag mængderne direkte fra den. Modellen læses på din computer; intet sendes nogen steder.

@@ -2,7 +2,7 @@
 title: Importar un cuadro de etiquetas como cantidades
 summary: Un cuadro de etiquetas exportado desde el modelo del edificio (CSV) se convierte en cantidades tipificadas en la cuantificación, una por etiqueta, de modo que los recuentos y áreas del modelo quedan junto a lo que usted midió.
 keywords: etiquetas, cuadro de etiquetas, modelo del edificio, bimcraft, ifc, cantidades, csv, cuadro, importar, cantidad tipificada
-from: a60c19b6
+from: 8e45c4a3
 ---
 
 {{ui:Etiquetas}} en la barra de herramientas importa un cuadro de etiquetas que BimCraft guardó como archivo CSV. Cada etiqueta distinta se convierte en una cantidad tipificada, del mismo tipo que resultan el desmonte y el terraplén de CivilCraft.

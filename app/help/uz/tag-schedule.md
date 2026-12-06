@@ -2,7 +2,7 @@
 title: Teglar jadvalini miqdorlar sifatida kiritish
 summary: Qurilish modelidan eksport qilingan teglar jadvali (CSV) hajmda har bir teg uchun turlangan miqdorlarga aylanadi, shunda modelning sanoqlari va maydonlari siz oʻlchaganlaringiz yonida turadi.
 keywords: teglar, teglar jadvali, qurilish modeli, bimcraft, ifc, miqdorlar, csv, jadval, kiritish, turlangan miqdor
-from: a60c19b6
+from: 8e45c4a3
 ---
 
 Asboblar panelidagi {{ui:Belgilar}} BimCraft CSV fayl sifatida saqlagan teglar jadvalini kiritadi. Har bir alohida teg turlangan miqdorga aylanadi, xuddi CivilCraft ning kesma va toʻldirma hajmlari kabi.

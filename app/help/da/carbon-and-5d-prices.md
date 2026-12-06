@@ -2,7 +2,7 @@
 title: Indlejret kulstof og en 5D-prisliste
 summary: Kulstof lægger den indlejrede CO2e for mængdeudtrækket sammen ud fra hver posts mængde og en åben faktortabel og sender mængdeudtrækkets satser til BimCraft som en prisliste til 5D-omkostninger.
 keywords: kulstof, indlejret kulstof, kgCO2e, co2, faktorer, A1-A3, transport, spild, 5d, prisliste, omkostning, bimcraft, epd
-from: f4bff3b8
+from: 0256651f
 ---
 
 {{ui:Kulstof}} på værktøjslinjen lægger den indlejrede kulstof sammen for det, du har målt, og gør dine satser til en prisliste, som bygningsmodellen kan bruge. Det er et skøn, ikke en vurdering.

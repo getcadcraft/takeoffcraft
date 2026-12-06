@@ -2,7 +2,7 @@
 title: Ukur luas dengan potongan
 summary: Lakar lantai, siling dan papak, potong lubang daripadanya, tambah tepi melengkung, bulatan dan potongan bulat, dan baca luas dan perimeter.
 keywords: isi bilik, isi banjir, baldi cat, klik dalam bilik, luas auto, back-out, backout, tiang, aci, tolak daripada beberapa item, luas, poligon, garis luar, kaki persegi, sf, potongan, lubang, tolak, bulatan, bulat, lengkok, perimeter, lantai, siling, papak
-from: 34648db7
+from: e7982336
 ---
 
 Item luas mengukur luas yang tertutup. Setiap garis luar boleh mempunyai lubang yang dipotong daripadanya (aci, tiang, pasu), dan tepinya boleh lurus atau melengkung.

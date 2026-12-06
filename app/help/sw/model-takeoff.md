@@ -2,7 +2,7 @@
 title: Chukua kiasi kutoka modeli ya jengo
 summary: Fungua modeli ya IFC ya mbunifu, iangalie kwa 3D, chagua kuta, sakafu, milango na vingine kwa aina, nyenzo, tabaka au ukubwa, kisha lete hesabu, urefu, maeneo na ujazo wake kwenye ukadiriaji. Nakala mpya ya modeli inasasisha kiasi hicho hicho.
 keywords: modeli, ukadiriaji wa modeli, mwonekano wa 3d, bofya sehemu, tafuta safu, nyenzo, tabaka, tabaka za ukuta, drywall, insulation, ukubwa wa milango, ukubwa wa madirisha, jedwali la milango na madirisha, csv, 3d, bim, ifc, rvt, modeli ya jengo, kiasi, kuta, sakafu, milango, madirisha, nguzo, vyumba, kwa aina, kwa kiwango, sasisha, modeli mpya, maendeleo ya kubuni
-from: 8c4c12c9
+from: 7cf2b127
 ---
 
 Hauhitaji kusubiri seti inayofuata ya michoro. Mbunifu anapotuma modeli ya jengo, ifungue hapa na uchukue kiasi moja kwa moja kutoka humo. Modeli inasomwa kwenye kompyuta yako; hakuna kinachotumwa popote.

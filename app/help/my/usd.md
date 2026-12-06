@@ -2,7 +2,7 @@
 title: 3D စစ်ဆေးရေး view ကို USD အဖြစ် ပို့ရန်
 summary: 3D စစ်ဆေးရေး view ၏ နံရံများ၊ slab များ၊ plate များနှင့် run များကို USD package အဖြစ် ရေးပါ၊ တစ်ခုစီတွင် ၎င်း၏ ပစ္စည်းနှင့် ပမာဏ ပါဝင်သည်။
 keywords: usd, usdz, openusd, ပို့ရန်, 3d, စစ်ဆေးရေး view, နံရံများ, slab များ, rendering
-from: 55bd10c6
+from: dccb3e28
 ---
 
 3D စစ်ဆေးရေး view တွင် {{ui:GLB}} ၏ ဘေးရှိ {{ui:USD ပက်ကေ့ဂျ် (.usdz)}} ကို ရွေးပါ။

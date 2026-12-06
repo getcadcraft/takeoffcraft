@@ -2,7 +2,7 @@
 title: Voer 'n etiketskedule in as hoeveelhede
 summary: 'n Etiketskedule wat uit die gebougmodel uitgevoer is (CSV), word getikte hoeveelhede in die hoeveelheidsopname, een per etiket, sodat die model se tellings en oppervlaktes langs wat jy gemeet het, staan.
 keywords: etikette, etiketskedule, geboumodel, bimcraft, ifc, hoeveelhede, csv, skedule, invoer, getikte hoeveelheid
-from: a60c19b6
+from: 8e45c4a3
 ---
 
 {{ui:Etikette}} op die nutsbalk voer 'n etiketskedule in wat BimCraft as 'n CSV-lêer gestoor het. Elke afsonderlike etiket word 'n getikte hoeveelheid, dieselfde soort as waarin CivilCraft se afgrawing en opvulling word.

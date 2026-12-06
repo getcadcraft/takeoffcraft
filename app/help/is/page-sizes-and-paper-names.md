@@ -2,7 +2,7 @@
 title: Blaðastærðir og pappírsheiti
 summary: Sjáðu stærð hvers blaðs í millímetrum og tommum og pappírsheiti þess (A-, B- og C-raðir, ANSI, ARCH), og raðaðu blönduðu safni eftir stærð til að finna einkennileg blöð.
 keywords: blaðastærð, pappírsstærð, pappírsheiti, a0, a1, a2, a3, a4, b-röð, c-röð, ansi, arch, arkitektúr, mm, tommur, sérsniðin stærð, eftir stærð, einkennileg stærð, blandað safn, mælikvarði, teikningasett, mediabox, snúningur
-from: 9c061c07
+from: 3a2af738
 ---
 
 Mælikvarði hefur aðeins merkingu á réttum pappír. {{ui:TakeoffCraft}} les stærð hvers PDF-blaðs og nefnir pappírinn, þannig að þú sjáir blað sem var prentað í annarri stærð áður en þú treystir mælingu á því.

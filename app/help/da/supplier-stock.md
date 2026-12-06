@@ -2,7 +2,7 @@
 title: Kontrollér leverandørens lager og leveringstider
 summary: Tilføj en leverandørs lagerliste (CSV eller regneark), og TakeoffCraft kontrollerer, hvad mængdeudtrækket kræver, inklusive spild, mod den: nok på lager, og hvor lang ventetiden er. Mangler og lange ventetider vises i panelet Problemer.
 keywords: leverandør, lager, på lager, leveringstid, tilgængelighed, mangel, restordre, bestillingsliste, csv, sku, sælger, materialer, levering, problemer
-from: f11160fb
+from: c169eb9c
 ---
 
 {{ui:Levering}} på værktøjslinjen (lastbilen) kontrollerer, hvad dit mængdeudtræk kræver, mod en leverandørs lagerliste. Leverandørens rækker, der betyder noget, gemmes i mængdeudtrækkets egen fil. Intet sendes nogen steder, og intet forespørger en leverandør: du tager selv filen med.

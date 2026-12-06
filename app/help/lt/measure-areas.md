@@ -2,7 +2,7 @@
 title: Plotų matavimas su išpjovomis
 summary: Nubrėžkite grindų, lubų ir perdangų kontūrus, išpjaukite juose skyles, pridėkite lenktas kraštines, apskritimus ir apvalias išpjovas, ir nuskaitykite plotą bei perimetrą.
 keywords: patalpos užpildymas, užpildymas, dažų kibiras, spustelėti patalpos viduje, automatinis plotas, išskaita, kolona, šachta, išskaita iš kelių pozicijų, plotas, kontūras, kvadratinės pėdos, sf, išpjova, skylė, atskaita, apskritimas, apvalus, lankas, perimetras, grindys, lubos, perdanga
-from: 34648db7
+from: e7982336
 ---
 
 Plotų pozicija matuoja uždarą plotą. Kiekvienas kontūras gali turėti išpjautas skyles (šachtą, koloną, vazoną), o kraštinės gali būti tiesios arba lenktos.

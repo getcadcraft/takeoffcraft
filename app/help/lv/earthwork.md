@@ -2,7 +2,7 @@
 title: Zemes darbi un augstuma atzīmes
 summary: Atzīmējiet augstuma atzīmes situācijas plānā, nododiet tās CivilCraft virsmas, izrakuma un uzbēruma aprēķinam un šeit iegūstiet vienkāršus izrakšanas daudzumus.
 keywords: zemes darbi, izrakšana, izrakums, uzbērums, izrakums un uzbērums, vertikālā plānošana, augstuma atzīme, augstuma atzīmes, topo, virsma, triangulācija, civilcraft, punkti, pnezd, tranšeja
-from: a898e508
+from: b7ccbc98
 ---
 
 TakeoffCraft mēra to, kas ir uzzīmēts lapā. Zemes darbiem nepieciešama zemes virsma, tāpēc tie ir kopīgi ar CivilCraft, kas veido virsmas no punktiem, veido tām vertikālo plānojumu un aprēķina izrakumu, uzbērumu un izvešanu.

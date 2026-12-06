@@ -2,7 +2,7 @@
 title: 3D確認ビューをUSDとして書き出す
 summary: 3D確認ビューの壁、スラブ、プレート、連続線を、それぞれの項目と数量を含むUSDパッケージとして書き出します。
 keywords: USD, usdz, OpenUSD, 書き出し, 3D, 確認ビュー, 壁, スラブ, レンダリング
-from: 55bd10c6
+from: dccb3e28
 ---
 
 3D確認ビューで、{{ui:GLB}}の横にある{{ui:USD パッケージ（.usdz）}}を選択します。

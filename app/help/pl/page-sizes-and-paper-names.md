@@ -2,7 +2,7 @@
 title: Rozmiary arkuszy i nazwy papieru
 summary: Zobacz rozmiar każdego arkusza w milimetrach i calach oraz jego nazwę papieru (serie A, B i C, ANSI, ARCH) i pogrupuj mieszany zestaw według rozmiaru, aby znaleźć nietypowe arkusze.
 keywords: rozmiar strony, rozmiar papieru, nazwa papieru, a0, a1, a2, a3, a4, seria b, seria c, ansi, arch, architektoniczny, mm, cale, rozmiar niestandardowy, według rozmiaru, nietypowy rozmiar, mieszany zestaw, skala, komplet rysunków, mediabox, obrót
-from: 9c061c07
+from: 3a2af738
 ---
 
 Skala ma znaczenie tylko na właściwym papierze. {{ui:TakeoffCraft}} odczytuje rozmiar każdego arkusza PDF i nazywa papier, abyś zobaczył arkusz wydrukowany w innym rozmiarze, zanim zaufasz pomiarowi na nim.

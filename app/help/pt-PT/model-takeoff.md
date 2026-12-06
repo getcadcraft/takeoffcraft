@@ -2,7 +2,7 @@
 title: Tirar quantidades de um modelo do edifício
 summary: Abrir o modelo IFC do arquiteto, ver em 3D, escolher paredes, pisos, portas e o resto por tipo, material, camada ou dimensão, e trazer as suas contagens, comprimentos, áreas e volumes para a medição. Uma cópia mais recente do modelo atualiza as mesmas quantidades.
 keywords: modelo, medição do modelo, vista 3D, clicar numa peça, encontrar a linha, material, camada, camadas de parede, pladur, isolamento, dimensões de portas, dimensões de janelas, mapa de vãos, csv, 3d, bim, ifc, rvt, modelo do edifício, quantidades, paredes, pisos, portas, janelas, pilares, compartimentos, por tipo, por nível, atualizar, modelo mais recente, desenvolvimento de projeto
-from: 8c4c12c9
+from: 7cf2b127
 ---
 
 Não é preciso esperar pelo próximo conjunto de desenhos. Quando o arquiteto enviar o modelo do edifício, abra-o aqui e tire as quantidades diretamente dele. O modelo é lido no seu computador; nada é enviado para lado nenhum.

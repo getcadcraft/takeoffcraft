@@ -2,7 +2,7 @@
 title: Misurare aree con vuoti
 summary: Tracciare il contorno di pavimenti, soffitti e solai, ritagliarvi fori, aggiungere bordi curvi, cerchi e vuoti rotondi, e leggere area e perimetro.
 keywords: riempimento locale, riempimento, secchiello, clic dentro un locale, area automatica, detrazione inversa, area da detrarre, pilastro, cavedio, detrazione da più voci, area, poligono, contorno, piedi quadrati, sf, vuoto, foro, detrai, cerchio, rotondo, arco, perimetro, pavimento, soffitto, solaio
-from: 34648db7
+from: e7982336
 ---
 
 Una voce di area misura la superficie racchiusa. Ogni contorno può avere dei fori ritagliati (un cavedio, un pilastro, una fioriera), e i suoi bordi possono essere rettilinei o curvi.

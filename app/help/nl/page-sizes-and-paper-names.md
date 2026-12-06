@@ -2,7 +2,7 @@
 title: Paginaformaten en papiernamen
 summary: Bekijk het formaat van elk blad in millimeter en inch en de papiernaam (A-, B- en C-reeks, ANSI, ARCH), en groepeer een gemengde set op formaat om de afwijkende bladen te vinden.
 keywords: paginaformaat, papierformaat, papiernaam, a0, a1, a2, a3, a4, b-reeks, c-reeks, ansi, arch, architectonisch, mm, inch, aangepast formaat, op formaat, afwijkend formaat, gemengde set, schaal, tekenset, mediabox, rotatie
-from: 9c061c07
+from: 3a2af738
 ---
 
 Een schaal betekent alleen iets op het juiste papier. {{ui:TakeoffCraft}} leest het formaat van elk PDF-blad en geeft het papier een naam, zodat u een blad dat op een ander formaat is afgedrukt, ziet voordat u een meting erop vertrouwt.

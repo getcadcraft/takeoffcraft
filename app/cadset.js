@@ -313,7 +313,7 @@ class CadPage {
   }
 }
 
-const cancelled = () => Object.assign(new Error('Rendering cancelled'), { name: 'RenderingCancelledException' });   // i18n-ignore: pdf.js's own name
+const cancelled = () => Object.assign(new Error('Rendering canceled'), { name: 'RenderingCancelledException' });   // i18n-ignore: pdf.js's own name
 const yieldTo = () => new Promise((r) => setTimeout(r, 0));
 
 /** Draw the sheet on `canvas`; `M` = page user space → device pixels. A drawing prints black on white: ink is black, pale colours darken. */

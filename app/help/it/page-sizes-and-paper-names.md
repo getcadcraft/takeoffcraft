@@ -2,7 +2,7 @@
 title: Formati delle pagine e nomi della carta
 summary: Vedere le dimensioni di ogni tavola in millimetri e pollici e il suo nome di formato (serie A, B e C, ANSI, ARCH), e raggruppare un set misto per dimensione per trovare le tavole anomale.
 keywords: formato pagina, formato carta, nome carta, a0, a1, a2, a3, a4, serie b, serie c, ansi, arch, architettonico, mm, pollici, dimensione personalizzata, per formato, dimensione anomala, set misto, scala, set di planimetrie, mediabox, rotazione
-from: 9c061c07
+from: 3a2af738
 ---
 
 Una scala ha significato solo sulla carta giusta. {{ui:TakeoffCraft}} legge la dimensione di ogni tavola PDF e ne indica il nome del formato, così si può vedere una tavola stampata a un'altra dimensione prima di fidarsi di una misura su di essa.

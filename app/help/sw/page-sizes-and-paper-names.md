@@ -2,7 +2,7 @@
 title: Ukubwa wa kurasa na majina ya karatasi
 summary: Ona ukubwa wa kila karatasi kwa milimita na inchi pamoja na jina lake la karatasi (mfululizo wa A, B na C, ANSI, ARCH), na panga seti iliyochanganyika kwa ukubwa ili kupata karatasi zisizo za kawaida.
 keywords: ukubwa wa ukurasa, ukubwa wa karatasi, jina la karatasi, a0, a1, a2, a3, a4, mfululizo wa b, mfululizo wa c, ansi, arch, usanifu, mm, inchi, ukubwa maalum, kwa ukubwa, ukubwa usio wa kawaida, seti iliyochanganyika, kipimo, seti ya michoro, mediabox, mzunguko
-from: 9c061c07
+from: 3a2af738
 ---
 
 Kipimo kina maana tu kwenye karatasi sahihi. {{ui:TakeoffCraft}} inasoma ukubwa wa kila karatasi ya PDF na kutaja karatasi, ili uweze kuona karatasi iliyochapishwa kwa ukubwa tofauti kabla ya kuamini kipimo kilichochukuliwa juu yake.

@@ -2,7 +2,7 @@
 title: Formáty strán a názvy papierov
 summary: Pozrite si veľkosť každého listu v milimetroch a palcoch a jeho názov papiera (rady A, B a C, ANSI, ARCH) a zoskupte zmiešanú sadu podľa veľkosti, aby ste našli nezvyčajné listy.
 keywords: veľkosť strany, formát papiera, názov papiera, a0, a1, a2, a3, a4, rad B, rad C, ansi, arch, architektonický, mm, palce, vlastná veľkosť, podľa veľkosti, nezvyčajná veľkosť, zmiešaná sada, mierka, sada plánov, mediabox, rotácia
-from: 9c061c07
+from: 3a2af738
 ---
 
 Mierka má zmysel iba na správnom papieri. {{ui:TakeoffCraft}} prečíta veľkosť každého listu PDF a pomenuje papier, takže vidíte list vytlačený v inej veľkosti, skôr ako dôverujete meraniu na ňom.

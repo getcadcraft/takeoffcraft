@@ -2,7 +2,7 @@
 title: Tuo tunnisteluettelo määrinä
 summary: Rakennusmallista viety tunnisteluettelo (CSV) muuttuu määrälaskennan tyypitetyiksi määriksi, yksi jokaista tunnistetta kohden, joten mallin lukumäärät ja pinta-alat ovat mittaamiesi rinnalla.
 keywords: tunnisteet, tunnisteluettelo, rakennusmalli, bimcraft, ifc, määrät, csv, luettelo, tuonti, tyypitetty määrä
-from: a60c19b6
+from: 8e45c4a3
 ---
 
 {{ui:Tunnisteet}} työkalurivillä tuo tunnisteluettelon, jonka BimCraft tallensi CSV-tiedostona. Jokaisesta erillisestä tunnisteesta tulee tyypitetty määrä, samaa tyyppiä kuin CivilCraftin leikkaus ja täyttö.

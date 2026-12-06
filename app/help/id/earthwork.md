@@ -2,7 +2,7 @@
 title: Pekerjaan tanah dan elevasi titik
 summary: Tandai elevasi titik pada denah tapak, serahkan ke CivilCraft untuk permukaan serta galian dan timbunan, dan hitung kuantitas galian sederhana di sini.
 keywords: pekerjaan tanah, galian, timbunan, galian dan timbunan, grading, elevasi titik, elevasi, topo, permukaan, triangulasi, civilcraft, titik, pnezd, parit
-from: a898e508
+from: b7ccbc98
 ---
 
 TakeoffCraft mengukur apa yang digambar pada lembar. Pekerjaan tanah membutuhkan permukaan tanah, sehingga dipakai bersama CivilCraft, yang membangun permukaan dari titik, memberi grading padanya, dan menghitung galian, timbunan, serta angkutan.

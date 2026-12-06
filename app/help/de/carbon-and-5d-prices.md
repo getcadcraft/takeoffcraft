@@ -2,7 +2,7 @@
 title: Graue Emissionen und eine 5D-Preistabelle
 summary: Carbon summiert die grauen Emissionen der Mengenermittlung aus der Menge jeder Position und einer offenen Faktortabelle und sendet die Sätze der Mengenermittlung als Preistabelle für 5D-Kosten an BimCraft.
 keywords: Carbon, graue Emissionen, kgco2e, CO2, Faktoren, a1-a3, Transport, Verschnitt, 5D, Preistabelle, Kosten, BimCraft, EPD
-from: f4bff3b8
+from: 0256651f
 ---
 
 {{ui:Kohlenstoff}} in der Symbolleiste summiert die grauen Emissionen dessen, was Sie gemessen haben, und macht Ihre Sätze zu einer Preistabelle, die das Gebäudemodell verwenden kann. Es ist eine Schätzung, keine Bewertung.

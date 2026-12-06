@@ -2,7 +2,7 @@
 title: Földmunka és magassági pontok
 summary: Jelölje meg a magassági pontokat a helyszínrajzon, adja át a CivilCraftnak a felületet, a bevágást és a feltöltést, és itt vegye fel az egyszerű földkiemelési mennyiségeket.
 keywords: földmunka, földkiemelés, bevágás, feltöltés, bevágás és feltöltés, tereprendezés, magassági pont, magasságok, topo, felület, háromszögelés, civilcraft, pontok, pnezd, árok
-from: a898e508
+from: b7ccbc98
 ---
 
 A TakeoffCraft a lapon rajzolt dolgokat méri. A földmunkához terepfelület kell, ezért ez a CivilCraft-tal közös: a CivilCraft pontokból épít felületeket, lejtéseket ad nekik, és kiszámítja a bevágást, a feltöltést és a szállítást.

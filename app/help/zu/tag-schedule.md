@@ -2,7 +2,7 @@
 title: Letha uhlu lwamathegi njengamanani
 summary: Uhlu lwamathegi olukhishwe kumodeli yesakhiwo (CSV) luba amanani ahlelwe embalweni, ngomunye ngamunye wethegi, ukuze inani nezindawo zemodeli zihlale ngasemuva kwalokho ukulinganisile.
 keywords: amathegi, uhlu lwamathegi, imodeli yesakhiwo, bimcraft, ifc, amanani, csv, uhlu, ukungenisa, inani elihlelwe
-from: a60c19b6
+from: 8e45c4a3
 ---
 
 {{ui:Amathegi}} phezu kwethuluzi ilethe uhlu lwamathegi elisindiswe njenge-CSV ngu-BimCraft. Ithegi ngalinye elihlukile liba inani elihlelwe, uhlobo olufanayo nalokho okuvela ekumbeni nasekugcwaliseni kwe-CivilCraft.

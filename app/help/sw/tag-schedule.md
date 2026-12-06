@@ -2,7 +2,7 @@
 title: Leta jedwali la lebo kama viwango
 summary: Jedwali la lebo lililotolewa kutoka kwenye modeli ya jengo (CSV) linakuwa viwango vyenye aina katika ukadiriaji, kimoja kwa kila lebo, ili hesabu na maeneo ya modeli yakae pembeni ya ulichopima.
 keywords: lebo, jedwali la lebo, modeli ya jengo, bimcraft, ifc, viwango, csv, jedwali, kuleta, kiasi chenye aina
-from: a60c19b6
+from: 8e45c4a3
 ---
 
 {{ui:Lebo}} kwenye upau wa zana huleta jedwali la lebo ambalo BimCraft ilihifadhi kama faili la CSV. Kila lebo tofauti inakuwa kiasi chenye aina, aina ile ile ambayo kukata na kujaza vya CivilCraft vinakuwa.

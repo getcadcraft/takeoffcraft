@@ -2,7 +2,7 @@
 title: "Too IFC 4.3 failist kogused"
 summary: "Ava IFC 4.3 fail tee, raudtee, silla või muldtööde kohta ja saa loendus klassi järgi koos pikkuste, pindalade ja mahtudega, mida fail ütleb, tüübitud kogustena."
 keywords: ifc, ifc4x3, ifc 4.3, tee, raudtee, sild, kate, äärekivi, kiht, muldtööd, laager, rajatis, kogused, bim, tsiviil, tüübitud kogused
-from: 6b08c2c4
+from: 5899ae41
 ---
 
 IFC 4.3 fail võib sisaldada teid, raudteid, sildu, mererajatisi ja nende osi: katteid, kihte, äärekive, rööpaid, muldtöid, laagreid, vaiu ja muud. TakeoffCraft loeb need ja teeb neist tüübitud kogused, mida saab hinnastada.

@@ -2,7 +2,7 @@
 title: Izvoz pogleda za preverjanje 3D kot USD
 summary: Zapiše stene, plošče, pločevine in odseke iz 3D pogleda za preverjanje kot paket USD, vsak s svojo postavko in količino.
 keywords: usd, usdz, openusd, izvoz, 3d, pogled za preverjanje, stene, plošče, upodobitev
-from: 55bd10c6
+from: dccb3e28
 ---
 
 V 3D pogledu za preverjanje izberite {{ui:Paket USD (.usdz)}} poleg {{ui:GLB}}.

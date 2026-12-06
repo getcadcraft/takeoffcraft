@@ -2,7 +2,7 @@
 title: Määrälaskenta rakennusmallista
 summary: Avaa arkkitehdin IFC-malli, näe se 3D:nä, valitse seinät, lattiat, ovet ja muut tyypin, materiaalin, tason tai koon mukaan ja tuo niiden lukumäärät, pituudet, pinta-alat ja tilavuudet määrälaskentaan. Mallin uudempi kopio päivittää samat määrät.
 keywords: malli, mallipohjainen määrälaskenta, 3D-näkymä, napsauta osaa, etsi rivi, materiaali, taso, seinätasot, kipsilevy, eriste, oven koot, ikkunan koot, aukkoluettelo, csv, 3d, bim, ifc, rvt, rakennusmalli, määrät, seinät, lattiat, ovet, ikkunat, pilarit, huoneet, tyypin mukaan, kerroksen mukaan, päivitys, uudempi malli, suunnittelun kehitysvaihe
-from: 8c4c12c9
+from: 7cf2b127
 ---
 
 Sinun ei tarvitse odottaa seuraavaa piirustussarjaa. Kun arkkitehti lähettää rakennusmallin, avaa se tässä ja ota määrät suoraan siitä. Malli luetaan omalla tietokoneellasi, eikä mitään lähetetä minnekään.

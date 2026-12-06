@@ -2,7 +2,7 @@
 title: Zemeljska dela in višinske kote točk
 summary: Označite višinske kote točk na situacijskem načrtu, jih prenesite v CivilCraft za površje ter izkop in nasip, tu pa izmerite preproste izkope.
 keywords: zemeljska dela, izkop, nasip, izkop in nasip, planiranje, višinska kota, kote, topo, površje, triangulacija, civilcraft, točke, pnezd, jarek
-from: a898e508
+from: b7ccbc98
 ---
 
 TakeoffCraft meri to, kar je narisano na listu. Zemeljska dela potrebujejo površje terena, zato jih delimo s CivilCraft, ki iz točk zgradi površja, jih planira ter izračuna izkop, nasip in odvoz.

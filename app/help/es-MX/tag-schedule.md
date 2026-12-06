@@ -2,7 +2,7 @@
 title: Traer una tabla de etiquetas como cantidades
 summary: Una tabla de etiquetas exportada desde el modelo del edificio (CSV) se convierte en cantidades de tipo en la cuantificación, una por etiqueta, para que los conteos y áreas del modelo queden junto a lo que midió.
 keywords: etiquetas, tabla de etiquetas, modelo del edificio, bimcraft, ifc, cantidades, csv, tabla, importar, cantidad de tipo
-from: a60c19b6
+from: 8e45c4a3
 ---
 
 {{ui:Etiquetas}} en la barra de herramientas trae una tabla de etiquetas que BimCraft guardó como archivo CSV. Cada etiqueta distinta se convierte en una cantidad de tipo, del mismo tipo que se obtienen con el corte y relleno de CivilCraft.

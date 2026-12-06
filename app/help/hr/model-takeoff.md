@@ -2,7 +2,7 @@
 title: Izrada predmjera iz modela zgrade
 summary: Otvorite IFC model arhitekta, pogledajte ga u 3D-u, odaberite zidove, podove, vrata i ostalo po tipu, materijalu, sloju ili veličini te unesite njihove brojeve, duljine, površine i volumene u predmjer. Noviji primjerak modela ažurira iste količine.
 keywords: model, predmjer iz modela, 3D prikaz, klik na dio, pronađi redak, materijal, sloj, slojevi zida, gipskarton, izolacija, veličine vrata, veličine prozora, popis otvora, csv, 3d, bim, ifc, rvt, model zgrade, količine, zidovi, podovi, vrata, prozori, stupovi, prostorije, po tipu, po etaži, ažuriranje, noviji model, razrada projekta
-from: 8c4c12c9
+from: 7cf2b127
 ---
 
 Ne morate čekati sljedeći set crteža. Kad arhitekt pošalje model zgrade, otvorite ga ovdje i uzmite količine izravno iz njega. Model se čita na vašem računalu; ništa se ne šalje nikamo.

@@ -2,7 +2,7 @@
 title: Exportar a vista de verificação 3D como USD
 summary: Escreve as paredes, lajes, chapas e troços da vista de verificação 3D como pacote USD, cada um com o seu artigo e quantidade.
 keywords: usd, usdz, openusd, exportar, 3d, vista de verificação, paredes, lajes, renderização
-from: 55bd10c6
+from: dccb3e28
 ---
 
 Na vista de verificação 3D, escolha {{ui:Pacote USD (.usdz)}} ao lado de {{ui:GLB}}.

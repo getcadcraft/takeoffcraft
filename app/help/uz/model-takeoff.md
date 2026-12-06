@@ -2,7 +2,7 @@
 title: Bino modelidan miqdorlarni hisoblash
 summary: Arxitektorning IFC modelini oching, uni 3D da koʻring, devor, pol, eshik va boshqa elementlarni turi, materiali, qatlami yoki oʻlchami boʻyicha tanlang va ularning sonini, uzunligini, maydonini va hajmini hisobga qoʻshing. Modelning yangi nusxasi bir xil miqdorlarni yangilaydi.
 keywords: model, model boʻyicha hisoblash, 3D koʻrinish, qismni bosish, qatorni topish, material, qatlam, devor qatlamlari, gipskarton, izolyatsiya, eshik oʻlchamlari, deraza oʻlchamlari, teshiklar jadvali, csv, 3d, bim, ifc, rvt, bino modeli, miqdorlar, devorlar, pollar, eshiklar, derazalar, ustunlar, xonalar, turi boʻyicha, sath boʻyicha, yangilash, yangi model, loyihalashning rivojlanish bosqichi
-from: 8c4c12c9
+from: 7cf2b127
 ---
 
 Keyingi chizmalar toʻplamini kutishingiz shart emas. Arxitektor bino modelini yuborganda, uni shu yerda oching va miqdorlarni toʻgʻridan-toʻgʻri undan oling. Model sizning kompyuteringizda oʻqiladi; hech narsa hech qayerga yuborilmaydi.

@@ -2,7 +2,7 @@
 title: Exportar a vista de comprobación 3D como USD
 summary: Escribe os muros, lousas, placas e tramos da vista de comprobación 3D como paquete USD, cada un co seu elemento e a súa cantidade.
 keywords: usd, usdz, openusd, exportar, 3d, vista de comprobación, muros, lousas, render
-from: 55bd10c6
+from: dccb3e28
 ---
 
 Na vista de comprobación 3D, escolle {{ui:Paquete USD (.usdz)}} xunto a {{ui:GLB}}.

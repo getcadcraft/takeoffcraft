@@ -2,7 +2,7 @@
 title: İş paketleri
 summary: Bir meslek için ücretsiz montajları fiyat kütüphanenize ekleyin, tek adımda kaldırın ve kendi kütüphanenizi bir paket olarak paylaşın.
 keywords: iş paketi, paket, montajlar, şablonlar, başlangıç kalemleri, elektrik, alçıpan, iskelet, boyama, beton, döşeme, duvarcılık, çatı, cephe kaplaması, marangozluk, tesisat, hvac, yalıtım, peyzaj, ahşap güverte, genel müteahhit, csi, masterformat, cc0, ekle, kaldır, paylaş
-from: d3c036be
+from: 0c4fb518
 ---
 
 Bir **iş paketi**, bir meslek için hazır kalemler kümesidir: her biri kendi birimi, yüksekliği ya da derinliği, firesi ve **montajı** ile — yani ölçülen bir güzergâhı, alanı ya da sayıyı malzemeye çeviren parçalar ve formüller. Örneğin bir alçıpan bölme kendi rayını, pervazlarını, levhalarını, vidalarını, bandını ve derz dolgusunu getirir.

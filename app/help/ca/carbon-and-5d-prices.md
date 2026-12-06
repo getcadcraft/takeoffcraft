@@ -2,7 +2,7 @@
 title: Carboni incorporat i una taula de preus 5D
 summary: Carboni suma el carboni incorporat de l'amidament a partir de la quantitat de cada element i d'una taula de factors oberta, i envia les tarifes de l'amidament a BimCraft com a taula de preus per als costos 5D.
 keywords: carboni, carboni incorporat, kgco2e, co2, factors, a1-a3, transport, pèrdua, 5d, taula de preus, cost, bimcraft, DAP
-from: f4bff3b8
+from: 0256651f
 ---
 
 {{ui:Carboni}} a la barra d'eines suma el carboni incorporat del que heu mesurat, i converteix les vostres tarifes en una taula de preus que el model de l'edifici pot fer servir. És una estimació, no una avaluació.

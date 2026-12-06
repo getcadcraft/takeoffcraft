@@ -2,7 +2,7 @@
 title: Pima maeneo kwa mashimo
 summary: Chora mipaka ya sakafu, dari na bamba, kata mashimo ndani yake, ongeza kingo zilizopinda, duara na mashimo ya duara, kisha usome eneo na mzingo.
 keywords: kujaza chumba, kujaza kwa bofya, ndoo ya rangi, bofya ndani ya chumba, eneo otomatiki, back-out, backout, nguzo, shimo la wima, punguza kutoka vipengee kadhaa, eneo, poligoni, mpaka, futi za mraba, sf, shimo, punguza, duara, tao, mzingo, sakafu, dari, bamba
-from: 34648db7
+from: e7982336
 ---
 
 Kipengee cha eneo hupima eneo lililofungwa. Kila mpaka unaweza kuwa na mashimo yaliyokatwa ndani yake (shimo la wima, nguzo, kipanzi), na kingo zake zinaweza kuwa za moja kwa moja au zilizopinda.

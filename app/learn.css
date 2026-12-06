@@ -14,7 +14,7 @@
 .tc-learn-lead { margin: .5rem 0; }
 .tc-learn-note { margin: .5rem 0; padding: .4rem .6rem; border-left: var(--pen-3) solid var(--action); font-size: .8125rem; }
 .tc-learn-top { display: flex; flex-wrap: wrap; align-items: center; gap: .5rem 1rem; margin: .5rem 0; }
-.tc-learn-top .tc-input { flex: 1 1 14rem; }
+.tc-learn-top > .tc-input { flex: 1 1 14rem; }   /* direct children only: a field inside a stacked label grew 14rem TALL (2026-12-03) */
 .tc-learn-sec { border-top: var(--pen-1) solid var(--line); margin-top: .75rem; padding-top: .5rem; }
 .tc-learn-h3 { font-size: .9375rem; font-weight: 700; margin: 0 0 .25rem; }
 .tc-learn-intro, .tc-learn-empty { margin: .25rem 0; color: var(--ink-2); font-size: .8125rem; }

@@ -2,7 +2,7 @@
 title: Ipasok ang tag schedule bilang dami
 summary: Ang tag schedule na na-export mula sa building model (CSV) ay nagiging typed quantities sa takeoff, isa bawat tag, para katabi ng bilang at lawak ng model ang mga sinukat mo.
 keywords: tags, tag schedule, building model, bimcraft, ifc, dami, csv, iskedyul, import, typed quantity
-from: a60c19b6
+from: 8e45c4a3
 ---
 
 {{ui:Tags}} sa toolbar ang nagpapasok ng tag schedule na sine-save ng BimCraft bilang CSV file. Bawat natatanging tag ay nagiging typed quantity, ang parehong uri ng nagiging cut at fill ng CivilCraft.

@@ -2,7 +2,7 @@
 title: Mittaa pinta-alat aukkoineen
 summary: Rajaa lattiat, katot ja laatat, leikkaa niistä aukkoja, lisää kaarevia reunoja, ympyröitä ja pyöreitä aukkoja sekä lue pinta-ala ja piiri.
 keywords: huoneen täyttö, tulvatäyttö, maalikaato, napsautus huoneen sisään, automaattinen pinta-ala, takaisinvähennys, back-out, pilari, kuilu, vähennys useasta nimikkeestä, pinta-ala, ääriviiva, neliöjalka, sf, aukko, reikä, vähennä, ympyrä, pyöreä, kaari, piiri, lattia, katto, laatta
-from: 34648db7
+from: e7982336
 ---
 
 Pinta-alanimike mittaa suljetun alueen pinta-alan. Jokaisesta ääriviivasta voi leikata reikiä (kuilu, pilari, istutusallas), ja sen reunat voivat olla suoria tai kaarevia.

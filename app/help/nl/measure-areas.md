@@ -2,7 +2,7 @@
 title: Oppervlakten meten met uitsparingen
 summary: Vloeren, plafonds en platen omlijnen, er gaten uit snijden, gebogen randen, cirkels en ronde uitsparingen toevoegen, en oppervlakte en omtrek aflezen.
 keywords: ruimtevulling, flood fill, verfemmer, klikken in een ruimte, automatische oppervlakte, aftrek, kolom, schacht, aftrekken uit meerdere posten, oppervlakte, veelhoek, omlijning, vierkante feet, sf, uitsparing, gat, aftrekken, cirkel, rond, boog, omtrek, vloer, plafond, plaat
-from: 34648db7
+from: e7982336
 ---
 
 Een oppervlaktepost meet een ingesloten oppervlakte. Elke omlijning kan gaten hebben die eruit zijn gesneden (een schacht, een kolom, een plantenbak), en de randen ervan kunnen recht of gebogen zijn.

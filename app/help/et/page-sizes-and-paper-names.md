@@ -2,7 +2,7 @@
 title: Lehe formaadid ja paberinimed
 summary: Vaata iga lehe formaati millimeetrites ja tollides ning selle paberinimet (A-, B- ja C-seeria, ANSI, ARCH) ning grupeeri segakomplekt formaadi järgi, et leida erandlikud lehed.
 keywords: lehe formaat, paberi formaat, paberi nimi, a0, a1, a2, a3, a4, b-seeria, c-seeria, ansi, arch, arhitektuurne, mm, tollid, kohandatud formaat, formaadi järgi, erandlik formaat, segakomplekt, mõõtkava, plaanikomplekt, mediabox, pööre
-from: 9c061c07
+from: 3a2af738
 ---
 
 Mõõtkava tähendab midagi ainult õigel paberil. {{ui:TakeoffCraft}} loeb iga PDF-lehe formaadi ja nimetab paberi, nii et näed lehte, mis on prinditud teises suuruses, enne kui usaldad selle mõõtmist.

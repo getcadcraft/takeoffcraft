@@ -2,7 +2,7 @@
 title: Mjerenje površina sa izrezima
 summary: Ocrtajte podove, plafone i ploče, izrežite rupe iz njih, dodajte zakrivljene ivice, krugove i okrugle izreze i očitajte površinu i obim.
 keywords: popunjavanje prostorije, flood fill, kanta za boju, klik unutar prostorije, auto površina, povratni odbitak, backout, stub, okno, odbitak iz više stavki, površina, poligon, obris, kvadratne stope, sf, izrez, rupa, odbitak, krug, okrugli, luk, obim, pod, plafon, ploča
-from: 34648db7
+from: e7982336
 ---
 
 Stavka površine mjeri zatvorenu površinu. Iz svakog obrisa mogu se izrezati rupe (okno, stub, saksija), a njegove ivice mogu biti ravne ili zakrivljene.

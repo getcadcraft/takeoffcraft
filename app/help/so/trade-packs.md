@@ -2,7 +2,7 @@
 title: Xirmooyinka shaqada
 summary: Ku dar isku-dhisyo bilaash ah oo shaqo gaar ah Maktabadda qiimahaaga, ka saar hal tallaabo, oo la wadaago maktabaddaada sidii xirmo.
 keywords: xirmo shaqo, xirmo, isku-dhisyo, qaababka, shayada bilowga, korontada, darbiga ballaaran, qaab dhismeed, rinjiga, cusub, dhulka, dhagaxa, saqafka, daboolka, naqshadda, qalabka, biyaha, hvac, kulaylka, deck, kontaraktarka guud, csi, masterformat, cc0, ku dar, ka saar, wadaag
-from: d3c036be
+from: 0c4fb518
 ---
 
 **Xirmada shaqada** waa kooxda shayo diyaar ah oo shaqo gaar ah: mid kasta wuxuu leeyahay unugga, dhererka ama qoto-dheeftiisa, qashinkiisa iyo **isku-dhiskiisa**, kaas oo ah qaybaha iyo qaacidooyinka u beddela socod, aag ama tiro la cabbiray agab. Darbi ballaaran, tusaale ahaan, wuxuu keenaa jidkiisa, tiirarkiisa, xaashiyadiisa, boolooyinkiisa, teebkiisa iyo garaaca.

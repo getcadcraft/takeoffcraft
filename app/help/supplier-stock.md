@@ -10,7 +10,7 @@ keywords: supplier, stock, in stock, lead time, availability, shortage, backorde
 
 ## The file
 
-A CSV file with a header row. It needs a name or SKU column and a stock or lead-time column. These headers are recognised (any order, any case): Item, Name, Description or Product; SKU, Part or Item #; In stock, On hand, Available or Quantity; Lead time or Delivery days; Unit or UOM; Price or Cost; Supplier or Vendor.
+A CSV file with a header row. It needs a name or SKU column and a stock or lead-time column. These headers are recognized (any order, any case): Item, Name, Description or Product; SKU, Part or Item #; In stock, On hand, Available or Quantity; Lead time or Delivery days; Unit or UOM; Price or Cost; Supplier or Vendor.
 
 - Stock can be a number (1,200), "In stock" or "Out of stock".
 - A lead time can be "5 days", "2 weeks", "2-3 weeks" (the longer is used), "3 months", "same day" or "backorder". A plain number is in the header's unit (days, unless the header says weeks or months).
@@ -28,7 +28,7 @@ A CSV file with a header row. It needs a name or SKU column and a stock or lead-
 
 A supplier's list can be an Excel workbook (.xlsx) as well as a CSV: the first sheet is read, with the same column names. Formulas are never run; the value the file holds is what is read.
 
-Once a file with prices has been added, {{ui:Prices into the Library}} in the dialog sets the material price of each [Library](topic:price-library) entry the file prices: same name, and a unit that is the same (or not said). Labour, waste, height and assemblies stay as they are, and the entry's note says which file the price came from. An entry in metres is not priced from a list in feet, and one with no matching name is left alone; the status line says how many were skipped for the unit. Reprice from the Library to bring the new prices into this takeoff.
+Once a file with prices has been added, {{ui:Prices into the Library}} in the dialog sets the material price of each [Library](topic:price-library) entry the file prices: same name, and a unit that is the same (or not said). Labor, waste, height and assemblies stay as they are, and the entry's note says which file the price came from. An entry in meters is not priced from a list in feet, and one with no matching name is left alone; the status line says how many were skipped for the unit. Reprice from the Library to bring the new prices into this takeoff.
 
 ## In the Problems panel
 

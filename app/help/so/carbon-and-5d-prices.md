@@ -2,7 +2,7 @@
 title: Karbonka lagu jiro iyo miiska qiimaha 5D
 summary: Karbon wuxuu isku daraa karbonka lagu jiro takeoff-ka, isagoo ka xisaabinaya tiro walxa kasta iyo miis factor furan, wuxuuna u diraa heerarka takeoff-ka BimCraft sida miis qiimo oo kharashka 5D.
 keywords: karbon, karbon lagu jiro, kgco2e, co2, factors, a1-a3, gaadiid, qashin, 5d, miiska qiimaha, kharash, bimcraft, epd
-from: f4bff3b8
+from: 0256651f
 ---
 
 {{ui:Carbon}} qalabka sare wuxuu isku daraa karbonka lagu jiro waxa aad cabbirtay, oo wuxuu u beddelaa heerarkaaga miis qiimo oo moodeelka dhismaha isticmaali karo. Waa qiyaas, ma aha qiimayn.

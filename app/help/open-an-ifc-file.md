@@ -3,10 +3,10 @@ title: Bring in quantities from an IFC 4.3 file
 summary: Open an IFC 4.3 file of a road, railway, bridge or earthworks and get a count per class, with the lengths, areas and volumes the file states, as typed quantities.
 section: tasks
 order: 13
-keywords: ifc, ifc4x3, ifc 4.3, road, railway, bridge, pavement, kerb, course, earthworks, bearing, infrastructure, quantities, bim, civil, typed quantities
+keywords: ifc, ifc4x3, ifc 4.3, road, railway, bridge, pavement, kerb, course, earthworks, bearing, infrastructure, quantities, bim, civil, typed quantities, curb
 ---
 
-An IFC 4.3 file can hold roads, railways, bridges, marine works and the parts they are made of: pavements, courses, kerbs, rails, earthworks, bearings, piles and more. TakeoffCraft reads those and turns them into typed quantities you can price.
+An IFC 4.3 file can hold roads, railways, bridges, marine works and the parts they are made of: pavements, courses, curbs, rails, earthworks, bearings, piles and more. TakeoffCraft reads those and turns them into typed quantities you can price.
 
 ## Open the file
 
@@ -19,4 +19,4 @@ One typed quantity is made for each class and predefined type, for example "Pave
 
 - It reads the quantity sets (IfcElementQuantity) the file carries. It does not measure the 3D shapes, so an element with no quantity set is counted but adds no length, area or volume.
 - Only the infrastructure classes of IFC 4.3 are read. A building file (walls, doors, slabs) is not turned into quantities here; a file that is not IFC 4.3 says so and brings nothing in.
-- The units are the file's own, converted to metres.
+- The units are the file's own, converted to meters.

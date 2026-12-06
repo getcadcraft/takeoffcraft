@@ -2,7 +2,7 @@
 title: Pacotes da especialidade
 summary: Adicione composições gratuitas de uma especialidade à sua biblioteca de preços, remova-as num só passo e partilhe a sua biblioteca como pacote.
 keywords: pacote da especialidade, pacote, composições, modelos, itens iniciais, elétrico, gesso cartonado, estruturas, pintura, betão, pavimentos, alvenaria, coberturas, revestimento, carpintaria, canalização, avac, isolamento, paisagismo, deck, empreiteiro geral, csi, masterformat, cc0, adicionar, remover, partilhar
-from: d3c036be
+from: 0c4fb518
 ---
 
 Um **pacote da especialidade** é um conjunto de artigos prontos para uma especialidade: cada um com a sua unidade, a sua altura ou profundidade, o seu desperdício e a sua **composição**, as peças e fórmulas que transformam um troço, uma área ou uma contagem medidos em materiais. Uma divisória de gesso cartonado, por exemplo, traz a sua calha, os seus montantes, as placas, os parafusos, a fita e a massa.

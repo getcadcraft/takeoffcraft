@@ -2,7 +2,7 @@
 title: Balíky remesiel
 summary: Pridajte bezplatné zostavy pre remeslo do knižnice cien, odstráňte ich v jednom kroku a zdieľajte svoju knižnicu ako balík.
 keywords: balík remesiel, balík, zostavy, šablóny, štartovacie položky, elektroinštalácie, sadrokartón, konštrukcia, maľovanie, betón, podlahy, murivo, strechy, obloženie, tesárske práce, vodoinštalácie, HVAC, izolácia, úpravy exteriéru, terasy, generálny dodávateľ, CSI, MasterFormat, CC0, pridať, odstrániť, zdieľať
-from: d3c036be
+from: 0c4fb518
 ---
 
 **Balík remesla** je súbor hotových položiek pre jedno remeslo: každá s jednotkou, výškou alebo hĺbkou, odpadom a svojou **zostavou**, časťami a vzorcami, ktoré premieňajú zmeraný úsek, plochu alebo počet na materiály. Priečka zo sadrokartónu napríklad pridá svoje profily, stojky, dosky, skrutky, pásku a tmel.

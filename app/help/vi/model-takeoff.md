@@ -2,7 +2,7 @@
 title: Bóc tách khối lượng từ mô hình công trình
 summary: Mở mô hình IFC của kiến trúc sư, xem trong 3D, chọn tường, sàn, cửa và các cấu kiện còn lại theo kiểu, vật liệu, lớp hoặc kích thước, rồi đưa số đếm, chiều dài, diện tích và thể tích vào bóc tách. Bản mô hình mới hơn sẽ cập nhật cùng các khối lượng đó.
 keywords: mô hình, bóc tách từ mô hình, khung nhìn 3D, nhấp chọn một chi tiết, tìm hàng, vật liệu, lớp, lớp tường, vách thạch cao, cách nhiệt, kích thước cửa đi, kích thước cửa sổ, bảng thống kê cửa, csv, 3d, bim, ifc, rvt, mô hình công trình, khối lượng, tường, sàn, cửa đi, cửa sổ, cột, phòng, theo kiểu, theo tầng, cập nhật, mô hình mới hơn, thiết kế triển khai
-from: 8c4c12c9
+from: 7cf2b127
 ---
 
 Bạn không cần đợi bộ bản vẽ tiếp theo. Khi kiến trúc sư gửi mô hình công trình, hãy mở tại đây và lấy khối lượng trực tiếp từ mô hình. Mô hình được đọc trên máy tính của bạn; không có gì được gửi đi đâu cả.

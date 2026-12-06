@@ -2,7 +2,7 @@
 title: Terraplenagem e cotas altimétricas
 summary: Marque cotas altimétricas numa planta do terreno, envie-as para o CivilCraft para a superfície e para a escavação e o aterro, e obtenha aqui quantidades simples de escavação.
 keywords: terraplenagem, escavação, aterro, escavação e aterro, modelação do terreno, cota altimétrica, cotas, topografia, superfície, triangulação, civilcraft, pontos, pnezd, vala
-from: a898e508
+from: b7ccbc98
 ---
 
 O TakeoffCraft mede o que está desenhado numa folha. A terraplenagem precisa de uma superfície do terreno, por isso é partilhada com o CivilCraft, que cria superfícies a partir de pontos, modela-as e calcula a escavação, o aterro e o diagrama de Brückner.

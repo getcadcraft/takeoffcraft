@@ -2,7 +2,7 @@
 title: Ukuran halaman dan nama kertas
 summary: Lihat ukuran setiap lembar dalam milimeter dan inci serta nama kertasnya (seri A, B, dan C, ANSI, ARCH), dan kelompokkan set campuran menurut ukuran untuk menemukan lembar yang tidak biasa.
 keywords: ukuran halaman, ukuran kertas, nama kertas, a0, a1, a2, a3, a4, seri b, seri c, ansi, arch, arsitektural, mm, inci, ukuran khusus, menurut ukuran, ukuran tidak biasa, set campuran, skala, set denah, mediabox, rotasi
-from: 9c061c07
+from: 3a2af738
 ---
 
 Skala hanya berarti pada kertas yang tepat. {{ui:TakeoffCraft}} membaca ukuran setiap lembar PDF dan menamai kertasnya, sehingga Anda dapat melihat lembar yang dicetak pada ukuran berbeda sebelum Anda memercayai pengukuran di atasnya.

@@ -2,7 +2,7 @@
 title: Mga laki ng pahina at pangalan ng papel
 summary: Tingnan ang laki ng bawat sheet sa milimetro at pulgada at ang pangalan ng papel nito (A, B at C series, ANSI, ARCH), at i-group ayon sa laki ang halo-halong set para mahanap ang mga kakaibang sheet.
 keywords: page size, laki ng pahina, laki ng papel, pangalan ng papel, a0, a1, a2, a3, a4, b series, c series, ansi, arch, architectural, mm, pulgada, custom na laki, ayon sa laki, kakaibang laki, halo-halong set, scale, plan set, mediabox, rotation
-from: 9c061c07
+from: 3a2af738
 ---
 
 Walang kahulugan ang scale kung hindi tama ang papel. Binabasa ng {{ui:TakeoffCraft}} ang laki ng bawat PDF sheet at pinangangalanan ang papel, para makita mo ang sheet na naimprenta sa ibang laki bago ka magtiwala sa sukat dito.

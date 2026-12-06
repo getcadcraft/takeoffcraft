@@ -2,7 +2,7 @@
 title: Hamisha mwonekano wa ukaguzi wa 3D kama USD
 summary: Andika kuta, bamba, sahani, nguzo za kuhesabu na mistari ya mwonekano wa ukaguzi wa 3D kama kifurushi cha USD, kila kimoja na kipengee chake na kiasi chake.
 keywords: usd, usdz, openusd, hamisha, 3d, mwonekano wa ukaguzi, kuta, bamba, uwasilishaji
-from: 55bd10c6
+from: dccb3e28
 ---
 
 Katika mwonekano wa ukaguzi wa 3D, chagua {{ui:Kifurushi cha USD (.usdz)}} kando ya {{ui:GLB}}.

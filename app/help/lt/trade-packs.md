@@ -2,7 +2,7 @@
 title: Sričių paketai
 summary: Pridėkite nemokamus surinkimus vienai sričiai į savo kainų biblioteką, pašalinkite juos vienu veiksmu ir bendrinkite savo biblioteką kaip paketą.
 keywords: sričių paketas, paketas, surinkimai, šablonai, pradinės pozicijos, elektra, gipso plokštės, karkasas, dažymas, betonas, grindys, mūras, stogai, apkalos, stalių darbai, santechnika, hvac, izoliacija, kraštovaizdis, terasos, bendrasis rangovas, csi, masterformat, cc0, pridėti, pašalinti, bendrinti
-from: d3c036be
+from: 0c4fb518
 ---
 
 **Sričių paketas** yra paruoštų pozicijų rinkinys vienai sričiai: kiekviena su savo vienetu, aukščiu ar gyliu, atliekomis ir savo **surinkimu** – daliomis ir formulėmis, kurios išmatuotą ruožą, plotą ar skaičių paverčia medžiagomis. Pavyzdžiui, gipso pertvara atneša savo profilius, stovus, plokštes, sraigtus, juostą ir glaistą.

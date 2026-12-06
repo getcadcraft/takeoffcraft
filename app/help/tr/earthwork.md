@@ -2,7 +2,7 @@
 title: Toprak işleri ve nokta kotları
 summary: Bir saha planına nokta kotları işaretleyin, yüzey ile kazı ve dolgu için bunları CivilCraft'a aktarın ve burada basit kazı miktarları çıkarın.
 keywords: toprak işleri, kazı, dolgu, kazı ve dolgu, tesviye, nokta kotu, kotlar, topografya, yüzey, üçgenleme, civilcraft, noktalar, pnezd, hendek
-from: a898e508
+from: b7ccbc98
 ---
 
 TakeoffCraft bir sayfa üzerinde çizilenleri ölçer. Toprak işleri bir arazi yüzeyi gerektirir; bu yüzden CivilCraft ile ortak kullanılır. CivilCraft noktalardan yüzeyler oluşturur, bunları tesviye eder ve kazı, dolgu ve taşıma miktarlarını hesaplar.

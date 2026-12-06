@@ -2,7 +2,7 @@
 title: Tarkista toimittajan varasto ja toimitusajat
 summary: Lisää toimittajan varastoluettelo (CSV tai taulukko), ja TakeoffCraft tarkistaa, mitä määrälaskenta tarvitsee hukka mukaan lukien, sitä vasten: onko varastossa riittävästi ja kuinka pitkä odotus on. Puutteet ja pitkät odotukset näkyvät Ongelmat-paneelissa.
 keywords: toimittaja, varasto, varastossa, toimitusaika, saatavuus, puute, jälkitilaus, tilauslista, csv, sku, myyjä, materiaalit, toimitus, ongelmat
-from: f11160fb
+from: c169eb9c
 ---
 
 {{ui:Toimitus}} työkalurivillä (kuorma-auto) tarkistaa, mitä määrälaskenta tarvitsee, toimittajan varastoluetteloa vasten. Toimittajan tarpeelliset rivit säilytetään määrälaskennan omassa tiedostossa. Mitään ei lähetetä minnekään, eikä toimittajalta kysytä mitään: tuot tiedoston itse.

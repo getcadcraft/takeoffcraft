@@ -2,7 +2,7 @@
 title: Vakpakketten
 summary: Voeg gratis samenstellingen voor een vakgebied toe aan uw prijsbibliotheek, verwijder ze in één stap, en deel uw eigen bibliotheek als pakket.
 keywords: vakpakket, pakket, samenstellingen, sjablonen, startposten, elektra, droogbouw, houtskelet, schilderwerk, beton, vloeren, metselwerk, dakwerk, gevelbekleding, timmerwerk, loodgieterswerk, hvac, isolatie, tuinaanleg, terrasdek, hoofdaannemer, csi, masterformat, cc0, toevoegen, verwijderen, delen
-from: d3c036be
+from: 0c4fb518
 ---
 
 Een **vakpakket** is een set kant-en-klare posten voor één vakgebied: elk met zijn eenheid, zijn hoogte of diepte, zijn verlies en zijn **samenstelling**, de onderdelen en formules die een gemeten lengte, oppervlakte of telling omzetten in materialen. Een droogbouwwand brengt bijvoorbeeld zijn rails, stijlen, platen, schroeven, tape en spachtelmassa mee.

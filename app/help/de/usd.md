@@ -2,7 +2,7 @@
 title: Die 3D-Prüfansicht als USD exportieren
 summary: Schreibt die Wände, Decken, Platten und Strecken der 3D-Prüfansicht als USD-Paket, jeweils mit ihrer Position und Menge.
 keywords: usd, usdz, openusd, export, 3D, Prüfansicht, Wände, Decken, Rendern
-from: 55bd10c6
+from: dccb3e28
 ---
 
 In der 3D-Prüfansicht wählen Sie {{ui:USD-Paket (.usdz)}} neben {{ui:GLB}}.

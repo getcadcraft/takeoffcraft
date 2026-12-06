@@ -2,7 +2,7 @@
 title: Lapu izmēri un papīra nosaukumi
 summary: Skatiet katras lapas izmēru milimetros un collās un tās papīra nosaukumu (A, B un C sērijas, ANSI, ARCH) un sagrupējiet jauktu kopu pēc izmēra, lai atrastu neparastās lapas.
 keywords: lapas izmērs, papīra izmērs, papīra nosaukums, a0, a1, a2, a3, a4, b sērija, c sērija, ansi, arch, arhitektūras, mm, collas, pielāgots izmērs, pēc izmēra, neparasts izmērs, jaukta kopa, mērogs, rasējumu kopa, mediabox, rotācija
-from: 9c061c07
+from: 3a2af738
 ---
 
 Mērogs nozīmē kaut ko tikai uz pareizā papīra. {{ui:TakeoffCraft}} nolasa katras PDF lapas izmēru un nosauc papīru, lai jūs pirms uzticēšanās mērījumam varētu redzēt lapu, kas izdrukāta citā izmērā.

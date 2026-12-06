@@ -2,7 +2,7 @@
 title: Terasamente și cote de nivel
 summary: Marcați cotele de nivel pe un plan de amplasament, transmiteți-le către CivilCraft pentru suprafață și debleu și rambleu, și calculați aici cantități simple de săpătură.
 keywords: terasamente, săpătură, debleu, rambleu, debleu și rambleu, sistematizare verticală, cotă de nivel, cote, topo, suprafață, triangulație, civilcraft, puncte, pnezd, tranșee
-from: a898e508
+from: b7ccbc98
 ---
 
 TakeoffCraft măsoară ceea ce este desenat pe o foaie. Terasamentele au nevoie de o suprafață a terenului, deci sunt comune cu CivilCraft, care construiește suprafețe din puncte, le nivelează și calculează debleul, rambleul și transportul.

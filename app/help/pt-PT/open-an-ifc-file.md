@@ -2,7 +2,7 @@
 title: Trazer quantidades de um ficheiro IFC 4.3
 summary: Abra um ficheiro IFC 4.3 de uma estrada, linha férrea, ponte ou obra de movimentos de terras e obtenha uma contagem por classe, com os comprimentos, áreas e volumes que o ficheiro indica, como quantidades tipificadas.
 keywords: ifc, ifc4x3, ifc 4.3, estrada, linha férrea, ponte, pavimento, lancil, camada, movimentos de terras, aparelho de apoio, infraestrutura, quantidades, bim, civil, quantidades tipificadas
-from: 6b08c2c4
+from: 5899ae41
 ---
 
 Um ficheiro IFC 4.3 pode conter estradas, linhas férreas, pontes, obras marítimas e as partes de que são feitas: pavimentos, camadas, lancis, carris, movimentos de terras, aparelhos de apoio, estacas e outras. O TakeoffCraft lê esses elementos e transforma-os em quantidades tipificadas que pode orçamentar.

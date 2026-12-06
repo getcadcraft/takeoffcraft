@@ -2,7 +2,7 @@
 title: Deşiklərlə sahələri ölçmək
 summary: Döşəmələri, tavanları və plitələri konturlayın, onlardan deşiklər çıxarın, əyri kənarlar, dairələr və dairəvi deşiklər əlavə edin, sahəni və perimetri oxuyun.
 keywords: otağın doldurulması, axıdma ilə doldurma, boya vedrəsi, otağın içinə klik, avtomatik sahə, geri çıxılma, backout, sütun, şaft, bir neçə elementdən çıxılsın, sahə, çoxbucaqlı, kontur, kvadrat fut, sf, deşik, çıxılsın, dairə, dairəvi, qövs, perimetr, döşəmə, tavan, plitə
-from: 34648db7
+from: e7982336
 ---
 
 Sahə elementi qapalı sahəni ölçür. Hər konturdan deşiklər çıxarıla bilər (şaft, sütun, bağça), kənarları isə düz və ya əyri ola bilər.

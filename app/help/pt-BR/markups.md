@@ -2,7 +2,7 @@
 title: Notas, nuvens e destaques
 summary: Marque dúvidas e alterações nas folhas com notas, nuvens de revisão e destaques, acompanhe cada um como aberto, respondido ou fechado, e envie tudo no PDF marcado.
 keywords: marcação, marcações, nota, comentário, dúvida, rfi, nuvem, nuvem de revisão, destaque, status, aberta, respondida, fechada, revisão, lista de marcações
-from: 47f6297f
+from: 8c49b9e3
 ---
 
 As marcações servem para o que você precisa lembrar ou perguntar durante o levantamento: "confirmar o tipo de base", uma nuvem de revisão ao redor de uma parede alterada, uma nota destacada na planta. Elas ficam na folha com um status, são listadas em um só lugar e são impressas no PDF marcado. Elas **nunca são contadas**: sem quantidade, sem custo.

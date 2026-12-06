@@ -2,7 +2,7 @@
 title: Velikosti listov in imena papirjev
 summary: Oglejte si velikost vsakega lista v milimetrih in palcih ter njegovo ime papirja (serije A, B in C, ANSI, ARCH) in razvrstite mešan niz po velikosti, da najdete izstopajoče liste.
 keywords: velikost lista, velikost papirja, ime papirja, a0, a1, a2, a3, a4, serija b, serija c, ansi, arch, arhitekturni, mm, palci, velikost po meri, po velikosti, nenavadna velikost, mešan niz, merilo, komplet načrtov, mediabox, rotacija
-from: 9c061c07
+from: 3a2af738
 ---
 
 Merilo ima pomen samo na pravem papirju. {{ui:TakeoffCraft}} prebere velikost vsakega lista PDF in poimenuje papir, zato lahko pred zaupanjem meritve vidite list, ki je bil natisnjen v drugi velikosti.

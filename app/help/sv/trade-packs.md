@@ -2,7 +2,7 @@
 title: Yrkespaket
 summary: Lägg till kostnadsfria kalkylsammansättningar för ett yrke i ditt prisbibliotek, ta bort dem i ett steg och dela ditt eget bibliotek som ett paket.
 keywords: yrkespaket, paket, kalkylsammansättningar, mallar, startposter, el, gips, reglar, målning, betong, golv, murning, takläggning, fasad, snickeri, VVS, hvac, isolering, landskap, däck, generalentreprenör, csi, masterformat, cc0, lägg till, ta bort, dela
-from: d3c036be
+from: 0c4fb518
 ---
 
 Ett **yrkespaket** är en uppsättning färdiga poster för ett yrke: var och en med sin enhet, sin höjd eller djup, sitt spill och sin **kalkylsammansättning**, de delar och formler som gör om en mätt sträcka, yta eller räkning till material. En gipsvägg tar till exempel med sig sin skena, reglar, skivor, skruvar, tejp och spackel.

@@ -2,7 +2,7 @@
 title: Linganisa izindawo nemibobo
 summary: Phonononga amafloor, amasilingi nezilabhu, sike izimbobo kuzo, engeza imiphetho ejikelezayo, amasongo nemibobo ezungezile, bese ufunda indawo nomjikelezo.
 keywords: ukugcwalisa igumbi, flood fill, paint bucket, cofa ngaphakathi kwegumbi, indawo ezenzakalelayo, back-out, backout, insika, shaft, khipha kwezinto eziningi, indawo, polygon, outline, square feet, sf, cut-out, imbobo, khipha, isiyingi, okuzungezile, ijika, perimeter, iphansi, isileyili, islebhu
-from: 34648db7
+from: e7982336
 ---
 
 Into yendawo ilinganisa indawo evaliwe. Umugqa ngamunye ungaba nezimbobo ezisikwe kuwo (i-shaft, insika, ipulanta), nemiphetho yawo ingaba eqondile noma ejikelezayo.

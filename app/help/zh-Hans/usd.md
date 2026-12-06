@@ -2,7 +2,7 @@
 title: 将 3D 核对视图导出为 USD
 summary: 将 3D 核对视图中的墙、楼板、板和线段写入为 USD 包，每个对象附带其分项和工程量。
 keywords: usd, usdz, openusd, 导出, 3d, 核对视图, 墙, 楼板, 渲染
-from: 55bd10c6
+from: dccb3e28
 ---
 
 在 3D 核对视图中，选择位于{{ui:GLB}}旁边的{{ui:USD package (.usdz)}}。

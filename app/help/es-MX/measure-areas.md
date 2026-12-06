@@ -2,7 +2,7 @@
 title: Medir áreas con recortes
 summary: Trace pisos, plafones y losas, quite huecos de ellos, agregue bordes curvos, círculos y recortes redondos, y lea el área y el perímetro.
 keywords: relleno de cuarto, relleno por inundación, cubeta de pintura, clic dentro de un cuarto, área automática, descuento, back-out, backout, columna, ducto, deducir de varias partidas, área, polígono, contorno, pies cuadrados, sf, recorte, hueco, deducir, círculo, redondo, arco, perímetro, piso, plafón, losa
-from: 34648db7
+from: e7982336
 ---
 
 Una partida de área mide el área encerrada. Cada contorno puede tener huecos recortados (un ducto, una columna, una jardinera), y sus bordes pueden ser rectos o curvos.

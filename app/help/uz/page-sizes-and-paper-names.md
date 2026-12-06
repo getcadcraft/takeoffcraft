@@ -2,7 +2,7 @@
 title: Sahifa oʻlchamlari va qogʻoz nomlari
 summary: Har bir varaqning oʻlchamini millimetrda va dyuymda hamda qogʻoz nomini koʻring (A, B va C seriyalar, ANSI, ARCH) va aralash toʻplamni oʻlcham boʻyicha guruhlab, ajralib turgan varaqlarni toping.
 keywords: sahifa oʻlchami, qogʻoz oʻlchami, qogʻoz nomi, a0, a1, a2, a3, a4, b seriya, c seriya, ansi, arch, arxitektura, mm, dyuym, maxsus oʻlcham, oʻlcham boʻyicha, ajralib turgan oʻlcham, aralash toʻplam, masshtab, reja toʻplami, mediabox, aylantirish
-from: 9c061c07
+from: 3a2af738
 ---
 
 Masshtab faqat toʻgʻri qogʻozda maʼnoga ega. {{ui:TakeoffCraft}} har bir PDF varaqning oʻlchamini oʻqiydi va qogʻoz nomini aniqlaydi, shunda oʻlchovga ishonishdan oldin boshqacha oʻlchamda chop etilgan varaqni koʻrasiz.

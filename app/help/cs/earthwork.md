@@ -2,7 +2,7 @@
 title: Zemní práce a výškové body
 summary: Označte výškové body na situaci, předejte je aplikaci CivilCraft pro povrch a výkop a násyp a zde zadejte jednoduchá množství výkopu.
 keywords: zemní práce, výkop, výkop, násyp, výkop a násyp, úprava terénu, výškový bod, výšky, topografie, povrch, triangulace, civilcraft, body, pnezd, rýha
-from: a898e508
+from: b7ccbc98
 ---
 
 TakeoffCraft měří to, co je nakresleno na listu. Zemní práce potřebují povrch terénu, proto je sdílen s aplikací CivilCraft, která z bodů vytváří povrchy, upravuje je a počítá výkop, násyp a odvoz.

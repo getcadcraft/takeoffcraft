@@ -2,7 +2,7 @@
 title: Mjerenje površina s otvorima
 summary: Ocrtajte podove, stropove i ploče, izrežite iz njih rupe, dodajte zakrivljene rubove, kružnice i okrugle otvore te očitajte površinu i opseg.
 keywords: ispuna prostorije, ispuna poplavom, kanta s bojom, klik unutar prostorije, automatska površina, povratni odbitak, stup, šaht, odbitak iz više stavki, površina, poligon, obris, kvadratne stope, sf, otvor, rupa, odbitak, kružnica, okruglo, luk, opseg, pod, strop, ploča
-from: 34648db7
+from: e7982336
 ---
 
 Stavka površine mjeri zatvorenu površinu. Svaki obris može imati izrezane rupe (šaht, stup, gredicu), a rubovi mogu biti ravni ili zakrivljeni.

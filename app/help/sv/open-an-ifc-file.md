@@ -2,7 +2,7 @@
 title: Hämta mängder från en IFC 4.3-fil
 summary: Öppna en IFC 4.3-fil för en väg, järnväg, bro eller jordarbete och få en räkning per klass, med de längder, areor och volymer filen anger, som typade mängder.
 keywords: ifc, ifc4x3, ifc 4.3, väg, järnväg, bro, beläggning, kantsten, vägskikt, jordarbeten, upplager, infrastruktur, mängder, bim, anläggning, typade mängder
-from: 6b08c2c4
+from: 5899ae41
 ---
 
 En IFC 4.3-fil kan innehålla vägar, järnvägar, broar, marina arbeten och de delar de består av: beläggningar, vägskikt, kantstenar, räls, jordarbeten, upplager, pålar med mera. TakeoffCraft läser dessa och gör dem till typade mängder som du kan prissätta.

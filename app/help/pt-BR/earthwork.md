@@ -2,7 +2,7 @@
 title: Terraplenagem e cotas de nível
 summary: Marque cotas de nível em uma planta do terreno, envie-as ao CivilCraft para a superfície e para corte e aterro, e obtenha aqui quantitativos simples de escavação.
 keywords: terraplenagem, escavação, corte, aterro, corte e aterro, terraplenagem, cota de nível, cotas, topografia, superfície, triangulação, civilcraft, pontos, pnezd, vala
-from: a898e508
+from: b7ccbc98
 ---
 
 TakeoffCraft mede o que está desenhado em uma folha. A terraplenagem precisa de uma superfície do terreno, por isso ela é compartilhada com o CivilCraft, que cria superfícies a partir de pontos, as regulariza e calcula corte, aterro e transporte.

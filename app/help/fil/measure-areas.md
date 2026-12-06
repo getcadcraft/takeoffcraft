@@ -2,7 +2,7 @@
 title: Sukatin ang mga area gamit ang cut-out
 summary: Balangkasin ang mga sahig, kisame at slab, gupitan ng butas, magdagdag ng kurbadong gilid, bilog at round cut-out, at basahin ang area at perimeter.
 keywords: room fill, flood fill, paint bucket, i-click sa loob ng room, auto area, back-out, backout, column, shaft, deduct mula sa maraming item, area, polygon, outline, square feet, sf, cut-out, butas, deduct, circle, bilog, round, arc, perimeter, sahig, kisame, slab
-from: 34648db7
+from: e7982336
 ---
 
 Sinusukat ng area item ang nakapaloob na area. Maaaring gupitan ng butas ang bawat outline (isang shaft, column, planter), at maaaring tuwid o kurbado ang mga gilid nito.

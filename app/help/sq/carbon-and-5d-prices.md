@@ -2,7 +2,7 @@
 title: Karboni i mbartur dhe një tabelë çmimesh 5D
 summary: Karboni mbledh karbonin e mbartur të llogaritjes nga sasia e çdo artikulli dhe një tabelë të hapur faktorësh, dhe i dërgon normat e llogaritjes te BimCraft si tabelë çmimesh për kostot 5D.
 keywords: karbon, karbon i mbartur, kgco2e, co2, faktorë, a1-a3, transport, humbje, 5d, tabelë çmimesh, kosto, bimcraft, epd
-from: f4bff3b8
+from: 0256651f
 ---
 
 {{ui:Karboni}} në shiritin e veglave mbledh karbonin e mbartur të asaj që ke matur, dhe e kthen normat e tua në një tabelë çmimesh që modeli i ndërtesës mund ta përdorë. Është një vlerësim, jo një ekspertizë.

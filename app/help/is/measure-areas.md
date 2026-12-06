@@ -2,7 +2,7 @@
 title: Mæla flatarmál með úrskurðum
 summary: Rissaðu gólf, loft og plötur, skerðu göt úr þeim, bættu við bogadregnum jöðrum, hringjum og kringlóttum úrskurðum og lestu flatarmál og jaðarlengd.
 keywords: fylling rýmis, flóðfylling, málningarfata, smella inni í rými, sjálfvirkt flatarmál, bakfrádráttur, bakúrskurður, súla, skaft, frádráttur frá nokkrum liðum, flatarmál, marghyrningur, útlína, ferfet, sf, úrskurður, gat, frádráttur, hringur, kringlótt, bogi, jaðar, gólf, loft, plata
-from: 34648db7
+from: e7982336
 ---
 
 Flatarmálsliður mælir afmarkað flatarmál. Hver útlína getur haft göt skorin úr sér (skaft, súlu, blómakassa) og jaðrar hennar geta verið beinir eða bogadregnir.

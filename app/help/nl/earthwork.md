@@ -2,7 +2,7 @@
 title: Grondwerk en hoogtepunten
 summary: Markeer hoogtepunten op een bouwplaatsblad, geef ze door aan CivilCraft voor het terrein en voor ontgraving en ophoging, en neem hier eenvoudige ontgravingshoeveelheden op.
 keywords: grondwerk, ontgraving, ophoging, ontgraving en ophoging, grading, hoogtepunt, hoogten, topo, terrein, triangulatie, civilcraft, punten, pnezd, sleuf
-from: a898e508
+from: b7ccbc98
 ---
 
 TakeoffCraft meet wat op een blad is getekend. Grondwerk heeft een maaiveld nodig, daarom wordt het gedeeld met CivilCraft. CivilCraft bouwt oppervlakken uit punten, geeft ze een helling en berekent ontgraving, ophoging en transport.

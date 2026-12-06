@@ -2,7 +2,7 @@
 title: Movimiento de tierras y cotas de nivel
 summary: Marque cotas de nivel en un plano de sitio, entréguelas a CivilCraft para la superficie y el corte y relleno, y obtenga aquí cantidades sencillas de excavación.
 keywords: movimiento de tierras, excavación, corte, relleno, corte y relleno, nivelación, cota de nivel, elevaciones, topografía, superficie, triangulación, civilcraft, puntos, pnezd, zanja
-from: a898e508
+from: b7ccbc98
 ---
 
 TakeoffCraft mide lo que está dibujado en una hoja. El movimiento de tierras necesita una superficie del terreno, por lo que se comparte con CivilCraft, que construye superficies a partir de puntos, las nivela y calcula el corte, el relleno y el acarreo.

@@ -2,7 +2,7 @@
 title: Įkelti žymų sąrašą kaip kiekius
 summary: Iš pastato modelio eksportuotas žymų sąrašas (CSV) tampa tipizuotais kiekiais kiekių skaičiavime, po vieną kiekvienai žymai, todėl modelio skaičiai ir plotai atsiduria šalia to, ką jūs išmatavote.
 keywords: žymos, žymų sąrašas, pastato modelis, bimcraft, ifc, kiekiai, csv, sąrašas, importas, tipizuotas kiekis
-from: a60c19b6
+from: 8e45c4a3
 ---
 
 {{ui:Žymos}} įrankių juostoje įkelia žymų sąrašą, kurį BimCraft išsaugojo kaip CSV failą. Kiekviena skirtinga žyma tampa tipizuotu kiekiu – tokio pat tipo, kokiu tampa CivilCraft iškasos ir pilties kiekiai.

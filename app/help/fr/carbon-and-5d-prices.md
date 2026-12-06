@@ -2,7 +2,7 @@
 title: Carbone incorporé et tableau de prix 5D
 summary: Carbone totalise le carbone incorporé du métré à partir de la quantité de chaque élément et d'une table de facteurs ouverte, et envoie les taux du métré à BimCraft sous forme de tableau de prix pour les coûts 5D.
 keywords: carbone, carbone incorporé, kgco2e, co2, facteurs, A1-A3, transport, chute, 5D, tableau de prix, coût, BimCraft, FDES, EPD
-from: f4bff3b8
+from: 0256651f
 ---
 
 {{ui:Carbone}} dans la barre d'outils totalise le carbone incorporé de ce que vous avez mesuré, et transforme vos taux en tableau de prix que la maquette du bâtiment peut utiliser. C'est une estimation, non une évaluation.

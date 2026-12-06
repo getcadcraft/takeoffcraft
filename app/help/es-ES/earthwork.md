@@ -2,7 +2,7 @@
 title: Movimiento de tierras y cotas puntuales
 summary: Marque cotas puntuales en un plano de la parcela, páselas a CivilCraft para la superficie y el desmonte y terraplén, y calcule aquí mediciones sencillas de excavación.
 keywords: movimiento de tierras, excavación, desmonte, terraplén, desmonte y terraplén, nivelación, cota puntual, cotas, topografía, superficie, triangulación, civilcraft, puntos, pnezd, zanja
-from: a898e508
+from: b7ccbc98
 ---
 
 TakeoffCraft mide lo que está dibujado en un plano. El movimiento de tierras necesita una superficie del terreno, por eso se comparte con CivilCraft, que construye superficies a partir de puntos, las nivela y calcula el desmonte, el terraplén y el transporte de tierras.

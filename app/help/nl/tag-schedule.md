@@ -2,7 +2,7 @@
 title: Een tagstaat als hoeveelheden inlezen
 summary: Een tagstaat die uit het gebouwmodel is geëxporteerd (CSV) wordt getypeerde hoeveelheden in de opmeting, één per tag, zodat de tellingen en oppervlakten van het model naast wat u hebt gemeten staan.
 keywords: tags, tagstaat, gebouwmodel, bimcraft, ifc, hoeveelheden, csv, staat, importeren, getypeerde hoeveelheid
-from: a60c19b6
+from: 8e45c4a3
 ---
 
 {{ui:Tags}} op de werkbalk leest een tagstaat in die BimCraft als CSV-bestand heeft opgeslagen. Elke afzonderlijke tag wordt een getypeerde hoeveelheid, van dezelfde soort als waar CivilCraft's ontgraving en ophoging van worden.

@@ -2,7 +2,7 @@
 title: Təcəssüm olunmuş karbon və 5D qiymət cədvəli
 summary: Karbon hər elementin miqdarından və açıq əmsal cədvəlindən hesablamanın təcəssüm olunmuş karbonunu toplayır və hesablamanın tariflərini 5D xərcləri üçün qiymət cədvəli kimi BimCraft-a göndərir.
 keywords: karbon, təcəssüm olunmuş karbon, kgco2e, co2, əmsallar, A1-A3, daşınma, itki, 5D, qiymət cədvəli, xərc, bimcraft, epd
-from: f4bff3b8
+from: 0256651f
 ---
 
 Alət panelində {{ui:Karbon}} ölçdüyünüz şeyin təcəssüm olunmuş karbonunu toplayır və tariflərinizi bina modelinin istifadə edə biləcəyi qiymət cədvəlinə çevirir. Bu təxmindir, qiymətləndirmə deyil.

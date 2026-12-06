@@ -2,7 +2,7 @@
 title: Eksportuoti 3D tikrinimo vaizdą kaip USD
 summary: Įrašyti 3D tikrinimo vaizdo sienas, perdangas, plokštes ir ruožus kaip USD paketą, kiekvieną su savo pozicija ir kiekiu.
 keywords: usd, usdz, openusd, eksportas, 3d, tikrinimo vaizdas, sienos, perdangos, atvaizdavimas
-from: 55bd10c6
+from: dccb3e28
 ---
 
 3D tikrinimo vaizde pasirinkite {{ui:USD paketas (.usdz)}} šalia {{ui:GLB}}.

@@ -2,7 +2,7 @@
 title: Suriin ang supplier stock at lead time
 summary: Magdagdag ng stock list ng supplier (CSV o spreadsheet) at susuriin ng TakeoffCraft ang kailangan ng takeoff, kasama ang waste, laban dito: sapat ba sa stock, at gaano katagal ang paghihintay. Lumalabas sa Problems panel ang mga kakulangan at mahahabang paghihintay.
 keywords: supplier, stock, nasa stock, lead time, availability, kakulangan, backorder, order list, csv, sku, vendor, materyales, supply, problema
-from: f11160fb
+from: c169eb9c
 ---
 
 {{ui:Supply}} sa toolbar (ang trak) ay sinusuri ang kailangan ng iyong takeoff laban sa stock list ng supplier. Naka-save sa sariling file ng takeoff ang mga row ng supplier na mahalaga. Walang ipinapadala kahit saan at walang tinatanong sa supplier: ikaw ang magdadala ng file.

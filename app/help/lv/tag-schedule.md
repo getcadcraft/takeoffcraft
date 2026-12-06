@@ -2,7 +2,7 @@
 title: Ievietot marķējumu specifikāciju kā daudzumus
 summary: Marķējumu specifikācija, kas eksportēta no ēkas modeļa (CSV), kļūst par tipizētiem daudzumiem apjomu aprēķinā, pa vienam katram marķējumam, tā ka modeļa skaiti un laukumi atrodas blakus tam, ko esat izmērījis.
 keywords: marķējumi, marķējumu specifikācija, ēkas modelis, bimcraft, ifc, daudzumi, csv, specifikācija, imports, tipizēts daudzums
-from: a60c19b6
+from: 8e45c4a3
 ---
 
 {{ui:Marķējumi}} rīkjoslā ieved marķējumu specifikāciju, ko BimCraft saglabāja kā CSV failu. Katrs atšķirīgs marķējums kļūst par tipizētu daudzumu, tādu pašu veidu, kādu kļūst CivilCraft izrakums un uzbērums.

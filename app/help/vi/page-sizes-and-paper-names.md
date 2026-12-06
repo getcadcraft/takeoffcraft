@@ -2,7 +2,7 @@
 title: Khổ trang và tên khổ giấy
 summary: Xem kích thước của từng tờ theo milimét và inch cùng tên khổ giấy (dãy A, dãy B và dãy C, ANSI, ARCH), và nhóm một bộ hỗn hợp theo kích thước để tìm các tờ lạc lõng.
 keywords: khổ trang, khổ giấy, tên khổ giấy, a0, a1, a2, a3, a4, dãy b, dãy c, ansi, arch, kiến trúc, mm, inch, kích thước tùy chỉnh, theo kích thước, kích thước lạc lõng, bộ hỗn hợp, tỷ lệ, bộ mặt bằng, mediabox, xoay
-from: 9c061c07
+from: 3a2af738
 ---
 
 Tỷ lệ chỉ có ý nghĩa khi đúng khổ giấy. {{ui:TakeoffCraft}} đọc kích thước của từng tờ PDF và gọi tên khổ giấy, để bạn thấy được một tờ đã được in sai khổ trước khi tin vào một phép đo trên tờ đó.

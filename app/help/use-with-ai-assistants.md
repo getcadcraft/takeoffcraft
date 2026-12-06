@@ -30,7 +30,7 @@ A browser tab can't open a connection for an assistant: in the browser apps the 
 
 ## You stay in charge
 
-- **Every change is one undo step**, labelled with the assistant's name for it (for example "Assistant: …"). {{key:Mod+Z}} takes back the assistant's last change as a whole.
+- **Every change is one undo step**, labeled with the assistant's name for it (for example "Assistant: …"). {{key:Mod+Z}} takes back the assistant's last change as a whole.
 - **You know when one is connected.** A button in the app bar names the assistant while it is connected; click it to see what it may do, or to **Disconnect** it.
 - **Activity.** {{ui:Settings}} › {{ui:TakeoffCraft}} › {{ui:Assistants}} › {{ui:Activity}} lists every call: when, which tool, done or refused. {{ui:Save the log}} keeps a copy.
 

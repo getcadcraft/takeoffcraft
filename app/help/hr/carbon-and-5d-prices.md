@@ -2,7 +2,7 @@
 title: Ugljični otisak i tablica cijena za 5D
 summary: Ugljik zbraja ugrađeni ugljični otisak izvedbe iz količine svake stavke i otvorene tablice faktora te šalje stope izvedbe u BimCraft kao tablicu cijena za 5D troškove.
 keywords: ugljik, ugrađeni ugljik, kgCO2e, CO2, faktori, A1-A3, prijevoz, gubitak, 5D, tablica cijena, trošak, BimCraft, EPD
-from: f4bff3b8
+from: 0256651f
 ---
 
 {{ui:Ugljik}} na alatnoj traci zbraja ugrađeni ugljik onoga što ste izmjerili i pretvara vaše stope u tablicu cijena koju model zgrade može koristiti. To je procjena, a ne ocjena.

@@ -2,7 +2,7 @@
 title: Đưa bảng thống kê thẻ vào làm khối lượng
 summary: Bảng thống kê thẻ xuất từ mô hình công trình (CSV) trở thành các khối lượng có kiểu trong bóc tách, mỗi thẻ một khối lượng, để số đếm và diện tích của mô hình nằm cạnh những gì bạn đã đo.
 keywords: thẻ, bảng thống kê thẻ, tag schedule, mô hình công trình, building model, bimcraft, ifc, khối lượng, quantities, csv, bảng thống kê, nhập, khối lượng có kiểu
-from: a60c19b6
+from: 8e45c4a3
 ---
 
 {{ui:Thẻ gắn}} trên thanh công cụ đưa vào một bảng thống kê thẻ mà BimCraft đã lưu dưới dạng tệp CSV. Mỗi thẻ riêng biệt trở thành một khối lượng có kiểu, cùng loại với khối đào và đắp mà CivilCraft tạo ra.

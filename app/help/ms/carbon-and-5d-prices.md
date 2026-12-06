@@ -2,7 +2,7 @@
 title: Karbon terkandung dan jadual harga 5D
 summary: Carbon menjumlahkan karbon terkandung pengukuran kuantiti daripada kuantiti setiap item dan jadual faktor terbuka, dan menghantar kadar pengukuran kuantiti ke BimCraft sebagai jadual harga untuk kos 5D.
 keywords: karbon, karbon terkandung, kgco2e, co2, faktor, a1-a3, pengangkutan, pembaziran, 5d, jadual harga, kos, bimcraft, epd
-from: f4bff3b8
+from: 0256651f
 ---
 
 {{ui:Carbon}} pada bar alat menjumlahkan karbon terkandung bagi apa yang telah anda ukur, dan menukar kadar anda kepada jadual harga yang boleh digunakan oleh model bangunan. Ia anggaran, bukan penilaian.

@@ -2,7 +2,7 @@
 title: Vgrajeni ogljik in cenik za 5D
 summary: Ogljik sešteje vgrajeni ogljik predizmere iz količine vsake postavke in odprte tabele faktorjev ter pošlje stopnje predizmere v BimCraft kot cenik za stroške 5D.
 keywords: ogljik, vgrajeni ogljik, kgco2e, co2, faktorji, a1-a3, prevoz, odpadek, 5d, cenik, strošek, bimcraft, epd
-from: f4bff3b8
+from: 0256651f
 ---
 
 {{ui:Ogljik}} na orodni vrstici sešteje vgrajeni ogljik tega, kar ste izmerili, in vaše stopnje spremeni v cenik, ki ga model stavbe lahko uporabi. Gre za oceno, ne za presojo.

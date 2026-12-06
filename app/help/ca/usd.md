@@ -2,7 +2,7 @@
 title: Exporta la vista de comprovació 3D com a USD
 summary: Escriu els murs, forjats, plaques i recorreguts de la vista de comprovació 3D com a paquet USD, cadascun amb el seu element i quantitat.
 keywords: usd, usdz, openusd, exporta, 3d, vista de comprovació, murs, forjats, renderitzat
-from: 55bd10c6
+from: dccb3e28
 ---
 
 A la vista de comprovació 3D, tria {{ui:Paquet USD (.usdz)}} al costat de {{ui:GLB}}.

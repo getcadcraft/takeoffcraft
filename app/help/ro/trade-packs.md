@@ -2,7 +2,7 @@
 title: Pachete pe meserii
 summary: Adăugați ansambluri gratuite pentru o meserie în biblioteca dvs. de prețuri, eliminați-le dintr-un singur pas și distribuiți propria bibliotecă ca pachet.
 keywords: pachet pe meserie, pachet, ansambluri, șabloane, articole de pornire, electric, gips-carton, structură, vopsitorie, beton, pardoseli, zidărie, acoperiș, placaj exterior, tâmplărie, instalații sanitare, hvac, izolație, amenajări peisagistice, terase, antreprenor general, csi, masterformat, cc0, adăugare, eliminare, distribuire
-from: d3c036be
+from: 0c4fb518
 ---
 
 Un **pachet pe meserie** este un set de articole gata făcute pentru o meserie: fiecare cu unitatea sa, cu înălțimea sau adâncimea sa, cu pierderile sale și cu **ansamblul** său, piesele și formulele care transformă un traseu, o suprafață sau o numărare măsurată în materiale. De exemplu, un perete din gips-carton aduce profilele sale, montanții, plăcile, șuruburile, banda și chitul.

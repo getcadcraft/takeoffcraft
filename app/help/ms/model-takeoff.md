@@ -2,7 +2,7 @@
 title: Ambil kuantiti daripada model bangunan
 summary: Buka model IFC arkitek, lihat dalam 3D, pilih dinding, lantai, pintu dan selebihnya mengikut jenis, bahan, lapisan atau saiz, dan bawa kiraan, panjang, luas dan isipadu mereka ke dalam pengukuran kuantiti. Salinan model yang lebih baharu mengemas kini kuantiti yang sama.
 keywords: model, pengukuran kuantiti model, paparan 3d, klik bahagian, cari baris, bahan, lapisan, lapisan dinding, dinding kering, penebat, saiz pintu, saiz tingkap, jadual bukaan, csv, 3d, bim, ifc, rvt, model bangunan, kuantiti, dinding, lantai, pintu, tingkap, tiang, bilik, mengikut jenis, mengikut aras, kemas kini, model lebih baharu, reka bentuk pembangunan
-from: 8c4c12c9
+from: 7cf2b127
 ---
 
 Anda tidak perlu menunggu set lukisan seterusnya. Apabila arkitek menghantar model bangunan, buka di sini dan ambil kuantiti terus daripadanya. Model dibaca pada komputer anda; tiada apa-apa dihantar ke mana-mana.

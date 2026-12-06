@@ -2,7 +2,7 @@
 title: Menus, teclas e mouse
 summary: Escolha um estilo de menu que combine com a sua forma de trabalhar, dê a qualquer comando a sua própria tecla, mova comandos entre menus e defina o que a roda e os botões do mouse fazem.
 keywords: estilo de menu, menus, barra de menus, faixa de opções, abas da faixa de opções, barra de ferramentas, atalhos de teclado, teclas de atalho, teclas, personalizar, remapear, reatribuir, mouse, roda, inverter, direção do zoom, botão do meio, botão direito, pan, exportar, importar, troca, familiar, mesa de levantamento, condições
-from: b925c402
+from: 9c9e8a6f
 ---
 
 Os comandos do TakeoffCraft são os mesmos, não importa como você os acesse. Um **estilo de menu** apenas decide onde eles ficam na tela, como são chamados ali e quais teclas os executam. Escolha um em {{ui:Configurações}} ({{key:Mod+,}}) › {{ui:TakeoffCraft}} › {{ui:Menus, teclas e mouse}}; a mudança é imediata, e este navegador a guarda.

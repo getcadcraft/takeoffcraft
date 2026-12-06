@@ -2,7 +2,7 @@
 title: Traer una planilla de etiquetas como cantidades
 summary: Una planilla de etiquetas exportada desde el modelo del edificio (CSV) se convierte en cantidades tipificadas en el cómputo, una por etiqueta, para que los conteos y superficies del modelo queden junto a lo que mediste.
 keywords: etiquetas, planilla de etiquetas, modelo del edificio, bimcraft, ifc, cantidades, csv, planilla, importar, cantidad tipificada
-from: a60c19b6
+from: 8e45c4a3
 ---
 
 {{ui:Tags}} en la barra de herramientas trae una planilla de etiquetas que BimCraft guardó como archivo CSV. Cada etiqueta distinta se convierte en una cantidad tipificada, del mismo tipo que se generan el corte y relleno de CivilCraft.

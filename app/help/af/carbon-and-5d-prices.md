@@ -2,7 +2,7 @@
 title: Ingebedde koolstof en 'n 5D-prystabel
 summary: Koolstof tel die ingebedde koolstof van die hoeveelheidsopname op uit elke item se hoeveelheid en 'n oop faktortabel, en stuur die hoeveelheidsopname se tariewe na BimCraft as 'n prystabel vir 5D-koste.
 keywords: koolstof, ingebedde koolstof, kgco2e, co2, faktore, a1-a3, vervoer, afval, 5d, prystabel, koste, bimcraft, epd
-from: f4bff3b8
+from: 0256651f
 ---
 
 {{ui:Koolstof}} op die nutsbalk tel die ingebedde koolstof op van wat jy gemeet het, en verander jou tariewe in 'n prystabel wat die boumodel kan gebruik. Dit is 'n skatting, nie 'n assessering nie.

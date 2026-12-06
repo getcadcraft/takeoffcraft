@@ -2,7 +2,7 @@
 title: Umsebenzi womhlaba namaphoyinti okuphakama
 summary: Maka amaphoyinti okuphakama esheshini lesayithi, uwanikeze i-CivilCraft ukuze kwakhiwe umphezulu nokumba nokugcwalisa, bese uthatha amanani okumba alula lapha.
 keywords: umsebenzi womhlaba, ukumbiwa, ukumba, ukugcwalisa, ukumba nokugcwalisa, ukulinganisa umhlaba, ukuphakama kwamaphoyinti, ukuphakama, ikhonthuwa, umphezulu, ukuhlukaniswa, civilcraft, amaphoyinti, pnezd, umsele
-from: a898e508
+from: b7ccbc98
 ---
 
 I-TakeoffCraft ilinganisa lokho okudwetshwe eshidini. Umsebenzi womhlaba udinga umphezulu womhlaba, ngakho wabelwana ne-CivilCraft, eyakha imiphezulu ngamaphoyinti, ilinganise izinga bese ibala ukumba, ukugcwalisa nokuthuthwa.

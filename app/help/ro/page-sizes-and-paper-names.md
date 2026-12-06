@@ -2,7 +2,7 @@
 title: Dimensiuni de pagină și nume de hârtie
 summary: Vedeți dimensiunea fiecărei foi în milimetri și inchi și numele hârtiei (seriile A, B și C, ANSI, ARCH) și grupați un set amestecat după dimensiune pentru a găsi foile neobișnuite.
 keywords: dimensiune pagină, dimensiune hârtie, nume hârtie, a0, a1, a2, a3, a4, serie b, serie c, ansi, arch, arhitectural, mm, inchi, dimensiune personalizată, după dimensiune, dimensiune neobișnuită, set amestecat, scară, set de planșe, mediabox, rotație
-from: 9c061c07
+from: 3a2af738
 ---
 
 O scară înseamnă ceva doar pe hârtia potrivită. {{ui:TakeoffCraft}} citește dimensiunea fiecărei foi PDF și denumește hârtia, astfel încât să vedeți o foaie care a fost tipărită la altă dimensiune înainte de a avea încredere într-o măsurătoare făcută pe ea.

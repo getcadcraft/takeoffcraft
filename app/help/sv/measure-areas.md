@@ -2,7 +2,7 @@
 title: Mät ytor med urtag
 summary: Konturera golv, tak och bjälklag, skär ut hål ur dem, lägg till bågade kanter, cirklar och runda urtag och läs av area och omkrets.
 keywords: rumsfyllning, flödesfyllning, färghink, klicka inne i ett rum, automatisk area, bakåtavdrag, backout, pelare, schakt, avdrag från flera poster, area, polygon, kontur, kvadratfot, sf, urtag, hål, avdrag, cirkel, rund, båge, omkrets, golv, tak, bjälklag
-from: 34648db7
+from: e7982336
 ---
 
 En area-post mäter innesluten area. Varje kontur kan ha hål skurna ur sig (ett schakt, en pelare, en planteringslåda), och dess kanter kan vara raka eller bågade.

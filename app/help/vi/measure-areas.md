@@ -2,7 +2,7 @@
 title: Đo diện tích với lỗ khoét
 summary: Vẽ đường bao sàn, trần và bản, khoét lỗ trong đó, thêm cạnh cong, vòng tròn và lỗ khoét tròn, và đọc diện tích cùng chu vi.
 keywords: lấp phòng, tô đầy, đổ màu, nhấp bên trong phòng, diện tích tự động, trừ diện tích, back-out, cột, giếng, khấu trừ từ nhiều hạng mục, diện tích, đa giác, đường bao, feet vuông, sf, lỗ khoét, lỗ, khấu trừ, vòng tròn, tròn, cung tròn, chu vi, sàn, trần, bản
-from: 34648db7
+from: e7982336
 ---
 
 Một hạng mục diện tích đo diện tích khép kín. Mỗi đường bao có thể có các lỗ được khoét ra (một giếng, một cột, một bồn cây), và các cạnh của nó có thể thẳng hoặc cong.

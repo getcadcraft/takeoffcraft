@@ -2,7 +2,7 @@
 title: Kontrola zásob dodávateľa a dodacích lehôt
 summary: Pridajte zoznam zásob dodávateľa (CSV alebo tabuľku) a TakeoffCraft podľa neho skontroluje, čo výkaz výmer potrebuje vrátane odpadu: či je dostatok na sklade a ako dlho sa čaká. Nedostatky a dlhé čakania sa zobrazia na paneli Problémy.
 keywords: dodávateľ, zásoby, na sklade, dodacia lehota, dostupnosť, nedostatok, backorder, zoznam objednávky, csv, sku, predajca, materiály, dodávka, problémy
-from: f11160fb
+from: c169eb9c
 ---
 
 {{ui:Dodávka}} na paneli nástrojov (nákladné auto) skontroluje, čo váš výkaz výmer potrebuje, oproti zoznamu zásob dodávateľa. Riadky dodávateľa, ktoré sú dôležité, sa uchovávajú v súbore výkazu výmer. Nič sa nikam neodosiela a nič sa nepýta dodávateľa: súbor prinesiete vy.

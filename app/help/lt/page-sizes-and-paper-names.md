@@ -2,7 +2,7 @@
 title: Lapų dydžiai ir popieriaus pavadinimai
 summary: Žiūrėkite kiekvieno lapo dydį milimetrais ir coliais bei jo popieriaus pavadinimą (A, B ir C serijos, ANSI, ARCH), ir sugrupuokite mišrų rinkinį pagal dydį, kad rastumėte neįprastus lapus.
 keywords: lapo dydis, popieriaus dydis, popieriaus pavadinimas, a0, a1, a2, a3, a4, b serija, c serija, ansi, arch, architektūrinis, mm, coliai, pasirinktinis dydis, pagal dydį, neįprastas dydis, mišrus rinkinys, mastelis, planų rinkinys, mediabox, sukimas
-from: 9c061c07
+from: 3a2af738
 ---
 
 Mastelis turi prasmę tik tinkamame popieriuje. {{ui:TakeoffCraft}} nuskaito kiekvieno PDF lapo dydį ir nurodo popierių, todėl prieš pasitikėdami matavimu galite pamatyti lapą, kuris buvo atspausdintas kitu dydžiu.

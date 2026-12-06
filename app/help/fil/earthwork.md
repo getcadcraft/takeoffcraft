@@ -2,7 +2,7 @@
 title: Earthwork at spot elevations
 summary: Markahan ang spot elevation sa site plan, ipasa ang mga ito sa CivilCraft para sa surface at cut and fill, at kumuha dito ng simpleng dami ng paghuhukay.
 keywords: earthwork, paghuhukay, excavation, cut, fill, cut and fill, grading, spot elevation, elevation, topo, surface, triangulation, civilcraft, points, pnezd, trench
-from: a898e508
+from: b7ccbc98
 ---
 
 Sumusukat ang TakeoffCraft ng kung ano ang nakaguhit sa isang sheet. Kailangan ng earthwork ang ground surface, kaya ibinabahagi ito sa CivilCraft, na gumagawa ng surface mula sa mga punto, nagla-grade nito, at kinukuwenta ang cut and fill at haul.

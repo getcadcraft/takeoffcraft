@@ -2,7 +2,7 @@
 title: Səhifə ölçüləri və kağız adları
 summary: Hər vərəqin ölçüsünü millimetrlə və düymlə və kağız adını (A, B və C seriyaları, ANSI, ARCH) görün, qarışıq dəsti ölçüyə görə qruplaşdıraraq qəribə vərəqləri tapın.
 keywords: səhifə ölçüsü, kağız ölçüsü, kağız adı, a0, a1, a2, a3, a4, b seriyası, c seriyası, ansi, arch, memarlıq, mm, düym, fərdi ölçü, ölçüyə görə, qəribə ölçü, qarışıq dəst, miqyas, plan dəsti, mediabox, fırlanma
-from: 9c061c07
+from: 3a2af738
 ---
 
 Miqyas yalnız düzgün kağızda məna kəsb edir. {{ui:TakeoffCraft}} hər PDF vərəqinin ölçüsünü oxuyur və kağızın adını göstərir, beləliklə ölçüyə etibar etməzdən əvvəl fərqli ölçüdə çap olunmuş vərəqi görə bilərsiniz.

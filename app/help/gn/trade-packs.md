@@ -2,7 +2,7 @@
 title: Paquetes de oficios
 summary: Agregá a tu biblioteca de precios conjuntos gratuitos para un oficio, quitalos en un solo paso y compartí tu propia biblioteca como paquete.
 keywords: paquete de oficio, paquete, conjuntos, plantillas, ítems iniciales, electricidad, durlock, estructura, pintura, hormigón, pisos, mampostería, techado, revestimiento, carpintería, plomería, climatización, aislación, paisajismo, deck, contratista general, csi, masterformat, cc0, agregar, quitar, compartir
-from: d3c036be
+from: 0c4fb518
 ---
 
 Un **paquete de oficio** es un conjunto de ítems listos para un oficio: cada uno con su unidad, su altura o profundidad, su desperdicio y su **conjunto**, las partes y fórmulas que convierten un tramo, superficie o conteo medido en materiales. Una tabiquería de durlock, por ejemplo, trae su solera, montantes, placas, tornillos, cinta y masilla.

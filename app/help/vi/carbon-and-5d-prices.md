@@ -2,7 +2,7 @@
 title: Carbon nhúng và bảng giá 5D
 summary: Carbon cộng tổng carbon nhúng của bóc tách từ số lượng của mỗi hạng mục và một bảng hệ số mở, rồi gửi đơn giá của bóc tách sang BimCraft như một bảng giá cho chi phí 5D.
 keywords: carbon, carbon nhúng, kgco2e, co2, hệ số, a1-a3, vận chuyển, hao hụt, 5d, bảng giá, chi phí, bimcraft, epd
-from: f4bff3b8
+from: 0256651f
 ---
 
 {{ui:Cacbon}} trên thanh công cụ cộng tổng carbon nhúng của những gì bạn đã đo, và biến đơn giá của bạn thành một bảng giá mà mô hình công trình có thể dùng. Đây là một ước tính, không phải một đánh giá.

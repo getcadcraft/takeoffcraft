@@ -2,7 +2,7 @@
 title: Maydonlarni kesiklar bilan oʻlchash
 summary: Pollar, shiftlar va plitalarning konturini chizing, ulardan teshiklarni kesib oling, egri chekkalar, aylanalar va dumaloq kesiklar qoʻshing, maydon va perimetrni oʻqing.
 keywords: xona toʻldirish, oqim toʻldirish, boʻyoq chelagi, xonani bosish, avtomaydon, orqaga ayirish, backout, ustun, shaxta, bir nechta elementdan ayirish, maydon, kontur, kvadrat fut, sf, kesik, teshik, ayirish, aylana, dumaloq, yoy, perimetr, pol, shift, plita
-from: 34648db7
+from: e7982336
 ---
 
 Maydon elementi yopiq maydonni oʻlchaydi. Har bir kontur undan kesib olingan teshiklarga ega boʻlishi mumkin (shaxta, ustun, gulzor), va uning chekkalari toʻgʻri yoki egri boʻlishi mumkin.

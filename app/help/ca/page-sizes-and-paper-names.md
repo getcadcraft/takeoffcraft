@@ -2,7 +2,7 @@
 title: Mides de pàgina i noms de paper
 summary: Veieu la mida de cada full en mil·límetres i polzades i el seu nom de paper (sèries A, B i C, ANSI, ARCH), i agrupeu un joc barrejat per mida per trobar els fulls estranys.
 keywords: mida de pàgina, mida de paper, nom de paper, a0, a1, a2, a3, a4, sèrie b, sèrie c, ansi, arch, arquitectònic, mm, polzades, mida personalitzada, per mida, mida estranya, joc barrejat, escala, joc de plànols, mediabox, rotació
-from: 9c061c07
+from: 3a2af738
 ---
 
 Una escala només té sentit en el paper correcte. {{ui:TakeoffCraft}} llegeix la mida de cada full PDF i en dona el nom de paper, de manera que podeu veure un full que s'ha imprès a una mida diferent abans de confiar en una mesura feta sobre ell.

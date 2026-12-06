@@ -2,7 +2,7 @@
 title: Leta viasi kutoka faili ya IFC 4.3
 summary: Fungua faili ya IFC 4.3 ya barabara, reli, daraja au kazi za ardhi na upate hesabu kwa kila darasa, pamoja na urefu, maeneo na ujazo ambavyo faili inataja, kama viasi vilivyoandikwa.
 keywords: ifc, ifc4x3, ifc 4.3, barabara, reli, daraja, lami, ukingo, tabaka za barabara, kazi za ardhi, kiegemezi, miundombinu, viasi, bim, uhandisi wa kiraia, viasi vilivyoainishwa
-from: 6b08c2c4
+from: 5899ae41
 ---
 
 Faili ya IFC 4.3 inaweza kubeba barabara, reli, madaraja, kazi za baharini na sehemu zake: lami, tabaka za barabara, ukingo, reli, kazi za ardhi, viegemezi, nguzo za msingi na zaidi. TakeoffCraft huvisoma na kuvigeuza kuwa viasi vilivyoainishwa unavyoweza kupanga bei.

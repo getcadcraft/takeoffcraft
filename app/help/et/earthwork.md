@@ -2,7 +2,7 @@
 title: Mullatööd ja kõrgusmärgid
 summary: Märgi kõrgusmärgid tööplaanile, anna need CivilCrafti pinna ning kaeve ja täite arvutamiseks ning arvuta siin lihtsad kaevetööde kogused.
 keywords: mullatööd, kaevetööd, kaeve, täide, kaeve ja täide, vertikaalplaneerimine, kõrgusmärk, kõrgusmärgid, topo, pind, triangulatsioon, civilcraft, punktid, pnezd, kraav
-from: a898e508
+from: b7ccbc98
 ---
 
 TakeoffCraft mõõdab seda, mis on joonistatud lehele. Mullatööd vajavad maapinda, seetõttu jagatakse seda CivilCrafti-ga: CivilCraft koostab punktidest pindu, planeerib need ning arvutab kaeve, täite ja veo.

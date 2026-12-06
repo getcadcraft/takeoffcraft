@@ -2,7 +2,7 @@
 title: Uvezite raspored oznaka kao količine
 summary: Raspored oznaka izvezen iz modela zgrade (CSV) postaje tipizirane količine u predmeru, po jedna za svaku oznaku, pa se brojevi i površine modela nalaze uz ono što ste izmerili.
 keywords: oznake, raspored oznaka, model zgrade, bimcraft, ifc, količine, csv, raspored, uvoz, tipizirana količina
-from: a60c19b6
+from: 8e45c4a3
 ---
 
 {{ui:Oznake}} na traci sa alatkama uvozi raspored oznaka koji je BimCraft sačuvao kao CSV datoteku. Svaka različita oznaka postaje tipizirana količina, iste vrste kakve postaju iskop i nasip u CivilCraft-u.

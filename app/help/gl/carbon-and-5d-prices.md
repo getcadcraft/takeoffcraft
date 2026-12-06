@@ -2,7 +2,7 @@
 title: Carbono incorporado e unha táboa de prezos 5D
 summary: Carbono suma o carbono incorporado da medición a partir da cantidade de cada elemento e dunha táboa de factores aberta, e envía as tarifas da medición a BimCraft como táboa de prezos para custos 5D.
 keywords: carbono, carbono incorporado, kgco2e, CO2, factores, A1-A3, transporte, merma, 5D, táboa de prezos, custo, BimCraft, DAP
-from: f4bff3b8
+from: 0256651f
 ---
 
 {{ui:Carbon}} na barra de ferramentas suma o carbono incorporado do que medeu, e convirte as súas tarifas nunha táboa de prezos que o modelo do edificio pode usar. É un estimado, non unha avaliación.

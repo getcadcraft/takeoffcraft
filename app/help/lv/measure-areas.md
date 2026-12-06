@@ -2,7 +2,7 @@
 title: Laukumu mērīšana ar izgriezumiem
 summary: Apvelciet grīdas, griestus un pārsegumus, izgrieziet tajos caurumus, pievienojiet izliektas malas, riņķus un apaļus izgriezumus, un nolasiet laukumu un perimetru.
 keywords: telpas aizpildīšana, aizpildīšana, krāsas spainis, klikšķis telpā, automātiskais laukums, atskaitījums, kolonna, šahta, atskaitīt no vairākiem vienumiem, laukums, kontūra, kvadrātpēdas, sf, izgriezums, caurums, atskaitīt, riņķis, apaļš, loks, perimetrs, grīda, griesti, pārsegums
-from: 34648db7
+from: e7982336
 ---
 
 Laukuma vienums mēra ierobežotu laukumu. Katrai kontūrai var izgriezt caurumus (šahtu, kolonnu, puķu kasti), un tās malas var būt taisnas vai izliektas.

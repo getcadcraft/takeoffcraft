@@ -2,7 +2,7 @@
 title: Grondwerk en punthoogtes
 summary: Merk punthoogtes op 'n terreinplan, gee dit aan CivilCraft vir die oppervlak en afgrawing en ophoging, en neem eenvoudige uitgravingshoeveelhede hier.
 keywords: grondwerk, uitgrawing, afgrawing, ophoging, afgrawing en ophoging, gelykmaking, punthoogte, hoogtes, topo, oppervlak, triangulasie, civilcraft, punte, pnezd, sleuf
-from: a898e508
+from: b7ccbc98
 ---
 
 TakeoffCraft meet wat op 'n blad geteken is. Grondwerk benodig 'n grondoppervlak, daarom word dit gedeel met CivilCraft, wat oppervlaktes uit punte bou, dit gradeer en afgrawing, ophoging en vervoer bereken.

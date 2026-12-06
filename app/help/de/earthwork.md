@@ -2,7 +2,7 @@
 title: Erdarbeiten und Höhenkoten
 summary: Höhenkoten auf einem Lageplan markieren, sie für Geländemodell sowie Abtrag und Auftrag an CivilCraft übergeben und hier einfache Aushubmengen ermitteln.
 keywords: Erdarbeiten, Aushub, Abtrag, Auftrag, Abtrag und Auftrag, Geländemodellierung, Höhenkote, Höhen, Topo, Geländemodell, Triangulation, civilcraft, Punkte, pnezd, Graben
-from: a898e508
+from: b7ccbc98
 ---
 
 TakeoffCraft misst, was auf einem Blatt gezeichnet ist. Erdarbeiten brauchen eine Geländeoberfläche und werden daher mit CivilCraft geteilt. CivilCraft erstellt Geländemodelle aus Punkten, modelliert sie und berechnet Abtrag, Auftrag und Massenlinie.

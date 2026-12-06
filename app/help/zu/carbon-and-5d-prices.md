@@ -2,7 +2,7 @@
 title: Ikhabhoni esetshenziswe nethebula lentengo le-5D
 summary: Ikhabhoni ibala ikhabhoni esetshenziswe yakho konke okukalwe kusukela ekunani ngalinye nethebula elivulekile lezici, bese ithumela amazinga akho ukubala njengethebula lentengo lezindleko ze-5D ku-BimCraft.
 keywords: ikhabhoni, ikhabhoni esetshenziswe, kgco2e, co2, izici, a1-a3, ukuthutha, ukulahleka, 5d, ithebula lentengo, izindleko, bimcraft, epd
-from: f4bff3b8
+from: 0256651f
 ---
 
 {{ui:Carbon}} kwithuluzi lezinto ibala ikhabhoni esetshenziswe yakho konke okukalile, futhi iguqule amazinga akho ibe ithebula lentengo imodeli yokwakha engalisebenzisa. Kuyisilinganiso, hhayi ukuhlolwa.

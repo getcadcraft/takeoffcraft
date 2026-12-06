@@ -2,7 +2,7 @@
 title: Bina modelindən həcmlərin hesablanması
 summary: Memarın IFC modelini açın, 3D-də baxın, divarları, döşəmələri, qapıları və qalanlarını növə, materiala, qata və ya ölçüyə görə seçin və onların saylarını, uzunluqlarını, sahələrini və həcmlərini hesablamaya gətirin. Modelin yeni nüsxəsi eyni miqdarları yeniləyir.
 keywords: model, model üzrə həcmlərin hesablanması, 3D görünüş, hissəyə klik edin, sətri tapın, material, qat, divar qatları, gipsokarton, izolyasiya, qapı ölçüləri, pəncərə ölçüləri, açıqlıqlar cədvəli, csv, 3d, bim, ifc, rvt, bina modeli, miqdarlar, divarlar, döşəmələr, qapılar, pəncərələr, sütunlar, otaqlar, tipə görə, səviyyəyə görə, yeniləmə, yeni model, layihə inkişafı
-from: 8c4c12c9
+from: 7cf2b127
 ---
 
 Növbəti çertyoj dəstini gözləmək lazım deyil. Memar bina modelini göndərəndə onu burada açın və miqdarları birbaşa ondan götürün. Model kompüterinizdə oxunur; heç yerə göndərilmir.

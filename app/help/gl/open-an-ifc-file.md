@@ -2,7 +2,7 @@
 title: Traer cantidades dun ficheiro IFC 4.3
 summary: Abra un ficheiro IFC 4.3 dunha estrada, ferrocarril, ponte ou movemento de terras e obteña unha conta por clase, cos lonxitudes, superficies e volumes que indica o ficheiro, como cantidades tipificadas.
 keywords: ifc, ifc4x3, ifc 4.3, estrada, ferrocarril, ponte, firme, bordillo, capa, movemento de terras, apoio, infraestrutura, cantidades, bim, civil, cantidades tipificadas
-from: 6b08c2c4
+from: 5899ae41
 ---
 
 Un ficheiro IFC 4.3 pode conter estradas, ferrocarrís, pontes, obras mariñas e as partes que as forman: firmes, capas, bordillos, carrís, movementos de terras, apoios, pilotes e máis. TakeoffCraft lee esas partes e convírteas en cantidades tipificadas que pode prezar.

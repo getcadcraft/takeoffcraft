@@ -2,7 +2,7 @@
 title: Predizmera količin iz modela stavbe
 summary: Odprite arhitektov model IFC, si oglejte model v 3D, izberite zidove, plošče, vrata in ostalo po tipu, materialu, sloju ali velikosti ter prenesite njihova števila, dolžine, površine in prostornine v predizmero. Novejša kopija modela posodobi iste količine.
 keywords: model, predizmera iz modela, pogled 3D, kliknite del, poiščite vrstico, material, sloj, plasti zidu, mavčna plošča, izolacija, velikosti vrat, velikosti oken, popis vrat in oken, csv, 3d, bim, ifc, rvt, model stavbe, količine, zidovi, plošče, vrata, okna, stebri, prostori, po tipu, po nivoju, posodobitev, novejši model, idejna zasnova
-from: 8c4c12c9
+from: 7cf2b127
 ---
 
 Ne vam ni treba čakati na naslednji komplet risb. Ko arhitekt pošlje model stavbe, ga tukaj odprite in količine vzemite neposredno iz njega. Model se bere na vašem računalniku; nikamor se ne pošilja.

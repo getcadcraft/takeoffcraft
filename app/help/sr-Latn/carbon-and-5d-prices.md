@@ -2,7 +2,7 @@
 title: Ugrađeni ugljenik i tabela cena 5D
 summary: Ugljenik sabira ugrađeni ugljenik predmera iz količine svake stavke i otvorene tabele faktora, i šalje stope predmera u BimCraft kao tabelu cena za 5D troškove.
 keywords: ugljenik, ugrađeni ugljenik, kgco2e, co2, faktori, a1-a3, transport, otpad, 5D, tabela cena, trošak, BimCraft, EPD
-from: f4bff3b8
+from: 0256651f
 ---
 
 {{ui:Ugljenik}} na traci sa alatima sabira ugrađeni ugljenik onoga što ste izmerili i pretvara vaše stope u tabelu cena koju model zgrade može da koristi. To je procena, a ne ocena.

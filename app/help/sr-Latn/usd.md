@@ -2,7 +2,7 @@
 title: Izvoz 3D prikaza provere kao USD
 summary: Upišite zidove, ploče, limove i tokove 3D prikaza provere kao USD paket, svaki sa svojom stavkom i količinom.
 keywords: usd, usdz, openusd, izvoz, 3d, prikaz provere, zidovi, ploče, renderovanje
-from: 55bd10c6
+from: dccb3e28
 ---
 
 U 3D prikazu provere izaberite {{ui:USD paket (.usdz)}} pored {{ui:GLB}}.

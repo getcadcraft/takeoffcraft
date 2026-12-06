@@ -2,7 +2,7 @@
 title: Hent inn mengder fra en IFC 4.3-fil
 summary: Åpne en IFC 4.3-fil for en vei, jernbane, bru eller jordarbeider, og få en telling per klasse, med lengdene, arealene og volumene filen angir, som typede mengder.
 keywords: ifc, ifc4x3, ifc 4.3, vei, jernbane, bru, dekke, kantstein, lag, jordarbeider, opplager, infrastruktur, mengder, bim, anlegg, typede mengder
-from: 6b08c2c4
+from: 5899ae41
 ---
 
 En IFC 4.3-fil kan inneholde veier, jernbaner, broer, marine konstruksjoner og delene de består av: dekker, lag, kantsteiner, skinner, jordarbeider, opplagre, peler og mer. TakeoffCraft leser dem og gjør dem om til typede mengder du kan prise.

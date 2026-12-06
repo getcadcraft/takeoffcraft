@@ -2,7 +2,7 @@
 title: 將 3D 檢查檢視匯出為 USD
 summary: 將 3D 檢查檢視中的牆、樓板、板件與段，寫入為 USD 封裝，每個物件都附其項目與數量。
 keywords: usd, usdz, openusd, 匯出, 3d, 檢查檢視, 牆, 樓板, 算圖, rendering
-from: 55bd10c6
+from: dccb3e28
 ---
 
 在 3D 檢查檢視中，選擇{{ui:USD package (.usdz)}}（位於{{ui:GLB}}旁）。

@@ -2,7 +2,7 @@
 title: Kazi za ardhi na miinuko ya nukta
 summary: Weka alama za miinuko ya nukta kwenye mpango wa eneo, zipeleke CivilCraft kwa uso na ukataji na ujazaji, na chukua viasi rahisi vya uchimbaji hapa.
 keywords: kazi za ardhi, uchimbaji, ukataji, ujazaji, ukataji na ujazaji, usawazishaji, miinuko ya nukta, miinuko, topo, uso, utriangulishaji, civilcraft, nukta, pnezd, mfereji
-from: a898e508
+from: b7ccbc98
 ---
 
 TakeoffCraft hupima kile kilichochorwa kwenye karatasi. Kazi za ardhi zinahitaji uso wa ardhi, kwa hiyo zinashirikiwa na CivilCraft, ambayo hujenga nyuso kutoka kwa nukta, huzisawazisha na kukokotoa ukataji na ujazaji pamoja na usafirishaji.

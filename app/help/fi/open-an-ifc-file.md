@@ -2,7 +2,7 @@
 title: Tuo määriä IFC 4.3 -tiedostosta
 summary: Avaa IFC 4.3 -tiedosto tiestä, rautatiestä, sillasta tai maansiirtotyöstä ja saat lukumäärän luokittain sekä tiedoston ilmoittamat pituudet, pinta-alat ja tilavuudet tyypitettyinä määrinä.
 keywords: ifc, ifc4x3, ifc 4.3, tie, rautatie, silta, päällyste, reunakivi, pinnoitekerros, maansiirto, laakeri, infrastruktuuri, määrät, bim, civil, tyypitetyt määrät
-from: 6b08c2c4
+from: 5899ae41
 ---
 
 IFC 4.3 -tiedosto voi sisältää teitä, rautateitä, siltoja, merirakenteita ja niiden osia: päällysteitä, pinnoitekerroksia, reunakiviä, kiskoja, maansiirtoja, laakereita, paaluja ja muuta. TakeoffCraft lukee ne ja muuttaa tyypitetyiksi määriksi, joita voit hinnoitella.

@@ -2,7 +2,7 @@
 title: Ekspor tampilan pemeriksaan 3D sebagai USD
 summary: Tulis dinding, pelat lantai, pelat, dan lintasan dari tampilan pemeriksaan 3D sebagai paket USD, masing-masing dengan item dan kuantitasnya.
 keywords: usd, usdz, openusd, ekspor, 3d, tampilan pemeriksaan, dinding, pelat lantai, pelat, rendering
-from: 55bd10c6
+from: dccb3e28
 ---
 
 Di tampilan pemeriksaan 3D, pilih {{ui:Paket USD (.usdz)}} di samping {{ui:GLB}}.

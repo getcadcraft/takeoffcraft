@@ -2,7 +2,7 @@
 title: "Traer cantidades de un archivo IFC 4.3"
 summary: "Abra un archivo IFC 4.3 de una carretera, vía férrea, puente u obra de terracerías y obtenga un conteo por clase, con las longitudes, áreas y volúmenes que indica el archivo, como cantidades tipificadas."
 keywords: "ifc, ifc4x3, ifc 4.3, carretera, vía férrea, puente, pavimento, guarnición, capa, terracerías, apoyo, infraestructura, cantidades, bim, civil, cantidades tipificadas"
-from: 6b08c2c4
+from: 5899ae41
 ---
 
 Un archivo IFC 4.3 puede contener carreteras, vías férreas, puentes, obras marítimas y las partes que las forman: pavimentos, capas, guarniciones, rieles, terracerías, apoyos, pilotes y más. TakeoffCraft los lee y los convierte en cantidades tipificadas que puede presupuestar.

@@ -2,7 +2,7 @@
 title: Roboty ziemne i rzędne punktowe
 summary: Zaznacz rzędne punktowe na planie terenu, przekaż je do CivilCraft w celu powierzchni oraz wykopów i nasypów, a tutaj policz proste ilości wykopów.
 keywords: roboty ziemne, wykopy, wykop, nasyp, wykop i nasyp, niwelacja, rzędna punktowa, rzędne, topografia, powierzchnia, triangulacja, civilcraft, punkty, pnezd, rów
-from: a898e508
+from: b7ccbc98
 ---
 
 TakeoffCraft mierzy to, co narysowano na arkuszu. Roboty ziemne wymagają powierzchni terenu, dlatego są wspólne z CivilCraft, który buduje powierzchnie z punktów, niweluje je i wylicza wykopy, nasypy oraz transport ziemi.

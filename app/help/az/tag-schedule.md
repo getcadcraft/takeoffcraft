@@ -2,7 +2,7 @@
 title: Etiket cədvəlini kəmiyyətlər kimi daxil edin
 summary: Bina modelindən ixrac olunan etiket cədvəli (CSV) həcmlərin hesablanmasında hər etiket üçün tipli kəmiyyətə çevrilir, beləcə modelin say və sahələri ölçdüklərinizin yanında görünür.
 keywords: etiketlər, etiket cədvəli, bina modeli, bimcraft, ifc, kəmiyyətlər, csv, cədvəl, idxal, tipli kəmiyyət
-from: a60c19b6
+from: 8e45c4a3
 ---
 
 Alətlər panelindəki {{ui:Etiketlər}} BimCraft-ın CSV faylı kimi saxladığı etiket cədvəlini daxil edir. Hər fərqli etiket CivilCraft-ın kəsim və doldurma kimi tipli kəmiyyətə çevrilir.

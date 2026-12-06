@@ -2,7 +2,7 @@
 title: Voer die 3D-kontrole-aansig uit as USD
 summary: Skryf die mure, vloere, plate en lopies van die 3D-kontrole-aansig as 'n USD-pakket, elk met sy item en hoeveelheid.
 keywords: usd, usdz, openusd, uitvoer, 3d, kontrole-aansig, mure, vloere, weergee
-from: 55bd10c6
+from: dccb3e28
 ---
 
 In die 3D-kontrole-aansig, kies {{ui:USD-pakket (.usdz)}} langs {{ui:GLB}}.

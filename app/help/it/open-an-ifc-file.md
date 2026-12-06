@@ -2,7 +2,7 @@
 title: Importare quantità da un file IFC 4.3
 summary: Aprire un file IFC 4.3 di una strada, ferrovia, ponte o movimento terra e ottenere un conteggio per classe, con lunghezze, aree e volumi dichiarati dal file, come quantità tipizzate.
 keywords: ifc, ifc4x3, ifc 4.3, strada, ferrovia, ponte, pavimentazione, cordolo, strato, movimento terra, appoggio, infrastruttura, quantità, bim, civile, quantità tipizzate
-from: 6b08c2c4
+from: 5899ae41
 ---
 
 Un file IFC 4.3 può contenere strade, ferrovie, ponti, opere marittime e le parti che li compongono: pavimentazioni, strati, cordoli, rotaie, movimenti di terra, appoggi, pali e altro. TakeoffCraft legge questi elementi e li trasforma in quantità tipizzate che si possono prezzare.

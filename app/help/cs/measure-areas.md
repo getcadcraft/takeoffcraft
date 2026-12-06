@@ -2,7 +2,7 @@
 title: Měření ploch s výřezy
 summary: Obkreslete podlahy, stropy a desky, vyřízněte z nich otvory, přidejte zakřivené hrany, kružnice a kulaté výřezy a čtěte plochu a obvod.
 keywords: vyplnění místnosti, záplavové vyplnění, malířské vědro, klik uvnitř místnosti, automatická plocha, odečtení, odpočet zpět, sloup, šachta, odpočet z více položek, plocha, mnohoúhelník, obrys, čtvereční stopy, sf, výřez, otvor, odpočet, kružnice, kulatý, oblouk, obvod, podlaha, strop, deska
-from: 34648db7
+from: e7982336
 ---
 
 Položka plochy měří uzavřenou plochu. Každý obrys může mít vyříznuté otvory (šachtu, sloup, květináč) a jeho hrany mohou být přímé, nebo zakřivené.

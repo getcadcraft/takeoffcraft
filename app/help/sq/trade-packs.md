@@ -2,7 +2,7 @@
 title: Paketat tregtare
 summary: Shtoni montime falas për një tregti te biblioteka juaj e çmimeve, hiqini në një hap dhe ndajeni bibliotekën tuaj si paketë.
 keywords: paketë tregtare, paketë, montime, shabllone, artikuj fillestarë, elektrik, gips, skelet, lyerje, beton, dysheme, murature, çati, veshje, marangoz, hidraulik, HVAC, izolim, peizazh, tarracë, kontraktor i përgjithshëm, csi, masterformat, cc0, shto, hiq, ndaj
-from: d3c036be
+from: 0c4fb518
 ---
 
 Një **paketë tregtare** është një grup artikujsh të gatshëm për një tregti: secili me njësinë e vet, lartësinë ose thellësinë, humbjen dhe **montimin** e vet, pjesët dhe formulat që e kthejnë një segment, sipërfaqe ose numërim të matur në materiale. Një ndarje gipsi, për shembull, sjell shinat, profilet, pllakat, vidat, shiritin dhe masën.

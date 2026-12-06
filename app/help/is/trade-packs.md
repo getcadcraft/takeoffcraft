@@ -2,7 +2,7 @@
 title: Fagpakkar
 summary: Bættu ókeypis samsetningum fyrir iðngrein við verðasafnið þitt, fjarlægðu þær í einu skrefi og deildu þínu eigin safni sem pakka.
 keywords: fagpakki, pakki, samsetningar, sniðmát, byrjunarliðir, rafmagn, gifsveggir, grindarsmíði, málun, steypa, gólfefni, múrverk, þakklæðning, klæðning, trésmíði, pípulagnir, hvac, einangrun, landslag, pallar, aðalverktaki, csi, masterformat, cc0, bæta við, fjarlægja, deila
-from: d3c036be
+from: 0c4fb518
 ---
 
 **Fagpakki** er safn tilbúinna liða fyrir eina iðngrein: hver liður hefur sína einingu, hæð eða dýpt, afgang og sína **samsetningu**, það er hlutana og formúlurnar sem breyta mældri línu, flatarmáli eða talningu í efni. Gifsveggur kemur til dæmis með sínum teinum, stoðum, plötum, skrúfum, límbandi og spartli.

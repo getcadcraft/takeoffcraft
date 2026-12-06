@@ -2,7 +2,7 @@
 title: Merjenje površin z odprtinami
 summary: Začrtajte tla, stropove in plošče, izrežite v njih luknje, dodajte ukrivljene robove, kroge in okrogle odprtine ter preberite površino in obseg.
 keywords: zapolnitev prostora, poplavna zapolnitev, vedro za barvo, klik v prostor, samodejna površina, povratni odbitek, back-out, steber, jašek, odbitek iz več postavk, površina, mnogokotnik, obris, kvadratni čevlji, sf, odprtina, luknja, odbitek, krožnica, okroglo, lok, obseg, tla, strop, plošča
-from: 34648db7
+from: e7982336
 ---
 
 Postavka površine meri zaprto površino. Vsak obris lahko ima izrezane luknje (jašek, steber, korito za rastline), njegovi robovi pa so lahko ravni ali ukrivljeni.

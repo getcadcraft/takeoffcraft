@@ -2,7 +2,7 @@
 title: Gewerkepakete
 summary: Fügen Sie Ihrer Preisbibliothek kostenlose Kalkulationsbausteine für ein Gewerk hinzu, entfernen Sie sie mit einem Schritt und teilen Sie Ihre eigene Bibliothek als Paket.
 keywords: Gewerkepaket, Paket, Kalkulationsbausteine, Vorlagen, Startpositionen, Elektro, Trockenbau, Ständerwerk, Malerarbeiten, Beton, Bodenbeläge, Mauerwerk, Dacheindeckung, Außenverkleidung, Zimmerei, Sanitär, HLK, Dämmung, Garten- und Landschaftsbau, Terrassen, Generalunternehmer, csi, masterformat, cc0, hinzufügen, entfernen, teilen
-from: d3c036be
+from: 0c4fb518
 ---
 
 Ein **Gewerkepaket** ist eine Sammlung fertiger Positionen für ein Gewerk: jede mit ihrer Einheit, ihrer Höhe oder Tiefe, ihrem Verschnitt und ihrem **Kalkulationsbaustein**, den Teilen und Formeln, die eine gemessene Strecke, Fläche oder Zählung in Materialien umrechnen. Eine Trockenbauwand bringt zum Beispiel ihre U-Profile, Ständer, Platten, Schrauben, Fugenband und Spachtelmasse mit.

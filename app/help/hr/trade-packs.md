@@ -2,7 +2,7 @@
 title: Paketi struka
 summary: Dodajte besplatne sklopove za struku u svoju cjenovnu knjižnicu, uklonite ih u jednom koraku i podijelite vlastitu knjižnicu kao paket.
 keywords: paket struke, paket, sklopovi, predlošci, početne stavke, električni, suhomontaža, drvena konstrukcija, bojanje, beton, podovi, zidarski radovi, krovište, obloge, stolarija, vodoinstalacije, hvac, izolacija, krajobraz, terase, glavni izvođač, csi, masterformat, cc0, dodaj, ukloni, podijeli
-from: d3c036be
+from: 0c4fb518
 ---
 
 **Paket struke** je skup gotovih stavki za jednu struku: svaka s vlastitom jedinicom, visinom ili dubinom, gubitkom i svojim **sklopom**, dijelovima i formulama koje izmjereni dio, površinu ili broj pretvaraju u materijale. Suhomontažna pregrada, na primjer, donosi svoje tračnice, stupove, ploče, vijke, traku i kit.

@@ -2,7 +2,7 @@
 title: Lots de métiers
 summary: Ajoutez à votre bibliothèque de prix des ouvrages gratuits pour un métier, supprimez-les en une seule étape, et partagez votre bibliothèque sous forme de lot.
 keywords: lot de métiers, lot, ouvrages, modèles, postes de départ, électricité, cloisons sèches, charpente, peinture, béton, revêtement de sol, maçonnerie, couverture, bardage, menuiserie, plomberie, cvc, isolation, aménagement paysager, terrasse, entrepreneur général, csi, masterformat, cc0, ajouter, supprimer, partager
-from: d3c036be
+from: 0c4fb518
 ---
 
 Un **lot de métier** est un ensemble de postes prêts à l'emploi pour un même métier : chacun avec son unité, sa hauteur ou sa profondeur, sa chute et son **ouvrage**, c'est-à-dire les composants et formules qui transforment un tronçon, une surface ou un comptage mesuré en matériaux. Une cloison sèche, par exemple, apporte ses rails, montants, plaques, vis, bande et enduit.

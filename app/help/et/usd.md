@@ -2,7 +2,7 @@
 title: USD-i eksport 3D-kontrollvaatest
 summary: Kirjuta 3D-kontrollvaate seinad, plaadid, lehtplaadid ja lõigud USD-paketina, igaüks koos oma kirje ja kogusega.
 keywords: usd, usdz, openusd, eksport, 3d, kontrollvaade, seinad, plaadid, renderdamine
-from: 55bd10c6
+from: dccb3e28
 ---
 
 3D-kontrollvaates vali {{ui:USD-pakett (.usdz)}} nupu {{ui:GLB}} kõrvalt.

@@ -2,7 +2,7 @@
 title: Pappersstorlekar och pappersnamn
 summary: Se varje bladstorlek i millimeter och tum och dess pappersnamn (serierna A, B och C, ANSI, ARCH), och gruppera en blandad uppsättning efter storlek för att hitta de avvikande bladen.
 keywords: pappersstorlek, sidstorlek, pappersnamn, a0, a1, a2, a3, a4, b-serien, c-serien, ansi, arch, arkitektur, mm, tum, egen storlek, efter storlek, avvikande storlek, blandat set, skala, ritningsset, mediabox, rotation
-from: 9c061c07
+from: 3a2af738
 ---
 
 En skala betyder bara något på rätt papper. {{ui:TakeoffCraft}} läser varje PDF-bladets storlek och namnger pappret, så att du kan se ett blad som skrivits ut i en annan storlek innan du litar på en mätning på det.

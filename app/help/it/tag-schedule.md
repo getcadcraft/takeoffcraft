@@ -2,7 +2,7 @@
 title: Importare un abaco dei tag come quantità
 summary: Un abaco dei tag esportato dal modello dell'edificio (CSV) diventa quantità digitate nel computo, una per tag, così i conteggi e le aree del modello stanno accanto a quelli misurati.
 keywords: tag, abaco dei tag, modello dell'edificio, bimcraft, ifc, quantità, csv, abaco, importazione, quantità digitata
-from: a60c19b6
+from: 8e45c4a3
 ---
 
 {{ui:Tag}} sulla barra degli strumenti importa un abaco dei tag salvato da BimCraft come file CSV. Ogni tag distinto diventa una quantità digitata, dello stesso tipo delle quantità di sterro e riporto di CivilCraft.

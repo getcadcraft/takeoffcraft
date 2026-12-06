@@ -2,7 +2,7 @@
 title: Izvezi 3D prikaz za provjeru kao USD
 summary: Zapiši zidove, ploče, limove i dionice iz 3D prikaza za provjeru kao USD paket, svaki sa svojom stavkom i količinom.
 keywords: usd, usdz, openusd, izvoz, 3d, prikaz za provjeru, zidovi, ploče, prikazivanje
-from: 55bd10c6
+from: dccb3e28
 ---
 
 U 3D prikazu za provjeru izaberite {{ui:USD paket (.usdz)}} pored {{ui:GLB}}.

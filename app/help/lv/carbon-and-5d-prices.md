@@ -2,7 +2,7 @@
 title: Iemiesotais ogleklis un 5D cenu tabula
 summary: Ogleklis saskaita apjomu aprēķina iemiesoto oglekli no katra vienuma daudzuma un atvērtas koeficientu tabulas un nosūta jūsu likmes uz BimCraft kā cenu tabulu 5D izmaksām.
 keywords: ogleklis, iemiesotais ogleklis, kgco2e, co2, koeficienti, A1-A3, transports, atkritumi, 5d, cenu tabula, izmaksas, bimcraft, EPD
-from: f4bff3b8
+from: 0256651f
 ---
 
 {{ui:Carbon}} rīkjoslā saskaita iemiesoto oglekli no tā, ko esat izmērījis, un pārvērš jūsu likmes cenu tabulā, ko ēkas modelis var izmantot. Tas ir aprēķins, nevis novērtējums.

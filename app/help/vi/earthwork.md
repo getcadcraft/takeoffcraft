@@ -2,7 +2,7 @@
 title: Đào đắp và cao độ điểm
 summary: Đánh dấu cao độ điểm trên mặt bằng công trường, chuyển cho CivilCraft để tạo bề mặt và tính đào đắp, và tính khối lượng đào đơn giản tại đây.
 keywords: đào đắp, đào, đắp, đào và đắp, san nền, cao độ điểm, cao độ, địa hình, bề mặt, tam giác hóa, civilcraft, điểm, pnezd, rãnh
-from: a898e508
+from: b7ccbc98
 ---
 
 TakeoffCraft đo những gì được vẽ trên tờ bản vẽ. Đào đắp cần một bề mặt đất, nên tính năng này dùng chung với CivilCraft, ứng dụng tạo bề mặt từ các điểm, san nền và tính đào, đắp và biểu đồ khối lượng đất.

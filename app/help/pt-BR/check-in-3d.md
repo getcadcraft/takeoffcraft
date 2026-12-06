@@ -2,7 +2,7 @@
 title: Conferir o levantamento em 3D
 summary: Veja as paredes, lajes e contagens da folha aberta de pé sobre o desenho, orbite ao redor delas e clique em uma para selecionar a marca dela.
 keywords: png, imagem, figura, captura de tela, empilhar, pavimentos, níveis, cota, glb, gltf, exportar 3D, espessura da parede, altura da base, vão, verga da porta, 3d, três d, conferir, vista, paredes, altura da parede, laje, profundidade, volume, orbitar, modelo, seleção por clique, isométrica, perspectiva
-from: a7d9913e
+from: eb44a6b6
 ---
 
 A visualização 3D é uma conferência, não um segundo desenho: ela coloca em pé, sobre a própria folha, o levantamento da folha que está na tela, para que uma parede faltando, uma laje duplicada ou uma contagem solta apareçam de imediato.

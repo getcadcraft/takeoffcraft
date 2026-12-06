@@ -2,7 +2,7 @@
 title: Thatha amanani kwifayela le-IFC 4.3
 summary: Vula ifayela le-IFC 4.3 lomgwaqo, lomgwaqo wesitimela, lebhuloho noma lomsebenzi womhlaba bese uthola inani ngohlobo ngalinye, namabanga, izindawo nevolumu ifayela elizichazayo, njengamanani ahlukile ngohlobo.
 keywords: ifc, ifc4x3, ifc 4.3, umgwaqo, umgwaqo wesitimela, ibhuloho, ipavimenti, ikherbhi, ungqimba, ibheringi, imisebenzi yomhlaba, izinkomba, ubunjiniyela, amanani ahlukile ngohlobo
-from: 6b08c2c4
+from: 5899ae41
 ---
 
 Ifayela le-IFC 4.3 lingabamba imigwaqo, imigwaqo yezitimela, amabhuloho, imisebenzi yasolwandle nezingxenye ezakhiwe kuzo: ama-pavement, izingqimba, amakherbhi, imitimbo yezitimela, imisebenzi yomhlaba, amabheringi, amapayili nokunye. I-TakeoffCraft iyazifunda lezo iziguqule zibe amanani ahlukile ngohlobo onganikezwa intengo.

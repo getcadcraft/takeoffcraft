@@ -2,7 +2,7 @@
 title: Tamaños de página y nombres de papel
 summary: Vea el tamaño de cada hoja en milímetros y pulgadas y su nombre de papel (series A, B y C, ANSI, ARCH), y agrupe un conjunto mixto por tamaño para encontrar las hojas atípicas.
 keywords: tamaño de página, tamaño de papel, nombre de papel, a0, a1, a2, a3, a4, serie b, serie c, ansi, arch, arquitectónico, mm, pulgadas, tamaño personalizado, por tamaño, tamaño atípico, conjunto mixto, escala, conjunto de planos, mediabox, rotación
-from: 9c061c07
+from: 3a2af738
 ---
 
 Una escala solo significa algo en el papel correcto. {{ui:Medición}} lee el tamaño de cada hoja PDF y nombra el papel, para que pueda ver una hoja que se imprimió a otro tamaño antes de fiarse de una medición en ella.

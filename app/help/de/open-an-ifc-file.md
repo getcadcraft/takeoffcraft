@@ -2,7 +2,7 @@
 title: Mengen aus einer IFC-4.3-Datei übernehmen
 summary: Eine IFC-4.3-Datei einer Straße, Bahn, Brücke oder von Erdarbeiten öffnen und eine Zählung je Klasse erhalten, mit den Längen, Flächen und Volumen, die die Datei angibt, als typisierte Mengen.
 keywords: ifc, ifc4x3, ifc 4.3, Straße, Bahn, Brücke, Befestigung, Bordstein, Schicht, Erdarbeiten, Lager, Infrastruktur, Mengen, bim, civil, typisierte Mengen
-from: 6b08c2c4
+from: 5899ae41
 ---
 
 Eine IFC-4.3-Datei kann Straßen, Bahnen, Brücken, Wasserbauwerke und deren Teile enthalten: Befestigungen, Schichten, Bordsteine, Schienen, Erdarbeiten, Lager, Pfähle und mehr. TakeoffCraft liest sie und macht daraus typisierte Mengen, die Sie bepreisen können.

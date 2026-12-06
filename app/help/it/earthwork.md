@@ -2,7 +2,7 @@
 title: Movimenti di terra e quote altimetriche
 summary: Segnare le quote altimetriche su una planimetria, passarle a CivilCraft per la superficie e per sterro e riporto, e calcolare qui semplici quantità di scavo.
 keywords: movimenti di terra, scavo, sterro, riporto, sterro e riporto, sistemazione del terreno, quota altimetrica, quote, topo, superficie, triangolazione, civilcraft, punti, pnezd, trincea
-from: a898e508
+from: b7ccbc98
 ---
 
 TakeoffCraft misura ciò che è disegnato su una tavola. I movimenti di terra richiedono una superficie del terreno, quindi sono condivisi con CivilCraft, che costruisce superfici a partire dai punti, le sistema e calcola sterro, riporto e trasporto.

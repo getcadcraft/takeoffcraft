@@ -50,7 +50,7 @@ It refuses, saying why, when:
 - the space is not closed: an opening wider than the setting lets it run out to the sheet's edge. Raise the setting, or outline that room by hand with {{ui:Area}};
 - the space is tiny (a symbol, not a room).
 
-When a door is wider than the setting, the fill runs into the next room and outlines both together: undo ({{key:Mod+Z}}), raise the setting, and click again. Check the outline like any area: drag its corners to fix it. A scanned sheet works the same, but its lines must be dark enough; light grey linework may not stop the fill.
+When a door is wider than the setting, the fill runs into the next room and outlines both together: undo ({{key:Mod+Z}}), raise the setting, and click again. Check the outline like any area: drag its corners to fix it. A scanned sheet works the same, but its lines must be dark enough; light gray linework may not stop the fill.
 
 ## Cut a hole out of an area
 

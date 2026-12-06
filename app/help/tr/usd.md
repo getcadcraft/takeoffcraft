@@ -2,7 +2,7 @@
 title: 3B denetim görünümünü USD olarak dışa aktarın
 summary: 3B denetim görünümündeki duvarları, döşemeleri, levhaları ve güzergâhları, her biri kalemi ve miktarıyla birlikte bir USD paketi olarak yazın.
 keywords: usd, usdz, openusd, dışa aktarma, 3b, denetim görünümü, duvarlar, döşemeler, render
-from: 55bd10c6
+from: dccb3e28
 ---
 
 3B denetim görünümünde, {{ui:GLB}} yanındaki {{ui:USD paketi (.usdz)}} seçin.

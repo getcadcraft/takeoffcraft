@@ -31,7 +31,7 @@ Points from different sheets do not share coordinates, so the export takes the o
 CivilCraft's earthwork comes back as two items you can price:
 
 1. In CivilCraft, grade your pads and corridors, then choose {{ui:Send to TakeoffCraft}} under **Earthwork** ([Earthwork volumes](app:civilcraft/volumes)). It saves a quantities file (`.quantities.json`).
-2. In TakeoffCraft, open it with {{ui:Open takeoff}}, or drop it on the app. Your takeoff stays open: the file adds **Earthwork: cut** and **Earthwork: fill** as [typed quantities](topic:create-items#typed-quantities-no-drawing) in cubic yards (CY) for a feet project, or cubic metres (m³) for a metre project. It is one step: {{key:Mod+Z}} takes it back.
+2. In TakeoffCraft, open it with {{ui:Open takeoff}}, or drop it on the app. Your takeoff stays open: the file adds **Earthwork: cut** and **Earthwork: fill** as [typed quantities](topic:create-items#typed-quantities-no-drawing) in cubic yards (CY) for a feet project, or cubic meters (m³) for a meter project. It is one step: {{key:Mod+Z}} takes it back.
 3. Rename them, set waste, rates and assemblies as you like.
 
 When the design changes, send again from CivilCraft and open the new file: the same two items get the new quantities. Their names, rates, waste and assemblies stay as you set them. If the project's unit changed, the status bar says so: check the rates. A file from another CivilCraft project adds its own two items.

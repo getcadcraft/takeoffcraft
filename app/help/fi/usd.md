@@ -2,7 +2,7 @@
 title: Vie 3D-tarkistusnäkymä USD-muodossa
 summary: Kirjoita 3D-tarkistusnäkymän seinät, laatat, levyt ja osuudet USD-pakettina, jokainen omalla nimikkeellään ja määrällään.
 keywords: usd, usdz, openusd, vienti, 3d, tarkistusnäkymä, seinät, laatat, renderöinti
-from: 55bd10c6
+from: dccb3e28
 ---
 
 3D-tarkistusnäkymässä valitse {{ui:USD-paketti (.usdz)}} {{ui:GLB}}-kohdan vierestä.

@@ -2,7 +2,7 @@
 title: De 3D-controleweergave exporteren als USD
 summary: Schrijf de muren, vloeren, platen en lengten van de 3D-controleweergave als USD-pakket, elk met zijn post en hoeveelheid.
 keywords: usd, usdz, openusd, exporteren, 3d, controleweergave, muren, vloeren, renderen
-from: 55bd10c6
+from: dccb3e28
 ---
 
 Kies in de 3D-controleweergave {{ui:USD-pakket (.usdz)}} naast {{ui:GLB}}.

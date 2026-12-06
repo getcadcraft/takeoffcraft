@@ -2,7 +2,7 @@
 title: Medir superficies con recortes
 summary: Trazar pisos, teitos e laxes, cortar buratos neles, engadir bordos curvos, círculos e recortes redondos, e ler a superficie e o perímetro.
 keywords: enchido de cuarto, enchido por inundación, cubo de pintura, clic dentro dun cuarto, superficie automática, contradeducción, back-out, pozo, deducir de varios elementos, superficie, polígono, contorno, pés cadrados, sf, recorte, burato, deducir, círculo, redondo, arco, perímetro, piso, teito, laxe
-from: 34648db7
+from: e7982336
 ---
 
 Un elemento de superficie mide a superficie encerrada. Cada contorno pode ter buratos recortados (un pozo, unha columna, unha xardineira), e os seus bordos poden ser rectos ou curvos.

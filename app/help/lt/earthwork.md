@@ -2,7 +2,7 @@
 title: Žemės darbai ir taškų aukščiai
 summary: Pažymėkite taškų aukščius situacijos plane, perduokite juos CivilCraft paviršiui ir pjūviui bei pylimui, o čia paimkite paprastus kasimo kiekius.
 keywords: žemės darbai, kasimas, iškasimas, pylimas, kasimas ir pylimas, vertikalusis planavimas, taško aukštis, aukščiai, topografija, paviršius, triangiliacija, civilcraft, taškai, pnezd, tranšėja
-from: a898e508
+from: b7ccbc98
 ---
 
 TakeoffCraft matuoja tai, kas nubrėžta lape. Žemės darbams reikia žemės paviršiaus, todėl jis bendrinamas su CivilCraft, kuris sudaro paviršius iš taškų, juos formuoja nuolydžiais ir apskaičiuoja kasimo, pylimo ir išvežimo kiekius.

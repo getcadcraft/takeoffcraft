@@ -2,7 +2,7 @@
 title: "IFC 4.3 faylidan miqdorlarni olish"
 summary: "Yoʻl, temir yoʻl, koʻprik yoki yer ishlari IFC 4.3 faylini oching va har bir klass boʻyicha sanoqni hamda fayl bayon qilgan uzunlik, maydon va hajmlarni tipli miqdorlar sifatida oling."
 keywords: ifc, ifc4x3, ifc 4.3, yoʻl, temir yoʻl, koʻprik, yoʻl qoplamasi, bordyur, qatlam, yer ishlari, tayanch, infratuzilma, miqdorlar, bim, fuqarolik, tipli miqdorlar
-from: 6b08c2c4
+from: 5899ae41
 ---
 
 IFC 4.3 fayli yoʻllar, temir yoʻllar, koʻpriklar, dengiz inshootlari va ularning qismlarini saqlashi mumkin: qoplamalar, qatlamlar, bordyurlar, relslar, yer ishlari, tayanchlar, qoziqlar va boshqalar. TakeoffCraft ularni oʻqiydi va narxlash mumkin boʻlgan tipli miqdorlarga aylantiradi.

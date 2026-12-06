@@ -2,7 +2,7 @@
 title: Paket keahlian
 summary: Tambahkan rakitan gratis untuk sebuah keahlian ke pustaka harga Anda, hapus dalam satu langkah, dan bagikan pustaka Anda sendiri sebagai paket.
 keywords: paket keahlian, paket, rakitan, templat, item awal, listrik, drywall, framing, pengecatan, beton, lantai, pasangan bata, atap, siding, pertukangan, plumbing, hvac, insulasi, lanskap, decking, kontraktor umum, csi, masterformat, cc0, tambah, hapus, bagikan
-from: d3c036be
+from: 0c4fb518
 ---
 
 **Paket keahlian** adalah sekumpulan item siap pakai untuk satu keahlian: masing-masing dengan satuannya, tinggi atau kedalamannya, susutnya, dan **rakitan**-nya, yaitu bagian dan rumus yang mengubah lintasan, luas, atau hitungan yang diukur menjadi material. Sekat drywall, misalnya, membawa track, stud, lembaran, sekrup, lakban, dan kompon sambungannya.

@@ -76,14 +76,54 @@ export function mountItemList(ctx) {
     return [main + wall, ...(it.conds || []).map((c) => U.fixed(condQty(c, tq0.conds?.[c.kind]), c.kind === 'count' ? 0 : 2) + ' ' + U.UNITS[c.unit].label)].join(' + ');
   };
 
+  // 0.13 FX (s-2396): an item's color and name are changed in the list itself: the color square opens the color picker, a double-click on
+  // the item (or F2) renames it in place. One undo step each (model.updateItem, the item editor's own labels).
+  let renaming = null, renameDraft = '';
+  const recolor = (id, value) => { const it = model.item(id); if (!it || it.color.toLowerCase() === value.toLowerCase()) return; try { model.updateItem(id, { color: value }, t('undo.item.color')); } catch (err) { status(err.message); } renderItems(); };
+  function startRename(id) {
+    const it = model.item(id);
+    if (!it) return;
+    if (app.hl !== id || app.active !== id) setActive(id);   // a double-click is two clicks: the second one stopped the highlight
+    renaming = id; renameDraft = it.name;
+    renderItems();
+    const n = ui.items.querySelector('[data-item-rename]');
+    if (n) { n.focus(); n.select(); }
+  }
+  function endRename(id, keep) {
+    if (renaming !== id) return;   // Enter, then the blur it causes
+    const it = model.item(id), name = renameDraft.trim();
+    renaming = null;
+    if (keep && it && name && name !== it.name) { try { model.updateItem(id, { name }, t('undo.item.rename')); } catch (err) { status(err.message); } }
+    else if (keep && !name) status(t('item.err.name'));
+    renderItems();
+    ui.items.querySelector('[data-item="' + CSS.escape(id) + '"]')?.focus({ preventScroll: true });
+  }
+  function itemRow(it) {
+    const pick = el('input', { type: 'color', className: 'tc-item-color', value: it.color.toLowerCase(), title: t('item.color.title', { item: it.name }), 'aria-label': t('item.color.title', { item: it.name }), dataset: { itemColor: it.id } });
+    pick.addEventListener('change', () => recolor(it.id, pick.value));
+    if (renaming === it.id) {
+      const box = el('input', { type: 'text', className: 'tc-input tc-item-rename', value: renameDraft, maxLength: 200, autocomplete: 'off', spellcheck: false, 'aria-label': t('item.rename.label', { item: it.name }), dataset: { itemRename: it.id } });
+      box.addEventListener('input', () => { renameDraft = box.value; });
+      box.addEventListener('keydown', (e) => { if (e.key === 'Enter') { e.preventDefault(); endRename(it.id, true); } else if (e.key === 'Escape') { e.preventDefault(); e.stopPropagation(); endRename(it.id, false); } });
+      box.addEventListener('blur', () => endRename(it.id, true));
+      return el('li', { className: 'is-renaming' }, el('span', { className: 'tc-chip', style: { background: it.color } }), box);
+    }
+    const btn = el('button', { type: 'button', className: 'tc-item' + (app.hl === it.id ? ' is-hl' : ''), 'aria-pressed': String(app.active === it.id), dataset: { item: it.id }, title: t('item.button.title') + '\n' + t('item.rename.tip'), onclick: () => focusItem(it.id) },
+      el('span', { className: 'tc-chip', style: { background: it.color } }),
+      icon(ctx.TYPE_ICONS[it.type]),
+      el('span', { className: 'tc-item-name' }, it.name),
+      el('span', { className: 'tc-item-qty' }, qtyLabel(it)));
+    btn.addEventListener('dblclick', (e) => { e.preventDefault(); startRename(it.id); });
+    btn.addEventListener('keydown', (e) => { if (e.key === 'F2') { e.preventDefault(); startRename(it.id); } });
+    return el('li', {}, btn, pick);
+  }
+
   function renderItems() {
     ui.itemsEmpty.hidden = model.state.items.length > 0;
-    ui.items.replaceChildren(...model.state.items.map((it) => el('li', {},
-      el('button', { type: 'button', className: 'tc-item' + (app.hl === it.id ? ' is-hl' : ''), 'aria-pressed': String(app.active === it.id), dataset: { item: it.id }, title: t('item.button.title'), onclick: () => focusItem(it.id) },
-        el('span', { className: 'tc-chip', style: { background: it.color } }),
-        icon(ctx.TYPE_ICONS[it.type]),
-        el('span', { className: 'tc-item-name' }, it.name),
-        el('span', { className: 'tc-item-qty' }, qtyLabel(it))))));
+    if (renaming && !model.item(renaming)) renaming = null;
+    const typing = renaming && ui.items.ownerDocument.activeElement?.dataset?.itemRename === renaming;
+    ui.items.replaceChildren(...model.state.items.map(itemRow));
+    if (typing) { const n = ui.items.querySelector('[data-item-rename]'); if (n) { n.focus({ preventScroll: true }); const e = n.value.length; n.setSelectionRange(e, e); } }
   }
 
   /** Keep focus (and the caret) in a re-rendered panel. */

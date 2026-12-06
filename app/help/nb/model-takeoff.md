@@ -2,7 +2,7 @@
 title: Ta ut mengder fra en bygningsmodell
 summary: Åpne arkitektens IFC-modell, se den i 3D, velg vegger, dekker, dører og resten etter type, materiale, layer eller størrelse, og før antall, lengder, arealer og volum inn i mengdeuttaket. En nyere kopi av modellen oppdaterer de samme mengdene.
 keywords: modell, mengdeuttak fra modell, 3D-visning, klikk på en del, finn raden, materiale, layer, veggens lag, gipsplate, isolasjon, dørstørrelser, vindusstørrelser, åpningsliste, CSV, 3D, BIM, IFC, RVT, bygningsmodell, mengder, vegger, dekker, dører, vinduer, søyler, rom, etter type, etter nivå, oppdatering, nyere modell, prosjektering
-from: 8c4c12c9
+from: 7cf2b127
 ---
 
 Det er ikke nødvendig å vente på neste tegningssett. Når arkitekten sender bygningsmodellen, åpne den her og ta mengdene rett fra den. Modellen leses på denne datamaskinen; ingenting sendes noe sted.

@@ -2,7 +2,7 @@
 title: Mesurer des surfaces avec découpes
 summary: Contournez sols, plafonds et dalles, découpez-y des trous, ajoutez des bords courbes, des cercles et des découpes rondes, puis lisez la surface et le périmètre.
 keywords: remplissage de pièce, remplissage, pot de peinture, cliquer dans une pièce, surface automatique, déduction, déduire, poteau, gaine, déduire de plusieurs postes, surface, polygone, contour, pieds carrés, sf, découpe, trou, déduire, cercle, rond, arc, périmètre, sol, plafond, dalle
-from: 34648db7
+from: e7982336
 ---
 
 Un poste de surface mesure une aire fermée. Chaque contour peut comporter des trous découpés (une gaine, un poteau, un bac à plantes), et ses bords peuvent être droits ou courbes.

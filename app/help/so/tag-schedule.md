@@ -2,7 +2,7 @@
 title: Soo geli jadwalka calaamadaha sida tirooyin
 summary: Jadwalka calaamadaha oo laga dhoofiyay qalabka dhismaha (CSV) wuxuu noqdaa tirooyin nooc la qeexay xisaabintaada, mid kasta calaamad, si tirooyinka qalabka iyo waxa aad cabbirtay ay u istaagaan wada.
 keywords: calaamadaha, jadwalka calaamadaha, qalabka dhismaha, bimcraft, ifc, tirooyinka, csv, jadwal, soo geli, tiro nooc
-from: a60c19b6
+from: 8e45c4a3
 ---
 
 {{ui:Calaamadaha}} oo ku yaal qalabka waxay soo gelisaa jadwal calaamadeed oo BimCraft u kaydiyay sidii fayl CSV. Calaamad kasta oo kala duwan waxay noqotaa tiro nooc la qeexay, isla nooca uu jar iyo buuxinta CivilCraft u noqdo.

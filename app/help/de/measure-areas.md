@@ -2,7 +2,7 @@
 title: Flächen mit Aussparungen messen
 summary: Umreißen Sie Böden, Decken und Platten, schneiden Sie Löcher heraus, fügen Sie gekrümmte Kanten, Kreise und runde Aussparungen hinzu und lesen Sie Fläche und Umfang ab.
 keywords: Raumfüllung, Flutfüllung, Farbeimer, in einen Raum klicken, Auto-Fläche, Abzugsfläche, back-out, backout, Stütze, Schacht, von mehreren Positionen abziehen, Fläche, Polygon, Umriss, Quadratfuß, sf, Aussparung, Loch, Abzug, Kreis, rund, Bogen, Umfang, Boden, Decke, Platte
-from: 34648db7
+from: e7982336
 ---
 
 Eine Flächenposition misst die eingeschlossene Fläche. Jeder Umriss kann Löcher haben (einen Schacht, eine Stütze, einen Pflanzkübel), und seine Kanten können gerade oder gekrümmt sein.

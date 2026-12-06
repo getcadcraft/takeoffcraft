@@ -2,7 +2,7 @@
 title: Kontrola zásob a dodacích lhůt dodavatele
 summary: Přidejte seznam zásob dodavatele (CSV nebo tabulku) a TakeoffCraft podle něj zkontroluje, co výkaz výměr potřebuje včetně odpadu: zda je toho dost skladem a jak dlouho se čeká. Nedostatky a dlouhá čekání se zobrazí v panelu Problémy.
 keywords: dodavatel, zásoby, skladem, dodací lhůta, dostupnost, nedostatek, zpětná objednávka, seznam objednávky, csv, sku, prodejce, materiály, zásobování, problémy
-from: f11160fb
+from: c169eb9c
 ---
 
 {{ui:Zásobování}} na panelu nástrojů (náklaďák) kontroluje, co váš výkaz výměr potřebuje, proti seznamu zásob dodavatele. Řádky dodavatele, které jsou důležité, se uchovají v souboru samotného výkazu. Nic se nikam neodesílá a nic se neptá dodavatele: soubor přinesete vy.

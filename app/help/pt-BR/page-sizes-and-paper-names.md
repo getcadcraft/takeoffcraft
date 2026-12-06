@@ -2,7 +2,7 @@
 title: Tamanhos de página e nomes de papel
 summary: Veja o tamanho de cada folha em milímetros e polegadas e o nome do papel (séries A, B e C, ANSI, ARCH), e agrupe um conjunto misto por tamanho para encontrar as folhas fora do padrão.
 keywords: tamanho de página, tamanho de papel, nome do papel, a0, a1, a2, a3, a4, série b, série c, ansi, arch, arquitetônico, mm, polegadas, tamanho personalizado, por tamanho, tamanho fora do padrão, conjunto misto, escala, conjunto de plantas, mediabox, rotação
-from: 9c061c07
+from: 3a2af738
 ---
 
 Uma escala só tem sentido no papel certo. {{ui:TakeoffCraft}} lê o tamanho de cada folha PDF e nomeia o papel, para que você veja uma folha que foi impressa em outro tamanho antes de confiar em uma medição nela.

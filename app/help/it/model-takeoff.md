@@ -2,7 +2,7 @@
 title: Ricavare le quantità da un modello edilizio
 summary: Aprire il modello IFC dell'architetto, vederlo in 3D, scegliere muri, solai, porte e il resto per tipo, materiale, layer o dimensione, e portare i loro conteggi, lunghezze, aree e volumi nel computo. Una copia più recente del modello aggiorna le stesse quantità.
 keywords: modello, computo da modello, vista 3D, clic su una parte, trova la riga, materiale, layer, strati del muro, cartongesso, isolante, dimensioni porte, dimensioni finestre, abaco porte e finestre, csv, 3d, bim, ifc, rvt, modello edilizio, quantità, muri, solai, porte, finestre, pilastri, locali, per tipo, per piano, aggiornamento, modello più recente, sviluppo del progetto
-from: 8c4c12c9
+from: 7cf2b127
 ---
 
 Non occorre aspettare il prossimo set di disegni. Quando l'architetto invia il modello edilizio, lo si apre qui e si prendono le quantità direttamente da esso. Il modello viene letto sul computer; non viene inviato da nessuna parte.

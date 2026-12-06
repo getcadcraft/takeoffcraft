@@ -2,7 +2,7 @@
 title: Cabbirrada bogagga iyo magacyada warqadda
 summary: Eeg cabbir kasta xaashida millimitir iyo inch, iyo magaca warqadda (taxanaha A, B iyo C, ANSI, ARCH), oo kooxee set isku dhafan cabbirka si aad u hesho xaashiyada aan caadiga ahayn.
 keywords: cabbirka bogga, cabbirka warqadda, magaca warqadda, a0, a1, a2, a3, a4, taxanaha b, taxanaha c, ansi, arch, architectural, mm, inch, cabbir gaar ah, sida cabbirka, cabbir aan caadiga ahayn, set isku dhafan, miisaan, set qorshe, mediabox, rotation
-from: 9c061c07
+from: 3a2af738
 ---
 
 Miisaan waxba ma ahan ilaa uu ku jiro warqad sax ah. {{ui:TakeoffCraft}} wuxuu akhriyaa cabbirka xaashi PDF kasta oo magacaabaa warqadda, si aad u aragto xaashi la daabacay cabbir kale ka hor intaadan isku kalsoonaan cabbirka ku jira.

@@ -2,7 +2,7 @@
 title: Tamaños de páxina e nomes de papel
 summary: Vexa o tamaño de cada folla en milímetros e polgadas e o seu nome de papel (series A, B e C, ANSI, ARCH), e agrupe un conxunto mixto por tamaño para atopar as follas raras.
 keywords: tamaño de páxina, tamaño de papel, nome de papel, a0, a1, a2, a3, a4, serie b, serie c, ansi, arch, arquitectónico, mm, polgadas, tamaño personalizado, por tamaño, tamaño raro, conxunto mixto, escala, conxunto de planos, mediabox, rotación
-from: 9c061c07
+from: 3a2af738
 ---
 
 Unha escala só ten sentido no papel correcto. {{ui:TakeoffCraft}} le o tamaño de cada folla PDF e nomea o papel, para que poida ver unha folla impresa a outro tamaño antes de fiarse dunha medida nela.

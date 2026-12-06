@@ -2,7 +2,7 @@
 title: Sisseehitatud süsinik ja 5D hinnatabel
 summary: Süsinik liidab arvestuse sisseehitatud süsiniku iga kirje koguse ja avatud teguritabeli järgi ning saadab arvestuse määrad BimCraftile hinnatabelina 5D kulude jaoks.
 keywords: süsinik, sisseehitatud süsinik, kgco2e, co2, tegurid, a1-a3, transport, jäätmed, 5d, hinnatabel, kulu, bimcraft, epd
-from: f4bff3b8
+from: 0256651f
 ---
 
 {{ui:Süsinik}} tööriistaribal liidab sisse mõõdetud sisseehitatud süsiniku ja muudab sinu määrad hinnatabeliks, mida ehitusmudel saab kasutada. See on hinnang, mitte hindamine.

@@ -2,7 +2,7 @@
 title: Odčítanie množstiev z modelu budovy
 summary: Otvorte IFC model architekta, pozrite si ho v 3D, vyberte steny, podlahy, dvere a ostatné podľa typu, materiálu, hladiny alebo veľkosti a preneste ich počty, dĺžky, plochy a objemy do výkazu výmer. Novšia kópia modelu aktualizuje tie isté množstvá.
 keywords: model, výkaz výmer z modelu, 3D zobrazenie, kliknutie na časť, nájdenie riadku, materiál, hladina, vrstvy steny, sadrokartón, izolácia, veľkosti dverí, veľkosti okien, zoznam otvorov, csv, 3d, bim, ifc, rvt, model budovy, množstvá, steny, podlahy, dvere, okná, stĺpy, miestnosti, podľa typu, podľa úrovne, aktualizácia, novší model, návrh vo vývoji
-from: 8c4c12c9
+from: 7cf2b127
 ---
 
 Nemusíte čakať na ďalšiu sadu výkresov. Keď architekt pošle model budovy, otvorte ho tu a množstvá odčítajte priamo z neho. Model sa číta na vašom počítači; nič sa nikam neodosiela.

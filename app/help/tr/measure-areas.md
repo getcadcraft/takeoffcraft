@@ -2,7 +2,7 @@
 title: Boşluklarla alan ölçün
 summary: Zeminleri, tavanları ve döşemeleri çizin, içlerinden boşluklar çıkarın, kavisli kenarlar, daireler ve yuvarlak boşluklar ekleyin ve alanı ile çevreyi okuyun.
 keywords: oda doldurma, taşkın doldurma, boya kovası, odanın içine tıklama, otomatik alan, geri çıkarma, back-out, backout, kolon, şaft, birden çok kalemden düş, alan, çokgen, dış hat, fit kare, sf, boşluk, delik, düş, daire, yuvarlak, yay, çevre, zemin, tavan, döşeme
-from: 34648db7
+from: e7982336
 ---
 
 Bir alan kalemi kapalı alanı ölçer. Her dış hattın içinden boşluklar çıkarılabilir (bir şaft, bir kolon, bir saksı) ve kenarları düz ya da kavisli olabilir.

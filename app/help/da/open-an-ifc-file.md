@@ -2,7 +2,7 @@
 title: Hent mængder fra en IFC 4.3-fil
 summary: Åbn en IFC 4.3-fil med en vej, jernbane, bro eller jordarbejder, og få et antal pr. klasse med de længder, arealer og volumener, filen angiver, som typede mængder.
 keywords: ifc, ifc4x3, ifc 4.3, vej, jernbane, bro, belægning, kantsten, lag, jordarbejder, oplager, infrastruktur, mængder, bim, civil, typede mængder
-from: 6b08c2c4
+from: 5899ae41
 ---
 
 En IFC 4.3-fil kan indeholde veje, jernbaner, broer, marine anlæg og de dele, de består af: belægninger, lag, kantsten, skinner, jordarbejder, oplager, pæle og mere. TakeoffCraft læser dem og gør dem til typede mængder, du kan prisætte.

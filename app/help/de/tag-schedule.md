@@ -2,7 +2,7 @@
 title: Eine Tag-Liste als Mengen übernehmen
 summary: Eine aus dem Gebäudemodell exportierte Tag-Liste (CSV) wird zu typisierten Mengen in der Mengenermittlung, eine je Tag, sodass die Zählungen und Flächen des Modells neben dem stehen, was Sie gemessen haben.
 keywords: Tags, Tag-Liste, Gebäudemodell, BimCraft, IFC, Mengen, csv, Liste, Import, typisierte Menge
-from: a60c19b6
+from: 8e45c4a3
 ---
 
 {{ui:Tags}} in der Symbolleiste übernimmt eine Tag-Liste, die BimCraft als CSV-Datei gespeichert hat. Jeder unterschiedliche Tag wird zu einer typisierten Menge, derselben Art, zu der die Ab- und Auftragsmengen von CivilCraft werden.

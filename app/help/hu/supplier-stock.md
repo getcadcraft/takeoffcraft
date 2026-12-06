@@ -2,7 +2,7 @@
 title: Beszállítói készlet és szállítási idők ellenőrzése
 summary: Adjon hozzá egy beszállító készletlistáját (CSV vagy táblázat), és a TakeoffCraft a hulladékkal együtt ellenőrzi, mire van szükség a mennyiségkimutatásban: van-e elég készleten, és mennyi a várakozás. A hiányok és a hosszú várakozások a Problémák panelen jelennek meg.
 keywords: beszállító, készlet, készleten, szállítási idő, rendelkezésre állás, hiány, utánrendelés, rendelési lista, csv, sku, eladó, anyagok, készlet, problémák
-from: f11160fb
+from: c169eb9c
 ---
 
 Az eszköztár {{ui:Supply}} gombja (a teherautó) a mennyiségkimutatás igényeit egy beszállító készletlistájához hasonlítja. A releváns beszállítói sorok a mennyiségkimutatás saját fájljában maradnak meg. Semmit sem küld el sehová, és senkitől sem kér adatot: a fájlt Ön hozza.

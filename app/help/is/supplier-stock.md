@@ -2,7 +2,7 @@
 title: Athugaðu birgðir birgja og afhendingartíma
 summary: Bættu við lagerlista birgis (CSV eða töflureikni) og TakeoffCraft athugar það sem magntakan þarfnast, að meðtöldum afgangi, á móti honum: nóg á lager og hversu löng biðin er. Skortur og langar biðir birtast í vandamálaspjaldinu.
 keywords: birgir, birgðir, á lager, afhendingartími, framboð, skortur, bakpöntun, pöntunarlisti, csv, sku, söluaðili, efni, framboð, vandamál
-from: f11160fb
+from: c169eb9c
 ---
 
 {{ui:Birgðir}} á tækjastikunni (vörubíllinn) athugar það sem magntakan þarfnast á móti lagerlista birgis. Línur birgisins sem skipta máli eru geymdar í skrá magntökunnar sjálfrar. Ekkert er sent neitt og enginn er spurður hjá birgi: þú kemur með skrána.

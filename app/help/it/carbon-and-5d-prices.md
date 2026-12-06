@@ -2,7 +2,7 @@
 title: Carbonio incorporato e una tabella prezzi 5D
 summary: Carbonio somma il carbonio incorporato del computo a partire dalla quantità di ogni voce e da una tabella di fattori aperta, e invia le tariffe del computo a BimCraft come tabella prezzi per i costi 5D.
 keywords: carbonio, carbonio incorporato, kgco2e, co2, fattori, A1-A3, trasporto, sfrido, 5d, tabella prezzi, costo, bimcraft, EPD
-from: f4bff3b8
+from: 0256651f
 ---
 
 {{ui:Carbonio}} nella barra degli strumenti somma il carbonio incorporato di ciò che è stato misurato, e trasforma le tariffe in una tabella prezzi che il modello dell'edificio può usare. È una stima, non una valutazione.

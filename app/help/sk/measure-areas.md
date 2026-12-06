@@ -2,7 +2,7 @@
 title: Merať plochy s výrezmi
 summary: Obrysujte podlahy, stropy a dosky, vyrežte z nich diery, pridajte zakrivené hrany, kružnice a okrúhle výrezy a čítajte plochu a obvod.
 keywords: vyplnenie miestnosti, záplavové vyplnenie, výplň, kliknutie vnútri miestnosti, automatická plocha, spätný odpočet, back-out, stĺp, šachta, odpočet z viacerých položiek, plocha, mnohouholník, obrys, štvorcové stopy, sf, výrez, diera, odpočet, kružnica, okrúhly, oblúk, obvod, podlaha, strop, doska
-from: 34648db7
+from: e7982336
 ---
 
 Položka plochy meria uzavretú plochu. Každý obrys môže mať z neho vyrezané diery (šachta, stĺp, záhon) a jeho hrany môžu byť rovné alebo zakrivené.

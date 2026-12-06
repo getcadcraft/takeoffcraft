@@ -2,7 +2,7 @@
 title: Hoeveelheden opmeten uit een gebouwmodel
 summary: Open het IFC-model van de architect, bekijk het in 3D, kies wanden, vloeren, deuren en de rest op type, materiaal, laag of afmeting, en breng hun aantallen, lengten, oppervlakten en volumes over naar de opmeting. Een nieuwere versie van het model werkt dezelfde hoeveelheden bij.
 keywords: model, model opmeting, 3d-weergave, klik op een onderdeel, rij zoeken, materiaal, laag, wandlagen, gipsplaat, isolatie, deurafmetingen, raamafmetingen, staat van openingen, csv, 3d, bim, ifc, rvt, gebouwmodel, hoeveelheden, wanden, vloeren, deuren, ramen, kolommen, ruimten, op type, op niveau, bijwerken, nieuwer model, ontwerpontwikkeling
-from: 8c4c12c9
+from: 7cf2b127
 ---
 
 U hoeft niet op de volgende tekenset te wachten. Wanneer de architect het gebouwmodel stuurt, opent u het hier en neemt u de hoeveelheden er rechtstreeks uit. Het model wordt op uw computer gelezen; er wordt niets verstuurd.

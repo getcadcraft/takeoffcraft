@@ -2,7 +2,7 @@
 title: Gör mängdavtagning från en byggnadsmodell
 summary: Öppna arkitektens IFC-modell, se den i 3D, välj väggar, golv, dörrar och övrigt efter typ, material, lager eller storlek, och för över deras antal, längder, areor och volymer till mängdavtagningen. En nyare kopia av modellen uppdaterar samma mängder.
 keywords: modell, modellmängdavtagning, 3d-vy, klicka på en del, hitta raden, material, lager, väggskikt, gipsskiva, isolering, dörrstorlekar, fönsterstorlekar, öppningsförteckning, csv, 3d, bim, ifc, rvt, byggnadsmodell, mängder, väggar, golv, dörrar, fönster, pelare, rum, efter typ, efter nivå, uppdatering, nyare modell, projekteringsskede
-from: 8c4c12c9
+from: 7cf2b127
 ---
 
 Du behöver inte vänta på nästa ritningsset. När arkitekten skickar byggnadsmodellen öppnar du den här och tar mängderna direkt från den. Modellen läses på din dator; ingenting skickas någonstans.

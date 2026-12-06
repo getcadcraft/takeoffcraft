@@ -2,7 +2,7 @@
 title: Aducerea unui tabel de etichete ca cantități
 summary: Un tabel de etichete exportat din modelul clădirii (CSV) devine cantități tipizate în antemăsurătoare, câte una pentru fiecare etichetă, astfel încât numărătorile și suprafețele modelului stau alături de ce ați măsurat.
 keywords: etichete, tabel de etichete, model de clădire, bimcraft, ifc, cantități, csv, tabel, import, cantitate tipizată
-from: a60c19b6
+from: 8e45c4a3
 ---
 
 {{ui:Etichete}} din bara de instrumente aduce un tabel de etichete pe care BimCraft l-a salvat ca fișier CSV. Fiecare etichetă distinctă devine o cantitate tipizată, același fel de cantitate în care se transformă debleul și rambleul din CivilCraft.

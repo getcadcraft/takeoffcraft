@@ -2,7 +2,7 @@
 title: Pacchetti di categoria
 summary: Aggiungere composizioni gratuite per una categoria alla Libreria dei prezzi, rimuoverle con un solo passaggio e condividere la propria libreria come pacchetto.
 keywords: pacchetto di categoria, pacchetto, composizioni, modelli, voci iniziali, elettrico, cartongesso, struttura, tinteggiatura, calcestruzzo, pavimenti, muratura, copertura, rivestimento esterno, carpenteria, idraulica, hvac, isolamento, paesaggio, pavimentazione esterna, impresa generale, csi, masterformat, cc0, aggiungi, rimuovi, condividi
-from: d3c036be
+from: 0c4fb518
 ---
 
 Un **pacchetto di categoria** è un insieme di voci pronte per una categoria: ciascuna con la sua unità, la sua altezza o profondità, il suo sfrido e la sua **composizione**, cioè le parti e le formule che trasformano una misura lineare, un'area o un conteggio in materiali. Una parete in cartongesso, per esempio, porta con sé guide, montanti, lastre, viti, nastro e stucco.

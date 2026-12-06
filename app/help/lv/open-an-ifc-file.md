@@ -2,7 +2,7 @@
 title: Iegūt daudzumus no IFC 4.3 faila
 summary: Atveriet ceļa, dzelzceļa, tilta vai zemes darbu IFC 4.3 failu un iegūstiet skaitu pa klasēm ar garumiem, laukumiem un tilpumiem, ko fails norāda, kā tipizētus daudzumus.
 keywords: ifc, ifc4x3, ifc 4.3, ceļš, dzelzceļš, tilts, segums, apmale, kārta, zemes darbi, balsts, infrastruktūra, daudzumi, bim, civilie, tipizēti daudzumi
-from: 6b08c2c4
+from: 5899ae41
 ---
 
 IFC 4.3 fails var saturēt ceļus, dzelzceļus, tiltus, jūras būves un to daļas: segumus, kārtas, apmales, sliedes, zemes darbus, balstus, pāļus un citas. TakeoffCraft tās nolasa un pārvērš tipizētos daudzumos, kurus varat cenot.

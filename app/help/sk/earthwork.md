@@ -2,7 +2,7 @@
 title: Zemné práce a kótované výšky
 summary: Označte kótované výšky na situačnom pláne, odošlite ich do CivilCraft na povrch a výkop a násyp a tu zadajte jednoduché množstvá výkopu.
 keywords: zemné práce, výkopové práce, výkop, násyp, výkop a násyp, úprava terénu, kótovaná výška, výšky, topo, povrch, triangulácia, civilcraft, body, pnezd, ryha
-from: a898e508
+from: b7ccbc98
 ---
 
 TakeoffCraft meria to, čo je nakreslené na liste. Zemné práce potrebujú terénny povrch, preto sa zdieľajú s CivilCraft, ktorý vytvára povrchy z bodov, upravuje ich sklony a počíta výkop, násyp a prepravu.

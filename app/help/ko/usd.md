@@ -2,7 +2,7 @@
 title: 3D 검사 보기를 USD로 내보내기
 summary: 3D 검사 보기의 벽, 슬래브, 판, 구간을 USD 패키지로 저장하며, 각 객체에는 항목과 수량이 함께 기록됩니다.
 keywords: usd, usdz, openusd, 내보내기, 3d, 검사 보기, 벽, 슬래브, 판, 구간, 렌더링
-from: 55bd10c6
+from: dccb3e28
 ---
 
 3D 검사 보기에서 {{ui:GLB}} 옆의 {{ui:USD 패키지(.usdz)}} 버튼을 선택합니다.

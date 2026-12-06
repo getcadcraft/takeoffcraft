@@ -2,7 +2,7 @@
 title: Importuj zestawienie etykiet jako ilości
 summary: Zestawienie etykiet wyeksportowane z modelu budynku (CSV) staje się typowanymi ilościami w przedmiarze, po jednej na etykietę, dzięki czemu liczby i powierzchnie z modelu sąsiadują z tym, co zmierzyłeś.
 keywords: etykiety, zestawienie etykiet, model budynku, bimcraft, ifc, ilości, csv, zestawienie, import, typowana ilość
-from: a60c19b6
+from: 8e45c4a3
 ---
 
 {{ui:Etykiety}} na pasku narzędzi importuje zestawienie etykiet, które BimCraft zapisał jako plik CSV. Każda odrębna etykieta staje się typowaną ilością tego samego rodzaju, co wykop i nasyp w CivilCraft.

@@ -2,7 +2,7 @@
 title: Ejejapo cantidades modelo de edificio rupi
 summary: Abrí modelo IFC del arquitecto, ehecha 3D-pe, eiporu muro, piso, puerta ha ambue tipo, material, capa térã tamaño rupi, ha eguahẽ conteo, longitud, superficie ha volumen cómputo-pe. Modelo ambue mboyve ojeporúva ko'ã cantidad ojeheka.
 keywords: modelo, cómputo de modelo, vista 3D, clic pieza, buscar fila, material, capa, capas de muro, durlock, aislación, tamaño de puerta, tamaño de ventana, planilla de vanos, csv, 3d, bim, ifc, rvt, modelo de edificio, cantidades, muros, pisos, puertas, ventanas, columnas, ambientes, por tipo, por nivel, actualizar, modelo más nuevo, anteproyecto
-from: 8c4c12c9
+from: 7cf2b127
 ---
 
 Ndaikatúi esperá próxima juego de planos. Arquitecto omondo modelo de edificio-pe, abrilo ko'ápe ha ejagarra cantidad tuichaite. Modelo ojelee nde computadora-pe; nada ndojeme'ẽi.

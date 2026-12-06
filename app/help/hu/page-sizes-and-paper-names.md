@@ -2,7 +2,7 @@
 title: Lapméretek és papírnevek
 summary: Minden lap méretét milliméterben és hüvelykben, valamint papírnevét (A, B és C sorozat, ANSI, ARCH) láthatja, és egy vegyes készletet méret szerint csoportosíthat a szokatlan lapok megtalálásához.
 keywords: lapméret, papírméret, papírnév, a0, a1, a2, a3, a4, b sorozat, c sorozat, ansi, arch, építészeti, mm, hüvelyk, egyedi méret, méret szerint, szokatlan méret, vegyes készlet, méretarány, tervkészlet, mediabox, forgatás
-from: 9c061c07
+from: 3a2af738
 ---
 
 A méretarány csak a megfelelő papíron jelent valamit. A {{ui:TakeoffCraft}} beolvassa minden PDF-lap méretét, és megnevezi a papírt, így mielőtt megbízna egy mérésben, láthatja, ha egy lapot más méretben nyomtattak ki.

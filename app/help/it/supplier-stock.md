@@ -2,7 +2,7 @@
 title: Verificare le scorte e i tempi di consegna dei fornitori
 summary: Aggiungere l'elenco delle scorte di un fornitore (CSV o foglio di calcolo) e TakeoffCraft verifica contro di esso ciò che serve al computo, con lo sfrido: quanto è disponibile e quanto dura l'attesa. Carenze e attese lunghe compaiono nel pannello Problemi.
 keywords: fornitore, venditore, scorte, disponibile, tempo di consegna, disponibilità, carenza, ordine arretrato, elenco ordine, csv, sku, materiali, fornitura, problemi
-from: f11160fb
+from: c169eb9c
 ---
 
 {{ui:Fornitura}} sulla barra degli strumenti (il camion) verifica ciò che serve al computo rispetto all'elenco delle scorte di un fornitore. Le righe del fornitore che contano vengono conservate nel file del computo stesso. Non si invia nulla da nessuna parte e non si interroga alcun fornitore: il file va fornito direttamente.

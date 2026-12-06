@@ -2,7 +2,7 @@
 title: Taka magn af byggingarlíkani
 summary: Opnaðu IFC-líkan arkitektsins, skoðaðu það í þrívídd, veldu veggi, gólf, hurðir og annað eftir gerð, efni, lagi eða stærð, og færðu fjölda, lengdir, flatarmál og rúmmál inn í magntökuna. Nýrra eintak af líkaninu uppfærir sömu magntölur.
 keywords: líkan, magntaka líkans, þrívíddarsýn, smelltu á hlut, finndu röðina, efni, lag, veggjalög, gipsplata, einangrun, hurðastærðir, gluggastærðir, yfirlit op, csv, 3d, bim, ifc, rvt, byggingarlíkan, magn, veggir, gólf, hurðir, gluggar, súlur, rými, eftir gerð, eftir kóta, uppfærsla, nýrra líkan, hönnunarþróun
-from: 8c4c12c9
+from: 7cf2b127
 ---
 
 Þú þarft ekki að bíða eftir næsta teikningasetti. Þegar arkitektinn sendir byggingarlíkanið skaltu opna það hér og taka magntölurnar beint úr því. Líkanið er lesið á tölvunni þinni; ekkert er sent neitt.

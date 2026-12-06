@@ -2,7 +2,7 @@
 title: Címkejegyzék betöltése mennyiségként
 summary: Az épületmodellből exportált címkejegyzék (CSV) típusos mennyiségekké válik a mennyiségkimutatásban, címkénként egyre, így a modell darabszámai és területei a saját méréseivel együtt láthatók.
 keywords: címkék, címkejegyzék, épületmodell, BimCraft, IFC, mennyiségek, csv, kimutatás, importálás, típusos mennyiség
-from: a60c19b6
+from: 8e45c4a3
 ---
 
 Az eszköztár {{ui:Tags}} gombja a BimCraftban CSV-fájlként mentett címkejegyzéket tölti be. Minden különböző címke egy típusos mennyiséggé válik, ugyanolyanná, mint a CivilCraft vágás és feltöltés mennyiségei.

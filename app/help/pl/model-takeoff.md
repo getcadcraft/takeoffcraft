@@ -2,7 +2,7 @@
 title: Przedmiar z modelu budynku
 summary: Otwórz model IFC od architekta, zobacz go w 3D, wybierz ściany, stropy, drzwi i resztę według typu, materiału, warstwy lub rozmiaru i przenieś ich liczby, długości, pola i objętości do przedmiaru. Nowsza kopia modelu aktualizuje te same ilości.
 keywords: model, przedmiar z modelu, widok 3D, kliknij element, znajdź wiersz, materiał, warstwa, warstwy ściany, płyta gipsowo-kartonowa, izolacja, rozmiary drzwi, rozmiary okien, zestawienie otworów, csv, 3d, bim, ifc, rvt, model budynku, ilości, ściany, stropy, drzwi, okna, słupy, pomieszczenia, według typu, według poziomu, aktualizacja, nowszy model, projekt wykonawczy
-from: 8c4c12c9
+from: 7cf2b127
 ---
 
 Nie musisz czekać na następny komplet rysunków. Gdy architekt wyśle model budynku, otwórz go tutaj i weź ilości prosto z niego. Model jest odczytywany na Twoim komputerze; nic nie jest nigdzie wysyłane.

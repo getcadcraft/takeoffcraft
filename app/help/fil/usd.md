@@ -2,7 +2,7 @@
 title: I-export ang 3D check view bilang USD
 summary: Isulat ang mga pader, slab, plate at run ng 3D check view bilang USD package, bawat isa kasama ang item at dami nito.
 keywords: usd, usdz, openusd, export, 3d, check view, pader, slab, pag-render
-from: 55bd10c6
+from: dccb3e28
 ---
 
 Sa 3D check view, piliin ang {{ui:USD package (.usdz)}} sa tabi ng {{ui:GLB}}.

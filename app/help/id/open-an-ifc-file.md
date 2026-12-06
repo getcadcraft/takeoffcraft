@@ -2,7 +2,7 @@
 title: Ambil kuantitas dari file IFC 4.3
 summary: Buka file IFC 4.3 untuk jalan, rel kereta, jembatan atau pekerjaan tanah dan dapatkan hitungan per kelas, dengan panjang, luas dan volume yang dinyatakan file, sebagai kuantitas bertipe.
 keywords: ifc, ifc4x3, ifc 4.3, jalan, rel kereta, jembatan, perkerasan, kanstin, lapis, pekerjaan tanah, bearing, infrastruktur, kuantitas, bim, sipil, kuantitas bertipe
-from: 6b08c2c4
+from: 5899ae41
 ---
 
 File IFC 4.3 dapat memuat jalan, rel kereta api, jembatan, pekerjaan laut, dan bagian-bagian penyusunnya: perkerasan, lapis, kanstin, rel, pekerjaan tanah, bearing, tiang pancang, dan lainnya. TakeoffCraft membacanya dan mengubahnya menjadi kuantitas bertipe yang dapat Anda beri harga.

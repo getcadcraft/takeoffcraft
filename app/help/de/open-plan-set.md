@@ -1,68 +1,68 @@
 ---
-title: Eine Mengenermittlung beginnen und eine Planmappe öffnen
-summary: Eine oder mehrere PDFs als Planmappe öffnen, sich zwischen den Blättern zurechtfinden und zwischen ihnen wechseln.
-keywords: öffnen, Planmappe, mehrere PDFs, mehrere Dateien, Blätter, Zeichnungen, Seitenbeschriftungen, Blattliste, navigieren, ablegen, Übergabe, in einer anderen App öffnen, Markierung
-from: ed434468
+title: Mengenermittlung starten und einen Planssatz öffnen
+summary: Ein oder mehrere PDFs als Planssatz öffnen, sich zwischen den Blättern zurechtfinden und zwischen ihnen wechseln.
+keywords: öffnen, Planssatz, mehrere PDFs, mehrere Dateien, Blätter, Zeichnungen, Seitenbeschriftungen, Blattliste, navigieren, ablegen, Übergabe, in einer anderen App öffnen, Markierung
+from: 96acce4e
 ---
 
-Eine Planmappe besteht oft aus mehreren PDFs: Architektur, Tragwerk, Haustechnik. TakeoffCraft öffnet sie nebeneinander als eine Liste von Blättern, und eine Mengenermittlung kann alle abdecken.
+Ein Planssatz besteht oft aus mehreren PDFs: Architektur, Tragwerk, Technik. TakeoffCraft öffnet sie nebeneinander als eine Liste von Blättern, und eine Mengenermittlung kann alle abdecken.
 
 ## Die PDFs öffnen
 
 1. Wählen Sie {{ui:PDFs öffnen}} in der Gruppe {{ui:Datei}} oder drücken Sie {{key:Mod+O}}. (Die anderen Menüstile nennen es {{ui:PDFs öffnen…}}.)
-2. Wählen Sie im Dateidialog jede PDF der Mappe. Halten Sie {{pick:mac=Command|windows=Ctrl|linux=Ctrl}} gedrückt, um mehrere zu wählen, oder {{key:Shift}}, um einen Bereich zu wählen.
-3. Öffnen wählen.
-   Während jede Datei gelesen wird, erscheint die Meldung „(Name) wird geöffnet…“. Danach erscheint jede Seite unter {{ui:Blätter}}, und die erste Seite der ersten neuen PDF wird geöffnet.
+2. Wählen Sie im Dateidialog jedes PDF des Satzes aus. Halten Sie {{pick:mac=Command|windows=Ctrl|linux=Ctrl}} gedrückt, um mehrere auszuwählen, oder {{key:Shift}} für einen Bereich.
+3. Wählen Sie Öffnen.
+   Eine Meldung „(Name) wird geöffnet…“ erscheint, während jede Datei gelesen wird. Dann erscheint jede Seite unter {{ui:Blätter}}, und die erste Seite des ersten neuen PDFs öffnet sich.
 
-Sie können auch PDFs aus {{pick:mac=Finder|windows=Explorer|linux=Ihrem Dateimanager}} ziehen und irgendwo auf TakeoffCraft ablegen. Während Sie ziehen, erscheint der Rahmen „PDFs, DWG- oder DXF-Zeichnungen oder eine .takeoff.json hier ablegen“.
+Sie können die PDFs auch aus {{pick:mac=Finder|windows=Datei-Explorer|linux=Ihrem Dateiverwaltungsprogramm}} ziehen und überall in TakeoffCraft ablegen. Während Sie ziehen, erscheint ein Rahmen „PDFs, DWG- oder DXF-Zeichnungen oder ein .takeoffcraft-Projekt ablegen“.
 
-Um später weitere PDFs hinzuzufügen, gehen Sie genauso vor. PDFs, die bereits geöffnet sind, werden übersprungen.
+Um später weitere PDFs hinzuzufügen, gehen Sie genauso vor. PDFs, die schon geöffnet sind, werden übersprungen.
 
-Der Startbildschirm listet außerdem die PDFs und Mengenermittlungen auf, die Sie zuletzt geöffnet haben, in Browsern, die einer Seite erlauben, eine Datei erneut zu öffnen (Chrome und Edge). Klicken Sie auf eine, um sie zu öffnen; der Browser fragt möglicherweise zuerst nach der Erlaubnis. Siehe [Ihre Dateien](common:your-files).
+Der Startbildschirm listet auch die PDFs und Mengenermittlungen auf, die Sie kürzlich geöffnet haben, in Browsern, die einer Seite erlauben, eine Datei erneut zu öffnen (Chrome und Edge). Klicken Sie auf eine, um sie zu öffnen; der Browser fragt eventuell zuerst um Erlaubnis. Siehe [Ihre Dateien](common:your-files).
 
 :::note
-Nichts wird hochgeladen. Der Browser liest die PDFs auf Ihrem Computer, und sie sind aus TakeoffCraft entfernt, sobald Sie den Tab schließen oder {{ui:Neu}} wählen.
+Nichts wird hochgeladen. Der Browser liest die PDFs auf Ihrem Computer, und sie sind aus TakeoffCraft verschwunden, sobald Sie den Tab schließen oder {{ui:Neu}} wählen.
 :::
 
 ## Zeichnungen neben PDFs
 
-{{ui:PDFs öffnen}} nimmt auch DWG- und DXF-Zeichnungen, allein oder zusammen mit PDFs: Modellbereich und Layouts jeder Zeichnung werden zu Blättern in derselben Liste. Siehe [Eine DWG- oder DXF-Zeichnung öffnen](topic:open-a-drawing), dann [Aus einer Zeichnung zählen](topic:count-from-a-drawing).
+{{ui:PDFs öffnen}} nimmt auch DWG- und DXF-Zeichnungen, allein oder zusammen mit PDFs: Der Modellbereich und die Layouts jeder Zeichnung werden Blätter in derselben Liste. Siehe [DWG- oder DXF-Zeichnung öffnen](topic:open-a-drawing), dann [Aus einer Zeichnung zählen](topic:count-from-a-drawing).
 
-## Eine PDF, die aus einer anderen App übergeben wird
+## Ein PDF, das von einer anderen App übergeben wurde
 
-Eine andere App der Reihe kann Ihnen die PDF übergeben, die sie geöffnet hat: Sie öffnet TakeoffCraft in einem neuen Tab, und die PDF öffnet sich dort, als hätten Sie sie abgelegt. Die Statusleiste sagt „(Name) geöffnet, übergeben von (App). Die Originaldatei ist unverändert.“ Nichts wird hochgeladen; die Datei läuft durch den eigenen Speicher dieses Browsers und ist daraus entfernt, sobald sie sich geöffnet hat.
+Eine andere App der Produktfamilie kann Ihnen das PDF übergeben, das sie geöffnet hat: Sie öffnet TakeoffCraft in einem neuen Tab, und das PDF öffnet sich dort, als hätten Sie es dorthin gezogen. Die Statusleiste sagt „(Name) übergeben von (App) geöffnet. Die Originaldatei ist unverändert.“ Nichts wird hochgeladen; die Datei läuft durch den eigenen Speicher dieses Browsers und ist daraus verschwunden, sobald sie geöffnet ist.
 
-Sagt die Statusleiste, die PDF sei „nicht angekommen“, hat der Tab zu lange gewartet oder die PDF war bereits in einem anderen Tab geöffnet: Öffnen Sie sie mit {{ui:PDFs öffnen}}.
+Wenn die Statusleiste sagt, das PDF sei „nicht angekommen“, hat der Tab zu lange gewartet oder das PDF war bereits in einem anderen Tab geöffnet: Öffnen Sie es mit {{ui:PDFs öffnen}}.
 
-Umgekehrt hat die Blattleiste unter der Zeichnung eine Schaltfläche {{ui:MarkupCraft}}, wenn MarkupCraft dort läuft, wo Sie arbeiten, und eine Datei annehmen kann: Sie öffnet die PDF des Blatts auf dem Bildschirm in MarkupCraft, in einem neuen Tab, zum Prüfen und Markieren.
+Umgekehrt gilt: Wenn MarkupCraft dort läuft, wo Sie sind, und eine Datei annehmen kann, hat die Blattleiste unter der Zeichnung eine Schaltfläche {{ui:MarkupCraft}}. Sie öffnet das PDF des Blatts auf dem Bildschirm in MarkupCraft, in einem neuen Tab, um es zu prüfen und zu markieren.
 
 ## Ein Blatt finden
 
-- Scrollen Sie links in der Liste {{ui:Blätter}} und klicken Sie auf ein Blatt.
-- Geben Sie oben in der Liste in **Blätter durchsuchen** ein, um nach Blattnummer, Dateiname oder Seitenbeschriftung zu filtern. Die Zahl neben {{ui:Blätter}} zeigt „3 von 40“, solange ein Filter aktiv ist.
-- Drücken Sie {{key:PageDown}} für das nächste Blatt und {{key:PageUp}} für das vorherige. Sie folgen der Liste, so wie sie gefiltert ist.
+- Scrollen Sie die Liste {{ui:Blätter}} links und klicken Sie auf ein Blatt.
+- Tippen Sie in **Blätter suchen** oben in der Liste, um nach Blattnummer, Dateiname oder Seitenbeschriftung zu filtern. Die Zahl neben {{ui:Blätter}} zeigt „3 von 40“, solange ein Filter aktiv ist.
+- Drücken Sie {{key:PageDown}} für das nächste Blatt und {{key:PageUp}} für das vorherige. Sie folgen der Liste, wie gefiltert.
 
 :::mac
-Auf einer Mac-Tastatur ohne Tasten Bild auf und Bild ab drücken Sie fn zusammen mit dem Pfeil nach oben oder unten.
+Auf einer Mac-Tastatur ohne Bild-auf- und Bild-ab-Tasten drücken Sie fn mit der Pfeiltaste nach oben oder unten.
 :::
 
 ## Wie Blätter benannt werden
 
-- Eine Seite, der ihre PDF eine Beschriftung gibt, etwa `A-101`, wird nach dieser Beschriftung benannt.
+- Eine Seite, deren PDF ihr eine Beschriftung gibt, etwa `A-101`, heißt nach dieser Beschriftung.
 - Eine Seite ohne Beschriftung (oder mit einer Beschriftung, die nur ihre Seitenzahl ist) heißt „(Dateiname), Seite (n)“.
-- Sind mehrere PDFs geöffnet, tragen beschriftete Blätter zusätzlich den Dateinamen: „A-101 — Architektur“.
+- Mit mehreren geöffneten PDFs tragen beschriftete Blätter auch den Dateinamen: „A-101 — Architektur“.
 
-Blattnamen lassen sich vorerst nicht von Hand eingeben.
+Blattnamen können noch nicht von Hand eingegeben werden.
 
 ## Ein Blatt betrachten
 
 - Drehen Sie das Mausrad, um am Zeiger zu zoomen.
-- Pan: Ziehen Sie mit der linken oder mittleren Taste. Bei {{ui:Auto-Zählen}} oder wenn Sie an der Ecke einer Markierung beginnen, halten Sie {{key:Space}} beim Ziehen gedrückt oder ziehen Sie mit der mittleren Taste.
+- Ziehen Sie mit der linken oder mittleren Taste, um zu verschieben. Mit {{ui:Auto-Zählen}} oder wenn Sie auf der Ecke einer Markierung beginnen, halten Sie {{key:Space}} beim Ziehen gedrückt oder ziehen Sie mit der mittleren Taste.
 - Drücken Sie {{key:F}} oder wählen Sie {{ui:Seite einpassen}}, um das ganze Blatt zu sehen; {{key:W}} oder {{ui:Breite einpassen}} passt seine Breite ein.
-- Drücken Sie {{key:Plus}} oder {{key:=}}, um hineinzuzoomen, und {{key:Minus}}, um herauszuzoomen, jeweils um die Mitte der Ansicht.
+- Drücken Sie {{key:Plus}} oder {{key:=}}, um zu vergrößern, und {{key:Minus}}, um zu verkleinern, jeweils um die Mitte der Ansicht.
 
-Jedes Blatt merkt sich Zoom und Position, solange es geöffnet ist.
+Jedes Blatt merkt sich seinen eigenen Zoom und seine Position, solange es geöffnet bleibt.
 
-## Weiter
+## Als Nächstes
 
-Bevor Sie ein Blatt messen können, braucht es einen Maßstab: [Den Maßstab festlegen](topic:set-the-scale).
+Bevor Sie ein Blatt messen können, braucht es einen Maßstab: [Maßstab festlegen](topic:set-the-scale).

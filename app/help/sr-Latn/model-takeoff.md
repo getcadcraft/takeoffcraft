@@ -2,7 +2,7 @@
 title: Uzmi količine iz modela zgrade
 summary: Otvori arhitektonski IFC model, pogledaj ga u 3D, izaberi zidove, podove, vrata i ostalo po tipu, materijalu, sloju ili veličini, i prenesi njihove brojeve, dužine, površine i zapremine u predmer. Novija kopija modela ažurira iste količine.
 keywords: model, predmer iz modela, 3D prikaz, klik na deo, pronađi red, materijal, sloj, slojevi zida, gips-karton, izolacija, veličine vrata, veličine prozora, specifikacija otvora, csv, 3D, BIM, IFC, RVT, model zgrade, količine, zidovi, podovi, vrata, prozori, stubovi, prostorije, po tipu, po nivou, ažuriranje, novija verzija modela, razrada projekta
-from: 8c4c12c9
+from: 7cf2b127
 ---
 
 Ne moraš da čekaš sledeći set crteža. Kada arhitekta pošalje model zgrade, otvori ga ovde i uzmi količine direktno iz njega. Model se čita na tvom računaru; ništa se nigde ne šalje.

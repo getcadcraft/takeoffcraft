@@ -2,7 +2,7 @@
 title: Too märgiloend koguste hulka
 summary: Hoonemudelist eksporditud märgiloend (CSV) muutub koguste arvestuses tüüpitud kogusteks, üks märgi kohta, nii et mudeli arvud ja pindalad on kõrvuti sinu mõõdetuga.
 keywords: märgised, märgiloend, hoonemudel, bimcraft, ifc, kogused, csv, loend, import, tüüpitud kogus
-from: a60c19b6
+from: 8e45c4a3
 ---
 
 {{ui:Märgised}} tööriistaribal toob sisse märgiloendi, mille BimCraft salvestas CSV-failina. Iga erinev märgis muutub tüüpitud koguseks, samaks liigiks, milleks muutuvad CivilCraft'i lõige ja täide.

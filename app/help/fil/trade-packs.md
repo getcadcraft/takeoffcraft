@@ -2,7 +2,7 @@
 title: Mga trade pack
 summary: Magdagdag ng libreng assemblies para sa isang trade sa iyong price library, alisin ang mga ito sa isang hakbang, at ibahagi ang sarili mong library bilang pack.
 keywords: trade pack, pack, assemblies, templates, starter items, kuryente, drywall, framing, pintura, concrete, flooring, masonry, roofing, siding, karpintero, tubero, hvac, insulation, landscape, decking, general contractor, csi, masterformat, cc0, idagdag, alisin, ibahagi
-from: d3c036be
+from: 0c4fb518
 ---
 
 Ang **trade pack** ay set ng mga handang item para sa isang trade: bawat isa ay may sariling unit, taas o lalim, waste at **assembly**, ang mga bahagi at formula na nagbabago ng sinukat na run, lawak o bilang tungo sa mga materyales. Halimbawa, ang drywall partition ay nagdadala ng track, stud, sheet, tornilyo, tape at compound.

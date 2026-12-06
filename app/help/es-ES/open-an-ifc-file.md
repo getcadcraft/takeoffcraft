@@ -2,7 +2,7 @@
 title: Incorporar cantidades desde un archivo IFC 4.3
 summary: Abra un archivo IFC 4.3 de una carretera, una vía férrea, un puente o unas obras de tierra, y obtenga un recuento por clase, con las longitudes, áreas y volúmenes que indica el archivo, como cantidades tipificadas.
 keywords: ifc, ifc4x3, ifc 4.3, carretera, vía férrea, puente, pavimento, bordillo, capa, movimiento de tierras, apoyo, infraestructura, cantidades, bim, civil, cantidades tipificadas
-from: 6b08c2c4
+from: 5899ae41
 ---
 
 Un archivo IFC 4.3 puede contener carreteras, vías férreas, puentes, obras marítimas y las partes que los forman: pavimentos, capas, bordillos, carriles, movimientos de tierras, apoyos, pilotes y más. TakeoffCraft los lee y los convierte en cantidades tipificadas que puede presupuestar.

@@ -2,7 +2,7 @@
 title: Pek perdagangan
 summary: Tambah himpunan percuma untuk satu perdagangan ke pustaka harga anda, alih keluarnya dalam satu langkah, dan kongsi pustaka anda sendiri sebagai pek.
 keywords: pek perdagangan, pek, himpunan, templat, item permulaan, elektrik, drywall, rangka, mengecat, konkrit, lantai, bata, bumbung, siding, pertukangan kayu, paip, hvac, penebat, landskap, dek, kontraktor am, csi, masterformat, cc0, tambah, alih keluar, kongsi
-from: d3c036be
+from: 0c4fb518
 ---
 
 **Pek perdagangan** ialah set item siap sedia untuk satu perdagangan: setiap satu dengan unitnya, ketinggian atau kedalamannya, pembaziran dan **himpunannya**, iaitu bahagian dan formula yang menukar larian, luas atau kiraan yang diukur kepada bahan. Sekatan drywall, contohnya, membawa landasnya, kayu rangka, papan, skru, pita dan sebatian sambungan.

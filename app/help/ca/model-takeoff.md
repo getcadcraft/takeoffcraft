@@ -2,7 +2,7 @@
 title: Pren quantitats d'un model d'edifici
 summary: Obriu el model IFC de l'arquitecte, veieu-lo en 3D, trieu murs, forjats, portes i la resta per tipus, material, capa o mida, i porteu-ne els recomptes, longituds, àrees i volums a l'amidament. Una còpia més nova del model actualitza les mateixes quantitats.
 keywords: model, amidament de model, vista 3D, fes clic a una peça, troba la fila, material, capa, capes de paret, plafó de cartró-guix, aïllament, mides de portes, mides de finestres, llista de portes i finestres, csv, 3d, bim, ifc, rvt, model d'edifici, quantitats, murs, forjats, portes, finestres, pilars, sales, per tipus, per nivell, actualitza, model més nou, disseny de desenvolupament
-from: 8c4c12c9
+from: 7cf2b127
 ---
 
 No cal que espereu el següent joc de plànols. Quan l'arquitecte envia el model de l'edifici, obriu-lo aquí i preneu les quantitats directament d'ell. El model es llegeix al vostre ordinador; no s'envia enlloc.

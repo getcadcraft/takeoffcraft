@@ -2,7 +2,7 @@
 title: Neem hoeveelhede van 'n gebougemodel af
 summary: Maak die argitek se IFC-model oop, sien dit in 3D, kies mure, vloere, deure en die res volgens tipe, materiaal, laag of grootte, en bring hul tellings, lengtes, oppervlaktes en volumes in die hoeveelheidsopname. 'n Nuwer afskrif van die model werk dieselfde hoeveelhede op.
 keywords: model, modelhoeveelheidsopname, 3D-aansig, klik op 'n onderdeel, vind die ry, materiaal, laag, muurlae, gipskarton, isolasie, deurgroottes, venstergroottes, openingstabel, csv, 3d, bim, ifc, rvt, gebougemodel, hoeveelhede, mure, vloere, deure, vensters, kolomme, vertrekke, volgens tipe, volgens vlak, opdateer, nuwer model, ontwerpontwikkeling
-from: 8c4c12c9
+from: 7cf2b127
 ---
 
 Jy hoef nie op die volgende tekenstel te wag nie. Wanneer die argitek die gebougemodel stuur, maak dit hier oop en neem die hoeveelhede direk daaruit. Die model word op jou rekenaar gelees; niks word iewers gestuur nie.

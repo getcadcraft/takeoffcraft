@@ -2,7 +2,7 @@
 title: Hent en tag-liste ind som mængder
 summary: En tag-liste eksporteret fra bygningsmodellen (CSV) bliver til typede mængder i mængdeudtrækket, én pr. tag, så modellens antal og arealer står ved siden af det, du har målt.
 keywords: tags, tag-liste, bygningsmodel, bimcraft, ifc, mængder, csv, liste, import, typet mængde
-from: a60c19b6
+from: 8e45c4a3
 ---
 
 {{ui:Tags}} på værktøjslinjen henter en tag-liste ind, som BimCraft har gemt som en CSV-fil. Hver særskilt tag bliver til en typet mængde, samme slags som CivilCraft's afgravning og opfyld bliver til.

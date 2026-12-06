@@ -2,7 +2,7 @@
 title: Formats des pages et noms de papier
 summary: Voir le format de chaque feuille en millimètres et en pouces, ainsi que son nom de papier (séries A, B et C, ANSI, ARCH), et regrouper un jeu mixte par format pour repérer les feuilles atypiques.
 keywords: format de page, format de papier, nom de papier, a0, a1, a2, a3, a4, série b, série c, ansi, arch, architectural, mm, pouces, format personnalisé, par format, format atypique, jeu mixte, échelle, jeu de plans, mediabox, rotation
-from: 9c061c07
+from: 3a2af738
 ---
 
 Une échelle n'a de sens que sur le bon papier. {{ui:TakeoffCraft}} lit le format de chaque feuille PDF et en donne le nom de papier, afin que vous voyiez une feuille imprimée à une autre taille avant de vous fier à une mesure qui s'y trouve.

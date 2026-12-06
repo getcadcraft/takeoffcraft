@@ -2,7 +2,7 @@
 title: Lieferantenbestand und Lieferzeiten prüfen
 summary: Fügen Sie die Bestandsliste eines Lieferanten (CSV oder Tabelle) hinzu. TakeoffCraft prüft damit, was die Mengenermittlung braucht, einschließlich Verschnitt: genug auf Lager und wie lang die Wartezeit ist. Fehlmengen und lange Wartezeiten erscheinen im Bereich „Probleme“.
 keywords: Lieferant, Bestand, auf Lager, Lieferzeit, Verfügbarkeit, Fehlmenge, Nachbestellung, Bestellliste, csv, SKU, Verkäufer, Materialien, Lieferung, Probleme
-from: f11160fb
+from: c169eb9c
 ---
 
 {{ui:Lieferung}} in der Symbolleiste (der Lkw) prüft, was Ihre Mengenermittlung braucht, gegen die Bestandsliste eines Lieferanten. Die relevanten Zeilen des Lieferanten werden in der eigenen Datei der Mengenermittlung gespeichert. Nichts wird irgendwohin gesendet, und niemand fragt beim Lieferanten nach: Die Datei bringen Sie mit.

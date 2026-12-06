@@ -2,7 +2,7 @@
 title: Mesura àrees amb talls
 summary: Delimiteu terres, sostres i lloses, traieu-hi forats, afegiu-hi vores corbes, cercles i talls circulars, i llegiu l'àrea i el perímetre.
 keywords: omplir sala, omplir per flux, galleda de pintura, clic dins d'una sala, àrea automàtica, back-out, backout, descompte, columna, pou, deduir de diversos elements, àrea, polígon, contorn, peus quadrats, sf, tall, forat, deduir, cercle, rodó, arc, perímetre, terra, sostre, llosa
-from: 34648db7
+from: e7982336
 ---
 
 Un element d'àrea mesura l'àrea tancada. Cada contorn pot tenir forats tallats (un pou, una columna, una jardinera), i les seves vores poden ser rectes o corbes.

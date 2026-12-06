@@ -2,7 +2,7 @@
 title: Soha paketlari
 summary: Soha uchun bepul yigʻmalarni narxlar kutubxonangizga qoʻshing, ularni bir qadamda olib tashlang va oʻz kutubxonangizni paket sifatida ulashing.
 keywords: soha paketi, paket, yigʻmalar, shablonlar, boshlangʻich elementlar, elektr, gipsokarton, karkas, boʻyash, beton, pol qoplamasi, gʻishtkorlik, tom qoplamasi, tashqi qoplama, duradgorlik, santexnika, hvac, izolyatsiya, landshaft, dekking, bosh pudratchi, csi, masterformat, cc0, qoʻshish, olib tashlash, ulashish
-from: d3c036be
+from: 0c4fb518
 ---
 
 **Soha paketi** bu bitta soha uchun tayyor elementlar toʻplami: har biri oʻz birligi, balandligi yoki chuqurligi, chiqindisi va **yigʻmasi** bilan, ya'ni oʻlchangan chiziq, maydon yoki sanoqni materialga aylantiradigan qismlar va formulalar bilan. Masalan, gipsokarton devor oʻz yoʻnaltiruvchi profilini, karkas profillarini, listlarni, vintlarni, lentani va shpaklyovkani olib keladi.

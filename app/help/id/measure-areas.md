@@ -2,7 +2,7 @@
 title: Ukur area dengan lubang potong
 summary: Buat garis tepi lantai, plafon, dan pelat, potong lubang darinya, tambahkan tepi melengkung, lingkaran, dan lubang potong bulat, lalu baca luas dan keliling.
 keywords: isi ruang, flood fill, ember cat, klik di dalam ruang, area otomatis, back-out, backout, kolom, shaft, kurangi dari beberapa item, area, poligon, garis tepi, kaki persegi, SF, lubang potong, lubang, kurangi, lingkaran, bulat, busur, keliling, lantai, plafon, pelat
-from: 34648db7
+from: e7982336
 ---
 
 Item luas mengukur luas tertutup. Setiap garis tepi dapat memiliki lubang yang dipotong darinya (shaft, kolom, pot tanaman), dan tepinya dapat lurus atau melengkung.

@@ -2,7 +2,7 @@
 title: Kiekių skaičiavimas iš pastato modelio
 summary: Atverkite architekto IFC modelį, pamatykite jį 3D, pasirinkite sienas, perdangas, duris ir kitus pagal tipą, medžiagą, sluoksnį ar dydį ir perkelkite jų kiekius, ilgius, plotus ir tūrius į kiekių skaičiavimą. Naujesnė modelio kopija atnaujina tuos pačius kiekius.
 keywords: modelis, modelio kiekių skaičiavimas, 3D vaizdas, spustelėkite detalę, raskite eilutę, medžiaga, sluoksnis, sienų sluoksniai, gipso plokštė, izoliacija, durų dydžiai, langų dydžiai, durų ir langų žiniaraštis, csv, 3d, bim, ifc, rvt, pastato modelis, kiekiai, sienos, perdangos, durys, langai, kolonos, patalpos, pagal tipą, pagal lygį, atnaujinimas, naujesnis modelis, projekto plėtra
-from: 8c4c12c9
+from: 7cf2b127
 ---
 
 Nereikia laukti kito brėžinių rinkinio. Kai architektas atsiunčia pastato modelį, atverkite jį čia ir kiekius paimkite tiesiai iš jo. Modelis nuskaitomas jūsų kompiuteryje; niekas nesiunčiama niekur.

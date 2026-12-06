@@ -2,7 +2,7 @@
 title: Paquets d'oficis
 summary: Afegeix a la teva biblioteca de preus conjunts d'elements gratuïts per a un ofici, elimina'ls en un sol pas i comparteix la teva biblioteca com a paquet.
 keywords: paquet d'ofici, paquet, muntatges, plantilles, elements inicials, elèctric, pladur, estructura, pintura, formigó, paviments, maçoneria, cobertes, revestiment, fusteria, fontaneria, hvac, aïllament, paisatgisme, entarimat, contractista general, csi, masterformat, cc0, afegeix, elimina, comparteix
-from: d3c036be
+from: 0c4fb518
 ---
 
 Un **paquet d'ofici** és un conjunt d'elements fets per a un ofici: cadascun amb la seva unitat, la seva alçada o profunditat, la seva pèrdua i el seu **preu descompost**, les peces i fórmules que converteixen un recorregut, una àrea o un recompte mesurat en materials. Un envà de pladur, per exemple, porta el seu rail, muntants, plaques, cargols, cinta i pasta.

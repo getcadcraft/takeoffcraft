@@ -2,7 +2,7 @@
 title: Gömülü karbon ve 5D fiyat tablosu
 summary: Karbon, her kalemin miktarından ve açık bir faktör tablosundan metrajın gömülü karbonunu toplar; oranlarınızı 5D maliyetler için BimCraft'a bir fiyat tablosu olarak gönderir.
 keywords: karbon, gömülü karbon, kgco2e, co2, faktörler, A1-A3, taşıma, fire, 5d, fiyat tablosu, maliyet, bimcraft, EPD
-from: f4bff3b8
+from: 0256651f
 ---
 
 Araç çubuğundaki {{ui:Karbon}}, ölçtüklerinizin gömülü karbonunu toplar ve oranlarınızı bina modelinin kullanabileceği bir fiyat tablosuna çevirir. Bu bir tahmindir, bir değerlendirme değildir.

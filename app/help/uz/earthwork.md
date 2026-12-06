@@ -2,7 +2,7 @@
 title: Yer ishlari va nuqtaviy balandliklar
 summary: Sayt rejasida nuqtaviy balandliklarni belgilang, ularni sirt hamda kesish va toʻldirish uchun CivilCraft'ga uzating va bu yerda oddiy qazish miqdorlarini oling.
 keywords: yer ishlari, qazish, kesish, toʻldirish, kesish va toʻldirish, vertikal rejalashtirish, nuqtaviy balandlik, balandliklar, topo, sirt, triangulyatsiya, civilcraft, nuqtalar, pnezd, xandaq
-from: a898e508
+from: b7ccbc98
 ---
 
 TakeoffCraft varaqda chizilgan narsalarni oʻlchaydi. Yer ishlari yer sirtini talab qiladi, shuning uchun u CivilCraft bilan birgalikda ishlatiladi: CivilCraft nuqtalardan sirtlar quradi, ularni vertikal rejalashtiradi va kesish, toʻldirish hamda tashishni hisoblaydi.

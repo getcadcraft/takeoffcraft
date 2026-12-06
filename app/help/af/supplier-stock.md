@@ -2,7 +2,7 @@
 title: Kontroleer voorraad en leeftye van verskaffers
 summary: Voeg 'n verskaffer se voorraadlys (CSV of sigblad) by en TakeoffCraft kontroleer wat die hoeveelheidsopname benodig, met afval, daarteen: genoeg in voorraad, en hoe lank die wag is. Tekorte en lang wagte verskyn in die Probleme-paneel.
 keywords: verskaffer, voorraad, in voorraad, leeftyd, beskikbaarheid, tekort, agterorder, bestellys, csv, sku, verkoper, materiale, voorsiening, probleme
-from: f11160fb
+from: c169eb9c
 ---
 
 {{ui:Voorraad}} op die nutsbalk (die vragwa) kontroleer wat jou hoeveelheidsopname benodig teen 'n verskaffer se voorraadlys. Die verskaffer se rye wat saak maak, word in die hoeveelheidsopname se eie lêer bewaar. Niks word êrens gestuur nie en niks vra 'n verskaffer nie: jy bring die lêer.

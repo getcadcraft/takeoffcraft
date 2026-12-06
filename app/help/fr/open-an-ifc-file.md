@@ -2,7 +2,7 @@
 title: "Importer les quantités d'un fichier IFC 4.3"
 summary: "Ouvrez un fichier IFC 4.3 d'une route, d'une voie ferrée, d'un pont ou de terrassements, et obtenez un comptage par classe, avec les longueurs, surfaces et volumes que le fichier indique, sous forme de quantités typées."
 keywords: ifc, ifc4x3, ifc 4.3, route, voie ferrée, pont, chaussée, bordure, couche, terrassements, appui, infrastructure, quantités, bim, civil, quantités typées
-from: 6b08c2c4
+from: 5899ae41
 ---
 
 Un fichier IFC 4.3 peut contenir des routes, des voies ferrées, des ponts, des ouvrages maritimes et les éléments qui les composent : chaussées, couches, bordures, rails, terrassements, appuis, pieux, etc. TakeoffCraft les lit et les transforme en quantités typées que vous pouvez chiffrer.

@@ -2,7 +2,7 @@
 title: Handelspakkette
 summary: Voeg gratis samestellings vir 'n handel by jou prysbiblioteek, verwyder hulle in een stap, en deel jou eie biblioteek as 'n pakket.
 keywords: handelspakket, pakket, samestellings, sjablone, beginitems, elektries, drywall, raamwerk, verf, beton, vloerbedekking, messelwerk, dakwerk, sywand, timmerwerk, loodgieter, hvac, isolasie, landskap, dekking, algemene kontrakteur, csi, masterformat, cc0, voeg by, verwyder, deel
-from: d3c036be
+from: 0c4fb518
 ---
 
 'n **handelspakket** is 'n stel kant-en-klare items vir een handel: elk met sy eenheid, sy hoogte of diepte, sy afval en sy **samestelling**, die dele en formules wat 'n gemete lopie, oppervlakte of telling in materiale omskep. 'n Drywall-skeidingswand bring byvoorbeeld sy spoor, stutte, plate, skroewe, band en pleistermengsel.

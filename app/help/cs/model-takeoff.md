@@ -2,7 +2,7 @@
 title: Výkaz množství z modelu budovy
 summary: Otevřete architektonický model IFC, zobrazte ho ve 3D, vyberte stěny, podlahy, dveře a ostatní podle typu, materiálu, vrstvy nebo velikosti a přeneste jejich počty, délky, plochy a objemy do výkazu výměr. Novější verze modelu aktualizuje stejná množství.
 keywords: model, výkaz z modelu, pohled 3D, kliknutí na díl, najít řádek, materiál, vrstva, vrstvy stěn, sádrokarton, izolace, velikosti dveří, velikosti oken, přehled otvorů, csv, 3D, bim, ifc, rvt, model budovy, množství, stěny, podlahy, dveře, okna, sloupy, místnosti, podle typu, podle podlaží, aktualizace, novější model, projektová dokumentace
-from: 8c4c12c9
+from: 7cf2b127
 ---
 
 Nemusíte čekat na další sadu výkresů. Když architekt pošle model budovy, otevřete ho zde a množství převezměte přímo z něj. Model se čte na vašem počítači; nic se nikam neodesílá.

@@ -2,7 +2,7 @@
 title: Importa un quadre d'etiquetes com a quantitats
 summary: Un quadre d'etiquetes exportat del model de l'edifici (CSV) es converteix en quantitats tipades a l'amidament, una per etiqueta, perquè els recomptes i les àrees del model quedin al costat del que has mesurat.
 keywords: etiquetes, quadre d'etiquetes, model d'edifici, bimcraft, ifc, quantitats, csv, quadre, importació, quantitat tipada
-from: a60c19b6
+from: 8e45c4a3
 ---
 
 {{ui:Etiquetes}} a la barra d'eines importa un quadre d'etiquetes que BimCraft ha desat com a fitxer CSV. Cada etiqueta diferent es converteix en una quantitat tipada, del mateix tipus que esdevenen el desmunt i el terraplè de CivilCraft.

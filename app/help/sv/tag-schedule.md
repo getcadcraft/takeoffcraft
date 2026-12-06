@@ -2,7 +2,7 @@
 title: Ta in en taggförteckning som mängder
 summary: En taggförteckning exporterad från byggnadsmodellen (CSV) blir typade mängder i mängdavtagningen, en per tagg, så att modellens antal och areor står bredvid det du mätt.
 keywords: taggar, taggförteckning, byggnadsmodell, bimcraft, ifc, mängder, csv, förteckning, import, typad mängd
-from: a60c19b6
+from: 8e45c4a3
 ---
 
 {{ui:Taggar}} i verktygsfältet tar in en taggförteckning som BimCraft sparat som en CSV-fil. Varje unik tagg blir en typad mängd, av samma slag som CivilCrafts schakt och fyllning blir.

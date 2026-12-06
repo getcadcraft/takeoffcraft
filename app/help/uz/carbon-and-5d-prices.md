@@ -2,7 +2,7 @@
 title: Oʻrnatilgan uglerod va 5D narx jadvali
 summary: Uglerod hajmlarni hisoblashning har bir elementining miqdoridan va ochiq koeffitsientlar jadvalidan hajmlarning oʻrnatilgan uglerodini yigʻadi hamda stavkalaringizni BimCraft ga 5D xarajatlari uchun narx jadvali sifatida yuboradi.
 keywords: uglerod, oʻrnatilgan uglerod, kgCO2e, co2, koeffitsientlar, A1-A3, tashish, chiqindi, 5d, narx jadvali, xarajat, bimcraft, epd
-from: f4bff3b8
+from: 0256651f
 ---
 
 {{ui:Uglerod}} asboblar panelida oʻlchagan narsangizning oʻrnatilgan uglerodini yigʻadi va stavkalaringizni bino modeli ishlatishi mumkin boʻlgan narx jadvaliga aylantiradi. Bu taxminiy hisob, baholash emas.

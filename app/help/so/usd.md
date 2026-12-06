@@ -2,7 +2,7 @@
 title: Dhoofinta aragga hubinta 3D ee USD
 summary: Qor derbiyada, dabaqyada, saxanka iyo socodyada aragga hubinta 3D sidii xidhmo USD ah, mid kastaa shayga iyo tirada.
 keywords: usd, usdz, openusd, dhoofin, 3d, aragga hubinta, derbiyo, dabaqyo, rendar
-from: 55bd10c6
+from: dccb3e28
 ---
 
 Aragga hubinta 3D, dooro {{ui:Xidhmada USD (.usdz)}} oo ku xiga {{ui:GLB}}.

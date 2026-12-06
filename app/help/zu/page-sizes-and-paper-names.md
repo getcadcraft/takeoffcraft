@@ -2,7 +2,7 @@
 title: Amasayizi amakhasi namagama ephepha
 summary: Bona usayizi weshidi ngalinye ngamamilimitha namainshi negama lephepha lalo (uchungechunge lwe-A, B no-C, ANSI, ARCH), bese uqoqa isethi exubile ngosayizi ukuze uthole amashidi ajwayelekile.
 keywords: usayizi wekhasi, usayizi wephepha, igama lephepha, a0, a1, a2, a3, a4, uchungechunge lwe-b, uchungechunge lwe-c, ansi, arch, architectural, mm, amainshi, usayizi wezifiso, ngosayizi, usayizi ongajwayelekile, isethi exubile, isikali, isethi yamapulani, mediabox, ukujikeleza
-from: 9c061c07
+from: 3a2af738
 ---
 
 Isikali sinencazelo kuphela uma siphezu kwephepha elifanele. {{ui:TakeoffCraft}} ifunda usayizi weshidi ngalinye le-PDF iphinde ibize iphepha, ukuze ubone ishidi elishicilelwe ngosayizi ohlukile ngaphambi kokuthembela ekulinganisweni kulo.

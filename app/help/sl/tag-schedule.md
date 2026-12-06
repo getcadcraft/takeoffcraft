@@ -2,7 +2,7 @@
 title: Uvoz seznama oznak kot količin
 summary: Seznam oznak, izvožen iz modela stavbe (CSV), postane tipizirane količine v predizmeri, po ena za vsako oznako, tako da so števila in površine modela poleg tistega, kar ste izmerili.
 keywords: oznake, seznam oznak, model stavbe, bimcraft, ifc, količine, csv, seznam, uvoz, tipizirana količina
-from: a60c19b6
+from: 8e45c4a3
 ---
 
 {{ui:Oznake}} na orodni vrstici uvozi seznam oznak, ki ga je BimCraft shranil kot CSV datoteko. Vsaka različna oznaka postane tipizirana količina, iste vrste, kot postaneta izkop in nasip v CivilCraftu.

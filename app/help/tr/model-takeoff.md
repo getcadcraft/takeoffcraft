@@ -2,7 +2,7 @@
 title: Bir yapı modelinden metraj alın
 summary: Mimarın IFC modelini açın, 3B olarak görün, duvarları, döşemeleri, kapıları ve diğerlerini tipe, malzemeye, katmana veya boyuta göre seçin ve sayılarını, uzunluklarını, alanlarını ve hacimlerini metraja aktarın. Modelin daha yeni bir kopyası aynı miktarları günceller.
 keywords: model, model metrajı, 3B görünüm, parçaya tıklayın, satırı bulun, malzeme, katman, duvar katmanları, alçıpan, yalıtım, kapı boyutları, pencere boyutları, açıklık listesi, csv, 3b, bim, ifc, rvt, yapı modeli, miktarlar, duvarlar, döşemeler, kapılar, pencereler, kolonlar, odalar, tipe göre, seviyeye göre, güncelleme, daha yeni model, tasarım geliştirme
-from: 8c4c12c9
+from: 7cf2b127
 ---
 
 Proje teslimini beklemeniz gerekmez. Mimar yapı modelini gönderdiğinde, burada açın ve miktarları doğrudan modelden alın. Model bilgisayarınızda okunur; hiçbir yere gönderilmez.

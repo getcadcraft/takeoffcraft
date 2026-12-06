@@ -2,7 +2,7 @@
 title: Importar um mapa de etiquetas como quantidades
 summary: Um mapa de etiquetas exportado do modelo do edifício (CSV) torna-se quantidades tipificadas na medição, uma por etiqueta, para que as contagens e áreas do modelo fiquem ao lado do que mediu.
 keywords: etiquetas, mapa de etiquetas, modelo do edifício, bimcraft, ifc, quantidades, csv, mapa, importar, quantidade tipificada
-from: a60c19b6
+from: 8e45c4a3
 ---
 
 {{ui:Etiquetas}} na barra de ferramentas importa um mapa de etiquetas que o BimCraft guardou como ficheiro CSV. Cada etiqueta distinta torna-se uma quantidade tipificada, do mesmo tipo a que se convertem a escavação e o aterro do CivilCraft.

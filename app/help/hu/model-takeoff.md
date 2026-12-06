@@ -2,7 +2,7 @@
 title: Mennyiségek levétele épületmodellből
 summary: Nyissa meg az építész IFC-modelljét, nézze meg 3D-ben, válasszon ki falakat, födémeket, ajtókat és a többit típus, anyag, réteg vagy méret szerint, és vigye át darabszámukat, hosszaikat, területeiket és térfogataikat a mennyiségkimutatásba. A modell újabb példánya ugyanazokat a mennyiségeket frissíti.
 keywords: modell, modell mennyiségkimutatása, 3D-nézet, elemre kattintás, sor keresése, anyag, réteg, falrétegek, gipszkarton, szigetelés, ajtóméretek, ablakméretek, ajtó- és ablakkimutatás, csv, 3d, bim, ifc, rvt, épületmodell, mennyiségek, falak, födémek, ajtók, ablakok, oszlopok, helyiségek, típus szerint, szint szerint, frissítés, újabb modell, tervezési fázis
-from: 8c4c12c9
+from: 7cf2b127
 ---
 
 Nem kell megvárnia a következő tervsorozatot. Amikor az építész elküldi az épületmodellt, nyissa meg itt, és vegye a mennyiségeket közvetlenül belőle. A modell a számítógépén olvasódik be; semmi nem kerül sehová.

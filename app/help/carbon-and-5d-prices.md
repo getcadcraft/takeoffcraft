@@ -17,13 +17,13 @@ Each item's quantity, with its waste, is multiplied by a row of the factor table
 3. To use another row for an item, or none, use the list on its line.
 4. {{ui:Factors from a file…}} loads a factor table (JSON or CSV) made from your own source; its rows replace the starter rows with the same id. {{ui:Factors (JSON)}} saves yours.
 
-A factor is per metre, square metre, cubic metre, item or kilogram. A line measured in feet or square feet is converted. A kilogram factor needs a volume (cubic yards or metres) and the row's density. An item whose factor needs a quantity it does not measure is listed under {{ui:Left out}} with the reason, never guessed. The running total in the status bar shows the same figure.
+A factor is per meter, square meter, cubic meter, item or kilogram. A line measured in feet or square feet is converted. A kilogram factor needs a volume (cubic yards or meters) and the row's density. An item whose factor needs a quantity it does not measure is listed under {{ui:Left out}} with the reason, never guessed. The running total in the status bar shows the same figure.
 
 Your factor rows, your choices and the stages you count are saved in the takeoff's file.
 
 ## A price table for 5D costs
 
-{{ui:5D prices (JSON)}} and {{ui:5D prices (CSV)}} save the takeoff's rates as a price table: one row per priced item with its material and labour rate per unit and its waste. Load it in BimCraft's cost pane (Embodied carbon and 5D cost) to price the building model's tasks with the same rates that made the bid. Items measured in a unit the table does not have, and items with no rate, are left out.
+{{ui:5D prices (JSON)}} and {{ui:5D prices (CSV)}} save the takeoff's rates as a price table: one row per priced item with its material and labor rate per unit and its waste. Load it in BimCraft's cost pane (Embodied carbon and 5D cost) to price the building model's tasks with the same rates that made the bid. Items measured in a unit the table does not have, and items with no rate, are left out.
 
 ## With your assistant
 

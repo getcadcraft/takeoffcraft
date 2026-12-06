@@ -2,7 +2,7 @@
 title: Extragerea cantităților dintr-un model al clădirii
 summary: Deschideți modelul IFC al arhitectului, vedeți-l în 3D, alegeți pereții, planșeele, ușile și restul după tip, material, strat sau dimensiune și aduceți numărul, lungimile, suprafețele și volumele lor în extragerea de cantități. O copie mai nouă a modelului actualizează aceleași cantități.
 keywords: model, extragere de cantități din model, vedere 3D, faceți clic pe o piesă, găsiți rândul, material, strat, straturi de perete, gips-carton, izolație, dimensiuni uși, dimensiuni ferestre, tabel goluri, csv, 3D, BIM, IFC, RVT, model al clădirii, cantități, pereți, planșee, uși, ferestre, stâlpi, încăperi, după tip, după nivel, actualizare, model mai nou, dezvoltarea proiectului
-from: 8c4c12c9
+from: 7cf2b127
 ---
 
 Nu trebuie să așteptați următorul set de planșe. Când arhitectul trimite modelul clădirii, deschideți-l aici și luați cantitățile direct din el. Modelul este citit pe acest calculator; nimic nu este trimis nicăieri.

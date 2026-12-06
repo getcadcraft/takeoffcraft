@@ -2,7 +2,7 @@
 title: Načtení tabulky štítků jako množství
 summary: Tabulka štítků exportovaná z modelu budovy (CSV) se stane typovanými množstvími ve výkazu výměr, jedno pro každý štítek, takže počty a plochy z modelu jsou vedle toho, co jste změřili.
 keywords: štítky, tabulka štítků, model budovy, bimcraft, ifc, množství, csv, tabulka, import, typované množství
-from: a60c19b6
+from: 8e45c4a3
 ---
 
 {{ui:Štítky}} na panelu nástrojů načte tabulku štítků, kterou BimCraft uložil jako soubor CSV. Každý různý štítek se stane typovaným množstvím, stejného druhu, jakým se stanou výkop a násyp z CivilCraftu.

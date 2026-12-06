@@ -2,7 +2,7 @@
 title: Paquetes de oficios
 summary: Engade conxuntos gratuítos dun oficio á túa biblioteca de prezos, elimínaos nun só paso e comparte a túa biblioteca como paquete.
 keywords: paquete de oficio, paquete, conxuntos, modelos, elementos iniciais, electricidade, pladur, estrutura, pintura, formigón, pavimentos, alvenaría, cuberta, revestimento, carpintaría, fontanaría, climatización, illamento, paisaxismo, tarima, contratista xeral, csi, masterformat, cc0, engadir, retirar, compartir
-from: d3c036be
+from: 0c4fb518
 ---
 
 Un **paquete de oficio** é un conxunto de elementos listos para un oficio: cada un coa súa unidade, a súa altura ou profundidade, o seu desperdicio e o seu **conxunto** (as pezas e fórmulas que converten un tramo, unha superficie ou un recontó medido en materiais). Unha tabiquería de pladur, por exemplo, traé o seu perfil, montantes, placas, parafusos, cinta e masa.

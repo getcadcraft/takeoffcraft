@@ -2,7 +2,7 @@
 title: Xuất chế độ xem kiểm tra 3D dưới dạng USD
 summary: Ghi các tường, sàn, tấm và đoạn của chế độ xem kiểm tra 3D thành một gói USD, mỗi đối tượng kèm hạng mục và khối lượng của nó.
 keywords: usd, usdz, openusd, xuất, export, 3d, chế độ xem kiểm tra, check view, tường, sàn, kết xuất, rendering
-from: 55bd10c6
+from: dccb3e28
 ---
 
 Trong chế độ xem kiểm tra 3D, chọn {{ui:Gói USD (.usdz)}} bên cạnh {{ui:GLB}}.

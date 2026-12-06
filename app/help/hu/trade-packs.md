@@ -2,7 +2,7 @@
 title: Szakági csomagok
 summary: Ingyenes, szakágankénti összetevők hozzáadása az árkönyvtárához, eltávolításuk egy lépésben, és a saját könyvtár megosztása csomagként.
 keywords: szakági csomag, csomag, összetevők, sablonok, kezdő tételek, elektromos, gipszkarton, vázszerkezet, festés, beton, padló, falazat, tetőfedés, burkolat, ácsmunka, vízvezeték, HVAC, szigetelés, tájépítés, teraszburkolat, főkivitelező, CSI, MasterFormat, CC0, hozzáadás, eltávolítás, megosztás
-from: d3c036be
+from: 0c4fb518
 ---
 
 A **szakági csomag** egy szakma egy csoportjának kész tételkészlete: mindegyiknek megvan a mértékegysége, a magassága vagy mélysége, a hulladéka és az **összetevője**, vagyis azok az alkatrészek és képletek, amelyek a mért futóhosszt, területet vagy darabszámot anyaggá alakítják. Egy gipszkarton fal például a saját profiljait, bordáit, lapjait, csavarjait, ragasztószalagját és glettjét hozza magával.

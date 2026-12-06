@@ -2,7 +2,7 @@
 title: Movimiento de suelo ha cotas de elevación
 summary: Marcá cotas de elevación en un plano del sitio, enviálas a CivilCraft para la superficie y el corte y relleno, ha acá ojeporu cómputos simples de excavación.
 keywords: movimiento de suelo, excavación, corte, relleno, corte y relleno, nivelación, cota de elevación, elevaciones, topografía, superficie, triangulación, civilcraft, puntos, pnezd, zanja
-from: a898e508
+from: b7ccbc98
 ---
 
 TakeoffCraft ohechauka loque ojedibuja hoja-pe. Movimiento de suelo ohechakuaa superficie de terreno, upévare ojeporu CivilCraft-ndive, oguereko herramienta ojapóva superficie puntos-gui, ojenivelápa ha ohechakuaa corte, relleno ha traslado.

@@ -2,7 +2,7 @@
 title: Mierzenie pól z wycięciami
 summary: Obrysuj podłogi, sufity i płyty, wytnij z nich otwory, dodaj zakrzywione krawędzie, okręgi i okrągłe wycięcia oraz odczytaj pole i obwód.
 keywords: wypełnianie pokoju, wypełnianie zalewowe, wiaderko farby, kliknięcie wewnątrz pokoju, automatyczne pole, odejmowanie wsteczne, back-out, backout, słup, szyb, odlicz z kilku pozycji, pole, obrys, stopy kwadratowe, sf, wycięcie, otwór, odlicz, okrąg, okrągły, łuk, obwód, podłoga, sufit, płyta
-from: 34648db7
+from: e7982336
 ---
 
 Pozycja pola mierzy zamkniętą powierzchnię. Każdy obrys może mieć wycięte otwory (szyb, słup, donicę), a jego krawędzie mogą być proste lub zakrzywione.

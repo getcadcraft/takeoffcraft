@@ -2,7 +2,7 @@
 title: Tedarikçi stokunu ve tedarik sürelerini denetleyin
 summary: Tedarikçinin stok listesini (CSV ya da elektronik tablo) ekleyin; TakeoffCraft metrajın ihtiyaç duyduklarını, fireyle birlikte, buna karşı denetler: yeterli stok var mı ve bekleme ne kadar uzun. Eksikler ve uzun beklemeler Sorunlar panelinde görünür.
 keywords: tedarikçi, stok, stokta, tedarik süresi, bulunabilirlik, eksik, ön sipariş, sipariş listesi, csv, sku, satıcı, malzemeler, tedarik, sorunlar
-from: f11160fb
+from: c169eb9c
 ---
 
 Araç çubuğundaki {{ui:Tedarik}} (kamyon) simgesi, metrajınızın ihtiyaç duyduklarını bir tedarikçinin stok listesine karşı denetler. Tedarikçinin sizin için önemli satırları metrajın kendi dosyasında tutulur. Hiçbir şey bir yere gönderilmez ve hiçbir şey bir tedarikçiye sorulmaz: dosyayı siz getirirsiniz.

@@ -2,7 +2,7 @@
 title: Aagagga ka cabbir oo god ka jar
 summary: Qeex dabaqa, saqafka iyo sagxadda, ka jar godad gudihiisa ka mid ah, ku dar geesaha qallooca, goobooyinka iyo godadka wareegsan, oo akhri aagga iyo dhinaca wareega.
 keywords: buuxinta qolka, riix qolka gudihiisa, aag otomaatig ah, back-out, tiir, bir-god, ka jar dhowr shay, aag, poligon, kontuur, square feet, sf, cut-out, god, goobo, wareeg, qaanso, dhinaca wareega, dabaq, saqaf, sagxad
-from: 34648db7
+from: e7982336
 ---
 
 Shayga aagga wuxuu cabiraa aagga la xidhay. Qeex kasta wuxuu ka jari karaa godad (bir-god, tiir, beer dhir), geesihiisuna waa toos ama qallooc.

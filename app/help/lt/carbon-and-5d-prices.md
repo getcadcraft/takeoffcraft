@@ -2,7 +2,7 @@
 title: Įkūnytoji anglis ir 5D kainų lentelė
 summary: Anglis sudeda kiekių skaičiavimo įkūnytąją anglį pagal kiekvienos pozicijos kiekį ir atvirą koeficientų lentelę, o kiekių skaičiavimo normas siunčia į BimCraft kaip kainų lentelę 5D sąnaudoms.
 keywords: anglis, įkūnytoji anglis, kgCO2e, CO2, koeficientai, A1-A3, transportas, atliekos, 5D, kainų lentelė, kaina, BimCraft, EPD
-from: f4bff3b8
+from: 0256651f
 ---
 
 {{ui:Carbon}} įrankių juostoje sudeda išmatuoto kiekio įkūnytąją anglį ir paverčia jūsų normas kainų lentele, kurią gali naudoti statinio modelis. Tai įvertinimas, ne vertinimas.

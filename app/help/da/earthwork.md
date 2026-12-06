@@ -2,7 +2,7 @@
 title: Jordarbejde og koteangivelser
 summary: Markér koteangivelser på en situationsplan, send dem til CivilCraft for terrænet og afgravning og opfyld, og tag enkle udgravningsmængder her.
 keywords: jordarbejde, udgravning, afgravning, opfyld, afgravning og opfyld, planering, koteangivelse, koter, topo, terræn, triangulering, civilcraft, punkter, pnezd, grøft
-from: a898e508
+from: b7ccbc98
 ---
 
 TakeoffCraft måler det, der er tegnet på et ark. Jordarbejde kræver en terrænflade, så det deles med CivilCraft, som opbygger terrænflader ud fra punkter, planerer dem og beregner afgravning, opfyld og massetransport.

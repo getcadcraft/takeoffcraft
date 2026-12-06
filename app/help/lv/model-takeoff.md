@@ -2,7 +2,7 @@
 title: Daudzumu iegūšana no ēkas modeļa
 summary: Atveriet arhitekta IFC modeli, skatiet to 3D, izvēlieties sienas, grīdas, durvis un pārējo pēc tipa, materiāla, slāņa vai izmēra un pārnesiet to skaitus, garumus, laukumus un tilpumus apjomu aprēķinā. Jaunāka modeļa kopija atjaunina tos pašus daudzumus.
 keywords: modelis, modeļa apjomu aprēķins, 3D skats, noklikšķiniet uz detaļas, atrodiet rindu, materiāls, slānis, sienu slāņi, ģipškartons, siltumizolācija, durvju izmēri, logu izmēri, durvju un logu specifikācija, csv, 3d, bim, ifc, rvt, ēkas modelis, daudzumi, sienas, grīdas, durvis, logi, kolonnas, telpas, pēc tipa, pēc līmeņa, atjaunināt, jaunāks modelis, projektēšanas attīstība
-from: 8c4c12c9
+from: 7cf2b127
 ---
 
 Nav jāgaida nākamais rasējumu komplekts. Kad arhitekts nosūta ēkas modeli, atveriet to šeit un ņemiet daudzumus tieši no tā. Modelis tiek nolasīts jūsu datorā; nekas nekur netiek nosūtīts.

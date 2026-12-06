@@ -2,7 +2,7 @@
 title: Mengen aus einem Gebäudemodell ermitteln
 summary: Das IFC-Modell des Architekten öffnen, es in 3D ansehen, Wände, Decken, Türen und Weiteres nach Typ, Material, Layer oder Größe auswählen und ihre Anzahl, Längen, Flächen und Volumen in die Mengenermittlung übernehmen. Eine neuere Fassung des Modells aktualisiert dieselben Mengen.
 keywords: Modell, Modellmengenermittlung, 3D-Ansicht, Teil anklicken, Zeile suchen, Material, Layer, Wandschichten, Trockenbau, Dämmung, Türgrößen, Fenstergrößen, Öffnungsliste, CSV, 3D, BIM, IFC, RVT, Gebäudemodell, Mengen, Wände, Decken, Türen, Fenster, Stützen, Räume, nach Typ, nach Geschoss, Aktualisierung, neueres Modell, Entwurfsplanung
-from: 8c4c12c9
+from: 7cf2b127
 ---
 
 Sie müssen nicht auf den nächsten Plansatz warten. Wenn der Architekt das Gebäudemodell schickt, öffnen Sie es hier und entnehmen Sie die Mengen direkt daraus. Das Modell wird auf Ihrem Computer gelesen; nichts wird irgendwohin gesendet.

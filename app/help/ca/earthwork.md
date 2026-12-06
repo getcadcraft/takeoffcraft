@@ -2,7 +2,7 @@
 title: Moviment de terres i cotes puntuals
 summary: Marqueu cotes puntuals en un plànol de situació, passeu-les a CivilCraft per a la superfície i el desmunt i terraplè, i calculeu aquí les quantitats d'excavació senzilla.
 keywords: moviment de terres, excavació, desmunt, terraplè, desmunt i terraplè, anivellament, cota puntual, cotes, topo, superfície, triangulació, civilcraft, punts, pnezd, rasa
-from: a898e508
+from: b7ccbc98
 ---
 
 TakeoffCraft mesura el que està dibuixat en un full. El moviment de terres necessita una superfície del terreny, de manera que es comparteix amb CivilCraft, que construeix superfícies a partir de punts, les anivella i calcula el desmunt, el terraplè i el transport.

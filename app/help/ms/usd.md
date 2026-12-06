@@ -2,7 +2,7 @@
 title: Eksport paparan semakan 3D sebagai USD
 summary: Tulis dinding, papak, plat dan larian bagi paparan semakan 3D sebagai pakej USD, setiap satu dengan item dan kuantitinya.
 keywords: usd, usdz, openusd, eksport, 3d, paparan semakan, dinding, papak, perenderan
-from: 55bd10c6
+from: dccb3e28
 ---
 
 Dalam paparan semakan 3D, pilih {{ui:USD package (.usdz)}} di sebelah {{ui:GLB}}.

@@ -2,7 +2,7 @@
 title: Kumuha ng mga dami mula sa building model
 summary: Buksan ang IFC model ng arkitekto, tingnan ito sa 3D, piliin ang mga pader, sahig, pinto at iba pa ayon sa uri, materyal, layer o laki, at dalhin ang kanilang bilang, haba, lawak at volume sa takeoff. Ang mas bagong kopya ng model ay nag-a-update sa parehong mga dami.
 keywords: model, model takeoff, 3d view, i-click ang piyesa, hanapin ang row, materyal, layer, layer ng pader, drywall, insulation, laki ng pinto, laki ng bintana, openings schedule, csv, 3d, bim, ifc, rvt, building model, mga dami, mga pader, mga sahig, mga pinto, mga bintana, mga haligi, mga silid, ayon sa uri, ayon sa level, update, mas bagong model, design development
-from: 8c4c12c9
+from: 7cf2b127
 ---
 
 Hindi mo kailangang maghintay ng susunod na set ng drawing. Kapag ipinadala ng arkitekto ang building model, buksan ito rito at kunin nang diretso mula rito ang mga dami. Binabasa ang model sa computer mo; walang ipinapadala kahit saan.

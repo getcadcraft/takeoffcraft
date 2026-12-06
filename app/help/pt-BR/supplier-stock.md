@@ -2,7 +2,7 @@
 title: Conferir o estoque e os prazos de entrega do fornecedor
 summary: Adicione a lista de estoque de um fornecedor (CSV ou planilha) e o TakeoffCraft confere, com a perda, o que o levantamento precisa: se há estoque suficiente e quanto é a espera. Faltas e esperas longas aparecem no painel Problemas.
 keywords: fornecedor, estoque, em estoque, prazo de entrega, disponibilidade, falta, pedido pendente, lista de pedido, csv, sku, vendedor, materiais, suprimento, problemas
-from: f11160fb
+from: c169eb9c
 ---
 
 {{ui:Supply}} na barra de ferramentas (o caminhão) confere o que o seu levantamento precisa com a lista de estoque de um fornecedor. As linhas do fornecedor que importam ficam guardadas no próprio arquivo do levantamento. Nada é enviado para lugar nenhum e nada consulta um fornecedor: você traz o arquivo.

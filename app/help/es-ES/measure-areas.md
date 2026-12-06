@@ -2,7 +2,7 @@
 title: Medir áreas con recortes
 summary: Trace los contornos de suelos, techos y losas, recorte huecos en ellos, añada bordes curvos, círculos y recortes redondos, y lea el área y el perímetro.
 keywords: relleno de sala, relleno por inundación, cubo de pintura, clic dentro de una sala, área automática, sustracción, columna, patinillo, hueco, descontar de varias partidas, área, polígono, contorno, pies cuadrados, sf, recorte, agujero, descontar, círculo, redondo, arco, perímetro, suelo, techo, losa
-from: 34648db7
+from: e7982336
 ---
 
 Una partida de área mide la superficie cerrada. Cada contorno puede tener huecos recortados (un patinillo, un pilar, una jardinera), y sus bordes pueden ser rectos o curvos.

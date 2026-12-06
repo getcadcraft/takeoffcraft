@@ -2,7 +2,7 @@
 title: Sillni një tabelë etiketash si sasi
 summary: Një tabelë etiketash e eksportuar nga modeli i ndërtesës (CSV) bëhet sasi të tipizuara në llogaritje, një për çdo etiketë, kështu që numrat dhe sipërfaqet e modelit qëndrojnë pranë asaj që matët ju.
 keywords: etiketa, tabelë etiketash, model ndërtese, bimcraft, ifc, sasi, csv, tabelë, import, sasi e tipizuar
-from: a60c19b6
+from: 8e45c4a3
 ---
 
 {{ui:Etiketat}} në shiritin e veglave sjell një tabelë etiketash që BimCraft e ka ruajtur si skedar CSV. Çdo etiketë e veçantë bëhet një sasi e tipizuar, e të njëjtit lloj me prerjen dhe mbushjen e CivilCraft.

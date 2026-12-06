@@ -2,7 +2,7 @@
 title: ສົ່ງອອກມຸມມອງການກວດ 3D ເປັນ USD
 summary: ຂຽນຝາ, ແຜ່ນພື້ນ, ແຜ່ນ ແລະ ເສັ້ນຂອງມຸມມອງການກວດ 3D ເປັນແພັກເກດ USD, ແຕ່ລະອັນພ້ອມລາຍການ ແລະ ປະລິມານຂອງມັນ.
 keywords: usd, usdz, openusd, ສົ່ງອອກ, export, 3d, ມຸມມອງການກວດ, check view, ຝາ, walls, ແຜ່ນພື້ນ, slabs, ການເຣນເດີ, rendering
-from: 55bd10c6
+from: dccb3e28
 ---
 
 ໃນມຸມມອງການກວດ 3D, ເລືອກ {{ui:ແພັກເກດ USD (.usdz)}} ຂ້າງ {{ui:GLB}}.

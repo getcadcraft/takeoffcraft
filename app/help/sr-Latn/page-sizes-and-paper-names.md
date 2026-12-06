@@ -2,7 +2,7 @@
 title: Veličine strana i nazivi papira
 summary: Pogledaj veličinu svakog lista u milimetrima i inčima i njegov naziv papira (serije A, B i C, ANSI, ARCH), i grupiši mešani set po veličini da nađeš neobične listove.
 keywords: veličina strane, veličina papira, naziv papira, a0, a1, a2, a3, a4, serija b, serija c, ansi, arch, arhitektonski, mm, inči, prilagođena veličina, po veličini, neobična veličina, mešani set, razmera, set planova, mediabox, rotacija
-from: 9c061c07
+from: 3a2af738
 ---
 
 Razmera ima smisla samo na pravom papiru. {{ui:TakeoffCraft}} čita veličinu svakog PDF lista i imenuje papir, pa možeš da vidiš list koji je odštampan u drugoj veličini pre nego što veruješ merenju na njemu.

@@ -2,7 +2,7 @@
 title: Mål arealer med udsparinger
 summary: Afgræns gulve, lofter og dæk, udskær huller i dem, tilføj buede kanter, cirkler og runde udsparinger, og aflæs areal og omkreds.
 keywords: rumfyldning, flood fill, paint bucket, klik inde i et rum, automatisk areal, back-out, backout, søjle, skakt, fradrag fra flere poster, areal, polygon, kontur, sf, kvadratfod, udsparing, hul, fradrag, cirkel, rund, bue, omkreds, gulv, loft, dæk
-from: 34648db7
+from: e7982336
 ---
 
 En arealpost måler et lukket areal. Hver kontur kan have huller udskåret i sig (en skakt, en søjle, et plantekar), og dens kanter kan være rette eller buede.

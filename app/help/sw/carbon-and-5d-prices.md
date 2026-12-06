@@ -2,7 +2,7 @@
 title: Kaboni iliyomo ndani na jedwali la bei la 5D
 summary: Kaboni hujumlisha kaboni iliyomo ndani ya ukadiriaji kutoka kwa kiasi cha kila kipengee na jedwali wazi la vigezo, kisha hutuma viwango vya ukadiriaji kwa BimCraft kama jedwali la bei kwa gharama za 5D.
 keywords: kaboni, kaboni iliyomo ndani, kgco2e, co2, vigezo, A1-A3, usafirishaji, upotevu, 5d, jedwali la bei, gharama, bimcraft, EPD
-from: f4bff3b8
+from: 0256651f
 ---
 
 {{ui:Kaboni}} kwenye upau wa zana huongeza kaboni iliyomo ndani ya kile ulichopima, na kugeuza viwango vyako kuwa jedwali la bei ambalo modeli ya jengo inaweza kutumia. Ni makadirio, si tathmini.

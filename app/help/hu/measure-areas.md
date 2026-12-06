@@ -2,7 +2,7 @@
 title: Területek mérése kivágásokkal
 summary: Padlók, mennyezetek és födémek körvonalazása, lyukak kivágása belőlük, ívelt élek, körök és kerek kivágások hozzáadása, a terület és a kerület leolvasása.
 keywords: helyiségkitöltés, elárasztásos kitöltés, festékesvödör, kattintás a helyiségen belül, automatikus terület, visszalevonás, backout, oszlop, akna, levonás több tételből, terület, sokszög, körvonal, négyzetláb, sf, kivágás, lyuk, levonás, kör, kerek, ív, kerület, padló, mennyezet, födém
-from: 34648db7
+from: e7982336
 ---
 
 A területtétel zárt terület mérését végzi. Minden körvonalból ki lehet vágni lyukakat (akna, oszlop, virágláda), és az élei lehetnek egyenesek vagy ívesek.

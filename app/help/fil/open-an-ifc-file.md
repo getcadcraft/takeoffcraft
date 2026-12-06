@@ -2,7 +2,7 @@
 title: "Kumuha ng dami mula sa IFC 4.3 file"
 summary: "Magbukas ng IFC 4.3 file ng kalsada, riles, tulay o earthworks, at kumuha ng bilang kada class, kasama ang haba, lawak at volume na sinasabi ng file, bilang typed quantities."
 keywords: "ifc, ifc4x3, ifc 4.3, kalsada, riles, tulay, pavement, kerb, course, earthworks, bearing, infrastructure, quantities, bim, civil, typed quantities"
-from: 6b08c2c4
+from: 5899ae41
 ---
 
 Maaaring maglaman ang IFC 4.3 file ng mga kalsada, riles, tulay, marine works at ang mga bahaging binubuo ng mga ito: pavement, course, kerb, rail, earthworks, bearing, pile at iba pa. Binabasa ng TakeoffCraft ang mga ito at ginagawang typed quantities na maaari mong presyuhan.

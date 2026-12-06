@@ -2,7 +2,7 @@
 title: Preverite zalogo dobavitelja in dobavne roke
 summary: Dodajte seznam zalog dobavitelja (CSV ali preglednico) in TakeoffCraft ga primerja s tem, kar predizmere potrebujejo, z odpadkom: dovolj na zalogi in kako dolgo traja čakanje. Pomanjkanja in dolga čakanja se prikažejo v podoknu Težave.
 keywords: dobavitelj, zaloga, na zalogi, dobavni rok, razpoložljivost, pomanjkanje, backorder, seznam naročila, csv, sku, prodajalec, materiali, dobava, težave
-from: f11160fb
+from: c169eb9c
 ---
 
 {{ui:Dobava}} na orodni vrstici (tovornjak) preveri, kaj predizmera potrebuje, glede na seznam zalog dobavitelja. Vrstice dobavitelja, ki so pomembne, se hranijo v datoteki same predizmere. Ničesar se ne pošilja nikamor in ničesar ne sprašuje dobavitelja: datoteko prinesete vi.

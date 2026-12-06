@@ -2,7 +2,7 @@
 title: Exportul vizualizării 3D de verificare ca USD
 summary: Scrie pereții, pardoselile, plăcile și traseele din vizualizarea 3D de verificare ca pachet USD, fiecare cu articolul și cantitatea sa.
 keywords: usd, usdz, openusd, export, 3d, vizualizare de verificare, pereți, pardoseli, randare
-from: 55bd10c6
+from: dccb3e28
 ---
 
 În vizualizarea 3D de verificare, alegeți {{ui:Pachet USD (.usdz)}} lângă {{ui:GLB}}.

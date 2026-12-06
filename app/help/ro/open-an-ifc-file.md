@@ -2,7 +2,7 @@
 title: Aducerea cantităților dintr-un fișier IFC 4.3
 summary: Deschideți un fișier IFC 4.3 al unui drum, al unei căi ferate, al unui pod sau al lucrărilor de terasamente și obțineți o numărare pe clasă, cu lungimile, ariile și volumele declarate de fișier, ca cantități tipizate.
 keywords: ifc, ifc4x3, ifc 4.3, drum, cale ferată, pod, îmbrăcăminte, bordură, strat, terasamente, reazem, infrastructură, cantități, bim, civil, cantități tipizate
-from: 6b08c2c4
+from: 5899ae41
 ---
 
 Un fișier IFC 4.3 poate conține drumuri, căi ferate, poduri, lucrări maritime și părțile din care sunt făcute: îmbrăcăminți, straturi, bordure, șine, terasamente, reazeme, piloți și altele. TakeoffCraft le citește și le transformă în cantități tipizate pe care le puteți prețui.

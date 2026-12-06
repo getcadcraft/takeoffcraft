@@ -2,7 +2,7 @@
 title: 將標籤明細表匯入為數量
 summary: 從建築模型匯出的標籤明細表（CSV）會成為數量計算中的類型數量，每個標籤一筆，使模型的計數與面積與你的量測並列。
 keywords: 標籤, 標籤明細表, 建築模型, tag schedule, bimcraft, ifc, 數量, csv, 明細表, 匯入, 類型數量
-from: a60c19b6
+from: 8e45c4a3
 ---
 
 工具列上的{{ui:Tags}}可匯入由 BimCraft 儲存為 CSV 檔的標籤明細表。每個不同的標籤會成為一個類型數量，與 CivilCraft 的挖方與填方屬於同一種類型。

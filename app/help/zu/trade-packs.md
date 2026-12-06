@@ -2,7 +2,7 @@
 title: Amaphakhi wokuhweba
 summary: Engeza ama-assembly amahhala wokuhweba ku-umtapo wakho wamanani, uwasuse ngesinyathelo esisodwa, futhi wabelane ngomtapo wakho njengephakhi.
 keywords: iphakhi lokuhweba, iphakhi, ama-assembly, izifanekiso, izinto zokuqala, ugesi, drywall, ifreyimu, ukupenda, ukhonkolo, ifulowa, ukwakha ngamatshe, uphahla, isiding, ukwakha ngezinkuni, amapayipi, hvac, insulation, ukuhlobisa, decking, general contractor, csi, masterformat, cc0, engeza, susa, yabelana
-from: d3c036be
+from: 0c4fb518
 ---
 
 **Iphakhi lokuhweba** yisethi yezinto ezilungele ukusetshenziswa zokuhweba eyodwa: ngayinye inayo iyunithi yayo, ubude noma ukujula kwayo, ukulahleka kwayo, kanye ne-**assembly** yayo, izingxenye nezifomula ezishintsha umugqa, indawo noma inani elilinganisiwe libe izinto zokwakha. Udonga lwe-drywall, isibonelo, lulethe ireyili, izinkonzo, amashidi, izikulufo, ithephu kanye ne-compound.

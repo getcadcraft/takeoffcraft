@@ -2,7 +2,7 @@
 title: Kiekių gavimas iš IFC 4.3 failo
 summary: Atidarykite kelio, geležinkelio, tilto ar žemės darbų IFC 4.3 failą ir gaukite skaičius pagal klasę su ilgiais, plotais ir tūriais, kuriuos nurodo failas, kaip tipizuotus kiekius.
 keywords: ifc, ifc4x3, ifc 4.3, kelias, geležinkelis, tiltas, danga, bordiūras, sluoksnis, žemės darbai, atrama, infrastruktūra, kiekiai, bim, civilinė, tipizuoti kiekiai
-from: 6b08c2c4
+from: 5899ae41
 ---
 
 IFC 4.3 failas gali turėti kelius, geležinkelius, tiltus, jūrų statinius ir jų dalis: dangas, sluoksnius, bordiūrus, bėgius, žemės darbus, atramas, polius ir kita. TakeoffCraft juos nuskaito ir paverčia tipizuotais kiekiais, kuriuos galite įkainoti.

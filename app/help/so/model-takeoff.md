@@ -2,7 +2,7 @@
 title: Ka qaad tirinta moodeelka dhismaha
 summary: Fur moodeelka IFC ee injineerka, eeg 3D, dooro darbiyada, sagxadaha, albaabaha iyo kuwa kale adigoo isticmaalaya nooc, agab, lakab ama cabbir, oo keen tiradooda, dherarkooda, aaggooda iyo mugyadooda tirinta. Nuqul cusub oo moodeelka ah ayaa isla tirooyinkaas cusboonaysiiya.
 keywords: moodeel, xisaabinta moodeelka, aragtida 3D, guji qayb, raadi safka, agab, lakab, lakabyada darbiga, drywall, dareere, cabbirrada albaabka, cabbirrada daaqadda, liiska furayaasha, csv, 3d, bim, ifc, rvt, moodeelka dhismaha, tirooyin, darbiyo, sagxado, albaabo, daaqado, tiirar, qolal, nooc ahaan, heer ahaan, cusboonaysiin, moodeel cusub, horumarinta naqshadda
-from: 8c4c12c9
+from: 7cf2b127
 ---
 
 Ma sugi inaad sugto set-ka xaashida ee xiga. Marka injineerku uu soo diro moodeelka dhismaha, fur halkan oo tirooyinka si toos ah uga qaado. Moodeelka waxaa lagu akhriyaa kombiyuutarkaaga; waxba looma diro meel kasta.

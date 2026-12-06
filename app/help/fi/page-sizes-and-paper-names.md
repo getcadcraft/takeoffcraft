@@ -2,7 +2,7 @@
 title: Sivukoot ja paperinimet
 summary: Katso kunkin arkin koko millimetreinä ja tuumina sekä sen paperinimi (A-, B- ja C-sarja, ANSI, ARCH), ja ryhmittele sekasarja koon mukaan löytääksesi poikkeavat arkit.
 keywords: sivukoko, paperikoko, paperin nimi, a0, a1, a2, a3, a4, b-sarja, c-sarja, ansi, arch, arkkitehtoninen, mm, tuumat, mukautettu koko, koon mukaan, poikkeava koko, sekasarja, mittakaava, piirustussarja, mediabox, kierto
-from: 9c061c07
+from: 3a2af738
 ---
 
 Mittakaava merkitsee jotakin vain oikealla paperilla. {{ui:TakeoffCraft}} lukee kunkin PDF-arkin koon ja nimeää paperin, jotta näet arkin, joka on tulostettu eri kokoon, ennen kuin luotat siinä olevaan mittaan.

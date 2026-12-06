@@ -2,7 +2,7 @@
 title: Maansiirto ja korkopisteet
 summary: Merkitse korkopisteet asemapiirrokseen, vie ne CivilCraftiin pinnan sekä leikkauksen ja penkereen laskemiseen ja laske tässä yksinkertaiset kaivumäärät.
 keywords: maansiirto, kaivu, leikkaus, penger, leikkaus ja penger, tasaus, korkopiste, korkeus, topo, pinta, kolmiointi, civilcraft, pisteet, pnezd, kaivanto
-from: a898e508
+from: b7ccbc98
 ---
 
 TakeoffCraft mittaa sen, mikä on piirretty arkille. Maansiirto tarvitsee maanpinnan, joten se on yhteinen CivilCraftin kanssa. CivilCraft rakentaa pintoja pisteistä, tasaa ne ja laskee leikkauksen, penkereen ja siirtomatkan.

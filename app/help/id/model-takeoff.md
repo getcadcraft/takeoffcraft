@@ -2,7 +2,7 @@
 title: Ambil kuantitas dari model bangunan
 summary: Buka model IFC arsitek, lihat dalam 3D, pilih dinding, lantai, pintu, dan lainnya menurut tipe, bahan, layer, atau ukuran, lalu bawa jumlah, panjang, luas, dan volumenya ke takeoff. Salinan model yang lebih baru memperbarui kuantitas yang sama.
 keywords: model, takeoff model, tampilan 3d, klik bagian, cari baris, bahan, layer, layer dinding, drywall, insulasi, ukuran pintu, ukuran jendela, jadwal bukaan, csv, 3d, bim, ifc, rvt, model bangunan, kuantitas, dinding, lantai, pintu, jendela, kolom, ruang, menurut tipe, menurut level, pembaruan, model yang lebih baru, pengembangan desain
-from: 8c4c12c9
+from: 7cf2b127
 ---
 
 Anda tidak perlu menunggu set gambar berikutnya. Saat arsitek mengirim model bangunan, buka di sini dan ambil kuantitas langsung darinya. Model dibaca di komputer Anda; tidak ada yang dikirim ke mana pun.

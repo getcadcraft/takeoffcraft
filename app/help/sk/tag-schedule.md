@@ -2,7 +2,7 @@
 title: Import tabuľky značiek ako množstiev
 summary: Tabuľka značiek exportovaná z modelu budovy (CSV) sa stane typizovanými množstvami vo výkaze výmer, jedno na značku, takže počty a plochy z modelu budú vedľa toho, čo ste namerali.
 keywords: značky, tabuľka značiek, model budovy, bimcraft, ifc, množstvá, csv, tabuľka, import, typizované množstvo
-from: a60c19b6
+from: 8e45c4a3
 ---
 
 {{ui:Štítky}} na paneli nástrojov importuje tabuľku značiek, ktorú BimCraft uložil ako CSV súbor. Každá rozlíšiteľná značka sa stane typizovaným množstvom, rovnakého druhu, aký sa pri výkope a násype vytvára v CivilCraft.

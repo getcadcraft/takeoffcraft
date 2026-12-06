@@ -24,7 +24,7 @@ Open {{ui:Markup}} on the bar above the sheet and pick:
 
 Click a markup with {{ui:Select}} to select it. The right panel shows **Markup**: its kind and sheet, its **Status** — Open, Answered or Closed — and its text, which you can change. {{key:Delete}} (or {{ui:Delete}}) removes it; {{key:Mod+Z}} brings it back.
 
-A note's pin is orange while open, blue once answered and grey when closed; a closed cloud turns grey.
+A note's pin is orange while open, blue once answered and gray when closed; a closed cloud turns gray.
 
 ## The list
 

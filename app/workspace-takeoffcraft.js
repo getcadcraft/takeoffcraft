@@ -36,6 +36,8 @@ const TOOLBOX = [   // ORS4 menu (owner 2026-11-27): File, Edit and View first, 
   ['drawing', ['takeoff.cad-count', 'takeoff.cad-geom']],
   ['notes', ['markup.note', 'markup.cloud', 'markup.highlight']],
 ];
+// FX.750: the registry groups whose unlisted commands become a toolbox group's More list
+const MORE_OF = { file: ['file', 'export'], edit: ['edit'], view: ['view'], measure: ['takeoff', 'items'], scale: ['scale'], notes: ['markup'] };
 // the app's tool name (app.tool) → its command
 const TOOL_CMD = { select: 'takeoff.select', linear: 'takeoff.linear', area: 'takeoff.area', circle: 'takeoff.circle', room: 'takeoff.room', path: 'takeoff.path', cutout: 'takeoff.cutout',
   cutcircle: 'takeoff.cutout', count: 'takeoff.count', autocount: 'takeoff.autocount', calibrate: 'scale.calibrate', check: 'scale.check', cadgeom: 'takeoff.cad-geom',
@@ -43,7 +45,7 @@ const TOOL_CMD = { select: 'takeoff.select', linear: 'takeoff.linear', area: 'ta
 
 export async function mountTakeoffcraftWorkspace(host) {
   const { root, stage } = host;
-  const base = await fromInput({ app: 'takeoffcraft', root, stage, panels: host.panels, status: host.status, map: MAP,
+  const base = await fromInput({ app: 'takeoffcraft', root, stage, panels: host.panels, status: host.status, map: MAP, more: true,
     say: (text, bad) => host.say(text, bad) });
   if (!base) return null;
   const I = window.ccInput;
@@ -129,7 +131,15 @@ export async function mountTakeoffcraftWorkspace(host) {
     select, reveal: select, highlight,   // 0.11 UI.25: ccState.select / reveal / highlight land here (marks: shown on their sheet and selected)
     endTool: () => host.endTool(),
     // the ribbon's panel names, short enough for the toolbox's icon column (a group is never narrower than its name)
-    toolbox: () => TOOLBOX.map(([g, tools]) => ({ id: g, label: t(g === 'drawing' ? 'ws.tbx.drawing' : 'input.m.' + g), tools: tools.filter((id) => !!cmd(id)) })),
+    // FX.750: Open plans is a command of the File menu only (the titlebar's Open is the engine's own action): the first tab gets it in a File group
+    ribbon: () => base.ribbon().map((tb, i) => (i ? tb : { ...tb, groups: [{ id: 'g-file', label: t('input.m.file'), large: ['file.open-pdf'], stacks: [] }, ...tb.groups] })),
+    // FX.750: the registry's other commands of the group (Export under File, the takeoff extras under Measure …) are the group's More list
+    rowsMore: true,
+    toolbox: () => {
+      const listed = new Set(TOOLBOX.flatMap(([, tools]) => tools));
+      return TOOLBOX.map(([g, tools]) => ({ id: g, label: t(g === 'drawing' ? 'ws.tbx.drawing' : 'input.m.' + g), tools: tools.filter((id) => !!cmd(id)),
+        more: I.commands.filter((c) => (MORE_OF[g] || []).includes(c.group) && !listed.has(c.id)).map((c) => c.id) }));
+    },
     can(id, block, s) {
       const a = base.can(id, block, s), c = cmd(id);
       if (a.enabled) return c?.sheet && !host.current() ? { enabled: false, reason: t('input.why.pdf') } : a;   // a sheet bar menu's tools wait for a sheet

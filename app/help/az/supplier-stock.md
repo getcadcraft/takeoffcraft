@@ -2,7 +2,7 @@
 title: Təchizatçı stokunu və çatdırılma müddətlərini yoxlayın
 summary: Təchizatçının stok siyahısını (CSV və ya cədvəl) əlavə edin və TakeoffCraft həcmlərin hesablanmasının tələb etdiyini, tullantı daxil olmaqla, ona görə yoxlayır: stokda kifayətdirmi və gözləmə nə qədər çəkir. Çatışmazlıqlar və uzun gözləmələr Problemlər panelində görünür.
 keywords: təchizatçı, stok, stokda, çatdırılma müddəti, əlçatanlıq, çatışmazlıq, geri sifariş, sifariş siyahısı, csv, sku, satıcı, materiallar, təchizat, problemlər
-from: f11160fb
+from: c169eb9c
 ---
 
 Alətlər panelindəki {{ui:Təchizat}} (yük maşını) həcmlərin hesablanmasının tələblərini təchizatçının stok siyahısı ilə yoxlayır. Vacib təchizatçı sətirləri həcmlərin hesablanmasının öz faylında saxlanılır. Heç nə hara isə göndərilmir və heç nə təchizatçıdan soruşmur: faylı siz gətirirsiniz.

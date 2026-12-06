@@ -2,7 +2,7 @@
 title: Măsurarea ariilor cu decupaje
 summary: Conturați podele, tavane și plăci, decupați goluri din ele, adăugați margini curbe, cercuri și decupaje rotunde și citiți aria și perimetrul.
 keywords: umplere încăpere, umplere, clic în interiorul unei încăperi, arie automată, deducere, coloană, gol de instalații, deducere din mai multe articole, arie, poligon, contur, picioare pătrate, sf, decupaj, gaură, scădere, cerc, rotund, arc, perimetru, podea, tavan, placă
-from: 34648db7
+from: e7982336
 ---
 
 Un articol de arie măsoară aria închisă. Fiecare contur poate avea goluri decupate din el (un gol de instalații, o coloană, o jardinieră), iar marginile sale pot fi drepte sau curbe.

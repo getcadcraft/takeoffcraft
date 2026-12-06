@@ -2,7 +2,7 @@
 title: Fagpakker
 summary: Tilføj gratis samlinger for et fag til dit prisbibliotek, fjern dem i ét trin, og del dit eget bibliotek som en pakke.
 keywords: fagpakke, pakke, samlinger, skabeloner, startposter, el, gips, stomme, maling, beton, gulvbelægning, murværk, tagdækning, facadebeklædning, tømrerarbejde, VVS, hvac, isolering, anlæg, terrasse, hovedentreprenør, csi, masterformat, cc0, tilføj, fjern, del
-from: d3c036be
+from: 0c4fb518
 ---
 
 En **fagpakke** er et sæt færdiglavede poster til ét fag: hver med sin enhed, sin højde eller dybde, sit spild og sin **samling**, de dele og formler, der omsætter en målt længde, et areal eller en tælling til materialer. En gipsvæg bringer for eksempel sit spor, sine stolper, plader, skruer, tape og spartelmasse med.

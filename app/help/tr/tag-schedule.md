@@ -2,7 +2,7 @@
 title: Bir etiket listesini miktar olarak içe aktarın
 summary: Yapı modelinden dışa aktarılan bir etiket listesi (CSV), metrajda her etiket için tipli bir miktara dönüşür; modelin sayıları ve alanları ölçtüklerinizin yanında durur.
 keywords: etiketler, etiket listesi, yapı modeli, bimcraft, ifc, miktarlar, csv, liste, içe aktarma, tipli miktar
-from: a60c19b6
+from: 8e45c4a3
 ---
 
 {{ui:Etiketler}} araç çubuğundaki, BimCraft'ın CSV dosyası olarak kaydettiği bir etiket listesini getirir. Her farklı etiket, CivilCraft'ın kazı ve dolgusunun dönüştüğü türden bir tipli miktara dönüşür.

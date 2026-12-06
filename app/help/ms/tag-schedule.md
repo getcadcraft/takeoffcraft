@@ -2,7 +2,7 @@
 title: Bawa jadual tag masuk sebagai kuantiti
 summary: Jadual tag yang dieksport daripada model bangunan (CSV) menjadi kuantiti bertaip dalam pengukuran kuantiti, satu untuk setiap tag, supaya kiraan dan luas model berada di sebelah apa yang anda ukur.
 keywords: tag, jadual tag, model bangunan, bimcraft, ifc, kuantiti, csv, jadual, import, kuantiti bertaip
-from: a60c19b6
+from: 8e45c4a3
 ---
 
 {{ui:Tags}} pada bar alat membawa masuk jadual tag yang BimCraft simpan sebagai fail CSV. Setiap tag berbeza menjadi kuantiti bertaip, jenis yang sama seperti potongan dan tambakan CivilCraft.

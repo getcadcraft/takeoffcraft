@@ -2,7 +2,7 @@
 title: Hent inn en merkeliste som mengder
 summary: En merkeliste eksportert fra bygningsmodellen (CSV) blir til typede mengder i mengdeuttaket, én per merke, slik at modellens antall og arealer står ved siden av det du målte.
 keywords: merker, merkeliste, bygningsmodell, bimcraft, ifc, mengder, csv, liste, import, typet mengde
-from: a60c19b6
+from: 8e45c4a3
 ---
 
 {{ui:Merker}} på verktøylinjen henter inn en merkeliste som BimCraft har lagret som en CSV-fil. Hvert ulike merke blir en typet mengde, av samme slag som CivilCrafts skjæring og fylling blir til.

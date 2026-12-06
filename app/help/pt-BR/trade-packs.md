@@ -2,7 +2,7 @@
 title: Pacotes de serviço
 summary: Adicione composições gratuitas de um serviço à sua biblioteca de preços, remova-as em um único passo e compartilhe sua própria biblioteca como pacote.
 keywords: pacote de serviço, pacote, composições, modelos, itens iniciais, elétrica, drywall, estrutura, pintura, concreto, piso, alvenaria, cobertura, revestimento, marcenaria, hidráulica, hvac, isolamento, paisagismo, deck, empreiteiro geral, csi, masterformat, cc0, adicionar, remover, compartilhar
-from: d3c036be
+from: 0c4fb518
 ---
 
 Um **pacote de serviço** é um conjunto de itens prontos para um serviço: cada um com sua unidade, sua altura ou profundidade, sua perda e sua **composição**, as partes e fórmulas que transformam um trecho, uma área ou uma contagem medidos em materiais. Uma divisória de drywall, por exemplo, traz sua guia, montantes, placas, parafusos, fita e massa.

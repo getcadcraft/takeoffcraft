@@ -2,7 +2,7 @@
 title: Torpaq işləri və nöqtə hündürlükləri
 summary: Plan üzərində nöqtə hündürlüklərini qeyd edin, səth və kəsim-dolğu hesablamaları üçün onları CivilCraft-a verin və burada sadə qazıntı miqdarlarını götürün.
 keywords: torpaq işləri, qazıntı, kəsim, dolğu, kəsim və dolğu, şaquli planlaşdırma, nöqtə hündürlüyü, hündürlüklər, topo, səth, üçbucaqlama, civilcraft, nöqtələr, pnezd, xəndək
-from: a898e508
+from: b7ccbc98
 ---
 
 TakeoffCraft vərəqdə çəkilmiş olanı ölçür. Torpaq işləri yer səthi tələb edir, ona görə CivilCraft ilə paylaşılır: CivilCraft nöqtələrdən səthlər qurur, onları səviyyələndirir və kəsim, dolğu və daşınma hesablayır.

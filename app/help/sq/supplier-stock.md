@@ -2,7 +2,7 @@
 title: Kontrollo stokun e furnizuesit dhe kohët e pritjes
 summary: Shtoni listën e stokut të një furnizuesi (CSV ose fletëllogaritës) dhe TakeoffCraft kontrollon ndaj saj atë që kërkon llogaritja, me humbjen: sa ka në stok dhe sa zgjat pritja. Mungesat dhe pritjet e gjata shfaqen te panelin e Problemeve.
 keywords: furnizues, stok, në stok, kohë pritjeje, disponueshmëri, mungesë, porosi e mbetur, lista e porosisë, csv, sku, shitës, materiale, furnizimi, probleme
-from: f11160fb
+from: c169eb9c
 ---
 
 {{ui:Furnizimi}} në shiritin e veglave (kamioni) kontrollon atë që kërkon llogaritja juaj ndaj listës së stokut të një furnizuesi. Rreshtat e furnizuesit që kanë rëndësi mbahen në skedarin e vetë llogaritjes. Asgjë nuk dërgohet askund dhe asnjë furnizues nuk pyetet: ju sillni skedarin.

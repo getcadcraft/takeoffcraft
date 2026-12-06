@@ -2,7 +2,7 @@
 title: IFC 4.3 dosyasından miktarları içe aktarma
 summary: Bir yol, demiryolu, köprü veya toprak işinin IFC 4.3 dosyasını açın ve dosyanın belirttiği uzunluk, alan ve hacimlerle birlikte, sınıf başına bir sayım alın; bunlar tipli miktarlar olarak eklenir.
 keywords: ifc, ifc4x3, ifc 4.3, yol, demiryolu, köprü, kaplama, kaplama tabakası, bordür, toprak işleri, mesnet, kazık, altyapı, miktarlar, bim, inşaat mühendisliği, tipli miktarlar
-from: 6b08c2c4
+from: 5899ae41
 ---
 
 Bir IFC 4.3 dosyası; yolları, demiryollarını, köprüleri, deniz yapılarını ve bunları oluşturan parçaları içerebilir: kaplamalar, tabakalar, bordürler, raylar, toprak işleri, mesnetler, kazıklar ve daha fazlası. TakeoffCraft bunları okur ve fiyatlandırabileceğiniz tipli miktarlara dönüştürür.

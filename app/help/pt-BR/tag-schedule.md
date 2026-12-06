@@ -2,7 +2,7 @@
 title: Trazer uma tabela de etiquetas como quantitativos
 summary: Uma tabela de etiquetas exportada do modelo do edifício (CSV) vira quantidades tipadas no levantamento, uma por etiqueta, para que as contagens e áreas do modelo fiquem ao lado do que você mediu.
 keywords: etiquetas, tabela de etiquetas, modelo do edifício, bimcraft, ifc, quantitativos, csv, tabela, importação, quantidade tipada
-from: a60c19b6
+from: 8e45c4a3
 ---
 
 {{ui:Tags}} na barra de ferramentas importa uma tabela de etiquetas que o BimCraft salvou como arquivo CSV. Cada etiqueta distinta vira uma quantidade tipada, do mesmo tipo em que viram o corte e o aterro do CivilCraft.

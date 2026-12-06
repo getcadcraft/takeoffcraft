@@ -2,7 +2,7 @@
 title: Terrassement et cotes ponctuelles
 summary: Placez des cotes ponctuelles sur un plan de site, transmettez-les à CivilCraft pour la surface et le déblai et remblai, et relevez ici des quantités simples de terrassement.
 keywords: terrassement, excavation, déblai, remblai, déblai et remblai, nivellement, cote ponctuelle, altitudes, topo, surface, triangulation, civilcraft, points, pnezd, tranchée
-from: a898e508
+from: b7ccbc98
 ---
 
 TakeoffCraft mesure ce qui est dessiné sur une feuille. Le terrassement a besoin d'une surface de terrain : il est donc partagé avec CivilCraft, qui construit des surfaces à partir de points, les nivelle et calcule le déblai, le remblai et le transport.

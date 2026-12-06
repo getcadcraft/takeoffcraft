@@ -1,6 +1,6 @@
 ---
 title: Page sizes and paper names
-summary: See each sheet's size in millimetres and inches and its paper name (A, B and C series, ANSI, ARCH), and group a mixed set by size to find the odd sheets.
+summary: See each sheet's size in millimeters and inches and its paper name (A, B and C series, ANSI, ARCH), and group a mixed set by size to find the odd sheets.
 section: tasks
 order: 141
 keywords: page size, paper size, paper name, a0, a1, a2, a3, a4, b series, c series, ansi, arch, architectural, mm, inches, custom size, by size, odd size, mixed set, scale, plan set, mediabox, rotation

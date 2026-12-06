@@ -2,7 +2,7 @@
 title: Mål arealer med utsparinger
 summary: Tegn opp gulv, himlinger og dekker, kutt hull ut av dem, legg til buede kanter, sirkler og runde utsparinger, og les areal og omkrets.
 keywords: romfylling, flomfylling, malingsbøtte, klikk inne i et rom, auto-areal, trekk fra, trekk-fra, søyle, sjakt, trekk fra flere poster, areal, polygon, omriss, kvadratfot, sf, utsparing, hull, fradrag, sirkel, rund, bue, omkrets, gulv, himling, dekke
-from: 34648db7
+from: e7982336
 ---
 
 En arealpost måler innesluttet areal. Hvert omriss kan ha hull kuttet ut av seg (en sjakt, en søyle, en plantekasse), og kantene kan være rette eller buede.

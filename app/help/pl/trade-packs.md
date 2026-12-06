@@ -2,7 +2,7 @@
 title: Pakiety branżowe
 summary: Dodawaj darmowe zestawy kosztorysowe dla branży do swojej biblioteki cen, usuwaj je jednym krokiem i udostępniaj własną bibliotekę jako pakiet.
 keywords: pakiet branżowy, pakiet, zestawy kosztorysowe, szablony, pozycje startowe, elektryka, suchą zabudowę, konstrukcje szkieletowe, malowanie, beton, podłogi, murarstwo, dekarstwo, okładziny elewacyjne, ciesielstwo, instalacje sanitarne, hvac, izolacja, zagospodarowanie terenu, tarasy, generalny wykonawca, csi, masterformat, cc0, dodaj, usuń, udostępnij
-from: d3c036be
+from: 0c4fb518
 ---
 
 **Pakiet branżowy** to zestaw gotowych pozycji dla jednej branży: każda z własną jednostką, wysokością lub głębokością, naddatkiem i **zestawem kosztorysowym** (assembly), czyli częściami i formułami, które zamieniają zmierzony odcinek, powierzchnię lub liczbę sztuk w materiały. Ściana z suchej zabudowy na przykład wnosi swoje profile, słupki, płyty, wkręty, taśmę i masę szpachlową.

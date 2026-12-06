@@ -2,7 +2,7 @@
 title: Consultar existencias del proveedor y tiempos de entrega
 summary: Agregue la lista de existencias de un proveedor (CSV u hoja de cálculo) y TakeoffCraft compara con ella lo que necesita la cuantificación, con desperdicio: si hay suficiente en existencia y cuánto dura la espera. Los faltantes y las esperas largas aparecen en el panel de Problemas.
 keywords: proveedor, existencias, en existencia, tiempo de entrega, disponibilidad, faltante, pedido pendiente, lista de pedido, csv, sku, vendedor, materiales, suministro, problemas
-from: f11160fb
+from: c169eb9c
 ---
 
 {{ui:Suministro}} en la barra de herramientas (el camión) compara lo que necesita su cuantificación con la lista de existencias de un proveedor. Las filas del proveedor que importan se guardan en el archivo propio de la cuantificación. No se envía nada a ningún lugar y nada consulta a un proveedor: usted trae el archivo.

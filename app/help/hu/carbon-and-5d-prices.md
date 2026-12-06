@@ -2,7 +2,7 @@
 title: Beágyazott karbon és 5D árlista
 summary: A Szén a mérés beágyazott karbonját összesíti minden tétel mennyiségéből és egy nyílt tényezőtáblázatból, a mérés díjtételeit pedig árlistaként küldi a BimCraftnak az 5D költségekhez.
 keywords: szén, beágyazott szén, kgco2e, co2, tényezők, a1-a3, szállítás, hulladék, 5d, árlista, költség, bimcraft, epd
-from: f4bff3b8
+from: 0256651f
 ---
 
 A {{ui:Szén}} gomb az eszköztáron összesíti a mért mennyiségek beágyazott karbonját, és a díjtételeket olyan árlistává alakítja, amelyet az épületmodell használhat. Ez becslés, nem értékelés.

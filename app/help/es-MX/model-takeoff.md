@@ -2,7 +2,7 @@
 title: Tomar cantidades de un modelo de edificio
 summary: Abra el modelo IFC del arquitecto, véalo en 3D, elija muros, losas, puertas y el resto por tipo, material, capa o tamaño, y pase sus conteos, longitudes, áreas y volúmenes a la cuantificación. Una copia más nueva del modelo actualiza las mismas cantidades.
 keywords: modelo, cuantificación del modelo, vista 3D, hacer clic en una pieza, buscar la fila, material, capa, capas de muro, tablaroca, aislamiento, tamaños de puerta, tamaños de ventana, cuadro de vanos, csv, 3d, bim, ifc, rvt, modelo de edificio, cantidades, muros, losas, puertas, ventanas, columnas, espacios, por tipo, por nivel, actualizar, modelo más reciente, desarrollo del diseño
-from: 8c4c12c9
+from: 7cf2b127
 ---
 
 No tiene que esperar al siguiente juego de planos. Cuando el arquitecto envíe el modelo del edificio, ábralo aquí y tome las cantidades directamente de él. El modelo se lee en su computadora; no se envía nada a ningún lugar.

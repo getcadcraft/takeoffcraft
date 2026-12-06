@@ -2,7 +2,7 @@
 title: Hoeveelheden importeren uit een IFC 4.3-bestand
 summary: Open een IFC 4.3-bestand van een weg, spoorweg, brug of grondwerk en krijg een telling per klasse, met de lengten, oppervlakten en volumes die het bestand vermeldt, als getypeerde hoeveelheden.
 keywords: ifc, ifc4x3, ifc 4.3, weg, spoorweg, brug, wegdek, stoeprand, deklaag, grondwerk, oplegging, infrastructuur, hoeveelheden, bim, civiel, getypeerde hoeveelheden
-from: 6b08c2c4
+from: 5899ae41
 ---
 
 Een IFC 4.3-bestand kan wegen, spoorwegen, bruggen, maritieme werken en de onderdelen waaruit die bestaan bevatten: wegdekken, deklagen, stoepranden, rails, grondwerk, opleggingen, palen en meer. TakeoffCraft leest die en zet ze om in getypeerde hoeveelheden die u kunt prijzen.

@@ -2,7 +2,7 @@
 title: Gói ngành
 summary: Thêm các định mức miễn phí của một ngành vào thư viện đơn giá, gỡ chúng chỉ trong một bước, và chia sẻ thư viện của riêng bạn dưới dạng gói.
 keywords: gói ngành, trade pack, gói, pack, định mức, assemblies, mẫu, hạng mục mẫu, điện, drywall, thạch cao, khung, sơn, bê tông, sàn, xây, lợp mái, ốp, mộc, ống nước, hvac, cách nhiệt, cảnh quan, tổng thầu, csi, masterformat, cc0, thêm, gỡ, chia sẻ
-from: d3c036be
+from: 0c4fb518
 ---
 
 **Gói ngành** là một bộ hạng mục làm sẵn cho một ngành: mỗi hạng mục có đơn vị, chiều cao hoặc chiều sâu, hao hụt và **định mức** của nó, tức các chi tiết và công thức biến một đoạn, diện tích hay số đếm đã đo thành vật liệu. Ví dụ, vách thạch cao kéo theo thanh ray, thanh đứng, tấm, vít, băng dính và bột trét của nó.

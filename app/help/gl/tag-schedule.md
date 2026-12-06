@@ -2,7 +2,7 @@
 title: Importar un cadro de etiquetas como cantidades
 summary: Un cadro de etiquetas exportado do modelo do edificio (CSV) convértese en cantidades tipadas na medición, unha por etiqueta, para que os recontos e as superficies do modelo estean xunto ao que mediches.
 keywords: etiquetas, cadro de etiquetas, modelo do edificio, bimcraft, ifc, cantidades, csv, cadro, importar, cantidade tipada
-from: a60c19b6
+from: 8e45c4a3
 ---
 
 {{ui:Etiquetas}} na barra de ferramentas importa un cadro de etiquetas que BimCraft gardou como ficheiro CSV. Cada etiqueta distinta convértese nunha cantidade tipada, do mesmo tipo en que se converten o desmonte e o recheo de CivilCraft.

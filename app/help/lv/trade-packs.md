@@ -2,7 +2,7 @@
 title: Nozares pakotnes
 summary: Pievienojiet nozares bezmaksas mezglus savai cenu bibliotēkai, noņemiet tos vienā solī un kopīgojiet savu bibliotēku kā pakotni.
 keywords: nozares pakotne, pakotne, mezgli, veidnes, sākuma vienumi, elektrība, ģipškartons, karkass, krāsošana, betons, grīdas segums, mūrēšana, jumta segums, apšuvums, galdniecība, santehnika, hvac, siltumizolācija, ainavu veidošana, terase, ģenerāluzņēmējs, csi, masterformat, cc0, pievienot, noņemt, kopīgot
-from: d3c036be
+from: 0c4fb518
 ---
 
 **Nozares pakotne** ir gatavu vienumu kopa vienai nozarei: katram ir sava mērvienība, augstums vai dziļums, atkritumi un savs **mezgls**, t. i., daļas un formulas, kas izmērītu posmu, laukumu vai skaitu pārvērš materiālos. Piemēram, ģipškartona starpsiena ietver savas sliedes, stenderus, plāksnes, skrūves, lenti un špaktele.

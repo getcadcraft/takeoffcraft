@@ -12,7 +12,7 @@ keywords: any angle, rotated, turned, other scale, different scale, auto count, 
 
 1. Make or click a count item under {{ui:Items}}.
 2. Open a sheet where the symbol appears.
-3. Choose {{ui:Auto count}} in the toolbar, or press {{key:S}}.
+3. Choose {{ui:Auto count}} (Takeoff tab, Measure group; in the classic layout, the toolbar), or press {{key:S}}.
    A bar appears at the top of the sheet: "Drag a box around one symbol on this sheet."
 4. To search every open sheet, not just this one, tick {{ui:Search all open sheets}}.
 5. Zoom in so the symbol is easy to see, then drag a box snugly round one copy of it. Include the whole symbol; blank paper round it is trimmed off.

@@ -2,7 +2,7 @@
 title: Mõõda pindu väljalõigetega
 summary: Joonista põrandad, laed ja plaadid, lõika neist välja augud, lisa kaarjad servad, ringid ja ümmargused väljalõiked ning loe pindala ja ümbermõõtu.
 keywords: ruumi täitmine, pindtäitmine, värvihink, klõps ruumi sees, automaatne pindala, tagasiarvestus, back-out, tugi, šaht, mahaarvamine mitmest kirjest, pindala, hulknurk, kontuur, ruutjalg, sf, väljalõige, auk, mahaarvata, ring, ümar, kaar, ümbermõõt, põrand, lagi, plaat
-from: 34648db7
+from: e7982336
 ---
 
 Pindalakirje mõõdab suletud pindala. Igast kontuurist saab välja lõigata auke (šaht, tugi, lillekast) ja selle servad võivad olla sirged või kaarjad.

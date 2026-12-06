@@ -2,7 +2,7 @@
 title: Pobieranie ilości z pliku IFC 4.3
 summary: Otwórz plik IFC 4.3 drogi, linii kolejowej, mostu lub robót ziemnych i uzyskaj liczbę wg klasy wraz z długościami, polami i objętościami podanymi w pliku, jako ilości wpisane.
 keywords: ifc, ifc4x3, ifc 4.3, droga, kolej, most, nawierzchnia, krawężnik, warstwa, łożysko, roboty ziemne, infrastruktura, ilości, bim, cywilne, ilości wpisane
-from: 6b08c2c4
+from: 5899ae41
 ---
 
 Plik IFC 4.3 może zawierać drogi, linie kolejowe, mosty, roboty morskie i części, z których się składają: nawierzchnie, warstwy, krawężniki, szyny, roboty ziemne, łożyska, pale i więcej. TakeoffCraft czyta je i zamienia w ilości wpisane, które możesz wycenić.

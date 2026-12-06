@@ -2,7 +2,7 @@
 title: Inbäddad koldioxid och en 5D-prislista
 summary: Koldioxid summerar den inbäddade koldioxiden i mätningen utifrån varje posts mängd och en öppen faktortabell, och skickar mätningens priser till BimCraft som en prislista för 5D-kostnader.
 keywords: koldioxid, inbäddad koldioxid, kgco2e, co2, faktorer, a1-a3, transport, spill, 5d, prislista, kostnad, bimcraft, epd
-from: f4bff3b8
+from: 0256651f
 ---
 
 {{ui:Koldioxid}} i verktygsfältet summerar den inbäddade koldioxiden i det du har mätt upp, och gör dina priser till en prislista som byggnadsmodellen kan använda. Det är en uppskattning, inte en bedömning.

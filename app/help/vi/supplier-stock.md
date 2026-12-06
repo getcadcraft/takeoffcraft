@@ -2,7 +2,7 @@
 title: Kiểm tra tồn kho và thời gian giao hàng của nhà cung cấp
 summary: Thêm danh sách tồn kho của nhà cung cấp (CSV hoặc bảng tính) và TakeoffCraft đối chiếu nhu cầu của bóc tách, kể cả hao hụt, với danh sách đó: đủ hàng trong kho hay không và phải chờ bao lâu. Thiếu hàng và thời gian chờ dài hiện trong bảng Vấn đề.
 keywords: nhà cung cấp, supplier, tồn kho, stock, thời gian giao hàng, lead time, khả dụng, thiếu hàng, đặt hàng tồn, backorder, danh sách đặt hàng, order list, csv, sku, vật liệu, cung ứng, vấn đề
-from: f11160fb
+from: c169eb9c
 ---
 
 {{ui:Cung ứng}} trên thanh công cụ (biểu tượng xe tải) đối chiếu nhu cầu bóc tách của bạn với danh sách tồn kho của nhà cung cấp. Các dòng của nhà cung cấp có liên quan được giữ trong chính tệp của bóc tách. Không có gì được gửi đi đâu và không có gì hỏi nhà cung cấp: bạn là người cung cấp tệp.

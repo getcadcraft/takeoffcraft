@@ -2,7 +2,7 @@
 title: Nxirr sasitë nga një model ndërtese
 summary: Hap modelin IFC të arkitektit, shihe në 3D, zgjidh muret, dysheme, dyert dhe të tjerat sipas llojit, materialit, shtresës ose madhësisë, dhe sill numrat, gjatësitë, sipërfaqet dhe vëllimet e tyre në llogaritje. Një kopje më e re e modelit përditëson të njëjtat sasi.
 keywords: model, llogaritje sasish nga modeli, pamje 3D, kliko një pjesë, gjej rreshtin, material, shtresë, shtresat e murit, gips, izolim, madhësitë e dyerve, madhësitë e dritareve, tabela e hapjeve, csv, 3d, bim, ifc, rvt, model ndërtese, sasi, muret, dyshemetë, dyert, dritaret, kolonat, dhomat, sipas llojit, sipas nivelit, përditësim, model më i ri, zhvillim projekti
-from: 8c4c12c9
+from: 7cf2b127
 ---
 
 Nuk keni nevojë të prisni grupin e ardhshëm të vizatimeve. Kur arkitekti dërgon modelin e ndërtesës, hapeni këtu dhe merrni sasitë direkt prej tij. Modeli lexohet në kompjuterin tuaj; asgjë nuk dërgohet askund.

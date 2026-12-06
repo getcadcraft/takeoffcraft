@@ -2,7 +2,7 @@
 title: 土方工程與高程點
 summary: 在場地圖紙上標記高程點，交給 CivilCraft 建立曲面並計算挖填方，並在此計算簡單的開挖數量。
 keywords: 土方工程, 開挖, 挖方, 填方, 挖填方, 整地, 高程點, 高程, 地形, 曲面, 三角網, civilcraft, 點, pnezd, 溝槽
-from: a898e508
+from: b7ccbc98
 ---
 
 TakeoffCraft 量測圖紙上繪製的內容。土方工程需要地表曲面，因此與 CivilCraft 共用：CivilCraft 會從點建立曲面、整平，並計算挖方、填方與運土量。

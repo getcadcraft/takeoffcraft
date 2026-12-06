@@ -2,7 +2,7 @@
 title: Gërmimi dhe kotat e pikave
 summary: Shëno kotat e pikave në një plan terreni, dërgoji CivilCraft për sipërfaqen dhe gërmimin dhe mbushjen, dhe merr këtu sasitë e thjeshta të gërmimit.
 keywords: punë dheu, gërmim, mbushje, gërmim dhe mbushje, nivelim, kotë pike, kota, topo, sipërfaqe, triangulim, civilcraft, pika, pnezd, hendek
-from: a898e508
+from: b7ccbc98
 ---
 
 TakeoffCraft mat atë që është vizatuar në një fletë. Puna me dheun ka nevojë për një sipërfaqe terreni, prandaj ndahet me CivilCraft, i cili ndërton sipërfaqe nga pikat, i nivelon ato dhe llogarit gërmimin, mbushjen dhe transportin.

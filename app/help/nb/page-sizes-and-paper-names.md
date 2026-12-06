@@ -2,7 +2,7 @@
 title: Sidestørrelser og papirnavn
 summary: Se størrelsen til hvert ark i millimeter og tommer, og papirnavnet (A-, B- og C-serien, ANSI, ARCH), og grupper et blandet sett etter størrelse for å finne de avvikende arkene.
 keywords: sidestørrelse, papirstørrelse, papirnavn, a0, a1, a2, a3, a4, b-serien, c-serien, ansi, arch, arkitektonisk, mm, tommer, egendefinert størrelse, etter størrelse, avvikende størrelse, blandet sett, målestokk, tegningssett, mediabox, rotasjon
-from: 9c061c07
+from: 3a2af738
 ---
 
 En målestokk betyr bare noe på riktig papir. {{ui:TakeoffCraft}} leser størrelsen til hvert PDF-ark og navngir papiret, slik at du kan se et ark som er skrevet ut i en annen størrelse, før du stoler på en måling på det.

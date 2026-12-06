@@ -2,7 +2,7 @@
 title: Semak stok pembekal dan masa penghantaran
 summary: Tambah senarai stok pembekal (CSV atau hamparan) dan TakeoffCraft menyemak apa yang diperlukan oleh pengukuran kuantiti, termasuk pembaziran, terhadapnya: cukup dalam stok, dan berapa lama tempoh menunggu. Kekurangan dan tempoh menunggu yang panjang ditunjukkan dalam panel Masalah.
 keywords: pembekal, stok, dalam stok, masa penghantaran, ketersediaan, kekurangan, pesanan tertunggak, senarai pesanan, csv, sku, vendor, bahan, bekalan, masalah
-from: f11160fb
+from: c169eb9c
 ---
 
 {{ui:Supply}} pada bar alat (lori) menyemak apa yang diperlukan oleh pengukuran kuantiti anda terhadap senarai stok pembekal. Baris pembekal yang penting disimpan dalam fail milik pengukuran kuantiti itu. Tiada apa-apa dihantar ke mana-mana dan tiada apa-apa meminta pembekal: anda yang membawa failnya.

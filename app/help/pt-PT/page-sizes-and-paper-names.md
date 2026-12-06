@@ -2,7 +2,7 @@
 title: Formatos das páginas e nomes do papel
 summary: Ver o tamanho de cada folha em milímetros e polegadas e o seu nome de papel (séries A, B e C, ANSI, ARCH), e agrupar um conjunto misto por tamanho para encontrar as folhas diferentes.
 keywords: formato da página, formato do papel, nome do papel, a0, a1, a2, a3, a4, série b, série c, ansi, arch, arquitetónico, mm, polegadas, tamanho personalizado, por tamanho, tamanho invulgar, conjunto misto, escala, conjunto de plantas, mediabox, rotação
-from: 9c061c07
+from: 3a2af738
 ---
 
 Uma escala só tem significado no papel certo. O {{ui:TakeoffCraft}} lê o tamanho de cada folha PDF e indica o nome do papel, para que veja uma folha impressa a outro tamanho antes de confiar numa medição feita nela.

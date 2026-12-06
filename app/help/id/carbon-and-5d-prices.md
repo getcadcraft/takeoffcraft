@@ -2,7 +2,7 @@
 title: Karbon terkandung dan tabel harga 5D
 summary: Karbon menjumlahkan karbon terkandung dari perhitungan volume, dari kuantitas setiap item dan tabel faktor terbuka, dan mengirim tarif perhitungan volume ke BimCraft sebagai tabel harga untuk biaya 5D.
 keywords: karbon, karbon terkandung, kgco2e, co2, faktor, a1-a3, transportasi, susut, 5d, tabel harga, biaya, bimcraft, epd
-from: f4bff3b8
+from: 0256651f
 ---
 
 {{ui:Karbon}} pada bilah alat menjumlahkan karbon terkandung dari apa yang telah Anda ukur, dan mengubah tarif Anda menjadi tabel harga yang dapat digunakan model bangunan. Ini adalah estimasi, bukan penilaian.

@@ -2,7 +2,7 @@
 title: Kerja tanah dan aras titik
 summary: Tandakan aras titik pada pelan tapak, serahkan kepada CivilCraft untuk permukaan serta potongan dan tambakan, dan ambil kuantiti galian mudah di sini.
 keywords: kerja tanah, galian, potongan, tambakan, potongan dan tambakan, pembentukan permukaan, aras titik, aras, topo, permukaan, triangulasi, civilcraft, titik, pnezd, parit
-from: a898e508
+from: b7ccbc98
 ---
 
 TakeoffCraft mengukur apa yang dilukis pada helaian. Kerja tanah memerlukan permukaan tanah, jadi ia dikongsi dengan CivilCraft, yang membina permukaan daripada titik, menentukan kecerunannya dan mengira potongan, tambakan serta angkutan jisim.

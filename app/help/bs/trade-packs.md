@@ -2,7 +2,7 @@
 title: Paketi za struku
 summary: Dodajte besplatne sklopove za struku u biblioteku cijena, uklonite ih u jednom koraku i podijelite vlastitu biblioteku kao paket.
 keywords: paket za struku, paket, sklopovi, šabloni, početne stavke, električni, gips-karton, konstrukcija, bojenje, beton, podovi, zidarski, krovni radovi, fasadna obloga, stolarija, vodoinstalacije, grijanje i ventilacija, izolacija, uređenje okoliša, terasa, glavni izvođač, csi, masterformat, cc0, dodaj, ukloni, podijeli
-from: d3c036be
+from: 0c4fb518
 ---
 
 **Paket za struku** je skup gotovih stavki za jednu struku: svaka sa svojom jedinicom, visinom ili dubinom, otpadom i svojim **sklopom**, dijelovima i formulama koje pretvaraju izmjerenu dionicu, površinu ili broj u materijale. Gips-karton pregrada, na primjer, donosi svoje vodilice, podužnice, ploče, vijke, traku i masu za glet.

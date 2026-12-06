@@ -2,7 +2,7 @@
 title: Ugrađeni ugljik i tabela cijena 5D
 summary: Ugljik zbraja ugrađeni ugljik predmjera iz količine svake stavke i otvorene tabele faktora, a stope predmjera šalje u BimCraft kao tabelu cijena za 5D troškove.
 keywords: ugljik, ugrađeni ugljik, kgco2e, co2, faktori, a1-a3, transport, otpad, 5d, tabela cijena, trošak, bimcraft, epd
-from: f4bff3b8
+from: 0256651f
 ---
 
 {{ui:Ugljik}} na traci s alatima zbraja ugrađeni ugljik onoga što ste izmjerili i pretvara vaše stope u tabelu cijena koju model zgrade može koristiti. To je procjena, a ne ocjena.

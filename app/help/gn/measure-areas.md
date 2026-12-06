@@ -2,7 +2,7 @@
 title: Medir áreas con recortes
 summary: Trazá pisos, cielorrasos y losas, recortá agujeros, agregá bordes curvos, círculos y recortes redondos, y leé el área y el perímetro.
 keywords: relleno de ambiente, relleno por inundación, balde de pintura, clic dentro de un ambiente, área automática, retiro, back-out, columna, shaft, descontar de varios ítems, área, polígono, contorno, pies cuadrados, sf, recorte, agujero, descontar, círculo, redondo, arco, perímetro, piso, cielorraso, losa
-from: 34648db7
+from: e7982336
 ---
 
 Un ítem de área mide la superficie cerrada. Cada contorno puede tener agujeros recortados (un shaft, una columna, una maceta), y sus bordes pueden ser rectos o curvos.

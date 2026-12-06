@@ -2,7 +2,7 @@
 title: Tamaño de página ha nombre de papel
 summary: Ehecha cada hoja ojehecha mm ha pulgada, ha nombre de papel (serie A, B ha C, ANSI, ARCH), ha ojeagrupa peteĩ conjunto mixto tamaño rupi ojejuhu hag̃ua hoja rarã.
 keywords: tamaño de página, tamaño de papel, nombre de papel, a0, a1, a2, a3, a4, serie b, serie c, ansi, arch, arquitectónico, mm, pulgadas, tamaño personalizado, por tamaño, tamaño raro, conjunto mixto, escala, conjunto de planos, mediabox, rotación
-from: 9c061c07
+from: 3a2af738
 ---
 
 Escala ndaipórimi mba'e ojeikuaáva papel porã ndive. {{ui:TakeoffCraft}} ohecha tamaño de cada hoja PDF ha omombe'u mba'épa papel, upévare ikatu ejuhu hoja oñemoĩva tamaño ambue-pe antes ejerovia medida upe ári.

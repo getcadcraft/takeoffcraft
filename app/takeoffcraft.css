@@ -111,7 +111,12 @@ body.app-shell .sp-tab { bottom: 2.25rem; }
 /* items */
 .tc-item-form { display: grid; gap: .4rem; margin-bottom: .6rem; }
 .tc-items { list-style: none; margin: 0; padding: 0; font-size: .8125rem; }
-.tc-items li { border-top: var(--pen-1) solid var(--grid); }
+.tc-items li { position: relative; border-top: var(--pen-1) solid var(--grid); }
+/* 0.13 (s-2396): the color square is a color picker laid over the item's chip; a renamed item is a text box in the row */
+.tc-item-color { position: absolute; left: calc(.25rem + var(--pen-1)); top: 50%; width: .85rem; height: .85rem; margin: 0; padding: 0; transform: translateY(-50%); border: 0; opacity: 0; cursor: pointer; }
+.tc-item-color:focus-visible { opacity: 1; outline: 2px solid var(--layer); outline-offset: 1px; }
+.tc-items li.is-renaming { display: grid; grid-template-columns: .85rem minmax(0, 1fr); align-items: center; gap: .4rem; padding: .15rem .25rem; }
+.tc-item-rename { width: 100%; min-width: 0; padding: .15rem .3rem; }
 .tc-items li:first-child { border-top: 0; }
 .tc-item { display: grid; grid-template-columns: .85rem 1rem minmax(0, 1fr) auto; align-items: center; gap: .4rem; width: 100%; padding: .3rem .25rem; font: inherit; color: var(--ink); text-align: left; background: none; border: var(--pen-1) solid transparent; border-radius: var(--radius); cursor: pointer; }
 .tc-item:hover { border-color: var(--line); }
@@ -239,6 +244,17 @@ tr.is-alt td { font-style: italic; }
 /* dialogs */
 .tc-dialog { width: min(34rem, calc(100vw - 2rem)); padding: 0; color: var(--ink); background: var(--sheet-2); border: var(--pen-2) solid var(--ink); border-radius: var(--radius); }
 .tc-dialog::backdrop { background: color-mix(in srgb, var(--ink) 35%, transparent); }
+/* Compact type in every dialog, the shell Settings size (owner 2026-12-03, after CivilCraft FX.806): labels, fields and buttons
+   took the page's base size (up to 125% on wide screens). Touch screens keep finger-sized buttons. */
+.tc-dialog { font-size: .8125rem; line-height: 1.4; }
+.tc-dialog :is(label, input, select, textarea) { font-size: .8125rem; }
+@media (pointer: fine) { .tc-dialog .btn-sm-cc { min-height: 2rem; padding: .3rem .75rem; font-size: .8125rem; } }
+/* One close button size in every dialog's title bar (owner 2026-12-03: "not consistent ... the same universal size"):
+   a 1.5rem square with a .8125rem x (owner: "large and ugly", made smaller), wherever the app drew it; finger-sized on touch screens. */
+.tc-dialog [class*="-head"] button:has(> .bi-x-lg:only-child, > .bi-x:only-child) { display: inline-flex; align-items: center; justify-content: center; flex: none; width: 1.5rem; height: 1.5rem; min-width: 1.5rem; min-height: 1.5rem; padding: 0; margin: 0 -.25rem 0 auto; font-size: .8125rem; line-height: 1; color: var(--ink); background: transparent; border: var(--pen-1) solid transparent; border-radius: var(--radius); cursor: pointer; }
+.tc-dialog [class*="-head"] button:has(> .bi-x-lg:only-child, > .bi-x:only-child):hover { border-color: var(--line); background: var(--sheet); }
+.tc-dialog [class*="-head"] button:has(> .bi-x-lg:only-child, > .bi-x:only-child) > .bi { font-size: .8125rem; line-height: 1; }
+@media (pointer: coarse) { .tc-dialog [class*="-head"] button:has(> .bi-x-lg:only-child, > .bi-x:only-child) { width: 2.25rem; height: 2.25rem; min-width: 2.25rem; min-height: 2.25rem; } }
 .tc-dialog-head, .tc-dialog-foot { display: flex; align-items: center; gap: .75rem; padding: .6rem 1rem; }
 .tc-dialog-head { border-bottom: var(--pen-1) solid var(--line); }
 .tc-dialog-head .tc-h { margin: 0; }

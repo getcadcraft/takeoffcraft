@@ -2,7 +2,7 @@
 title: Seitenformate und Papiernamen
 summary: Die Größe jedes Blatts in Millimetern und Zoll sowie seinen Papiernamen (A-, B- und C-Reihe, ANSI, ARCH) ansehen und einen gemischten Satz nach Größe gruppieren, um Ausreißer zu finden.
 keywords: Seitengröße, Papierformat, Papiername, A0, A1, A2, A3, A4, B-Reihe, C-Reihe, ANSI, ARCH, Architektur, mm, Zoll, benutzerdefinierte Größe, Nach Größe, Ausreißer-Größe, gemischter Satz, Maßstab, Plansatz, MediaBox, Drehung
-from: 9c061c07
+from: 3a2af738
 ---
 
 Ein Maßstab ist nur auf dem richtigen Papier aussagekräftig. {{ui:TakeoffCraft}} liest die Größe jedes PDF-Blatts und benennt das Papier, damit Sie ein Blatt, das in einer anderen Größe gedruckt wurde, erkennen, bevor Sie einer Messung darauf vertrauen.

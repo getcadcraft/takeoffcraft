@@ -2,7 +2,7 @@
 title: 3D yoxlama görünüşünü USD kimi ixrac edin
 summary: 3D yoxlama görünüşünün divarlarını, plitələrini, lövhələrini və xətlərini USD paketi kimi yazın, hər birində elementi və kəmiyyəti ilə.
 keywords: usd, usdz, openusd, ixrac, 3d, yoxlama görünüşü, divarlar, plitələr, render
-from: 55bd10c6
+from: dccb3e28
 ---
 
 3D yoxlama görünüşündə {{ui:GLB}} yanındakı {{ui:USD paketi (.usdz)}} seçin.

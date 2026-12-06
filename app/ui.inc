@@ -319,15 +319,15 @@ $__tools = [   // group key => [kind, key, icon, label key, title key]; group na
       </div>
       <ul class="tc-notes" data-notes></ul>
     </section>
-    <section class="tc-sec" data-item-sec hidden>
+    <section class="tc-sec" data-item-sec data-af-free hidden>
       <h2 class="tc-h" data-item-h><?= Lang::e('item.h') ?></h2>
       <div data-item-props></div>
     </section>
-    <section class="tc-sec" data-note-sec hidden>
+    <section class="tc-sec" data-note-sec data-af-free hidden>
       <h2 class="tc-h"><?= Lang::e('note.h') ?></h2>
       <div data-note-props></div>
     </section>
-    <section class="tc-sec" data-mark-sec hidden>
+    <section class="tc-sec" data-mark-sec data-af-free hidden>
       <h2 class="tc-h"><?= Lang::e('mark.h') ?></h2>
       <div data-mark-props></div>
     </section>

@@ -2,7 +2,7 @@
 title: Prendre les quantités sur un modèle du bâtiment
 summary: Ouvrir le modèle IFC de l'architecte, le voir en 3D, choisir murs, planchers, portes et le reste par type, matériau, calque ou dimension, et reporter leurs comptages, longueurs, aires et volumes dans le métré. Une copie plus récente du modèle met à jour les mêmes quantités.
 keywords: modèle, métré du modèle, vue 3D, cliquer sur un élément, trouver la ligne, matériau, calque, couches de mur, cloison sèche, isolant, dimensions des portes, dimensions des fenêtres, tableau des ouvertures, csv, 3d, bim, ifc, rvt, modèle du bâtiment, quantités, murs, planchers, portes, fenêtres, poteaux, pièces, par type, par niveau, mise à jour, modèle plus récent, avant-projet détaillé
-from: 8c4c12c9
+from: 7cf2b127
 ---
 
 Vous n'avez pas à attendre le prochain jeu de plans. Lorsque l'architecte envoie le modèle du bâtiment, ouvrez-le ici et prenez les quantités directement dedans. Le modèle est lu sur votre ordinateur ; rien n'est envoyé nulle part.

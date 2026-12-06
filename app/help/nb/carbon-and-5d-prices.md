@@ -2,7 +2,7 @@
 title: Innebygd karbon og en 5D-prisliste
 summary: Karbon legger sammen den innebygde karbonen i mengdeuttaket fra hver posts mengde og en åpen faktortabell, og sender mengdeuttakets satser til BimCraft som en prisliste for 5D-kostnader.
 keywords: karbon, innebygd karbon, kgco2e, co2, faktorer, a1-a3, transport, svinn, 5d, prisliste, kostnad, bimcraft, epd
-from: f4bff3b8
+from: 0256651f
 ---
 
 {{ui:Karbon}} på verktøylinjen legger sammen den innebygde karbonen i det du har målt, og gjør satsene dine om til en prisliste som bygningsmodellen kan bruke. Det er et anslag, ikke en vurdering.

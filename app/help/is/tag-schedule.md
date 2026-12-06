@@ -2,7 +2,7 @@
 title: Fluttu merkjalista inn sem magntölur
 summary: Merkjalisti sem er fluttur út úr byggingarlíkaninu (CSV) verður að tegundarmagntölum í magntökunni, ein fyrir hvert merki, þannig að fjöldi og flatarmál úr líkaninu standa við hliðina á því sem þú mældir.
 keywords: merki, merkjalisti, byggingarlíkan, bimcraft, ifc, magntölur, csv, listi, innflutningur, tegundarmagntala
-from: a60c19b6
+from: 8e45c4a3
 ---
 
 {{ui:Merki}} á tækjastikunni flytur inn merkjalista sem BimCraft vistaði sem CSV-skrá. Hvert aðgreint merki verður að tegundarmagntölu, af sömu gerð og skurður og fylling CivilCraft verða.

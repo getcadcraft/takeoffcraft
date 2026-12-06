@@ -2,7 +2,7 @@
 title: Zemljani radovi i visinske kote
 summary: Označite visinske kote na situacionom planu, prosledite ih u CivilCraft za površinu i iskop i nasip, a ovde uzmite jednostavne količine iskopa.
 keywords: zemljani radovi, iskop, iskop i nasip, nasip, nivelacija, visinska kota, kote, topo, površina, triangulacija, civilcraft, tačke, pnezd, rov
-from: a898e508
+from: b7ccbc98
 ---
 
 TakeoffCraft meri ono što je nacrtano na listu. Zemljani radovi zahtevaju teren, pa se dele sa CivilCraft-om, koji pravi površine od tačaka, nivelira ih i računa iskop i nasip i odvoz.

@@ -2,7 +2,7 @@
 title: Zemljani radovi i kote tačaka
 summary: Označi kote tačaka na situacionom planu, predaj ih aplikaciji CivilCraft za površ terena te iskop i nasip, a ovdje uzmi jednostavne količine iskopa.
 keywords: zemljani radovi, iskop, iskop, nasip, iskop i nasip, nivelacija, kota tačke, kote, topo, površ, triangulacija, civilcraft, tačke, pnezd, rov
-from: a898e508
+from: b7ccbc98
 ---
 
 TakeoffCraft mjeri ono što je nacrtano na listu. Zemljani radovi zahtijevaju površ terena, pa se dijele s aplikacijom CivilCraft, koja gradi površi od tačaka, nivelira ih i računa iskop, nasip i odvoz.

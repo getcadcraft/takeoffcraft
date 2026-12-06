@@ -2,7 +2,7 @@
 title: Innbyggt kolefni og 5D-verðtafla
 summary: Kolefni leggur saman innbyggt kolefni magntökunnar út frá magni hvers liðar og opinni stuðlatöflu, og sendir gjaldskrár magntökunnar til BimCraft sem verðtöflu fyrir 5D-kostnað.
 keywords: kolefni, innbyggt kolefni, kgco2e, co2, stuðlar, A1-A3, flutningur, úrgangur, 5d, verðtafla, kostnaður, bimcraft, epd
-from: f4bff3b8
+from: 0256651f
 ---
 
 {{ui:Kolefni}} á tækjastikunni leggur saman innbyggt kolefni þess sem þú hefur mælt, og breytir gjaldskránum þínum í verðtöflu sem líkan byggingarinnar getur notað. Þetta er áætlun, ekki úttekt.

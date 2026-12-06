@@ -2,7 +2,7 @@
 title: Bring hoeveelhede in uit 'n IFC 4.3-lêer
 summary: Maak 'n IFC 4.3-lêer van 'n pad, spoorweg, brug of grondwerk oop en kry 'n telling per klas, met die lengtes, oppervlaktes en volumes wat die lêer meld, as getikte hoeveelhede.
 keywords: ifc, ifc4x3, ifc 4.3, pad, spoorweg, brug, plaveisel, kantsteen, laag, steunpunt, grondwerk, lagers, infrastruktuur, hoeveelhede, bim, siviel, getikte hoeveelhede
-from: 6b08c2c4
+from: 5899ae41
 ---
 
 'n IFC 4.3-lêer kan paaie, spoorwegs, brûe, mariene werke en die dele waaruit hulle bestaan, hou: plaveisels, lae, kantstene, spoorstawe, grondwerk, steunpunte, pale en meer. TakeoffCraft lees dié en maak daarvan getikte hoeveelhede wat jy kan prys.

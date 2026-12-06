@@ -2,7 +2,7 @@
 title: Đưa khối lượng từ tệp IFC 4.3
 summary: Mở tệp IFC 4.3 của đường, đường sắt, cầu hoặc công tác đất và nhận số đếm theo lớp, cùng chiều dài, diện tích và thể tích mà tệp nêu, dưới dạng khối lượng định kiểu.
 keywords: ifc, ifc4x3, ifc 4.3, đường, đường sắt, cầu, mặt đường, bó vỉa, lớp kết cấu, đào đắp, gối cầu, hạ tầng, khối lượng, bim, dân dụng, khối lượng định kiểu
-from: 6b08c2c4
+from: 5899ae41
 ---
 
 Một tệp IFC 4.3 có thể chứa đường, đường sắt, cầu, công trình thủy và các bộ phận của chúng: mặt đường, các lớp kết cấu, bó vỉa, ray, công tác đất, gối cầu, cọc và nhiều hơn nữa. TakeoffCraft đọc những thứ đó và biến chúng thành khối lượng định kiểu mà bạn có thể định giá.

@@ -2,7 +2,7 @@
 title: Movemento de terras e cotas puntuais
 summary: Marque cotas puntuais nunha planta de situación, envíeas a CivilCraft para a superficie e o desmonte e terraplén, e obteña aquí medicións sinxelas de escavación.
 keywords: movemento de terras, escavación, desmonte, terraplén, desmonte e terraplén, nivelación, cota puntual, cotas, topografía, superficie, triangulación, civilcraft, puntos, pnezd, gabia
-from: a898e508
+from: b7ccbc98
 ---
 
 TakeoffCraft mide o que está debuxado nunha folla. O movemento de terras necesita unha superficie do terreo, polo que se comparte con CivilCraft, que constrúe superficies a partir de puntos, nivela o terreo e calcula o desmonte, o terraplén e o transporte.

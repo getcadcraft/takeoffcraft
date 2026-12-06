@@ -2,7 +2,7 @@
 title: Sill sasi nga një skedar IFC 4.3
 summary: Hap një skedar IFC 4.3 të një rrugë, hekurudhe, ure ose punimesh tokësore dhe merr një numërim për çdo klasë, me gjatësitë, sipërfaqet dhe vëllimet që thotë skedari, si sasi të tipizuara.
 keywords: ifc, ifc4x3, ifc 4.3, rrugë, hekurudhë, urë, shtrim rrugor, bordurë, shtresë, punime tokësore, mbështetëse, infrastrukturë, sasi, bim, civil, sasi të tipizuara
-from: 6b08c2c4
+from: 5899ae41
 ---
 
 Një skedar IFC 4.3 mund të mbajë rrugë, hekurudha, ura, punime detare dhe pjesët që i përbëjnë: shtrime rrugore, shtresa, bordura, shina, punime tokësore, mbështetëse, pilota e të tjera. TakeoffCraft i lexon ato dhe i kthen në sasi të tipizuara që mund t'i vlerësosh.

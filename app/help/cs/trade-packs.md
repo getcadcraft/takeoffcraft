@@ -2,7 +2,7 @@
 title: Oborové balíky
 summary: Přidejte do cenové knihovny bezplatné sestavy pro obor, odeberte je jedním krokem a sdílejte vlastní knihovnu jako balík.
 keywords: oborový balík, balík, sestavy, šablony, počáteční položky, elektroinstalace, sádrokarton, kostrukce, malba, beton, podlahy, zdivo, krytina, obklad, tesařství, instalatérství, vzduchotechnika, izolace, zahradní úpravy, terasy, generální dodavatel, csi, masterformat, cc0, přidat, odebrat, sdílet
-from: d3c036be
+from: 0c4fb518
 ---
 
 **Oborový balík** je sada hotových položek pro jeden obor: každá s jednotkou, výškou nebo hloubkou, odpadem a svou **sestavou**, tedy díly a vzorci, které změřený úsek, plochu nebo počet převedou na materiály. Sádrokartonová příčka například přinese svůj profil, sloupky, desky, šrouby, pásku a tmel.

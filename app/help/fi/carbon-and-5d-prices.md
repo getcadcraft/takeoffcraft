@@ -2,7 +2,7 @@
 title: Upotettu hiili ja 5D-hintataulukko
 summary: Hiili laskee laskennan upotetun hiilen kunkin nimikkeen määrästä ja avoimesta kerroinpöydästä ja lähettää laskennan hinnat BimCraftille hintataulukkona 5D-kustannuksia varten.
 keywords: hiili, upotettu hiili, kgCO2e, co2, kertoimet, A1-A3, kuljetus, hukka, 5D, hintataulukko, kustannus, BimCraft, EPD
-from: f4bff3b8
+from: 0256651f
 ---
 
 {{ui:Hiili}} työkalupalkissa laskee yhteen mitatun upotetun hiilen ja muuttaa hintasi rakennusmallin käyttämäksi hintataulukoksi. Se on arvio, ei arviointi.

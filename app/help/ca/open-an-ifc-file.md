@@ -2,7 +2,7 @@
 title: Porta quantitats d'un fitxer IFC 4.3
 summary: Obre un fitxer IFC 4.3 d'una carretera, un ferrocarril, un pont o uns moviments de terres, i obtén un recompte per classe, amb les longituds, àrees i volums que indica el fitxer, com a quantitats tipificades.
 keywords: ifc, ifc4x3, ifc 4.3, carretera, ferrocarril, pont, paviment, vorada, capa, moviment de terres, suport, infraestructura, quantitats, bim, civil, quantitats tipificades
-from: 6b08c2c4
+from: 5899ae41
 ---
 
 Un fitxer IFC 4.3 pot contenir carreteres, ferrocarrils, ponts, obres marítimes i les parts que les formen: paviments, capes, vorades, rails, moviments de terres, suports, pilons i més. TakeoffCraft els llegeix i els converteix en quantitats tipificades que podeu preuar.

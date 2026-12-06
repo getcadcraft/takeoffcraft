@@ -2,7 +2,7 @@
 title: Formáty stran a názvy papíru
 summary: Zobrazte velikost každého listu v milimetrech a palcích a jeho název papíru (řady A, B a C, ANSI, ARCH) a seskupte smíšenou sadu podle velikosti, abyste našli odlišné listy.
 keywords: velikost stránky, formát papíru, název papíru, a0, a1, a2, a3, a4, řada b, řada c, ansi, arch, architektonický, mm, palce, vlastní velikost, podle formátu, neobvyklá velikost, smíšená sada, měřítko, sada plánů, mediabox, otočení
-from: 9c061c07
+from: 3a2af738
 ---
 
 Měřítko má smysl jen na správném papíru. {{ui:TakeoffCraft}} čte velikost každého listu PDF a pojmenuje papír, takže vidíte list, který byl vytištěn v jiné velikosti, dřív než se na něm spolehnete při měření.

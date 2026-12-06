@@ -2,7 +2,7 @@
 title: Paketi po strokah
 summary: Dodajte brezplačne sestave za stroko v svojo knjižnico cen, jih odstranite v enem koraku in svojo knjižnico delite kot paket.
 keywords: paket po stroki, paket, sestavi, predloge, začetni elementi, elektrika, suhomontaža, ogrodje, pleskanje, beton, talne obloge, zidarska dela, kritina, oblaganje fasade, tesarska dela, vodovod, hvac, izolacija, krajinska ureditev, lesene terase, splošni izvajalec, csi, masterformat, cc0, dodaj, odstrani, deli
-from: d3c036be
+from: 0c4fb518
 ---
 
 **Paket po stroki** je nabor pripravljenih elementov za eno stroko: vsak z enoto, višino ali globino, odpadkom in svojim **sestavom**, to je deli in formulami, ki izmerjeni potek, površino ali število spremenijo v materiale. Suhomontažna pregrada na primer prinese svoje vodilne profile, stojine, plošče, vijake, trak in maso za gletanje.
