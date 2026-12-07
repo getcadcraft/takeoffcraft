@@ -20,6 +20,8 @@ Nothing to install: it runs in the browser, and your files stay on your computer
 2. Click **Try a sample file** on the start screen to open a kitchen plan with a takeoff already made.
 3. Read the length, count or area of each item and the **Job total** in the **Quantities** table at the bottom.
 
+Want something to run? [EXAMPLES.md](EXAMPLES.md) has 3 examples with the file, the steps and what you should see ([kitchen job: quantities and job total](examples/takeoff-kitchen-bid/) is a good first one).
+
 ## Get it
 
 CadCraft Studio carries all eight apps on the desktop. The browser edition is the same app as plain files for your own server.
