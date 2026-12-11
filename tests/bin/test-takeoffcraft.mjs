@@ -3164,7 +3164,7 @@ async function browserTest() {
       await T((q) => { const m = document.querySelector(q)?.closest('details'); if (m && !m.open) m.querySelector('summary').click(); }, sel);
       const [d] = await Promise.all([page.waitForEvent('download', { timeout: 20000 }), page.click(sel)]); const f = path.join(tmp, d.suggestedFilename()); await d.saveAs(f); return f;
     };
-    ok(await T(() => [...document.querySelectorAll('[data-export-menu] [role="menuitem"]')].map((b) => b.dataset.act).join() === 'export-xlsx,export-csv,export-materials,export-spots,export-pdf,export-embed,export-bid,export-level'), 'Export is one menu: XLSX, CSV, Material list (TK.4), Spot elevations (TK.5), Marked PDF, PDF with the takeoff inside (T10), Bid summary & proposal (T19), Bid packages and leveling (0.6 LC.13)');
+    ok(await T(() => [...document.querySelectorAll('[data-export-menu] [role="menuitem"]')].map((b) => b.dataset.act).join() === 'export-xlsx,export-csv,export-materials,export-spots,export-pdf,export-embed,export-bid,export-level,export-qchanges'), 'Export is one menu: XLSX, CSV, Material list (TK.4), Spot elevations (TK.5), Marked PDF, PDF with the takeoff inside (T10), Bid summary & proposal (T19), Bid packages and leveling (0.6 LC.13)');
     const fx = await dl('[data-act="export-xlsx"]');
     ok(fx.endsWith('.xlsx') && /No errors detected/.test(execFileSync('unzip', ['-t', fx], { encoding: 'utf8' })), 'XLSX downloads and unzips cleanly');
     const fc = await dl('[data-act="export-csv"]');

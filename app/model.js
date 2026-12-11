@@ -54,6 +54,7 @@ import { wallSide, deducts } from './quantities/rules.js';   // 0.10 BK.11 (bk-q
 // 0.10 BK.42 (bk-measure-10): the measurement method the takeoff carries (set by BimCraft's hand-over; none = the CadCraft default)
 import { cleanMethod, findMethod, defaultMethod, isDefault, methodRule, methodLine, builtinMethods } from './quantities/methods.js';
 import { readSupply, writeSupply } from './supply.js';
+import { cleanQchg } from './qchanges.js';   // MW.354: what each item measured before a revision
 import { makeSignoff, cleanSignoff, holds } from './tables/signoff.js';   // 0.10 BK.62 (bk-r3-schedules-10): the estimate's sign-off, recorded in the file
 import { readCarbon, writeCarbon } from './carbon.js';   // 0.8 EG.14 (takeoff_PART_3): embodied carbon choices, kept in the project file   // 0.8 EG.51 (takeoff_PART_2): supplier stock and lead-time files, kept in the project file
 import { openBlock, nextNumber, savedCounter, dropBlocks, idNumbers, narrowIds, maxOf, FILE_IDS, TAKEOFF_LIMIT } from './history/ids.js';   // 0.11 DC.27: each session's ids from its own random tag
@@ -208,6 +209,7 @@ export class Takeoff {
 
   /** One undoable edit. fn(state) mutates; returning false cancels it (nothing recorded). */
   change(label, fn) {
+    if (this.state.handover) { this.emit('refused'); return false; }   // MW.446: a handed-over takeoff opens read only: every edit comes through here, and is refused with one message
     const before = clone(this.state);
     let r;
     try { r = fn(this.state); } catch (err) { this.state = before; throw err; }
@@ -520,6 +522,7 @@ export class Takeoff {
   signoff() { return this.state.signoff || null; }
   /** A person signs the estimate as it stands. → { ok, signoff } | { ok: false, error: 'name' | 'when' | 'total' | 'empty' } */
   signOff({ by, role = '', at = new Date().toISOString() } = {}) {
+    if (this.state.handover) { this.emit('refused'); return { ok: false, error: 'readonly' }; }   // MW.446
     const est = baseEstimate(this.state);
     if (!this.state.items.length) return { ok: false, error: 'empty' };
     const r = makeSignoff({ by, role, at, total: est.total, currency: currencySymbol(), lines: estimateLines(est), missing: missingRates(est).length });
@@ -528,6 +531,43 @@ export class Takeoff {
     return r;
   }
   clearSignoff() { return this.change(t('undo.signoff.clear'), (s) => { if (!s.signoff) return false; delete s.signoff; }); }
+
+  // ---- hand over (MW.446): a signed-off takeoff saved as a sealed copy that opens read only ----
+  get readOnly() { return !!this.state.handover; }
+  /** A mark seen by a person while stepping through them; kept with the mark's figures, so a changed mark is unseen again. Not an edit (no undo step, the sign-off stays). */
+  markSeen(id) {
+    const m = this.mark(id);
+    if (!m || this.state.handover) return false;
+    const sig = markSig(m);
+    if (this.state.reviewed?.[id] === sig) return false;
+    (this.state.reviewed ||= {})[id] = sig;
+    this.version++;
+    this.emit('review');
+    return true;
+  }
+  isSeen(m) { return this.state.reviewed?.[m.id] === markSig(m); }
+  /** What was reviewed: marks, seen ones, lines with no rate, pages with no marks. */
+  reviewCounts() { return reviewCounts(this.state, this); }
+  /** The takeoff file for a handover: the file as it stands plus the `handover` member. This takeoff stays as it is (editable). → { ok, json } | { ok: false, error: 'signoff' } */
+  handoverJSON({ at = new Date().toISOString() } = {}) {
+    if (this.state.handover) return { ok: false, error: 'already' };
+    if (!signoffHolds(this.state)) return { ok: false, error: 'signoff' };
+    const so = this.state.signoff;
+    const json = this.toJSON(at);
+    json.handover = { format: HANDOVER_FORMAT, version: 1, by: so.by, ...(so.role ? { role: so.role } : {}), at, signoff: { ...so }, review: reviewCounts(this.state, this), seal: so.print };
+    return { ok: true, json };
+  }
+  /** A handed-over takeoff becomes a new, editable one: no handover, no sign-off, and a line "from the handover of …" kept in the file. */
+  makeWorkingCopy() {
+    const h = this.state.handover;
+    if (!h) return false;
+    delete this.state.handover; delete this.state.signoff;
+    this.state.copyOf = { by: h.by, at: h.at };
+    this.undoStack = []; this.redoStack = [];
+    this.markUnsaved();
+    this.emit('load');
+    return true;
+  }
 
   // ---- the bid summary and proposal (T19) ----
   bid() { return normalBid(this.state.bid); }
@@ -690,7 +730,7 @@ export class Takeoff {
    * (old user space → new), the ones in `flagged` marked for review. `scale`, when given, becomes the new sheet's
    * scale if it has none. → number of marks moved
    */
-  carryMarks(ids, to, move, { flagged = new Set(), scale = null, label = t('undo.rev.carry') } = {}) {
+  carryMarks(ids, to, move, { flagged = new Set(), scale = null, label = t('undo.rev.carry'), extra = null } = {}) {   // extra(state): more to write in the same undo step (MW.354: the quantities before)
     const set = new Set(ids);
     let n = 0;
     this.change(label, (s) => {
@@ -704,6 +744,7 @@ export class Takeoff {
       }
       if (!n) return false;
       if (scale && !s.sheets[to]?.scale) s.sheets[to] = { ...(s.sheets[to] || {}), scale };
+      if (extra) extra(s);
     });
     return n;
   }
@@ -732,7 +773,11 @@ export class Takeoff {
       ...(s.bids?.length ? { bids: s.bids.map((b) => ({ ...b, excl: b.excl.slice() })) } : {}),
       ...(s.awards?.length ? { awards: s.awards.map((a) => ({ pkg: a.pkg, bid: a.bid })) } : {}),
       ...(s.bidreqs?.length ? { bidreqs: s.bidreqs.map((r) => ({ ...r })) } : {}),
+      ...(s.qchg ? { qchg: s.qchg } : {}),   // MW.354: the quantities before the last revision move (optional key, older builds ignore it)
       ...(s.signoff ? { signoff: { ...s.signoff } } : {}),   // 0.10 BK.62: the estimate's sign-off (optional key, older builds ignore it)
+      ...(s.handover ? { handover: handoverOut(s.handover) } : {}),   // MW.446: sealed hand-over record; an older build ignores the key and opens an ordinary takeoff
+      ...(s.copyOf ? { copyOf: { by: s.copyOf.by, at: s.copyOf.at } } : {}),   // MW.446: a working copy names the handover it came from
+      ...(s.reviewed && Object.keys(s.reviewed).length ? { reviewed: s.reviewed } : {}),   // MW.446: marks seen while checking (id → print of the mark's figures)
       ...(s.method?.id ? { method: { id: s.method.id, name: s.method.name, ...(s.method.file ? { file: s.method.file } : {}) } } : {}),   // 0.10 BK.42: the measurement method (optional key)
       ...(s.carbon ? { carbon: writeCarbon(s.carbon) } : {}),                        // 0.8 EG.14: optional key, older builds ignore it
       ...(s.calcs ? { calcs: s.calcs } : {}),                                        // 0.8 EG.18 (shell calc sheets) and EG.34 (design reasons): the shell modules' own JSON, kept as they save it
@@ -943,9 +988,22 @@ export function readProject(json) {
   // keep ids unique going forward
   const maxN = Math.max(0, ...[...ids, ...mids, ...state.areas.map((a) => a.id), ...(state.groups || []).map((g) => g.id), ...(state.notes || []).map((n) => n.id), ...(state.bids || []).map((b) => b.id), ...state.items.flatMap((i) => i.components.map((c) => c.id))].map((id) => parseInt(String(id).slice(1), 10) || 0));
   state.seq = Math.max(state.seq, maxN);
+  { const qc = cleanQchg(json.qchg); if (qc) state.qchg = qc; }   // MW.354 (untrusted)
   { // 0.10 BK.62: a sign-off is read only when the estimate in the file is the one that was signed
     const so = cleanSignoff(json.signoff);
     if (so) { state.signoff = so; if (!signoffHolds(state)) { delete state.signoff; warnings.push(t('file.warn.signoff', { by: so.by })); } }
+  }
+  { // MW.446: marks seen, the handover (read only; the seal says whether the figures are still the signed ones), the working copy's origin
+    const seen = {};
+    if (json.reviewed && typeof json.reviewed === 'object' && !Array.isArray(json.reviewed)) for (const [id, sig] of Object.entries(json.reviewed).slice(0, LIMITS.marks)) if (typeof sig === 'string' && sig.length <= 16 && state.marks.some((m) => m.id === id)) seen[id] = sig;
+    if (Object.keys(seen).length) state.reviewed = seen;
+    const h = cleanHandover(json.handover);
+    if (h) {
+      const est = baseEstimate(state);
+      state.handover = { ...h, sealOk: h.seal === h.signoff.print && holds(h.signoff, estimateLines(est), est.total) };
+    }
+    const c = json.copyOf;
+    if (!h && c && typeof c === 'object' && typeof c.by === 'string' && !Number.isNaN(Date.parse(c.at))) state.copyOf = { by: str(c.by, 120), at: new Date(Date.parse(c.at)).toISOString() };
   }
   return { ok: true, state, warnings };
 }
@@ -1210,6 +1268,35 @@ export function flagNoRate(rows) {
 export const missingRates = (est) => est.rows.filter((r) => r.noRate).map((r) => ({ kind: r.kind, itemId: r.itemId, ...(r.compId ? { compId: r.compId } : {}), ...(r.cond ? { cond: r.cond } : {}), name: r.name, unit: r.unit, qty: r.qty }));
 /** The figures of an estimate that a sign-off covers (tables/signoff.js): one line per row, in order. */
 export const estimateLines = (est) => est.rows.map((r) => ({ key: r.kind + ':' + (r.itemId || r.pkg || '') + ':' + (r.compId || r.cond || ''), name: r.name, qty: r.error ? 0 : r.qty, unit: r.unit, waste: r.waste, mat: r.mat, lab: r.lab, total: r.error ? 0 : r.total }));
+// ---- MW.446: hand over ----
+export const HANDOVER_FORMAT = 'cc-handover';
+/** A print of one mark's figures (item, points, holes, cut-outs): a mark whose print changed is unseen again. */
+export function markSig(m) {
+  const text = JSON.stringify([m.item, m.kind, m.pts, m.holes || [], m.deducts || [], m.opens || [], m.pitch ?? null, m.slopes || null]);
+  let h = 0x811c9dc5;
+  for (let i = 0; i < text.length; i++) { h ^= text.charCodeAt(i); h = Math.imul(h, 0x01000193) >>> 0; }
+  return h.toString(16).padStart(8, '0');
+}
+/** The marks, the ones seen, the lines with no rate, the pages (of the open plans) with no marks. `model` (optional) says which marks were seen. */
+export function reviewCounts(state, model = null) {
+  const seen = (m) => state.reviewed?.[m.id] === markSig(m);
+  const est = baseEstimate(state);
+  const withMarks = new Set(state.marks.map((m) => m.sheet));
+  let pages = 0, empty = 0;
+  for (const f of state.files) for (let i = 0; i < (f.pages || 0); i++) { pages++; if (!withMarks.has(sheetKey(f.hash, i))) empty++; }
+  return { marks: state.marks.length, seen: state.marks.filter(seen).length, noRate: missingRates(est).length, pages, emptyPages: empty };
+}
+const handoverOut = (h) => ({ format: h.format, version: h.version, by: h.by, ...(h.role ? { role: h.role } : {}), at: h.at, signoff: { ...h.signoff }, review: { ...h.review }, seal: h.seal });
+/** A handover member of an untrusted file → a clean record, or null. */
+export function cleanHandover(raw) {
+  if (!raw || typeof raw !== 'object' || Array.isArray(raw) || raw.format !== HANDOVER_FORMAT || raw.version !== 1) return null;
+  const so = cleanSignoff(raw.signoff);
+  if (!so || typeof raw.seal !== 'string' || !/^[0-9a-f]{16}$/.test(raw.seal) || Number.isNaN(Date.parse(raw.at))) return null;
+  const n = (v) => (Number.isInteger(v) && v >= 0 && v < 1e7 ? v : 0);
+  const r = raw.review && typeof raw.review === 'object' ? raw.review : {};
+  return { format: HANDOVER_FORMAT, version: 1, by: str(raw.by, 120) || so.by, ...(str(raw.role, 80) ? { role: str(raw.role, 80) } : {}), at: new Date(Date.parse(raw.at)).toISOString(), signoff: so, seal: raw.seal,
+    review: { marks: n(r.marks), seen: n(r.seen), noRate: n(r.noRate), pages: n(r.pages), emptyPages: n(r.emptyPages) } };
+}
 /** Is the estimate still the one that was signed? */
 export function signoffHolds(state) {
   if (!state.signoff) return false;

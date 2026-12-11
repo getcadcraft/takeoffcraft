@@ -40,7 +40,7 @@
 .tc-menu { position: relative; display: flex; }
 .tc-menu > summary { list-style: none; }
 .tc-menu > summary::-webkit-details-marker { display: none; }
-.tc-menu[open] > summary { border-color: var(--ink); background: var(--sheet); }
+.tc-menu[open] > summary:not(.btn-line) { border-color: var(--ink); background: var(--sheet); }
 .tc-menu-list {
   position: absolute; z-index: 30; top: calc(100% + .25rem); right: 0; min-width: 15rem;
   display: flex; flex-direction: column; padding: .25rem 0;
@@ -68,21 +68,9 @@ body.app-shell .sp-tab { bottom: 2.25rem; }
 .tc-sec-head .tc-h { margin: 0; }
 .tc-note, .tc-muted { color: var(--ink-2); font-size: .8125rem; margin: .5rem 0 0; }
 .tc-sec-head .tc-muted { margin: 0; }
-.tc-linkbtn { font: inherit; font-size: .8125rem; font-weight: 600; color: var(--action); background: none; border: 0; padding: 0; cursor: pointer; text-decoration: underline; text-underline-offset: 2px; }
-.tc-linkbtn:hover { text-decoration-thickness: 2px; }
-.tc-linkbtn.is-danger { color: var(--layer-red); }
+/* .tc-linkbtn: the site's link-button (site.css) */
 .tc-row { display: flex; gap: .4rem; align-items: center; min-width: 0; }
 
-.tc-input, .tc-select {
-  width: 100%; min-width: 0;
-  font: inherit; font-size: .8125rem; font-weight: 500; color: var(--ink);
-  background: var(--sheet); border: var(--pen-1) solid var(--line); border-radius: var(--radius);
-  padding: .2rem .4rem; font-variant-numeric: tabular-nums;
-}
-.tc-input::placeholder { color: var(--placeholder); }
-.tc-select .select-placeholder { color: var(--placeholder); }
-.tc-input:focus, .tc-select:focus { outline: var(--pen-2) solid var(--action); outline-offset: 0; border-color: var(--action); }
-.tc-input.is-invalid { border-color: var(--layer-red); }
 .tc-input[type="color"] { padding: 0 .1rem; height: 1.6rem; }
 
 /* sheets */
@@ -102,7 +90,6 @@ body.app-shell .sp-tab { bottom: 2.25rem; }
 .tc-sheet-group-name { font-weight: 700; color: var(--ink); }
 .tc-sheet-group-odd { color: var(--layer-orange); font-weight: 600; }
 .tc-sheet-group.is-odd { border-bottom-color: var(--layer-orange); }
-.tc-sec-head [data-sheets-by-size][aria-pressed="true"] { border-color: var(--ink); background: var(--sheet); }
 .tc-sheet-hits { font-weight: 700; color: var(--ink); }
 .tc-missing { margin-top: .75rem; padding: .5rem .6rem; font-size: .8125rem; border-left: var(--pen-3) solid var(--layer); background: var(--sheet); }
 .tc-missing p { margin: 0; }
@@ -191,7 +178,6 @@ tr.is-alt td { font-style: italic; }
 .tc-acbar {
   position: absolute; z-index: 3; left: .5rem; right: .5rem; bottom: .5rem;
   padding: .35rem .6rem; font-size: .8125rem;
-  background: var(--sheet-2); border: var(--pen-2) solid var(--ink); border-radius: var(--radius);
 }
 .tc-acbar .btn-sm-cc { white-space: nowrap; }
 .tc-acbar-row { display: flex; flex-wrap: wrap; align-items: center; gap: .5rem 1rem; }
@@ -237,33 +223,17 @@ tr.is-alt td { font-style: italic; }
 .tc-table tfoot td { font-weight: 700; border-top: var(--pen-2) solid var(--ink); border-bottom: 0; }
 .tc-table .is-err { color: var(--layer-red); white-space: normal; text-align: left; }
 .tc-table .tc-chip { display: inline-block; vertical-align: -.1rem; margin-right: .4rem; }
-.tc-table .tc-input { width: 5.5rem; text-align: right; padding: .05rem .3rem; }
+.tc-table .tc-input { width: 5.5rem; text-align: right; }
 .tc-table .tc-input.pct { width: 3.75rem; }
 .tc-flag { color: var(--layer-orange); font-weight: 600; margin-left: .35rem; }
 
 /* dialogs */
-.tc-dialog { width: min(34rem, calc(100vw - 2rem)); padding: 0; color: var(--ink); background: var(--sheet-2); border: var(--pen-2) solid var(--ink); border-radius: var(--radius); }
-.tc-dialog::backdrop { background: color-mix(in srgb, var(--ink) 35%, transparent); }
-/* Compact type in every dialog, the shell Settings size (owner 2026-12-03, after CivilCraft FX.806): labels, fields and buttons
-   took the page's base size (up to 125% on wide screens). Touch screens keep finger-sized buttons. */
-.tc-dialog { font-size: .8125rem; line-height: 1.4; }
-.tc-dialog :is(label, input, select, textarea) { font-size: .8125rem; }
-@media (pointer: fine) { .tc-dialog .btn-sm-cc { min-height: 2rem; padding: .3rem .75rem; font-size: .8125rem; } }
-/* One close button size in every dialog's title bar (owner 2026-12-03: "not consistent ... the same universal size"):
-   a 1.5rem square with a .8125rem x (owner: "large and ugly", made smaller), wherever the app drew it; finger-sized on touch screens. */
-.tc-dialog [class*="-head"] button:has(> .bi-x-lg:only-child, > .bi-x:only-child) { display: inline-flex; align-items: center; justify-content: center; flex: none; width: 1.5rem; height: 1.5rem; min-width: 1.5rem; min-height: 1.5rem; padding: 0; margin: 0 -.25rem 0 auto; font-size: .8125rem; line-height: 1; color: var(--ink); background: transparent; border: var(--pen-1) solid transparent; border-radius: var(--radius); cursor: pointer; }
-.tc-dialog [class*="-head"] button:has(> .bi-x-lg:only-child, > .bi-x:only-child):hover { border-color: var(--line); background: var(--sheet); }
-.tc-dialog [class*="-head"] button:has(> .bi-x-lg:only-child, > .bi-x:only-child) > .bi { font-size: .8125rem; line-height: 1; }
-@media (pointer: coarse) { .tc-dialog [class*="-head"] button:has(> .bi-x-lg:only-child, > .bi-x:only-child) { width: 2.25rem; height: 2.25rem; min-width: 2.25rem; min-height: 2.25rem; } }
-.tc-dialog-head, .tc-dialog-foot { display: flex; align-items: center; gap: .75rem; padding: .6rem 1rem; }
-.tc-dialog-head { border-bottom: var(--pen-1) solid var(--line); }
-.tc-dialog-head .tc-h { margin: 0; }
-.tc-dialog-foot { justify-content: flex-end; flex-wrap: wrap; border-top: var(--pen-1) solid var(--line); }
+:is(.tc-dialog) { --btn: var(--layer); }   /* this app's own dialogs: their buttons take the app's color (site.css) */
+.tc-dialog { width: min(34rem, calc(100vw - 2rem)); padding: 0; }
 .tc-dialog-foot button { white-space: nowrap; }   /* "Discard changes" and "Save takeoff first" stay on one line; a long translation wraps the row, not the label */
-.tc-ask-body { padding: .9rem 1rem; display: grid; gap: .6rem; font-size: .9375rem; max-height: calc(100dvh - 9rem); overflow-y: auto; }   /* tall dialogs scroll inside, title and buttons stay */
+.tc-ask-body { display: grid; gap: .6rem; max-height: calc(100dvh - 9rem); overflow-y: auto; }   /* tall dialogs scroll inside, title and buttons stay */
 .tc-ask-text { margin: 0; }
-.tc-ask-body label { font-weight: 600; font-size: .875rem; }
-.tc-ask-body .tc-input { font-size: 1rem; padding: .35rem .5rem; }
+.tc-ask-body label { font-weight: 600; }
 .tc-ask-err { margin: 0; color: var(--layer-red); font-size: .875rem; font-weight: 600; }
 .tc-x { font: inherit; background: none; border: var(--pen-1) solid transparent; border-radius: var(--radius); color: var(--ink); cursor: pointer; padding: .1rem .35rem; }
 .tc-x:hover { border-color: var(--line); }
@@ -273,9 +243,7 @@ tr.is-alt td { font-style: italic; }
 .tc-measure { font-variant-numeric: tabular-nums; font-weight: 700; min-width: 14rem; }
 .tc-status-msg { color: var(--ink-2); overflow: hidden; text-overflow: ellipsis; white-space: nowrap; min-width: 0; flex: 1 1 auto; }
 .tc-status-hint { color: var(--ink-2); white-space: nowrap; }
-.tc-snap-toggle { font: inherit; display: inline-flex; align-items: center; gap: .3rem; padding: .05rem .5rem; border: var(--pen-1) solid var(--line); border-radius: var(--radius); background: transparent; color: var(--ink-2); cursor: pointer; white-space: nowrap; }
-.tc-snap-toggle[aria-pressed="true"] { color: var(--action); border-color: var(--action); }
-.tc-snap-toggle:focus-visible { outline: var(--pen-2) solid var(--action); outline-offset: 1px; }
+.tc-snap-toggle { white-space: nowrap; }
 .tc-zoom { font-variant-numeric: tabular-nums; color: var(--ink-2); min-width: 3.5rem; text-align: right; }
 
 @media (max-width: 1180px) {
@@ -308,13 +276,7 @@ tr.is-alt td { font-style: italic; }
   max-width: calc(100% - 1rem); padding: .2rem; font-size: .75rem;
   background: var(--sheet-2); border: var(--pen-1) solid var(--line); border-radius: var(--radius);
 }
-.tc-3d-btn {
-  padding: .1rem .4rem; font: inherit; color: var(--ink); background: transparent;
-  border: var(--pen-1) solid var(--line); border-radius: var(--radius); cursor: pointer; white-space: nowrap;
-}
-.tc-3d-btn:hover { border-color: var(--ink); }
-.tc-3d-btn[aria-pressed="true"] { color: var(--on-action); background: var(--action); border-color: var(--action); }
-.tc-3d-btn:focus-visible { outline: var(--pen-2) solid var(--action); outline-offset: 1px; }
+.tc-3d-btn { white-space: nowrap; }
 .tc-3d-check { padding: 0 .35rem; font-weight: 400; }
 .tc-3d-note {
   position: absolute; z-index: 2; left: .5rem; top: 2.6rem; max-width: min(19rem, calc(100% - 9rem));   /* under the sheet bar; the view cube has the top right */
@@ -324,13 +286,7 @@ tr.is-alt td { font-style: italic; }
 .tc-3d-note { pointer-events: none; }   /* a note, not a control: clicks reach the view under it */
 .tc-3d-note p { margin: 0; }
 .tc-3d-note p + p { margin-top: .2rem; color: var(--ink-2); }
-.tc-3d-toggle {
-  align-self: center; padding: 0 .45rem; font: inherit; font-weight: 600; color: var(--ink); background: transparent;
-  border: var(--pen-1) solid var(--line); border-radius: var(--radius); cursor: pointer; white-space: nowrap;
-}
-.tc-3d-toggle:hover { border-color: var(--ink); }
-.tc-3d-toggle[aria-pressed="true"] { color: var(--on-action); background: var(--action); border-color: var(--action); }
-.tc-3d-toggle:focus-visible { outline: var(--pen-2) solid var(--action); outline-offset: 1px; }
+.tc-3d-toggle { align-self: center; white-space: nowrap; }
 .tc-stage.is-3d .tc-canvases, .tc-stage.is-3d .tc-hint { visibility: hidden; }
 .tc-stage.is-3d .tc-markup-menu { display: none; }   /* markups are drawn on the flat sheet (T22); the bar stays clear of the view cube */
 
@@ -344,11 +300,10 @@ tr.is-alt td { font-style: italic; }
 .tc-arcmethod { display: inline-flex; align-items: center; gap: .4rem; white-space: nowrap; font-size: .8125rem; }
 .tc-arcmethod[hidden] { display: none; }
 .tc-arcmethod > span { color: var(--ink-2); }
-.tc-arcmethod .tc-input { padding: .1rem .3rem; }
 .tc-typein { display: inline-flex; align-items: center; gap: .4rem; white-space: nowrap; }
 .tc-typein[hidden] { display: none; }
 .tc-typein > span:first-child { color: var(--ink-2); }
-.tc-typein .tc-input { width: 11rem; padding: .1rem .4rem; font-variant-numeric: tabular-nums; }
+.tc-typein .tc-input { width: 11rem; font-variant-numeric: tabular-nums; }
 
 /* T12: the bid area picker on top of the Items panel, and the By area table's subtotal rows */
 .tc-area-row { display: grid; grid-template-columns: auto 1fr; align-items: center; gap: .5rem; margin: 0; }
@@ -361,7 +316,6 @@ tr.is-alt td { font-style: italic; }
 /* T13: the compare bar shares the auto count bar's place at the bottom of the sheet (comparing ends a search); one line */
 .tc-cmpbar .tc-acbar-row { flex-wrap: nowrap; gap: .5rem; }
 .tc-cmpbar .tc-ac-summary { flex: 1 1 8rem; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
-.tc-cmpbar .btn-sm-cc { padding: .15rem .55rem; font-size: .8125rem; line-height: 1.4; }
 .tc-cmp-legend { display: inline-flex; gap: .75rem; }
 .tc-cmp-key { display: inline-block; width: .75rem; height: .75rem; border-radius: 1px; vertical-align: -.1rem; margin-right: .25rem; }
 .tc-flag-note { margin: .5rem 0; padding: .4rem .6rem; border-left: var(--pen-3) solid #FF7F0E; background: color-mix(in srgb, #FF7F0E 10%, transparent); font-size: .8125rem; }
@@ -376,9 +330,8 @@ tr.is-alt td { font-style: italic; }
 /* S.8: touch — the Finish / Back / Cancel bar while drawing with a finger, bigger controls */
 .tc-touchbar { position: absolute; z-index: 3; left: 50%; bottom: .75rem; transform: translateX(-50%); display: flex; gap: .5rem; padding: .35rem; background: var(--sheet-2); border: var(--pen-2) solid var(--ink); border-radius: var(--radius); }
 .tc-touchbar[hidden] { display: none; }
-.tc-touchbar .btn-sm-cc { min-height: 2.75rem; min-width: 4.5rem; }
+.tc-touchbar .btn-sm-cc { min-width: 4.5rem; }
 .is-touch .tc-tool { min-height: 2.75rem; }
-.is-touch .tc-snap-toggle { padding: .35rem .75rem; }
 
 /* T4: the floor levels dialog */
 .tc-levels { display: grid; gap: .35rem; max-height: 50vh; overflow-y: auto; }
@@ -441,7 +394,7 @@ tr.is-alt td { font-style: italic; }
 .tc-bids { display: grid; gap: .6rem; max-height: 65vh; overflow: auto; }
 .tc-bids .tc-field { display: grid; gap: .15rem; }
 .tc-bids .tc-label { display: grid; gap: .2rem; font-weight: 600; }
-.tc-bids .tc-input { width: 100%; font-weight: 400; }
+.tc-bids .tc-input { width: 100%; }
 .tc-bids-conn { display: flex; flex-wrap: wrap; align-items: center; gap: .4rem; }
 .tc-bids-sub { border-top: var(--pen-1) solid var(--line); padding: .3rem 0; }
 .tc-bids-sub .tc-check { font-weight: 400; font-size: .8125rem; }
@@ -479,7 +432,6 @@ tr.is-alt td { font-style: italic; }
 html.cc-compact .tc-preset { flex-direction: row; align-items: center; }
 html.cc-compact .tc-preset-label { position: absolute; width: 1px; height: 1px; margin: -1px; padding: 0; overflow: hidden; clip: rect(0 0 0 0); white-space: nowrap; border: 0; }
 html.cc-compact .tc-preset .tc-select { width: 7rem; }
-html.cc-compact .tc-sheetbar .tc-3d-toggle { font-size: .75rem; min-height: 2.5rem; white-space: nowrap; }
 html.cc-compact .tc-sheetbar-name, html.cc-compact .tc-sheetbar-scale { font-size: .75rem; white-space: nowrap; }
 
 /* count from the drawing (0.7 TD.3) */
@@ -505,8 +457,6 @@ html.cc-compact .tc-sheetbar-name, html.cc-compact .tc-sheetbar-scale { font-siz
 .tc-cc-opts { display: flex; flex-wrap: wrap; gap: .5rem 1rem; align-items: end; }
 .tc-cc-field { display: grid; gap: .15rem; font-size: .8125rem; font-weight: 600; }
 .tc-cc-chips { display: flex; flex-wrap: wrap; gap: .3rem; }
-.tc-cc-chip { padding: .1rem .5rem; border: 1px solid var(--line); border-radius: 1rem; background: none; color: var(--ink); font: inherit; font-size: .8125rem; cursor: pointer; }
-.tc-cc-chip:hover { background: var(--sheet); }
 .tc-cc-notes { list-style: none; margin: 0; padding: 0; display: grid; gap: .2rem; font-size: .8125rem; }
 .tc-cc-notes .is-warn { color: var(--layer-red); }
 .tc-cc-result { margin: 0; font-weight: 600; }
@@ -541,8 +491,7 @@ html.cc-compact .tc-sheetbar-name, html.cc-compact .tc-sheetbar-scale { font-siz
 .tbx-info .tc-sheetbar { flex-wrap: nowrap; align-items: center; min-width: 0; }
 .tbx-info .tc-sheetbar > * { flex: 0 0 auto; }
 .tbx-info .tc-sheetbar > :is(.tc-sheetbar-name, .tc-sheetbar-scale) { flex: 0 1 auto; min-width: 2.5rem; max-width: 16rem; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
-.tbx-info .tc-sheetbar .tc-3d-toggle { display: inline-flex; flex-direction: row; align-items: center; gap: .3rem; white-space: nowrap; min-height: 0; padding-block: .1rem; }
-.tbx-info .tc-sheetbar .tc-3d-toggle > .bi { font-size: 1em; }
+.tbx-info .tc-sheetbar .tc-3d-toggle { white-space: nowrap; }
 .tbx-info .tc-area-row .tc-h { display: none; }
 .tc-area-sec:not(:has(.tc-area-row)) { display: none; }
 /* Ribbon and project browser: Properties (the selected condition, note or mark) and the Takeoff browser */
@@ -593,3 +542,21 @@ html.cc-compact .tc-sheetbar-name, html.cc-compact .tc-sheetbar-scale { font-siz
 .tc-sec-head[data-af="closed"] .tc-linkbtn { font-size: 0; text-decoration: none; padding: .15rem .3rem; border-radius: var(--radius); line-height: 1; }
 .tc-sec-head[data-af="closed"] .tc-linkbtn .bi { font-size: 1rem; }
 .tc-sec-head[data-af="closed"] .tc-linkbtn:hover { background: var(--sheet); }
+
+/* MW.354: Quantity changes (qchanges-ui.js) */
+.tc-dialog:has(.tc-qc) { width: min(62rem, calc(100vw - 2rem)); }
+.tc-qc { display: grid; gap: .5rem; min-width: 0; }
+.tc-qc-meta { display: grid; grid-template-columns: auto minmax(0, 1fr); gap: .15rem .75rem; margin: 0; font-size: .875rem; }
+.tc-qc-meta dt { color: var(--ink-2); font-weight: 600; }
+.tc-qc-meta dd { margin: 0; overflow-wrap: anywhere; }
+.tc-qc-hide { font-weight: 400; font-size: .875rem; }
+.tc-qc-wrap { overflow: auto; max-height: 55dvh; border: var(--pen-1) solid var(--line); }
+.tc-qc-table { width: 100%; border-collapse: collapse; font-size: .8125rem; font-variant-numeric: tabular-nums; }
+.tc-qc-table th, .tc-qc-table td { padding: .25rem .5rem; text-align: left; border-bottom: var(--pen-1) solid var(--line); }
+.tc-qc-table thead th { position: sticky; top: 0; background: var(--sheet-2); z-index: 1; }
+.tc-qc-table .is-num { text-align: right; white-space: nowrap; }
+.tc-qc-table tr.is-same td { color: var(--ink-2); }
+.tc-qc-table tr.is-new td:first-child, .tc-qc-table tr.is-gone td:first-child { font-weight: 600; }
+.tc-qc-tag { font-weight: 600; color: var(--layer-orange); }
+.tc-qc-table tfoot th, .tc-qc-table tfoot td { font-weight: 700; border-top: var(--pen-2) solid var(--ink); }
+.tc-qc-table tfoot .tc-note { font-weight: 400; }

@@ -37,6 +37,10 @@ The name is taken from the first PDF you opened in this takeoff. There is no ren
 
 See [Export the estimate and a marked PDF](topic:export-estimate) and [Export columns](topic:export-columns).
 
+## The handover file
+
+{{ui:Hand over}} (next to the sign-off in Quantities) saves a `.takeoffcraft` file that opens read only: it has the sign-off, a list of what was reviewed and a seal over the signed figures. Open it like any takeoff; {{ui:Make a working copy}} makes an editable one. An older TakeoffCraft opens it as an ordinary takeoff.
+
 ## Where downloads go
 
 Your browser saves them where it saves every download, usually the Downloads folder. Find it in {{pick:mac=Finder|windows=File Explorer|linux=your file manager}}. If your browser is set to ask where to save each file, it asks.

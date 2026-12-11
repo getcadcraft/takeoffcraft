@@ -108,17 +108,17 @@ export function mountSupply(ctx) {
       el('div', { className: 'tc-learn-acts' }, small(t('eg51.select'), () => { dlg.close(); ctx.setActive(x.itemId); }, { supplySelect: x.id }), small(t('eg51.leave'), () => edit(t('eg51.undo.leave', { name: x.name }), (z) => ({ ...z, ignore: [...z.ignore, x.id] })), { supplyLeave: x.id }))));
     const srcRows = (s?.sources || []).map((x) => el('li', { className: 'tc-learn-row', dataset: { supplySource: x.name } },
       el('div', { className: 'tc-learn-main' }, el('span', { className: 'tc-learn-name' }, x.name), el('span', { className: 'tc-learn-sub' }, t('eg51.source.sub', { n: x.rows.length, date: (x.at || '').slice(0, 10) }))),
-      el('div', { className: 'tc-learn-acts' }, el('button', { type: 'button', className: 'tc-iconbtn', title: t('eg51.source.remove', { file: x.name }), 'aria-label': t('eg51.source.remove', { file: x.name }), dataset: { supplyRemove: x.name }, onclick: () => edit(t('eg51.undo.remove', { file: x.name }), (z) => ({ ...z, sources: z.sources.filter((q) => q.name !== x.name) })) }, icon('trash')))));
+      el('div', { className: 'tc-learn-acts' }, el('button', { type: 'button', className: 'tc-iconbtn btn-icon-cc', title: t('eg51.source.remove', { file: x.name }), 'aria-label': t('eg51.source.remove', { file: x.name }), dataset: { supplyRemove: x.name }, onclick: () => edit(t('eg51.undo.remove', { file: x.name }), (z) => ({ ...z, sources: z.sources.filter((q) => q.name !== x.name) })) }, icon('trash')))));
     const sec = (key, title, intro, list, empty, extra = null) => el('section', { className: 'tc-learn-sec', dataset: { supplySec: key } }, el('h3', { className: 'tc-learn-h3' }, title), intro ? el('p', { className: 'tc-learn-intro' }, intro) : null, extra, list.length ? el('ul', { className: 'tc-learn-list' }, list) : el('p', { className: 'tc-learn-empty' }, empty));
     dlg.replaceChildren(
-      el('div', { className: 'tc-dialog-head' }, el('h2', { className: 'tc-h', id: 'tc-supply-h' }, t('eg51.h'))),
-      el('div', { className: 'tc-learn-body' },
+      el('div', { className: 'tc-dialog-head dlg-head-cc' }, el('h2', { className: 'tc-h', id: 'tc-supply-h' }, t('eg51.h'))),
+      el('div', { className: 'tc-learn-body dlg-body-cc' },
         el('p', { className: 'tc-learn-lead' }, t('eg51.lead.text')),
         el('div', { className: 'tc-learn-top' }, small(t('eg51.add'), () => fileIn.click(), { supplyAdd: '' }), fileIn, el('label', { className: 'tc-learn-field' }, t('eg51.lead'), lead)),
         el('p', { className: 'tc-learn-note', role: 'note', dataset: { supplySummary: '' } }, summary),
         sec('needs', t('eg51.needs.h'), t('eg51.needs.intro'), items, s ? t('eg51.needs.empty') : t('eg51.none')),
         sec('files', t('eg51.files.h'), t('eg51.files.intro'), srcRows, t('eg51.files.empty'))),
-      el('div', { className: 'tc-dialog-foot' },
+      el('div', { className: 'tc-dialog-foot dlg-foot-cc' },
         el('button', { type: 'button', className: 'btn-line btn-sm-cc', dataset: { supplyLibrary: '' }, title: t('eg51.lib.title'), disabled: !(s && s.sources.some((q) => q.rows.some((x) => x.price !== null))) || !ctx.library, onclick: toLibrary }, t('eg51.lib')),
         el('button', { type: 'button', className: 'btn-line btn-sm-cc', dataset: { supplyOrder: '' }, disabled: !rows.some((x) => x.status === 'short'), onclick: orderCsv }, t('eg51.order')),
         el('button', { type: 'button', className: 'btn-plot btn-sm-cc', onclick: () => dlg.close() }, t('btn.close'))));

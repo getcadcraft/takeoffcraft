@@ -59,6 +59,7 @@ TakeoffCraft is in development. This list is what the current build does not do,
 |---|---|
 | One PDF that both shows the marks and carries the takeoff | {{ui:Marked PDF}} for people to see the marks; {{ui:PDF with the takeoff inside}} to reopen in TakeoffCraft. |
 | A CSV of quantities by sheet or of the marks | Use {{ui:XLSX}}: its By sheet and Marks worksheets have them. |
+| A signature certificate on the handover file | The seal shows only that the figures are the ones that were signed off. It is not a digital signature and does not prove who made it. |
 | Cloud saving | Not available yet. Save project files to your computer and back them up. |
 | A separate TakeoffCraft desktop app | From 0.5 the desktop app is CadCraft Studio, with all eight apps in one install. TakeoffCraft also runs in the browser. |
 

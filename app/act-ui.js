@@ -22,6 +22,7 @@ export function mountActions(ctx) {
     'export-pdf': exportPdf,
     'export-bid': bidDialog,
     'export-level': levelDialog,
+    'export-qchanges': () => ctx.exportQchanges(),   // MW.354
     'export-embed': exportEmbed,
     undo: () => { endPaste(true); cancelDraft(); const l = model.undo(); status(l ? t('undo.did', { what: l }) : t('undo.nothing')); },
     redo: () => { endPaste(true); cancelDraft(); const l = model.redo(); status(l ? t('redo.did', { what: l }) : t('redo.nothing')); },

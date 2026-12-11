@@ -38,7 +38,7 @@ export function mountLearn(ctx) {
   btn?.addEventListener('click', () => open());
   const offered = new Set();            // pages the offer bar was shown on (this session)
   const stage = root.querySelector('[data-stage]');
-  const bar = el('div', { className: 'tc-learnbar', role: 'region', 'aria-label': t('sx.su811.bar.aria'), hidden: true });
+  const bar = el('div', { className: 'tc-learnbar dlg-cc', role: 'region', 'aria-label': t('sx.su811.bar.aria'), hidden: true });
   stage?.append(bar);
 
   function renderBadge() {
@@ -288,7 +288,7 @@ export function mountLearn(ctx) {
     c.getContext('2d').putImageData(im, 0, 0);
     return c;
   }
-  const del = (kind, id, name) => el('button', { type: 'button', className: 'tc-iconbtn', title: t('sx.su811.del', { name }), 'aria-label': t('sx.su811.del', { name }), dataset: { learnDel: kind + ':' + id },
+  const del = (kind, id, name) => el('button', { type: 'button', className: 'tc-iconbtn btn-icon-cc', title: t('sx.su811.del', { name }), 'aria-label': t('sx.su811.del', { name }), dataset: { learnDel: kind + ':' + id },
     onclick: () => { changeLearn(model, t('sx.su811.del.undo', { name }), (l) => (forget(l, kind, id) ? undefined : false)); ctx.status(t('sx.su811.del.done', { name })); } }, icon('trash'));
   const section = (key, title, intro, rows, empty, extra = null) => el('section', { className: 'tc-learn-sec', dataset: { learnSec: key } },
     el('h3', { className: 'tc-learn-h3' }, title),
@@ -328,8 +328,8 @@ export function mountLearn(ctx) {
       del('repeats', r.id, r.name)));
     const sel = ctx.selIds().length;
     dlg.replaceChildren(
-      el('div', { className: 'tc-dialog-head' }, el('h2', { className: 'tc-h', id: 'tc-learn-h' }, t('sx.su811.h'))),
-      el('div', { className: 'tc-learn-body' },
+      el('div', { className: 'tc-dialog-head dlg-head-cc' }, el('h2', { className: 'tc-h', id: 'tc-learn-h' }, t('sx.su811.h'))),
+      el('div', { className: 'tc-learn-body dlg-body-cc' },
         el('p', { className: 'tc-learn-lead' }, t('sx.su811.lead')),
         el('div', { className: 'tc-learn-top' },
           small(t('sx.su811.last'), () => sameAsLastJob(), { learnLast: '' }),
@@ -341,8 +341,8 @@ export function mountLearn(ctx) {
         section('asm', t('sx.su811.asm.h'), t('sx.su811.asm.intro'), asmRows, l.asm.length && !ranked.length ? t('sx.su811.asm.allhere') : t('sx.su811.asm.empty'), l.asm.length ? el('div', { className: 'tc-learn-top' }, q) : null),
         section('repeats', t('sx.su811.rep.h2'), t('sx.su811.rep.intro'), repRows, t('sx.su811.rep.empty'),
           el('div', { className: 'tc-learn-top' }, small(sel ? t('sx.su811.rep.sel', { n: sel }) : t('sx.su811.rep.sel.none'), () => { dlg.close(); repeatSelected(); }, { learnRepeatSel: '' }, !sel || !!l.off)))),
-      el('div', { className: 'tc-dialog-foot' },
-        el('button', { type: 'button', className: 'btn-line btn-sm-cc', dataset: { learnClear: '' }, disabled: !learnedCount(l), onclick: clearAll }, t('sx.su811.clear')),
+      el('div', { className: 'tc-dialog-foot dlg-foot-cc' },
+        el('button', { type: 'button', className: 'btn-line btn-sm-cc btn-danger', dataset: { learnClear: '' }, disabled: !learnedCount(l), onclick: clearAll }, t('sx.su811.clear')),
         el('button', { type: 'button', className: 'btn-plot btn-sm-cc', onclick: () => dlg.close() }, t('btn.close'))));
   }
 
@@ -361,7 +361,7 @@ export function mountLearn(ctx) {
   }
   async function clearAll() {
     const n = learnedCount(L());
-    const choice = await ask(root, { title: t('sx.su811.clear.h'), text: t('sx.su811.clear.text', { n }), buttons: [['cancel', t('btn.cancel'), 'btn-line'], ['ok', t('sx.su811.clear.go'), 'btn-plot']] });
+    const choice = await ask(root, { title: t('sx.su811.clear.h'), text: t('sx.su811.clear.text', { n }), buttons: [['cancel', t('btn.cancel'), 'btn-line'], ['ok', t('sx.su811.clear.go'), 'btn-plot btn-danger']] });
     if (choice !== 'ok') return;
     changeLearn(model, t('sx.su811.clear.undo'), (l) => (forgetAll(l) ? undefined : false));
     ctx.status(t('sx.su811.clear.done', { n }), 9000);

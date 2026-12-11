@@ -53,6 +53,7 @@ import { mountUndoHook } from './undo-hook.js';   // 0.9 EG.77: tells Studio eac
 import { mountDialogs } from './dialogs-ui.js';
 import { mountClipboard } from './clipboard-ui.js';
 import { mountCompare } from './compare-ui.js';
+import { mountQchanges } from './qchanges-ui.js';   // MW.354: Quantity changes
 import { mountNotes } from './notes-ui.js';
 import { mountAreas } from './areas-ui.js';
 import { mountKeys } from './keys-ui.js';
@@ -307,7 +308,7 @@ function init(root) {
   // dialogs, drops, the recent list on the start screen, files handed over at launch or double-clicked while running.
   // Saving the takeoff writes it in place on the desktop (the .takeoff.json it was opened from) and downloads in the browser.
   const host = getHost({ app: 'takeoffcraft' });
-  const PDF_TYPES = [{ description: 'PDF, DWG, DXF', extensions: ['.pdf', '.dwg', '.dxf'] }];                       // i18n-ignore: a file type the OS shows
+  const PDF_TYPES = [{ description: 'PDF, DWG, DXF, IFC, TakeoffCraft', extensions: ['.pdf', '.dwg', '.dxf', '.ifc', '.takeoffcraft', '.json'] }];                       // i18n-ignore: a file type the OS shows
   const PROJECT_TYPES = [{ description: 'TakeoffCraft', extensions: ['.takeoffcraft', '.json'] }];          // i18n-ignore: a file type the OS shows   // DC.130: Open takes the new name and the older .json
   const PROJECT_SAVE_TYPES = [{ description: 'TakeoffCraft', extensions: ['.takeoffcraft'] }];   // DC.130: Save writes .takeoffcraft (the same JSON inside)   // i18n-ignore: a file type the OS shows
   ST.projectTarget = null;      // the HostFile the takeoff was opened from, when it can be written in place
@@ -321,7 +322,7 @@ function init(root) {
     const proj = list.find((hf) => /\.(takeoffcraft|json)$/i.test(hf.name));   // DC.130
     const before = model.version;
     await openFiles(named, { onRefused: (f) => (handed.has(f) ? host.recent.refused(handed.get(f)) : null) });
-    if (proj && model.version !== before && !model.dirty) ST.projectTarget = proj.writable ? proj : null;   // opened (not refused)
+    if (proj && model.version !== before && !model.dirty) ST.projectTarget = proj.writable && !model.readOnly ? proj : null;   // opened (not refused)
   }
   ui.filePdf.addEventListener('change', () => { const l = [...ui.filePdf.files]; ui.filePdf.value = ''; if (l.length) host.fromDrop(l).then(openHostFiles); });
   ui.fileProject.addEventListener('change', () => { const l = [...ui.fileProject.files]; ui.fileProject.value = ''; if (l.length) host.fromDrop(l.slice(0, 1)).then(openHostFiles); });
@@ -480,8 +481,9 @@ function init(root) {
   // Revision overlay (T13; overlay.js): the older sheet in red over this one, aligned; changes found by comparing their
   // ink; the old sheet's takeoff moved here with the marks whose drawing changed flagged for review.
 
+  const qc = mountQchanges({ root, model, app, status, host, busy, selectMarks, projectTypes: PROJECT_TYPES, cur: () => ST.cur, PDFLib: () => import('pdf-lib') });   // MW.354
   const { openCompare, startCompare, closeCompare, drawCompare, renderCmp, startAlign, alignPick, findChanges, moveTakeoff, renderFlags, nextFlag } = mountCompare({
-    $, model, app, d3, view, status, busy, showSheet, scaleText, setTool, cancelDraft, setActive, renderMarkProps, endPaste, discardAutoCount, rasterize, close3d, refresh, root,
+    qc, $, model, app, d3, view, status, busy, showSheet, scaleText, setTool, cancelDraft, setActive, renderMarkProps, endPaste, discardAutoCount, rasterize, close3d, refresh, root,
     get cur() { return ST.cur; },
     get sheets() { return ST.sheets; },
     get colors() { return ST.colors; },
@@ -489,6 +491,7 @@ function init(root) {
   $('[data-cmp-align]').addEventListener('click', () => startAlign());
   $('[data-cmp-find]').addEventListener('click', () => findChanges());
   $('[data-cmp-move]').addEventListener('click', () => moveTakeoff());
+  $('[data-cmp-qty]').addEventListener('click', () => qc.show());   // MW.354
   $('[data-cmp-close]').addEventListener('click', () => closeCompare());
 
   // =========================================================================
@@ -517,7 +520,7 @@ function init(root) {
     ST, ui, model, files, views, thumbs, app, view, status, rebuildSheets, confirmDiscard, thumbQueue, setTool, closePx, snaps, noteDeduct, finishDraft, liveMeasure, cancelAutoCount, discardAutoCount, endPaste, closeCompare, refresh, root,
   });
   const { actions } = mountActions({
-    model, view, status, host, PDF_TYPES, PROJECT_TYPES, openHostFiles, saveProject, saveOlder, cancelDraft, deleteSelected, toggle3d, endPaste, copySelection, cutSelection, startPaste, duplicateSelection, selectAll, selectNone, openCompare, nextFlag, exportXlsx, exportCsv, exportMaterials, exportSpots, exportPdf, exportEmbed, cadCount, bidDialog, levelDialog, newTakeoff, toggleArc, toggleDeduct, root,
+    model, view, status, host, PDF_TYPES, PROJECT_TYPES, openHostFiles, saveProject, saveOlder, cancelDraft, deleteSelected, toggle3d, endPaste, copySelection, cutSelection, startPaste, duplicateSelection, selectAll, selectNone, openCompare, nextFlag, exportXlsx, exportCsv, exportMaterials, exportSpots, exportPdf, exportEmbed, exportQchanges: () => qc.show(), cadCount, bidDialog, levelDialog, newTakeoff, toggleArc, toggleDeduct, root,
   });
 
   // =========================================================================
@@ -612,7 +615,7 @@ function init(root) {
     meta: () => ({ name: model.state.name, pdfs: files.map((f) => f.name), kept: files.reduce((n, f) => n + f.size, 0) <= AUTOSAVE_PDF_MAX ? files.length : 0 }),
   }) });
   model.on(() => {
-    if (!model.dirty) { adoc.clean(); return; }
+    if (!model.dirty || model.readOnly) { adoc.clean(); return; }   // MW.446: a handed-over takeoff is never written over
     adoc.rename(model.state.name);
     adoc.changed();
   });
@@ -840,7 +843,15 @@ function init(root) {
   ST.carbonUi = mountCarbon({ root, model, status, host, estimate: () => ST.est, setActive: (id) => setActive(id, true) });
   // 0.10 BK.62 / BK.142 (estimate-signoff-ui.js): missing rates flagged, the estimate signed off by a person (recorded in the file), figures select their marks
   window.takeoffcraftIssues = mountTakeoffIssues({ root, t, model, sheets: () => ST.sheets.map((x) => ({ key: x.key, title: x.title })), goTo: showSheet, download: (text, name, type) => host.download(text, name, type) });   // 0.10 BK.48; tests
-  ST.signoffUi = mountSignoff({ root, model, status, estimate: () => ST.est, selectMarks, selectAll: () => { selectAll(); return selIds().length; }, columns: () => columnsNow(), download: (text, name, type) => host.download(text, name, type) });
+  ST.signoffUi = mountSignoff({ root, model, status, estimate: () => ST.est, selectMarks, selectAll: () => { selectAll(); return selIds().length; }, columns: () => columnsNow(), download: (text, name, type) => host.download(text, name, type),
+    saveHandover: async (json, { pdf }) => {   // MW.446: the sealed copy as a file of its own (this takeoff stays editable); by choice also the PDF with the takeoff inside
+      const name = safeName(t('handover.file', { name: model.state.name || 'Takeoff' })) + '.takeoffcraft';   // i18n-ignore: a file name
+      const r = await host.save({ target: null, data: JSON.stringify(json, null, 1), name, types: PROJECT_SAVE_TYPES, type: 'application/json' });
+      if (!r.ok) return { ok: false, cancelled: !!r.cancelled, error: String(r.error?.message || r.error || '') };
+      if (pdf) await exportEmbed({ json });
+      return { ok: true, file: r.path || r.name || name };
+    },
+    workingCopy: () => { if (!model.makeWorkingCopy()) return false; ST.projectTarget = null; return true; } });
   renderQty();
   // 0.8 SU.915 (takeoff_PART_3, tagqty-ui.js): a tag schedule from the building model as typed quantities
   // 0.11 MT.1 / MT.2 (modeltakeoff-takeoff.js): quantities from a building model; feet unless lengths show metric

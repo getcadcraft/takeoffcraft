@@ -26,6 +26,20 @@ A takeoff file that was edited outside TakeoffCraft after it was signed opens wi
 
 Only a person signs. An AI assistant can read whether the estimate is signed off and which rates are missing; it has no way to sign.
 
+## Hand the takeoff over
+
+When the estimate is signed off, choose {{ui:Hand over}} next to the sign-off. If it is not signed off, the dialog says to sign off first.
+
+The dialog lists what was reviewed: how many marks were seen, how many lines have no rate, and how many pages have no marks. A mark counts as seen when you reach it with {{ui:Next mark to check}} (which steps through marks flagged for review and marks nobody has looked at yet); a mark whose points or cut-outs are changed later is unseen again. The list is not a gate: you can hand over anyway, and the counts are written into the file.
+
+{{ui:Save the handover file}} writes a copy of the takeoff with who handed it over, when, the sign-off, the review counts and a seal. The seal is the print of the figures the sign-off covers. Tick {{ui:Also save the PDF with the takeoff inside}} to get the PDF as well. Your own takeoff stays as it is, editable.
+
+When someone opens the copy, a bar says "Handed over by … on …, read only". Every change to the takeoff is refused with one message. You can still view, filter, measure to check a dimension (the measurement is not kept), export and print. Autosave and Save do not write over it. If a figure was changed outside TakeoffCraft after the handover, the bar adds "Changed outside TakeoffCraft after it was handed over", and the file still opens read only.
+
+{{ui:Make a working copy}} turns it into a new takeoff with everything in it and no sign-off. The file keeps a line "From the handover of … on …".
+
+An AI assistant can read whether a takeoff was handed over; it cannot hand over. An older TakeoffCraft ignores the handover and opens the file as an ordinary takeoff, with no read-only bar.
+
 ## Click a figure to see where it came from
 
 Click a quantity or an amount of a line to select the marks it was measured from. When they are on another sheet, that sheet opens. Click a figure of the **Job total** line to select every mark on the sheet. A typed quantity has no marks.

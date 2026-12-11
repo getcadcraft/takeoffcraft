@@ -40,6 +40,7 @@ export const COMMANDS = [
   C('export.csv', 'export', 'bi-filetype-csv', '[data-export-menu] [data-act="export-csv"]'),
   C('export.materials', 'export', 'bi-list-check', '[data-export-menu] [data-act="export-materials"]'),
   C('export.spots', 'export', 'bi-geo-alt', '[data-export-menu] [data-act="export-spots"]'),
+  C('export.qchanges', 'export', 'bi-arrow-left-right', '[data-export-menu] [data-act="export-qchanges"]'),   // MW.354: Quantity changes
   C('export.pdf', 'export', 'bi-file-earmark-pdf', '[data-export-menu] [data-act="export-pdf"]'),
   C('export.embed', 'export', 'bi-file-earmark-zip', '[data-export-menu] [data-act="export-embed"]'),
   C('export.bid', 'export', 'bi-file-earmark-text', '[data-export-menu] [data-act="export-bid"]'),
@@ -111,7 +112,7 @@ const m = (label, items) => ({ label: 'input.m.' + label, items });
 // only when first — 0.7 RIBBON-COMPACT
 const tab = (label, panels) => ({ label: 'input.m.' + label, panels: panels.map(([l, items]) => ({ label: 'input.m.' + l, items })) });
 const sm = (id) => ({ id, size: 'sm' }), lg = (id) => ({ id, size: 'lg' });
-const EXPORTS = ['export.xlsx', 'export.csv', 'export.materials', 'export.spots', '-', 'export.pdf', 'export.embed', '-', 'export.bid', 'export.level'];
+const EXPORTS = ['export.xlsx', 'export.csv', 'export.materials', 'export.spots', '-', 'export.pdf', 'export.embed', '-', 'export.bid', 'export.level', '-', 'export.qchanges'];
 
 export const STYLES = {
   takeoffcraft: {
@@ -167,7 +168,7 @@ export const STYLES = {
       ]),
       tab('estimate', [
         ['workbook', ['export.xlsx', sm('export.csv'), sm('export.materials'), sm('export.spots')]],
-        ['sheets', ['export.pdf', sm('export.embed')]],
+        ['sheets', ['export.pdf', sm('export.embed'), sm('export.qchanges')]],
         ['bid', ['export.bid', sm('export.level')]],
       ]),
     ],
@@ -178,7 +179,7 @@ export const STYLES = {
       'items.new': 'input.lbl.desk.newitem', 'view.fit-page': 'input.lbl.desk.fit', 'view.fit-width': 'input.lbl.ribbon.fitwidth', 'view.3d': 'input.lbl.ribbon.3d',
       'view.compare': 'input.lbl.ribbon.compare', 'view.next-flag': 'input.lbl.ribbon.nextflag', 'view.snap': 'input.lbl.ribbon.snap', 'markup.handoff': 'input.lbl.ribbon.handoff',
       'export.xlsx': 'input.lbl.ribbon.xlsx', 'export.csv': 'input.lbl.ribbon.csv', 'export.materials': 'input.lbl.ribbon.materials', 'export.spots': 'input.lbl.ribbon.spots',
-      'export.pdf': 'input.lbl.ribbon.pdf', 'export.embed': 'input.lbl.ribbon.embed', 'export.bid': 'input.lbl.ribbon.bid', 'export.level': 'input.lbl.ribbon.level',
+      'export.pdf': 'input.lbl.ribbon.pdf', 'export.embed': 'input.lbl.ribbon.embed', 'export.bid': 'input.lbl.ribbon.bid', 'export.level': 'input.lbl.ribbon.level', 'export.qchanges': 'input.lbl.ribbon.qchanges',
     },
     keys: { ...DEFAULT_KEYS },
     mouse: { wheel: 1, zoomSpeed: 1, pan2d: ['middle', 'right'], orbit3d: null },

@@ -51,6 +51,18 @@ If the new sheet had no scale, it takes the old sheet's scale (adjusted when the
 
 The flags are saved with the takeoff, so you can check them later.
 
+## See what the revision did to the numbers
+
+Choosing **Compare** keeps the quantity of every item as it stood. When you choose **Move takeoff here**, the quantities from before are saved in the takeoff file (in the same undo step as the move, so undo takes both back). After you have checked and fixed the flagged marks, choose {{ui:Quantity changes}} on the compare bar (while it is open) or in the {{ui:Export}} menu.
+
+The table has a line for every item of the estimate: the quantity **before**, the quantity **now**, the **difference** in the item's own unit and in percent, and, where the item has a rate, the difference in money. A new item is tagged **New** and an item that is gone **Gone**. Choose **Hide unchanged items** to see only what moved. The foot gives the **net change in money**, the net change in each unit, and how many items are new, gone, changed or unchanged. The table names the two revisions (the sheet names and the dates the PDFs carry) and when it was worked out.
+
+- Choose an item's name to see its marks: the table closes and the marks are selected on their sheet. The ones the revision changed keep their orange halo until you mark them **Checked**.
+- {{ui:Save as CSV}}, {{ui:Save as XLSX}} and {{ui:Save as PDF page}} write the table, to send as the backing of a variation or a change order. The money column is in the currency set in Settings.
+- {{ui:Compare with another takeoff…}} shows the same table for two saved takeoff files: choose the earlier file, and it is compared with the takeoff that is open. Items are matched by their names and units.
+
+The quantities are the ones the estimate works out, measured at each sheet's scale, so a changed scale shows as a changed quantity. Approval steps, numbering of change orders and changes read from a building model are not part of it.
+
 :::note
 Comparing works on vector PDFs and on scans alike, because it compares what is drawn. A scan that is skewed or stretched may line up only roughly with two points; check more marks by eye then.
 :::

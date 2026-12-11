@@ -67,8 +67,8 @@ export function mountCarbon(ctx) {
     const sec = (key, title, intro, list, empty) => el('section', { className: 'tc-learn-sec', dataset: { carbonSec: key } }, el('h3', { className: 'tc-learn-h3' }, title), intro ? el('p', { className: 'tc-learn-intro' }, intro) : null, list.length ? el('ul', { className: 'tc-learn-list' }, list) : el('p', { className: 'tc-learn-empty' }, empty));
     const pr = prices();
     dlg.replaceChildren(
-      el('div', { className: 'tc-dialog-head' }, el('h2', { className: 'tc-h', id: 'tc-carbon-h' }, t('eg14.h'))),
-      el('div', { className: 'tc-learn-body' },
+      el('div', { className: 'tc-dialog-head dlg-head-cc' }, el('h2', { className: 'tc-h', id: 'tc-carbon-h' }, t('eg14.h'))),
+      el('div', { className: 'tc-learn-body dlg-body-cc' },
         el('p', { className: 'tc-learn-lead' }, t('eg14.lead.text')),
         el('p', { className: 'tc-learn-note', role: 'note', dataset: { carbonStarter: '' } }, STARTER_LABEL),
         mods,
@@ -76,7 +76,7 @@ export function mountCarbon(ctx) {
         el('p', { className: 'tc-learn-note', role: 'note', dataset: { carbonSummary: '' } }, r.lines.length ? t('eg14.summary', { kg: num(r.total), n: r.lines.length, left: r.left.length }) : t('eg14.summary.none')),
         sec('lines', t('eg14.lines.h'), '', lines, t('eg14.lines.empty')),
         sec('left', t('eg14.left.h'), t('eg14.left.intro'), left, t('eg14.left.empty'))),
-      el('div', { className: 'tc-dialog-foot' },
+      el('div', { className: 'tc-dialog-foot dlg-foot-cc' },
         small(t('eg14.csv'), () => ctx.host.download('﻿' + carbonCsv(r, { head: [t('eg14.col.item'), t('eg14.col.qty'), t('eg14.col.unit'), t('eg14.col.factor'), t('eg14.col.kg')] }), file(t('eg14.file.carbon')) + '.csv', 'text/csv;charset=utf-8'), { carbonCsv: '' }, !r.lines.length),
         small(t('eg14.export'), () => ctx.host.download(tableJson(mine().length ? mine() : tableOf(null)), file(t('eg14.file.factors')) + '.json', 'application/json'), { carbonExport: '' }),
         small(t('eg17.json'), () => ctx.host.download(priceTableJson(pr.rows), file(t('eg17.file')) + '.json', 'application/json'), { priceJson: '' }, !pr.rows.length),

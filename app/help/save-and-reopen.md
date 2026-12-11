@@ -72,6 +72,10 @@ TakeoffCraft checks every project file before using it. Messages you may see:
 - "This project was saved by a newer TakeoffCraft. Open it there."
 - "3 marks were damaged and left out." (the rest opens)
 
+## A handed-over takeoff
+
+A takeoff saved with {{ui:Hand over}} opens read only, with a bar that says who handed it over and when. Save does not write over it; choose {{ui:Make a working copy}} to change it. See [Sign off the estimate](topic:sign-off-the-estimate).
+
 ## Undo history
 
 Undo history starts fresh when you open a project. Saving does not clear it.

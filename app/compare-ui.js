@@ -39,7 +39,7 @@ export function mountCompare(mc) {
     if (app.tool !== 'select') setTool('select');
     busy(t('cmp.finding'));
     await frame();
-    try { app.cmp = { old, A, sheet: mc.cur.key, tint: await tintOf(old), chg: null, align: null }; }
+    try { app.cmp = { old, A, sheet: mc.cur.key, tint: await tintOf(old), chg: null, align: null, ...mc.qc.begin(old) }; }   // MW.354: qty0 = the quantities of every item, kept now
     catch (err) { console.error(err); status(err.message, 9000); return; }
     finally { busy(null); }
     cmpUi.bar.hidden = false;
@@ -159,21 +159,25 @@ export function mountCompare(mc) {
       const ch = await ask(root, { title: t('cmp.scale.title'), text: t('cmp.scale.text', { old: scaleText(asIs, mc.cur.info.userUnit, true), new: scaleText(newSc, mc.cur.info.userUnit, true) }), buttons: [['cancel', t('cmp.scale.cancel'), 'btn-line'], ['ok', t('cmp.scale.keep'), 'btn-plot']] });
       if (ch !== 'ok') return;
     }
-    const n = model.carryMarks(ids, mc.cur.key, (pts) => movePts(pts, c.A), { flagged: chg.flagged, scale: asIs });
+    const qrec = await mc.qc.record(c);   // MW.354: the quantities before, with the two revisions' names and dates: saved in the file in the same undo step
+    if (app.cmp !== c) return;
+    const n = model.carryMarks(ids, mc.cur.key, (pts) => movePts(pts, c.A), { flagged: chg.flagged, scale: asIs, extra: (s) => { s.qchg = qrec; } });
     app.sel = null;
     closeCompare();
-    status(t('cmp.moved', { n }) + ' ' + t('cmp.flagged', { n: chg.flagged.size }), 15000);
+    status(t('cmp.moved', { n }) + ' ' + t('cmp.flagged', { n: chg.flagged.size }) + ' ' + t('qc.hint'), 15000);
     refresh();
   }
 
   // ---- flagged marks: count on the sheet bar, next, Checked ----
   function renderFlags() {
-    const n = model.state.marks.filter((m) => m.flag).length;
+    const n = model.state.marks.filter(toCheck).length;
     cmpUi.flagBtn.hidden = !n;
     cmpUi.flagCount.textContent = n ? t('flag.count', { n }) : '';
   }
+  // MW.446: a mark to check is one flagged for review, or one nobody has looked at yet (not in a handed-over file: that one is only looked at)
+  const toCheck = (m) => m.flag || (!model.readOnly && !model.isSeen(m));
   async function nextFlag() {
-    const list = model.state.marks.filter((m) => m.flag);
+    const list = model.state.marks.filter(toCheck);
     if (!list.length) { status(t('flag.none')); return; }
     const m = list[(list.findIndex((x) => x.id === app.sel) + 1) % list.length];   // the one after the selected (or the first)
     if (m.sheet !== mc.cur?.key) await showSheet(m.sheet);
@@ -184,6 +188,7 @@ export function mountCompare(mc) {
     app.sel = m.id;
     setActive(m.item, false);
     renderMarkProps();
+    model.markSeen(m.id);
     status(t('flag.at', { i: list.indexOf(m) + 1, n: list.length }));
   }
 

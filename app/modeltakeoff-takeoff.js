@@ -86,8 +86,8 @@ export function mountModelTakeoff(ctx) {
       dlg = el('dialog', { className: 'tc-dialog tc-learn tc-mt', 'aria-labelledby': 'tc-mt-h', dataset: { modelDialog: '' } });
       dlg.addEventListener('close', () => dlg.remove());
     }
-    const body = el('div', { className: 'tc-learn-body', dataset: { modelBody: '' } });
-    dlg.replaceChildren(el('div', { className: 'tc-dialog-head' }, el('h2', { className: 'tc-h', id: 'tc-mt-h' }, t('mt.h')),
+    const body = el('div', { className: 'tc-learn-body dlg-body-cc', dataset: { modelBody: '' } });
+    dlg.replaceChildren(el('div', { className: 'tc-dialog-head dlg-head-cc' }, el('h2', { className: 'tc-h', id: 'tc-mt-h' }, t('mt.h')),
       el('button', { type: 'button', className: 'btn-line btn-sm-cc', dataset: { modelOther: '' }, onclick: () => fileIn?.click() }, t('mt.other'))), body);
     if (!dlg.isConnected) root.append(dlg);
     import('./modeltakeoff/panel.js').then(({ mountModelPanel }) => {

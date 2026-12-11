@@ -106,7 +106,7 @@ export function mountMarkProps(ctx) {
       m.kind === 'area' ? el('button', { type: 'button', className: 'tc-linkbtn', onclick: () => setTool('cutout') }, t('mark.cutout.add')) : null,
       m.kind === 'area' ? el('button', { type: 'button', className: 'tc-linkbtn', onclick: () => setTool('cutcircle') }, t('mark.cutout.round')) : null,
       m.kind === 'area' && m.holes.length ? el('button', { type: 'button', className: 'tc-linkbtn', onclick: () => model.updateMark(m.id, { holes: m.holes.slice(0, -1) }, t('undo.cutout.remove')) }, t('mark.cutout.remove')) : null,
-      el('button', { type: 'button', className: 'tc-linkbtn is-danger', onclick: deleteSelected }, t('mark.delete')));
+      el('button', { type: 'button', className: 'btn-line btn-xs-cc btn-danger', onclick: deleteSelected }, t('mark.delete')));
     keepFocus(ui.markProps, () => {
       let gridHost = null;
       if (G) {
@@ -162,7 +162,7 @@ export function mountMarkProps(ctx) {
       el('button', { type: 'button', className: 'tc-linkbtn', onclick: () => ctx.copySelection() }, t('edit.copy')),
       el('button', { type: 'button', className: 'tc-linkbtn', onclick: () => ctx.duplicateSelection() }, t('edit.duplicate')),
       el('button', { type: 'button', className: 'tc-linkbtn', onclick: () => ctx.cutSelection() }, t('edit.cut')),
-      el('button', { type: 'button', className: 'tc-linkbtn is-danger', onclick: deleteSelected }, t('mark.delete.many')));
+      el('button', { type: 'button', className: 'btn-line btn-xs-cc btn-danger', onclick: deleteSelected }, t('mark.delete.many')));
     ui.markProps.replaceChildren(el('div', { className: 'tc-props' }, rows), actions);
   }
 

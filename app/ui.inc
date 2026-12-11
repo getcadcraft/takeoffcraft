@@ -45,6 +45,7 @@ $__tools = [   // group key => [kind, key, icon, label key, title key]; group na
         ['act', 'export-embed', 'file-earmark-zip', 'tool.export-embed', 'tool.export-embed.title'],
         ['act', 'export-bid', 'file-earmark-text', 'tool.export-bid', 'tool.export-bid.title'],
         ['act', 'export-level', 'people', 'tool.export-level', 'tool.export-level.title'],
+        ['act', 'export-qchanges', 'arrow-left-right', 'tool.export-qchanges', 'tool.export-qchanges.title'],   // MW.354: Quantity changes (qchanges-ui.js)
     ],
     'Scale' => [   // i18n-ignore: the group's key (data-tb-key); its name is Lang 'group.*'
         ['tool', 'calibrate', 'rulers', 'tool.calibrate', 'tool.calibrate.title'],
@@ -137,7 +138,7 @@ $__tools = [   // group key => [kind, key, icon, label key, title key]; group na
         </div>
       </div>
     <?php endforeach; ?>
-    <input type="file" class="visually-hidden" accept=".pdf,.dwg,.dxf,.ifc,.rvt,.ccbundle,.zip,application/pdf" multiple tabindex="-1" aria-hidden="true" data-file-pdf>
+    <input type="file" class="visually-hidden" accept=".pdf,.dwg,.dxf,.ifc,.rvt,.ccbundle,.zip,.takeoffcraft,.json,application/pdf" multiple tabindex="-1" aria-hidden="true" data-file-pdf>
     <input type="file" class="visually-hidden" accept=".takeoffcraft,.json,application/json" tabindex="-1" aria-hidden="true" data-file-project>
     <input type="file" class="visually-hidden" accept=".ifc,.rvt" tabindex="-1" aria-hidden="true" data-file-model>
   </div>
@@ -176,7 +177,7 @@ $__tools = [   // group key => [kind, key, icon, label key, title key]; group na
     </div>
     <div class="tc-drop" data-drop hidden><span><i class="bi bi-box-arrow-in-down-right" aria-hidden="true"></i> <?= Lang::e('drop.hint.native') ?></span></div>
     <div class="tc-busy" data-busy hidden><span data-busy-text><?= Lang::e('busy') ?></span></div>
-    <div class="tc-acbar" data-acbar hidden role="region" aria-label="<?= Lang::e('tool.autocount') ?>">
+    <div class="tc-acbar dlg-cc" data-acbar hidden role="region" aria-label="<?= Lang::e('tool.autocount') ?>">
       <div class="tc-acbar-row" data-ac-start>
         <span><?= Lang::e('ac.start') ?></span>
         <label class="tc-check"><input type="checkbox" data-ac-all> <?= Lang::e('ac.all') ?></label>
@@ -195,7 +196,7 @@ $__tools = [   // group key => [kind, key, icon, label key, title key]; group na
       </div>
     </div>
     <?php /* 0.7 TD.4: measure from geometry (takeoffcraft.js fills it) */ ?>
-    <div class="tc-acbar tc-geombar" data-geombar hidden role="region" aria-label="<?= Lang::e('tool.cad-geom') ?>">
+    <div class="tc-acbar dlg-cc tc-geombar" data-geombar hidden role="region" aria-label="<?= Lang::e('tool.cad-geom') ?>">
       <div class="tc-acbar-row">
         <span class="tc-ac-summary" data-geom-summary role="status"></span>
         <button type="button" class="btn-line btn-sm-cc" data-geom-clear><?= Lang::e('cad.geom.clear') ?></button>
@@ -207,12 +208,13 @@ $__tools = [   // group key => [kind, key, icon, label key, title key]; group na
       <button type="button" class="btn-line btn-sm-cc" data-touch="back"><?= Lang::e('touch.back') ?></button>
       <button type="button" class="btn-line btn-sm-cc" data-touch="cancel"><?= Lang::e('touch.cancel') ?></button>
     </div>
-    <div class="tc-acbar tc-cmpbar" data-cmpbar hidden role="region" aria-label="<?= Lang::e('cmp.bar') ?>">
+    <div class="tc-acbar dlg-cc tc-cmpbar" data-cmpbar hidden role="region" aria-label="<?= Lang::e('cmp.bar') ?>">
       <div class="tc-acbar-row">
         <span class="tc-ac-summary" data-cmp-summary role="status"></span>
         <button type="button" class="btn-line btn-sm-cc" data-cmp-align><?= Lang::e('cmp.align') ?></button>
         <button type="button" class="btn-line btn-sm-cc" data-cmp-find><?= Lang::e('cmp.find') ?></button>
         <button type="button" class="btn-plot btn-sm-cc" data-cmp-move><?= Lang::e('cmp.move') ?></button>
+        <button type="button" class="btn-line btn-sm-cc" data-cmp-qty><?= Lang::e('cmp.qty') ?></button>
         <button type="button" class="btn-line btn-sm-cc" data-cmp-close><?= Lang::e('cmp.close') ?></button>
       </div>
     </div>
@@ -220,18 +222,18 @@ $__tools = [   // group key => [kind, key, icon, label key, title key]; group na
       <div class="tc-3d-host" data-3d-host></div>
       <div class="tc-3d-bar" role="toolbar" aria-label="<?= Lang::e('d3.bar') ?>">
         <?php foreach (['iso', 'top', 'front', 'back', 'left', 'right', 'bottom'] as $__v): ?>
-          <button type="button" class="tc-3d-btn" data-3d-view="<?= e($__v) ?>" title="<?= Lang::e('d3.view.' . $__v . '.title') ?>"><?= Lang::e('d3.view.' . $__v) ?></button>
+          <button type="button" class="tc-3d-btn btn-line btn-xs-cc" data-3d-view="<?= e($__v) ?>" title="<?= Lang::e('d3.view.' . $__v . '.title') ?>"><?= Lang::e('d3.view.' . $__v) ?></button>
         <?php endforeach; ?>
-        <button type="button" class="tc-3d-btn" data-3d-persp aria-pressed="true" title="<?= Lang::e('d3.persp.title') ?>"><?= Lang::e('d3.persp') ?></button>
-        <button type="button" class="tc-3d-btn" data-3d-extents title="<?= Lang::e('d3.extents.title') ?>"><i class="bi bi-arrows-fullscreen" aria-hidden="true"></i> <?= Lang::e('d3.extents') ?></button>
+        <button type="button" class="tc-3d-btn btn-line btn-xs-cc" data-3d-persp aria-pressed="true" title="<?= Lang::e('d3.persp.title') ?>"><?= Lang::e('d3.persp') ?></button>
+        <button type="button" class="tc-3d-btn btn-line btn-xs-cc" data-3d-extents title="<?= Lang::e('d3.extents.title') ?>"><i class="bi bi-arrows-fullscreen" aria-hidden="true"></i> <?= Lang::e('d3.extents') ?></button>
         <label class="tc-check tc-3d-check"><input type="checkbox" data-3d-ground checked> <?= Lang::e('d3.ground') ?></label>
-        <button type="button" class="tc-3d-btn" data-3d-levels title="<?= Lang::e('d3.levels.title') ?>"><?= Lang::e('d3.levels') ?></button>
-        <button type="button" class="tc-3d-btn" data-3d-stack aria-pressed="false" title="<?= Lang::e('d3.stack.title') ?>"><?= Lang::e('d3.stack') ?></button>
-        <button type="button" class="tc-3d-btn" data-3d-glb title="<?= Lang::e('d3.glb.title') ?>"><i class="bi bi-download" aria-hidden="true"></i> <?= Lang::e('d3.glb') ?></button>
+        <button type="button" class="tc-3d-btn btn-line btn-xs-cc" data-3d-levels title="<?= Lang::e('d3.levels.title') ?>"><?= Lang::e('d3.levels') ?></button>
+        <button type="button" class="tc-3d-btn btn-line btn-xs-cc" data-3d-stack aria-pressed="false" title="<?= Lang::e('d3.stack.title') ?>"><?= Lang::e('d3.stack') ?></button>
+        <button type="button" class="tc-3d-btn btn-line btn-xs-cc" data-3d-glb title="<?= Lang::e('d3.glb.title') ?>"><i class="bi bi-download" aria-hidden="true"></i> <?= Lang::e('d3.glb') ?></button>
         <?php /* 0.7 XF.8 (session usd): takeoffcraft.js "exportUsd" → usd-takeoffcraft.js on cc-usd (./usd/) */ ?>
-        <button type="button" class="tc-3d-btn" data-3d-usd title="<?= Lang::e('usd.export.title') ?>"><i class="bi bi-download" aria-hidden="true"></i> <?= Lang::e('usd.menu.usdz') ?></button>
-        <button type="button" class="tc-3d-btn" data-3d-png title="<?= Lang::e('d3.png.title') ?>"><i class="bi bi-image" aria-hidden="true"></i> <?= Lang::e('d3.png') ?></button>
-        <button type="button" class="tc-3d-btn" data-3d-close title="<?= Lang::e('d3.close.title') ?>"><?= Lang::e('d3.close') ?></button>
+        <button type="button" class="tc-3d-btn btn-line btn-xs-cc" data-3d-usd title="<?= Lang::e('usd.export.title') ?>"><i class="bi bi-download" aria-hidden="true"></i> <?= Lang::e('usd.menu.usdz') ?></button>
+        <button type="button" class="tc-3d-btn btn-line btn-xs-cc" data-3d-png title="<?= Lang::e('d3.png.title') ?>"><i class="bi bi-image" aria-hidden="true"></i> <?= Lang::e('d3.png') ?></button>
+        <button type="button" class="tc-3d-btn btn-line btn-xs-cc" data-3d-close title="<?= Lang::e('d3.close.title') ?>"><?= Lang::e('d3.close') ?></button>
       </div>
       <div class="tc-3d-note" data-3d-note role="status"></div>
     </div>
@@ -240,10 +242,10 @@ $__tools = [   // group key => [kind, key, icon, label key, title key]; group na
       <span class="tc-sheetbar-scale" data-sheet-scale></span>
       <span class="tc-sheetbar-scale" data-sheet-size hidden></span>
       <?php if ($__reviewUrl): ?>
-        <button type="button" class="tc-3d-toggle" data-handoff-pdf data-handoff-url="<?= e($__reviewUrl) ?>" data-handoff-app="<?= e($__review['name']) ?>" title="<?= Lang::e('handoff.pdf.title', ['app' => $__review['name']]) ?>"><i class="bi bi-box-arrow-up-right" aria-hidden="true"></i> <?= Lang::e('handoff.pdf.button', ['app' => $__review['name']]) ?></button>
+        <button type="button" class="tc-3d-toggle btn-line btn-xs-cc" data-handoff-pdf data-handoff-url="<?= e($__reviewUrl) ?>" data-handoff-app="<?= e($__review['name']) ?>" title="<?= Lang::e('handoff.pdf.title', ['app' => $__review['name']]) ?>"><i class="bi bi-box-arrow-up-right" aria-hidden="true"></i> <?= Lang::e('handoff.pdf.button', ['app' => $__review['name']]) ?></button>
       <?php endif; ?>
       <details class="tc-menu tc-markup-menu" data-markup-menu>
-        <summary class="tc-3d-toggle" title="<?= Lang::e('note.menu.title') ?>"><i class="bi bi-chat-square-text" aria-hidden="true"></i> <?= Lang::e('note.menu') ?></summary>
+        <summary class="tc-3d-toggle btn-line btn-xs-cc" title="<?= Lang::e('note.menu.title') ?>"><i class="bi bi-chat-square-text" aria-hidden="true"></i> <?= Lang::e('note.menu') ?></summary>
         <div class="tc-menu-list" role="menu">
           <button type="button" role="menuitem" data-tool="note" title="<?= Lang::e('tool.note.title') ?>"><i class="bi bi-chat-left-text" aria-hidden="true"></i> <?= Lang::e('tool.note') ?></button>
           <button type="button" role="menuitem" data-tool="cloud" title="<?= Lang::e('tool.cloud.title') ?>"><i class="bi bi-cloud" aria-hidden="true"></i> <?= Lang::e('tool.cloud') ?></button>
@@ -252,18 +254,18 @@ $__tools = [   // group key => [kind, key, icon, label key, title key]; group na
       </details>
       <?php /* 0.9 FX.137: the arc method, shown while Arc is on (takeoffcraft.js fills the options) */ ?>
       <label class="tc-arcmethod" data-arc-wrap hidden title="<?= Lang::e('arc.method.title') ?>"><span><?= Lang::e('arc.method') ?></span><select class="tc-input" data-arc-method aria-label="<?= Lang::e('arc.method') ?>"></select></label>
-      <button type="button" class="tc-3d-toggle" data-act="compare" aria-pressed="false" title="<?= Lang::e('cmp.button.title') ?>"><i class="bi bi-layers-half" aria-hidden="true"></i> <?= Lang::e('cmp.button') ?></button>
+      <button type="button" class="tc-3d-toggle btn-line btn-xs-cc" data-act="compare" aria-pressed="false" title="<?= Lang::e('cmp.button.title') ?>"><i class="bi bi-layers-half" aria-hidden="true"></i> <?= Lang::e('cmp.button') ?></button>
       <?php /* 0.7 TD.5: a drawing's layers, on and off (takeoffcraft.js fills it when it opens; only on a DWG / DXF sheet) */ ?>
       <details class="tc-menu tc-layers-menu" data-layers-menu hidden>
-        <summary class="tc-3d-toggle" title="<?= Lang::e('cad.layers.title') ?>"><i class="bi bi-layers" aria-hidden="true"></i> <?= Lang::e('cad.layers') ?></summary>
+        <summary class="tc-3d-toggle btn-line btn-xs-cc" title="<?= Lang::e('cad.layers.title') ?>"><i class="bi bi-layers" aria-hidden="true"></i> <?= Lang::e('cad.layers') ?></summary>
         <div class="tc-menu-list tc-layers" data-layers-list></div>
       </details>
       <?php /* 0.7 TD.4: pick the drawing's lines, arcs, polylines and hatches as a linear or area item (a DWG / DXF sheet only) */ ?>
-      <button type="button" class="tc-3d-toggle" data-tool="cadgeom" hidden aria-pressed="false" title="<?= Lang::e('tool.cad-geom.title') ?>"><i class="bi bi-bounding-box" aria-hidden="true"></i> <?= Lang::e('tool.cad-geom') ?></button>
+      <button type="button" class="tc-3d-toggle btn-line btn-xs-cc" data-tool="cadgeom" hidden aria-pressed="false" title="<?= Lang::e('tool.cad-geom.title') ?>"><i class="bi bi-bounding-box" aria-hidden="true"></i> <?= Lang::e('tool.cad-geom') ?></button>
       <?php /* 0.7 TD.3: only on a DWG / DXF sheet (takeoffcraft.js shows it) */ ?>
-      <button type="button" class="tc-3d-toggle" data-act="cad-count" hidden title="<?= Lang::e('tool.cad-count.title') ?>"><i class="bi bi-diagram-3" aria-hidden="true"></i> <?= Lang::e('tool.cad-count') ?></button>
-      <button type="button" class="tc-3d-toggle" data-act="next-flag" hidden title="<?= Lang::e('flag.next.title') ?>"><i class="bi bi-flag" aria-hidden="true"></i> <span data-flag-count></span></button>
-      <button type="button" class="tc-3d-toggle" data-act="view-3d" aria-pressed="false" title="<?= Lang::e('d3.button.title') ?>"><i class="bi bi-box" aria-hidden="true"></i> <?= Lang::e('d3.button') ?></button>
+      <button type="button" class="tc-3d-toggle btn-line btn-xs-cc" data-act="cad-count" hidden title="<?= Lang::e('tool.cad-count.title') ?>"><i class="bi bi-diagram-3" aria-hidden="true"></i> <?= Lang::e('tool.cad-count') ?></button>
+      <button type="button" class="tc-3d-toggle btn-line btn-xs-cc" data-act="next-flag" hidden title="<?= Lang::e('flag.next.title') ?>"><i class="bi bi-flag" aria-hidden="true"></i> <span data-flag-count></span></button>
+      <button type="button" class="tc-3d-toggle btn-line btn-xs-cc" data-act="view-3d" aria-pressed="false" title="<?= Lang::e('d3.button.title') ?>"><i class="bi bi-box" aria-hidden="true"></i> <?= Lang::e('d3.button') ?></button>
     </div>
   </section>
 
@@ -355,7 +357,7 @@ $__tools = [   // group key => [kind, key, icon, label key, title key]; group na
     <label class="tc-typein" data-typein hidden><span><?= Lang::e('typein.label') ?></span><input type="text" class="tc-input" data-typein-box autocomplete="off" spellcheck="false" placeholder="<?= Lang::e('typein.placeholder') ?>" aria-describedby="tc-typein-help"><span class="visually-hidden" id="tc-typein-help"><?= Lang::e('typein.hint') ?></span></label>
     <span class="tc-status-msg" data-status role="status"></span>
     <span class="tc-status-hint" data-snap-hint><?= Lang::e('snap45.hint') ?></span>
-    <button type="button" class="tc-snap-toggle" data-snap-toggle aria-pressed="true" title="<?= Lang::e('snap.toggle.title') ?>"><i class="bi bi-magnet" aria-hidden="true"></i> <?= Lang::e('snap.toggle') ?></button>
+    <button type="button" class="tc-snap-toggle btn-line btn-xs-cc" data-snap-toggle aria-pressed="true" title="<?= Lang::e('snap.toggle.title') ?>"><i class="bi bi-magnet" aria-hidden="true"></i> <?= Lang::e('snap.toggle') ?></button>
     <output class="tc-zoom" data-zoom></output>
   </footer>
 </main>

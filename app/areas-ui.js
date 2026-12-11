@@ -54,12 +54,12 @@ export function mountAreas(ctx) {
       list.replaceChildren(...(areas.length ? areas.map((a, i) => {
         const name = el('input', { type: 'text', className: 'tc-input', value: a.name, maxlength: 200, 'aria-label': t('area.name'), dataset: { areaRename: a.id } });
         name.addEventListener('change', () => { if (name.value.trim()) model.renameArea(a.id, name.value); else name.value = a.name; });
-        const btn = (icn, label, fn, off = false) => el('button', { type: 'button', className: 'tc-linkbtn', title: label, 'aria-label': label, disabled: off, onclick: () => { fn(); fill(); } }, icon(icn));
+        const btn = (icn, label, fn, off = false) => el('button', { type: 'button', className: 'tc-iconbtn btn-icon-cc', title: label, 'aria-label': label, disabled: off, onclick: () => { fn(); fill(); } }, icon(icn));
         const alt = el('select', { className: 'tc-select', 'aria-label': t('alt.label', { name: a.name }), title: t('alt.title'), dataset: { areaAlt: a.id } },
           ['', 'add', 'deduct'].map((v) => el('option', { value: v, selected: (a.alt || '') === v }, t(v ? 'alt.' + v + '.long' : 'alt.base'))));
         alt.addEventListener('change', () => model.setAreaAlt(a.id, alt.value || null));
         return el('li', {}, name, alt, btn('arrow-up', t('area.up'), () => model.moveArea(a.id, -1), i === 0), btn('arrow-down', t('area.down'), () => model.moveArea(a.id, 1), i === areas.length - 1),
-          el('button', { type: 'button', className: 'tc-linkbtn is-danger', title: t('area.delete'), 'aria-label': t('area.delete'), dataset: { areaDelete: a.id }, onclick: () => { model.removeArea(a.id); fill(); } }, icon('trash')));
+          el('button', { type: 'button', className: 'tc-iconbtn btn-icon-cc', title: t('area.delete'), 'aria-label': t('area.delete'), dataset: { areaDelete: a.id }, onclick: () => { model.removeArea(a.id); fill(); } }, icon('trash')));
       }) : [el('li', { className: 'tc-note' }, t('area.manage.none'))]));
     };
     fill();
@@ -139,9 +139,9 @@ export function mountAreas(ctx) {
     keepFocus(ui.groups, () => ui.groups.replaceChildren(...groups.map((g) => {
       const name = textInput('tc-g-' + g.id + '-name', 'g:' + g.id + ':name', g.name, (v, n) => { if (!v.trim()) { n.classList.add('is-invalid'); status(t('group.err.name')); return; } model.updateGroup(g.id, { name: v }); }, { maxlength: 200, 'aria-label': t('group.f.name') });
       const rep = textInput('tc-g-' + g.id + '-repeat', 'g:' + g.id + ':repeat', String(g.repeat), (v, n) => { const k = readRepeat(v); if (k === null) { n.classList.add('is-invalid'); status(t('err.group.repeat', { max: 10000 })); return; } model.updateGroup(g.id, { repeat: k }); }, { inputmode: 'numeric', className: 'tc-input tc-g-rep', 'aria-label': t('group.f.repeat.of', { name: g.name }) });
-      const pick = el('button', { type: 'button', className: 'tc-linkbtn', title: t('group.select'), 'aria-label': t('group.select'), dataset: { groupSelect: g.id } }, icon('bounding-box'));
+      const pick = el('button', { type: 'button', className: 'tc-iconbtn btn-icon-cc', title: t('group.select'), 'aria-label': t('group.select'), dataset: { groupSelect: g.id } }, icon('bounding-box'));
       pick.addEventListener('click', () => selectGroup(g.id));
-      const del = el('button', { type: 'button', className: 'tc-linkbtn is-danger', title: t('group.delete'), 'aria-label': t('group.delete.of', { name: g.name }), dataset: { groupDelete: g.id } }, icon('trash'));
+      const del = el('button', { type: 'button', className: 'tc-iconbtn btn-icon-cc', title: t('group.delete'), 'aria-label': t('group.delete.of', { name: g.name }), dataset: { groupDelete: g.id } }, icon('trash'));
       del.addEventListener('click', () => { model.removeGroup(g.id); status(t('group.deleted', { name: g.name })); });
       return el('li', { className: 'tc-group', dataset: { group: g.id } }, name, el('span', { className: 'tc-g-x', 'aria-hidden': 'true' }, '×'), rep,
         el('span', { className: 'tc-g-n' }, t('group.marks', { n: count.get(g.id) || 0 })), pick, del);

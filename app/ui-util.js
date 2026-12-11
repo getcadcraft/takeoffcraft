@@ -34,9 +34,9 @@ export function ask(root, { title, text, body = null, buttons, onOk = null, focu
     const err = el('p', { className: 'tc-ask-err', role: 'alert', hidden: true });
     const dlg = el('dialog', { className: 'tc-dialog', 'aria-labelledby': 'tc-ask-h' },
       el('form', { method: 'dialog', className: 'tc-ask' },
-        el('div', { className: 'tc-dialog-head' }, el('h2', { className: 'tc-h', id: 'tc-ask-h' }, title)),
-        el('div', { className: 'tc-ask-body' }, text ? el('p', { className: 'tc-ask-text' }, text) : null, body, err),
-        el('div', { className: 'tc-dialog-foot' }, ...buttons.map(([key, label, cls]) =>
+        el('div', { className: 'tc-dialog-head dlg-head-cc' }, el('h2', { className: 'tc-h', id: 'tc-ask-h' }, title)),
+        el('div', { className: 'tc-ask-body dlg-body-cc' }, text ? el('p', { className: 'tc-ask-text' }, text) : null, body, err),
+        el('div', { className: 'tc-dialog-foot dlg-foot-cc' }, ...buttons.map(([key, label, cls]) =>
           el('button', { type: key === 'ok' ? 'submit' : 'button', className: cls + ' btn-sm-cc', dataset: { key } }, label)))));
     let result = 'cancel';
     const finish = (key) => {

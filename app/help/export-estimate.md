@@ -8,6 +8,8 @@ keywords: proposal, bid summary, export, xlsx, spreadsheet, workbook, csv, marke
 
 Exports are downloads. They are made on your computer from the takeoff and the open PDFs; nothing is sent anywhere.
 
+The {{ui:Export}} menu also holds {{ui:Quantity changes…}}: what each item measured before and after a revision, saved as CSV, XLSX or a PDF page ([Compare a revised sheet](topic:compare-revisions)).
+
 ## The estimate as a spreadsheet (XLSX)
 
 1. Open the {{ui:Export}} menu in the toolbar and choose {{ui:XLSX}}.

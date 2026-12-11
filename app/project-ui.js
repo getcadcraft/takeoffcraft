@@ -20,7 +20,7 @@ export function mountProject(ctx) {
     const choice = await ask(root, {
       title: t('discard.title'),
       text: t('discard.text.' + what, fills),
-      buttons: [['cancel', t('btn.cancel'), 'btn-line'], ['discard', t('discard.discard'), 'btn-line'], ['save', t('discard.save'), 'btn-plot']],
+      buttons: [['cancel', t('btn.cancel'), 'btn-line'], ['discard', t('discard.discard'), 'btn-line btn-danger'], ['save', t('discard.save'), 'btn-plot']],
     });
     if (choice === 'save') return saveProject();
     return choice === 'discard';
@@ -87,11 +87,25 @@ export function mountProject(ctx) {
 
   /** Save the takeoff (host.save: in place on the desktop, a download in the browser). → true when it was saved. */
   async function saveProject() {
+    if (model.readOnly) { status(t('handover.save.refused'), 9000); return false; }   // MW.446
     const name = safeName(model.state.name || 'Takeoff') + '.takeoffcraft';   // i18n-ignore: a file name   // DC.130: was .takeoff.json; the content is the same JSON
-    const r = await host.save({ target: ST.projectTarget, data: JSON.stringify(model.toJSON(), null, 1), name, types: PROJECT_SAVE_TYPES, type: 'application/json' });
+    const was = ST.projectTarget;
+    const r = await host.save({ target: was, data: JSON.stringify(model.toJSON(), null, 1), name, types: PROJECT_SAVE_TYPES, type: 'application/json' });
     if (!r.ok) { if (!r.cancelled) status(t('file.save_failed', { error: String(r.error?.message || r.error || '') }), 12000); return false; }
     if (r.target?.writable) ST.projectTarget = r.target;
     model.markSaved();
+    // 2026-12-09: a NEW file the person named in the Save dialog (Studio, or a browser that saves in place) names the takeoff: the title bar and the tab follow it.
+    // A plain Save over the same file, and a download, change nothing. The file is written once more with its new name inside, so opening it shows the same name.
+    const fileKey = (f) => (f && (f.path || f.name)) || '';
+    if (r.how === 'written' && fileKey(r.target) && fileKey(r.target) !== fileKey(was)) {
+      const stem = String(r.name || r.target?.name || '').replace(/^.*[\\/]/, '').replace(/\.(takeoffcraft|json)$/i, '').replace(/\.takeoff$/i, '').trim().slice(0, 200);
+      if (stem && stem !== safeName(model.state.name || 'Takeoff')) {
+        model.state.name = stem;   // as files-ui.js names a takeoff from its first plan: no undo step of its own
+        const again = await host.save({ target: ST.projectTarget, data: JSON.stringify(model.toJSON(), null, 1), name: safeName(stem) + '.takeoffcraft', types: PROJECT_SAVE_TYPES, type: 'application/json' });   // i18n-ignore: a file name
+        if (!again.ok) model.markUnsaved();   // the name is in the takeoff now: if this write fails, the next Save writes it
+      }
+      window.ccWorkspaceEngine?.refresh?.();   // the layout's title bar redraws now (the tab title follows host.document().name by its own poll)
+    }
     ST.pricesUi?.saved();   // 0.8 EG.68: this job's prices are remembered
     status(r.how === 'written' ? t('file.written', { file: r.path || r.name || name }) : t('file.saved', { file: name }));
     return true;

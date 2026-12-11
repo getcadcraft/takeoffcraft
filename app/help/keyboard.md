@@ -175,3 +175,7 @@ Browsers keep some shortcuts for themselves, and a page cannot use them: closing
 ## Where Move lives
 
 There is no Move command: select a count dot and drag it, or select an area or a line and drag its corner handles.
+
+## When the working card is up
+
+While the working card is on screen, {{key:Esc}} does what its Stop button does: it stops that job (the newest card, if several are up). It does nothing to a card that has no Stop button, and a text box or a dialog that has the focus keeps its own {{key:Esc}}. Work that never opens the card is not covered.

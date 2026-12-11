@@ -161,14 +161,14 @@ export function mountQty(ctx) {
   }
 
   /** T10: each open PDF as a copy with the takeoff inside (its pages untouched), to reopen the takeoff from the PDF alone. */
-  async function exportEmbed() {
+  async function exportEmbed(opts) {   // opts.json: a handover file's JSON to carry inside (MW.446); a click passes an event, which has none
     if (!files.some((f) => !isCad(f))) { status(t('handoff.nopdf')); return; }
     if (!model.state.items.length) { status(t('embed.none')); return; }
     busy(t('embed.busy'));
     await frame();
     try {
       const PDFLib = await import('pdf-lib');
-      const json = model.toJSON();
+      const json = opts?.json || model.toJSON();
       const pdfFiles = files.filter((f) => !isCad(f));          // a drawing cannot carry a takeoff inside it: the PDFs do
       for (const f of pdfFiles) {
         const out = await embedTakeoff(PDFLib, f.bytes, json, f.hash);

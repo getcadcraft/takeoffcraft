@@ -120,7 +120,7 @@ export function mountDialogs(ctx) {
             el('td', { className: 'num' }, (r.diff >= 0 ? '+' : '−') + U.formatCents(Math.abs(r.diff))), el('td', {}, b.id === L.low ? t('lvl.low') : ''),
             el('td', {}, el('button', { type: 'button', className: 'btn-line btn-sm-cc' + (chosen === b.id ? ' is-on' : ''), 'aria-pressed': String(chosen === b.id), dataset: { lvlAward: b.id },
               title: chosen === b.id ? t('lvl.award.off.title') : t('lvl.award.title'), onclick: () => { setAward(model, p.key, chosen === b.id ? null : b.id); draw(); } }, chosen === b.id ? t('lvl.award.on') : t('lvl.award'))),
-            el('td', {}, el('button', { type: 'button', className: 'tc-linkbtn is-danger', 'aria-label': t('lvl.remove', { bidder: b.bidder }), onclick: () => { removeBid(model, b.id); draw(); } }, icon('x-lg'))));
+            el('td', {}, el('button', { type: 'button', className: 'tc-iconbtn btn-icon-cc', title: t('lvl.remove', { bidder: b.bidder }), 'aria-label': t('lvl.remove', { bidder: b.bidder }), onclick: () => { removeBid(model, b.id); draw(); } }, icon('x-lg'))));
         });
         const nb = el('input', { type: 'text', className: 'tc-input', placeholder: t('lvl.new.bidder'), maxLength: 120, dataset: { lvlNewBidder: key } });
         const na = el('input', { type: 'text', className: 'tc-input pct', inputmode: 'decimal', placeholder: '$0.00', dataset: { lvlNewAmount: key } });
@@ -200,6 +200,7 @@ export function mountDialogs(ctx) {
       clear.dataset.armed = ''; clear.textContent = t('lib.clear');
       store([], t('lib.cleared'));
     });
+    clear.classList.add('btn-danger');
     const tools = el('div', { className: 'tc-lib-tools' },
       btn(t('lib.import'), { libImport: '' }, () => file.click(), 'upload'),
       btn(t('lib.save'), { libSave: '' }, () => {
@@ -327,7 +328,7 @@ export function mountDialogs(ctx) {
         const samples = row.pack?.samples ? el('input', { type: 'checkbox', dataset: { packSamples: m.id } }) : null;
         const go = el('button', { type: 'button', className: (inst ? 'btn-line' : 'btn-plot') + ' btn-sm-cc', dataset: { packInstall: m.id } }, inst ? t('packs.update') : t('packs.install'));
         go.addEventListener('click', () => install(row, !!samples?.checked));
-        const rm = inst ? el('button', { type: 'button', className: 'btn-line btn-sm-cc', dataset: { packRemove: m.id } }, t('packs.remove')) : null;
+        const rm = inst ? el('button', { type: 'button', className: 'btn-line btn-sm-cc btn-danger', dataset: { packRemove: m.id } }, t('packs.remove')) : null;
         rm?.addEventListener('click', () => {
           if (rm.dataset.armed !== '1') { rm.dataset.armed = '1'; rm.textContent = t('packs.remove.sure', { n: inst.count }); return; }
           const r = removePack(lib, m.id);

@@ -126,7 +126,7 @@ export async function openCadCount({ root, ask, t, set, sheetIndex, items, activ
         tags.length ? el('label', { className: 'tc-cc-field' }, t('cad.count.attr'),
           el('select', { className: 'select-cc', onchange: (e) => { S.attr = e.target.value; draw(); } },
             el('option', { value: '' }, t('cad.count.attr.any')), tags.map((g) => el('option', { value: g, selected: S.attr === g }, g)))) : null),
-      top.length ? el('div', { className: 'tc-cc-chips', 'aria-label': t('cad.count.common') }, top.map((x) => el('button', { type: 'button', className: 'tc-cc-chip', onclick: () => { S.text = x.text; S.mode = 'exact'; S.newName = ''; draw(); } }, `${x.text} (${x.count})`))) : null,
+      top.length ? el('div', { className: 'tc-cc-chips', 'aria-label': t('cad.count.common') }, top.map((x) => el('button', { type: 'button', className: 'tc-cc-chip btn-line btn-xs-cc', onclick: () => { S.text = x.text; S.mode = 'exact'; S.newName = ''; draw(); } }, `${x.text} (${x.count})`))) : null,
     ];
   }
 

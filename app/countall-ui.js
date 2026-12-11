@@ -37,7 +37,7 @@ export function textPieces(content, vp) {
 export function mountCountAll(ctx) {
   const { root, model, app } = ctx;
   const stage = root.querySelector('[data-stage]');
-  const panel = el('div', { className: 'tc-cabar', role: 'region', 'aria-label': t('eg67.tool'), hidden: true, dataset: { countAll: '' } });
+  const panel = el('div', { className: 'tc-cabar dlg-cc', role: 'region', 'aria-label': t('eg67.tool'), hidden: true, dataset: { countAll: '' } });
   stage?.append(panel);
   let st = null;                    // the run in progress or under review: { legendSheet, w, box, entries, running, hits, th, off:Set, ms, skipped, ... }
   let workers = [], pool = [], nextId = 1;

@@ -123,7 +123,7 @@ export function mountItemProps(ctx) {
       el('button', { type: 'button', className: 'tc-linkbtn', dataset: { itemDup: id }, onclick: () => ctx.duplicateItem(id) }, t('item.dup')),
       el('button', { type: 'button', className: 'tc-linkbtn', onclick: () => model.moveItem(id, -1) }, t('item.up')),
       el('button', { type: 'button', className: 'tc-linkbtn', onclick: () => model.moveItem(id, 1) }, t('item.down')),
-      el('button', { type: 'button', className: 'tc-linkbtn is-danger', onclick: () => deleteItem(it) }, t('item.delete')));
+      el('button', { type: 'button', className: 'btn-line btn-xs-cc btn-danger', onclick: () => deleteItem(it) }, t('item.delete')));
     let gridHost = null;
     if (GP) {
       gridHost = el('div', { className: 'tc-grid' });
@@ -145,7 +145,7 @@ export function mountItemProps(ctx) {
     const ok = (await ask(root, {
       title: t('item.del.title', { item: it.name }),
       text: t('item.del.text', { n }),
-      buttons: [['cancel', t('btn.cancel'), 'btn-line'], ['ok', t('item.delete'), 'btn-plot']],
+      buttons: [['cancel', t('btn.cancel'), 'btn-line'], ['ok', t('item.delete'), 'btn-plot btn-danger']],
     })) === 'ok';
     if (!ok) return;
     model.removeItem(it.id);

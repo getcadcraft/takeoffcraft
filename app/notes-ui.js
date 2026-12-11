@@ -67,7 +67,7 @@ export function mountNotes(mc) {
       ta.addEventListener('change', () => model.updateNote(n.id, { text: ta.value }));
       const st = el('select', { className: 'tc-select', id: 'tc-n-status', dataset: { field: 'note-status' } }, ['open', 'answered', 'closed'].map((k) => el('option', { value: k, selected: n.status === k }, t('note.status.' + k))));
       st.addEventListener('change', () => model.updateNote(n.id, { status: st.value }, t('undo.note.status')));
-      const del = el('button', { type: 'button', className: 'tc-linkbtn is-danger', dataset: { noteDelete: n.id } }, icon('trash'), ' ' + t('note.delete'));
+      const del = el('button', { type: 'button', className: 'btn-line btn-xs-cc btn-danger', dataset: { noteDelete: n.id } }, t('note.delete'));
       del.addEventListener('click', () => { model.removeNote(n.id); app.selNote = null; });
       ui.noteProps.replaceChildren(el('div', { className: 'tc-props' },
         el('span', { className: 'k' }, t('note.f.kind')), el('span', { className: 'v' }, t('tool.' + n.kind)),

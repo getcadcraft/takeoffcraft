@@ -178,7 +178,7 @@ export function mountItemFields(ctx) {
       el('label', {}, t('item.f.waste'), num('waste', U.percentInput(c.waste), U.parsePercent, 'bp')),
       el('label', {}, t('comp.mat'), num('mat', U.rateInput(c.mat), U.parseRate, 'rate4')),
       el('label', {}, t('comp.lab'), num('lab', U.rateInput(c.lab), U.parseRate, 'rate4')),
-      el('button', { type: 'button', className: 'tc-linkbtn is-danger full', onclick: () => model.removeComponent(it.id, c.id) }, t('comp.remove')));
+      el('button', { type: 'button', className: 'btn-line btn-xs-cc btn-danger full', onclick: () => model.removeComponent(it.id, c.id) }, t('comp.remove')));
   }
 
   return { crewFields, condFields, fixedFields, tempFields, shapeFields, pitchFields, backoutFields, compEditor };

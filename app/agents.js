@@ -71,7 +71,9 @@ export function takeoffEstimate(state) {
     missingRates: missing, missingRateCount: missing.length,
     ...(() => { const lay = layoutAnswer(estimateLayout(state, e), { mat: 'materialCents', lab: 'laborCents', total: 'totalCents' }); return lay ? { layout: lay } : {}; })(),   // 0.10 BK.149: only when the office set a standard
     signoff: so ? { signedOff: true, by: so.by, ...(so.role ? { role: so.role } : {}), at: so.at, totalCents: so.total, total: money(so.total), linesWithNoRateWhenSigned: so.missing } : { signedOff: false },
-    signoffNote: 'Only a person signs an estimate off, in TakeoffCraft (Quantities › Sign off the estimate). No tool signs. Any change to a quantity, a rate or a line clears the sign-off.' };
+    signoffNote: 'Only a person signs an estimate off, in TakeoffCraft (Quantities › Sign off the estimate). No tool signs. Any change to a quantity, a rate or a line clears the sign-off.',
+    // MW.446: the hand-over state is readable; only a person hands over (Quantities › Hand over), no tool does. A handed-over takeoff is read only: every edit tool is refused.
+    handover: state.handover ? { handedOver: true, readOnly: true, by: state.handover.by, at: state.handover.at, sealIntact: state.handover.sealOk, review: state.handover.review } : { handedOver: false, ...(state.copyOf ? { workingCopyOf: { by: state.copyOf.by, at: state.copyOf.at } } : {}) } };
 }
 
 // ---------------------------------------------------------------- 0.7 AS.5: items and marks
