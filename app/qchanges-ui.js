@@ -93,31 +93,59 @@ export function mountQchanges({ root, model, app, status, host, busy, selectMark
     else { busy?.(t('qc.pdf.busy')); try { const bytes = await changesPdf(await PDFLib(), d, info); host.download(bytes, stem + '.pdf', 'application/pdf'); status(t('qc.saved', { file: stem + '.pdf' })); } finally { busy?.(null); } }
   }
 
+  // FX.1123: the table is a panel beside the drawing, not a modal dialog over it: the drawing stays in reach (a line selects its marks and the
+  // panel stays), and the panel can be dragged by its title. It opens at the lower right, where it covers the least.
+  let panel = null;
   async function show(preset = null) {
+    panel?.close();
     let src = preset || sourceNow();
     let hide = false;
-    for (;;) {
-      const after = () => snapshotOf(baseEstimate(model.state), { label: model.state.name, when: now() });
-      let body, text;
-      if (!src) { text = t('qc.none'); body = null; }
+    const closeX = el('button', { type: 'button', 'aria-label': t('btn.close'), dataset: { key: 'cancel' } }, el('i', { className: 'bi bi-x-lg', 'aria-hidden': 'true' }));
+    const head = el('div', { className: 'tc-dialog-head dlg-head-cc tc-qc-drag' }, el('h2', { className: 'tc-h', id: 'tc-qc-h' }, t('qc.title')), closeX);
+    const bodyBox = el('div', { className: 'tc-ask-body dlg-body-cc tc-qc-body' });
+    const foot = el('div', { className: 'tc-dialog-foot dlg-foot-cc' });
+    const dlg = el('dialog', { className: 'tc-dialog tc-qc-panel', 'aria-labelledby': 'tc-qc-h', dataset: { qcPanel: '' } }, head, bodyBox, foot);
+    panel = dlg;
+    const render = () => {
+      const after = snapshotOf(baseEstimate(model.state), { label: model.state.name, when: now() });
+      if (!src) bodyBox.replaceChildren(el('p', { className: 'tc-ask-text' }, t('qc.none')));
       else {
-        const d = diff(src.before, after(), {});
+        const d = diff(src.before, after, {});
         const holder = el('div', { className: 'tc-qc-wrap', dataset: { qcWrap: '' } }, d.lines.length ? tableOf(d, hide) : el('p', { className: 'tc-note' }, t('qc.empty')));
         const chk = el('input', { type: 'checkbox', checked: hide, dataset: { qcHide: '' } });
         chk.addEventListener('change', () => { hide = chk.checked; holder.replaceChildren(tableOf(d, hide)); });
         const meta = el('dl', { className: 'tc-qc-meta' }, el('dt', {}, t('qc.w.from')), el('dd', { dataset: { qcFrom: '' } }, [src.from.name, src.from.date].filter(Boolean).join(', ')), el('dt', {}, t('qc.w.to')), el('dd', { dataset: { qcTo: '' } }, [src.to.name || model.state.name, src.to.date].filter(Boolean).join(', ')));
-        body = el('div', { className: 'tc-qc' }, meta, el('label', { className: 'tc-qc-hide' }, chk, ' ' + t('qc.hide')), holder);
-        text = null;
+        bodyBox.replaceChildren(el('div', { className: 'tc-qc' }, meta, el('label', { className: 'tc-qc-hide' }, chk, ' ' + t('qc.hide')), holder));
       }
-      const buttons = [['cancel', t('btn.close'), 'btn-line']];
+      const buttons = [['cancel', t('btn.close'), 'btn-line'], ['file', t('qc.file.btn'), 'btn-line']];
       if (src) buttons.push(['csv', t('qc.csv'), 'btn-line'], ['xlsx', t('qc.xlsx'), 'btn-line'], ['pdf', t('qc.pdf'), 'btn-line']);
-      buttons.splice(1, 0, ['file', t('qc.file.btn'), 'btn-line']);
-      const k = await ask(root, { title: t('qc.title'), text, body, buttons, focus: 'button[data-key="cancel"]' });
-      if (k === 'file') { const p = await pickFile(); if (p) src = p; continue; }
-      if (k === 'csv' || k === 'xlsx' || k === 'pdf') { try { await save(k, src, hide); } catch (err) { console.error(err); status(err.message, 9000); } continue; }
+      foot.replaceChildren(...buttons.map(([key, label, cls]) => el('button', { type: 'button', className: cls + ' btn-sm-cc', dataset: { key } }, label)));
+    };
+    dlg.addEventListener('click', async (e) => {
+      const b = e.target.closest('button[data-key]');
+      if (!b) return;
+      const k = b.dataset.key;
+      if (k === 'cancel') { dlg.close(); return; }
+      if (k === 'file') { const p = await pickFile(); if (p) { src = p; render(); } return; }
+      if (k === 'csv' || k === 'xlsx' || k === 'pdf') { try { await save(k, src, hide); } catch (err) { console.error(err); status(err.message, 9000); } return; }
       if (k.startsWith('row:')) { const n = await selectMarks(k.slice(4)); if (n) status(t('qc.marks', { n })); }
-      return;
-    }
+    });
+    dlg.addEventListener('keydown', (e) => { if (e.key === 'Escape') { e.preventDefault(); e.stopPropagation(); dlg.close(); } else if (e.target.matches('input, select')) e.stopPropagation(); });
+    // drag by the title
+    head.addEventListener('pointerdown', (e) => {
+      if (e.button || e.target.closest('button')) return;
+      const r = dlg.getBoundingClientRect(), dx = e.clientX - r.left, dy = e.clientY - r.top;
+      const move = (m) => { dlg.style.left = Math.max(0, Math.min(window.innerWidth - 80, m.clientX - dx)) + 'px'; dlg.style.top = Math.max(0, Math.min(window.innerHeight - 40, m.clientY - dy)) + 'px'; dlg.style.right = 'auto'; dlg.style.bottom = 'auto'; };
+      const up = () => { document.removeEventListener('pointermove', move); document.removeEventListener('pointerup', up); };
+      document.addEventListener('pointermove', move); document.addEventListener('pointerup', up);
+      e.preventDefault();
+    });
+    return new Promise((done) => {
+      dlg.addEventListener('close', () => { dlg.remove(); if (panel === dlg) panel = null; done(); });
+      root.append(dlg);
+      render();
+      dlg.show();   // not modal
+    });
   }
   return { begin, record, show, api: { snap, diff, sourceNow } };
 }

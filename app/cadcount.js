@@ -92,6 +92,22 @@ export function shapePoint(e) {
   }
 }
 
+/** FX.1124: the words that head a legend. Whole text only: "LEGEND", "KEY", "SYMBOL LEGEND", "SYMBOLS", "SYMBOL KEY". */
+const LEGEND_WORD = /^(?:(?:symbols?|drawing|map|plan)\s+)?(?:legend|key|symbols?)(?:\s+(?:key|legend))?\s*:?$/i;
+/** The box of a closed rectangle polyline (every corner on the box), in the drawing's own space; null for any other shape. */
+function rectOf(e, m) {
+  if (e.type !== 'LWPOLYLINE' && e.type !== 'POLYLINE_2D') return null;
+  const closed = e.type === 'LWPOLYLINE' ? !!e.closed : !!(e.flags & 1) || !!e.closed;
+  const vs = (e.vertices || []).filter(isPt);
+  if (!closed || vs.length < 4 || vs.length > 5) return null;
+  const ps = vs.map((v) => at(m, v.x, v.y));
+  const x0 = Math.min(...ps.map((q) => q.x)), x1 = Math.max(...ps.map((q) => q.x)), y0 = Math.min(...ps.map((q) => q.y)), y1 = Math.max(...ps.map((q) => q.y));
+  const tol = 1e-6 * Math.max(1, x1 - x0, y1 - y0);
+  if (!(x1 > x0 && y1 > y0)) return null;
+  if (!ps.every((q) => (Math.abs(q.x - x0) < tol || Math.abs(q.x - x1) < tol) && (Math.abs(q.y - y0) < tol || Math.abs(q.y - y1) < tol))) return null;
+  return { x0, y0, x1, y1 };
+}
+
 const textOf = (s) => String(plainText(String(s ?? ''))).replace(/\s+/g, ' ').trim();
 const mtextOf = (s) => mtextLines(String(s ?? '')).join(' ').replace(/\s+/g, ' ').trim();   // format codes dropped, line breaks as spaces
 /** What a text entity reads, with format codes dropped; '' when it reads nothing. */
@@ -120,6 +136,7 @@ export function indexDrawing(model, { xrefs = new Map(), limits = {}, override =
   const noPlace = (e) => { out.unplaced++; const k = typeName(e); out.unplacedBy[k] = (out.unplacedBy[k] || 0) + 1; };
   const skip = (why, n = 1) => { out.skipped[why] = (out.skipped[why] || 0) + n; };
   let seq = 0;
+  const legendTexts = [], rects = [];   // FX.1124: the words LEGEND / KEY, and the rectangles drawn at the top level, to find a legend's box
 
   // xref blocks (flag 4): the model-space contents of the loaded drawing, in its own block table
   const xdata = new Map();
@@ -158,7 +175,11 @@ export function indexDrawing(model, { xrefs = new Map(), limits = {}, override =
       if (!p0) { noPlace(e); continue; }
       const p = at(m, p0.x, p0.y);
       const base = { id: seq++, layer, x: p.x, y: p.y, space: ctx.space, depth: ctx.depth, via: ctx.via, hidden: hiddenLayer(src === '0' && ctx.layer ? ctx.layer : src), handle: e.handle || '' };
-      if (txt && (e.type === 'TEXT' || e.type === 'MTEXT' || e.type === 'MULTILEADER')) out.refs.push({ ...base, kind: 'text', type: e.type, text: txt });
+      if (txt && (e.type === 'TEXT' || e.type === 'MTEXT' || e.type === 'MULTILEADER')) {
+        out.refs.push({ ...base, kind: 'text', type: e.type, text: txt });
+        if (ctx.depth === 0 && !ctx.xp && LEGEND_WORD.test(txt)) legendTexts.push({ space: ctx.space, x: p.x, y: p.y });
+      }
+      if (ctx.depth === 0 && !ctx.xp) { const rc = rectOf(e, m); if (rc) rects.push({ ...rc, space: ctx.space }); }
       // text is a shape too (layer + type "TEXT" is a fair question), but only at the top level: nested copies would multiply
       if (ctx.depth === 0 || ctx.deepShapes) out.refs.push({ ...base, id: seq++, kind: 'shape', type: typeName(e) });
     }
@@ -238,6 +259,15 @@ export function indexDrawing(model, { xrefs = new Map(), limits = {}, override =
     out.spaces.push({ key, name: l.name });
     walk(rec.entities || [], { ...base, space: key });
   }
+  // FX.1124: a legend is the smallest rectangle round the word LEGEND (or KEY, SYMBOL KEY ...); the block references drawn inside it are
+  // samples of the symbols, not things in the building, and are left out of a count (`legend: 'include'` counts them).
+  out.legend = [];
+  for (const lt of legendTexts) {
+    let best = null;
+    for (const r of rects) if (r.space === lt.space && lt.x >= r.x0 && lt.x <= r.x1 && lt.y >= r.y0 && lt.y <= r.y1 && (!best || (r.x1 - r.x0) * (r.y1 - r.y0) < (best.x1 - best.x0) * (best.y1 - best.y0))) best = r;
+    if (best && !out.legend.includes(best)) out.legend.push(best);
+  }
+  if (out.legend.length) for (const r of out.refs) if (r.kind === 'insert' && out.legend.some((g) => g.space === r.space && r.x >= g.x0 && r.x <= g.x1 && r.y >= g.y0 && r.y <= g.y1)) r.legend = true;
   out.all = out.refs;
   out.layerOf = layerOf;
   return out;
@@ -283,34 +313,37 @@ export function walkInside(model, ix, visit, { limits = {} } = {}) {
 const fold = (s) => String(s ?? '').trim().toLowerCase();
 const layerOk = (r, q) => !q.layers || !q.layers.size || q.layers.has(r.layer) || q.layers.has(fold(r.layer));
 const hiddenOk = (r, q, ix) => q.hidden === 'include' || !ix.isHidden(r.layer);
+const legendOk = (r, q) => q.legend === 'include' || !r.legend;   // FX.1124
 
 /** Pick the refs the query is about, counting the ones left out for being on hidden layers. */
 function select(ix, refs, q, test) {
-  const found = []; let hiddenSkipped = 0;
+  const found = []; let hiddenSkipped = 0, legendSkipped = 0;
   for (const r of refs) {
     if (!test(r)) continue;
     if (!layerOk(r, q)) continue;
     if (!hiddenOk(r, q, ix)) { hiddenSkipped++; continue; }
+    if (!legendOk(r, q)) { legendSkipped++; continue; }
     found.push(r);
   }
-  return { found, hiddenSkipped };
+  return { found, hiddenSkipped, legendSkipped };
 }
 
 /**
  * Count block references. query: `{ names: ['SHELF-18X42', …] (case does not matter), variant: undefined (all) | 'Open' | '' (state not
  * known), nested: 'all' (default) | 'top' | 'inside', layers: [names] | null, hidden: 'skip' (default) | 'include' }`.
- * → `{ total, found: [ref], byVariant: [[state, n]…], byLayer: [[layer, n]…], hiddenSkipped }`
+ * → `{ total, found: [ref], byVariant: [[state, n]…], byLayer: [[layer, n]…], hiddenSkipped, legendSkipped }`
+ * Block references drawn inside the drawing's legend box (FX.1124) are left out and counted in `legendSkipped`; `legend: 'include'` counts them.
  */
 export function countBlocks(ix, refs, query = {}) {
   const names = new Set((query.names || (query.name ? [query.name] : [])).map(fold));
   const nested = query.nested || 'all';
   const layers = query.layers ? new Set(query.layers) : null;
   const q = { ...query, layers };
-  const { found, hiddenSkipped } = select(ix, refs, q, (r) => r.kind === 'insert' && names.has(r.key)
+  const { found, hiddenSkipped, legendSkipped } = select(ix, refs, q, (r) => r.kind === 'insert' && names.has(r.key)
     && (nested === 'all' || (nested === 'top' ? r.depth === 0 : r.depth > 0))
     && (query.variant === undefined || query.variant === null || (r.dynamic && (r.variant ?? '') === query.variant)));
   const tally = (f) => { const m = new Map(); for (const r of found) { const k = f(r); m.set(k, (m.get(k) || 0) + 1); } return [...m].sort((a, b) => b[1] - a[1] || String(a[0]).localeCompare(String(b[0]))); };
-  return { total: found.length, found, byVariant: tally((r) => (r.dynamic ? r.variant ?? '' : null)).filter(([k]) => k !== null), byLayer: tally((r) => r.layer), hiddenSkipped };
+  return { total: found.length, found, byVariant: tally((r) => (r.dynamic ? r.variant ?? '' : null)).filter(([k]) => k !== null), byLayer: tally((r) => r.layer), hiddenSkipped, legendSkipped };
 }
 
 /**
@@ -377,6 +410,7 @@ export function countTexts(ix, refs, query = {}) {
 export function catalog(ix, refs) {
   const blocks = new Map(), shapes = new Map(), layers = new Map(), texts = new Map(), attrs = new Map();
   for (const r of refs) {
+    if (r.kind === 'insert' && r.legend) continue;   // FX.1124: a symbol drawn in the legend is a sample, not an object of the drawing
     if (r.kind === 'insert') {
       let b = blocks.get(r.key);
       if (!b) { b = { name: r.name, key: r.key, count: 0, top: 0, nested: 0, dynamic: false, variants: new Map(), layers: new Map(), anon: r.anon || '' }; blocks.set(r.key, b); }

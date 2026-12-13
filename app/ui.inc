@@ -265,6 +265,7 @@ $__tools = [   // group key => [kind, key, icon, label key, title key]; group na
       <?php /* 0.7 TD.3: only on a DWG / DXF sheet (takeoffcraft.js shows it) */ ?>
       <button type="button" class="tc-3d-toggle btn-line btn-xs-cc" data-act="cad-count" hidden title="<?= Lang::e('tool.cad-count.title') ?>"><i class="bi bi-diagram-3" aria-hidden="true"></i> <?= Lang::e('tool.cad-count') ?></button>
       <button type="button" class="tc-3d-toggle btn-line btn-xs-cc" data-act="next-flag" hidden title="<?= Lang::e('flag.next.title') ?>"><i class="bi bi-flag" aria-hidden="true"></i> <span data-flag-count></span></button>
+      <button type="button" class="tc-3d-toggle btn-line btn-xs-cc" data-act="accept-all" hidden title="<?= Lang::e('flag.all.title.tip') ?>"><i class="bi bi-check2-all" aria-hidden="true"></i> <?= Lang::e('flag.all.btn') ?></button>
       <button type="button" class="tc-3d-toggle btn-line btn-xs-cc" data-act="view-3d" aria-pressed="false" title="<?= Lang::e('d3.button.title') ?>"><i class="bi bi-box" aria-hidden="true"></i> <?= Lang::e('d3.button') ?></button>
     </div>
   </section>

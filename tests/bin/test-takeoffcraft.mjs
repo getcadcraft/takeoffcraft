@@ -1,5 +1,6 @@
 #!/usr/bin/env node
 /* SPDX-License-Identifier: Apache-2.0 */
+// lane: browser
 /**
  * test-takeoffcraft.mjs — TakeoffCraft's DOM-free modules without a browser (the same files the
  * browser loads from public_html/assets/apps/takeoffcraft/<build>/), plus the real plan set.

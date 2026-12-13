@@ -195,7 +195,7 @@ async function runCount(set, i, q) {
 /** Count in a drawing: the total, by dynamic state and by layer, what hidden layers left out. Nothing changes. */
 export async function cadCount(set, i, q) {
   const { kind, r } = await runCount(set, i, q);
-  return { kind, scope: q.scope || 'sheet', total: r.total, hiddenSkipped: r.hiddenSkipped || 0, ...(r.byVariant?.length ? { byState: r.byVariant } : {}), ...(r.byLayer ? { byLayer: top(r.byLayer, 50) } : {}) };
+  return { kind, scope: q.scope || 'sheet', total: r.total, hiddenSkipped: r.hiddenSkipped || 0, legendSkipped: r.legendSkipped || 0, ...(r.byVariant?.length ? { byState: r.byVariant } : {}), ...(r.byLayer ? { byLayer: top(r.byLayer, 50) } : {}) };
 }
 
 /** Count and add a mark per object found to a count item (an existing one, or a new one named `name`): ONE undo step. Counting again adds only what is new. */

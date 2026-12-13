@@ -7,7 +7,7 @@
 import { t } from './i18n.js';
 
 export function mountActions(ctx) {
-  const { model, view, status, host, PDF_TYPES, PROJECT_TYPES, openHostFiles, saveProject, saveOlder, cancelDraft, deleteSelected, toggle3d, endPaste, copySelection, cutSelection, startPaste, duplicateSelection, selectAll, selectNone, openCompare, nextFlag, exportXlsx, exportCsv, exportMaterials, exportSpots, exportPdf, exportEmbed, cadCount, bidDialog, levelDialog, newTakeoff, toggleArc, toggleDeduct, root } = ctx;
+  const { model, view, status, host, PDF_TYPES, PROJECT_TYPES, openHostFiles, saveProject, saveOlder, cancelDraft, deleteSelected, toggle3d, endPaste, copySelection, cutSelection, startPaste, duplicateSelection, selectAll, selectNone, openCompare, nextFlag, acceptAll, exportXlsx, exportCsv, exportMaterials, exportSpots, exportPdf, exportEmbed, cadCount, bidDialog, levelDialog, newTakeoff, toggleArc, toggleDeduct, root } = ctx;
 
   const actions = {
     'cad-count': () => cadCount(),
@@ -42,6 +42,7 @@ export function mountActions(ctx) {
     deduct: () => toggleDeduct(),
     compare: openCompare,
     'next-flag': nextFlag,
+    'accept-all': acceptAll,   // FX.1125
     'view-3d': toggle3d,
   };
   const closeMenus = () => { for (const d of root.querySelectorAll('details.tc-menu[open]')) d.open = false; };

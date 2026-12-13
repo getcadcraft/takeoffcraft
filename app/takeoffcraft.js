@@ -482,7 +482,7 @@ function init(root) {
   // ink; the old sheet's takeoff moved here with the marks whose drawing changed flagged for review.
 
   const qc = mountQchanges({ root, model, app, status, host, busy, selectMarks, projectTypes: PROJECT_TYPES, cur: () => ST.cur, PDFLib: () => import('pdf-lib') });   // MW.354
-  const { openCompare, startCompare, closeCompare, drawCompare, renderCmp, startAlign, alignPick, findChanges, moveTakeoff, renderFlags, nextFlag } = mountCompare({
+  const { openCompare, startCompare, closeCompare, drawCompare, renderCmp, startAlign, alignPick, findChanges, moveTakeoff, renderFlags, nextFlag, acceptAll } = mountCompare({
     qc, $, model, app, d3, view, status, busy, showSheet, scaleText, setTool, cancelDraft, setActive, renderMarkProps, endPaste, discardAutoCount, rasterize, close3d, refresh, root,
     get cur() { return ST.cur; },
     get sheets() { return ST.sheets; },
@@ -520,7 +520,7 @@ function init(root) {
     ST, ui, model, files, views, thumbs, app, view, status, rebuildSheets, confirmDiscard, thumbQueue, setTool, closePx, snaps, noteDeduct, finishDraft, liveMeasure, cancelAutoCount, discardAutoCount, endPaste, closeCompare, refresh, root,
   });
   const { actions } = mountActions({
-    model, view, status, host, PDF_TYPES, PROJECT_TYPES, openHostFiles, saveProject, saveOlder, cancelDraft, deleteSelected, toggle3d, endPaste, copySelection, cutSelection, startPaste, duplicateSelection, selectAll, selectNone, openCompare, nextFlag, exportXlsx, exportCsv, exportMaterials, exportSpots, exportPdf, exportEmbed, exportQchanges: () => qc.show(), cadCount, bidDialog, levelDialog, newTakeoff, toggleArc, toggleDeduct, root,
+    model, view, status, host, PDF_TYPES, PROJECT_TYPES, openHostFiles, saveProject, saveOlder, cancelDraft, deleteSelected, toggle3d, endPaste, copySelection, cutSelection, startPaste, duplicateSelection, selectAll, selectNone, openCompare, nextFlag, acceptAll, exportXlsx, exportCsv, exportMaterials, exportSpots, exportPdf, exportEmbed, exportQchanges: () => qc.show(), cadCount, bidDialog, levelDialog, newTakeoff, toggleArc, toggleDeduct, root,
   });
 
   // =========================================================================
@@ -805,7 +805,7 @@ function init(root) {
         const { cc } = await loadCadCount(); const ix = ST.cur.file.cad.index();
         const refs = scope === 'sheet' ? ST.cadMod.sheetRefs(ST.cur.file.cad.sheets[ST.cur.info.index], ix).map((e) => e.ref) : ix.all;
         const r = kind === 'block' ? cc.countBlocks(ix, refs, query) : kind === 'shape' ? cc.countShapes(ix, refs, { ...query, inside: query.inside ? { model: ST.cur.file.cad.model } : null }) : cc.countTexts(ix, refs, query);
-        return { total: r.total, hiddenSkipped: r.hiddenSkipped, byVariant: r.byVariant, byLayer: r.byLayer, points: r.found.map((x) => [x.x, x.y]) };
+        return { total: r.total, hiddenSkipped: r.hiddenSkipped, legendSkipped: r.legendSkipped, byVariant: r.byVariant, byLayer: r.byLayer, points: r.found.map((x) => [x.x, x.y]) };
       },
       add: async (kind, query, { scope = 'sheet', item = null, name = '' } = {}) => {
         const { cc, cm } = await loadCadCount(); const set = ST.cur.file, ix = set.cad.index();

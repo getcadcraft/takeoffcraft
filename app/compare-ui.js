@@ -13,7 +13,7 @@ import * as U from './units.js';
 export function mountCompare(mc) {
   const { $, model, app, d3, view, status, busy, showSheet, scaleText, setTool, cancelDraft, setActive, renderMarkProps, endPaste, discardAutoCount, rasterize, close3d, refresh, root } = mc;
 
-  const cmpUi = { bar: $('[data-cmpbar]'), summary: $('[data-cmp-summary]'), btn: root.querySelector('[data-act="compare"]'), flagBtn: root.querySelector('[data-act="next-flag"]'), flagCount: root.querySelector('[data-flag-count]') };
+  const cmpUi = { bar: $('[data-cmpbar]'), summary: $('[data-cmp-summary]'), btn: root.querySelector('[data-act="compare"]'), flagBtn: root.querySelector('[data-act="next-flag"]'), flagCount: root.querySelector('[data-flag-count]'), allBtn: root.querySelector('[data-act="accept-all"]') };
   const OLD_RGB = [214, 39, 40], NEW_RGB = [31, 119, 180];       // removed (old only) red, added (new only) blue
   async function openCompare() {
     if (app.cmp) { closeCompare(); return; }
@@ -172,10 +172,22 @@ export function mountCompare(mc) {
   function renderFlags() {
     const n = model.state.marks.filter(toCheck).length;
     cmpUi.flagBtn.hidden = !n;
+    if (cmpUi.allBtn) cmpUi.allBtn.hidden = !n || model.readOnly;   // FX.1125
     cmpUi.flagCount.textContent = n ? t('flag.count', { n }) : '';
   }
   // MW.446: a mark to check is one flagged for review, or one nobody has looked at yet (not in a handed-over file: that one is only looked at)
   const toCheck = (m) => m.flag || (!model.readOnly && !model.isSeen(m));
+  /** FX.1125: Accept all: every mark still to check counts as checked, after one question that says how many. One undo step. */
+  async function acceptAll() {
+    if (model.readOnly) return;
+    const n = model.state.marks.filter(toCheck).length;
+    if (!n) { status(t('flag.none')); return; }
+    const choice = await ask(root, { title: t('flag.all.title'), text: t('flag.all.text', { n }), buttons: [['cancel', t('btn.cancel'), 'btn-line'], ['ok', t('flag.all.ok', { n }), 'btn-plot']] });
+    if (choice !== 'ok') return;
+    const done = model.acceptAll();
+    status(t('flag.all.done', { n: done }));
+    refresh();
+  }
   async function nextFlag() {
     const list = model.state.marks.filter(toCheck);
     if (!list.length) { status(t('flag.none')); return; }
@@ -192,5 +204,5 @@ export function mountCompare(mc) {
     status(t('flag.at', { i: list.indexOf(m) + 1, n: list.length }));
   }
 
-  return { openCompare, startCompare, closeCompare, drawCompare, renderCmp, startAlign, alignPick, findChanges, moveTakeoff, renderFlags, nextFlag };
+  return { openCompare, startCompare, closeCompare, drawCompare, renderCmp, startAlign, alignPick, findChanges, moveTakeoff, renderFlags, nextFlag, acceptAll };
 }

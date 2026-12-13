@@ -134,7 +134,10 @@ export function mountFiles(ctx) {
           : U.scaleRecord({ method: 'drawing', ftPerUnit: sc.ftPerUnit, label: t('cad.scale.viewport', { scale: U.describeScale(sc.ftPerUnit) }) });
       }
     }
+    // FX.1122: the scales are read from the drawing, not set by the person: opening a drawing leaves a clean takeoff clean (still one undo step)
+    const wasClean = !model.dirty;
     if (Object.keys(map).length) model.setScales(map, t('cad.scale.undo', { file: set.name }));
+    if (wasClean && model.dirty) model.markSaved();
   }
 
   return { openFiles };

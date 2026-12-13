@@ -163,6 +163,7 @@ export async function openCadCount({ root, ask, t, set, sheetIndex, items, activ
         + (lastPlan.already ? ' ' + t('cad.count.already', { n: lastPlan.already }) : '')
         + (nested && S.tab === 'block' ? ' ' + t('cad.count.insideblocks', { n: nested }) : '')
         + (res.hiddenSkipped ? ' ' + t('cad.count.hiddenskipped', { n: res.hiddenSkipped }) : '')
+        + (res.legendSkipped ? ' ' + t('cad.count.legendskipped', { n: res.legendSkipped }) : '')
         + (lastPlan.stacked ? ' ' + t('cad.count.stacked', { n: lastPlan.stacked }) : '');
     }
     if (!keepTarget) targetBox.replaceChildren(...targetPanel().filter(Boolean));

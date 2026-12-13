@@ -95,6 +95,7 @@ export function cleanQchg(raw) {
 }
 
 // ---------------------------------------------------------------------------------------------------------------- the table in files
+// i18n-ignore: English fallback words; the panel passes its translated words (qchanges-ui.js, qc.w.*)
 const W0 = { title: 'Quantity changes', from: 'From', to: 'To', item: 'Item', status: 'Status', unit: 'Unit', before: 'Before', now: 'Now', diff: 'Difference', pct: 'Percent', money: 'Money difference', st_new: 'New', st_gone: 'Gone', st_changed: 'Changed', st_same: 'Unchanged', net: 'Net change', netmoney: 'Net change in money', netunit: 'Net change in {unit}', counts: 'Items', counts_text: '{added} new, {gone} gone, {changed} changed, {same} unchanged', worked: 'Worked out', totalbefore: 'Estimate total before', totalafter: 'Estimate total now', part: '{owner}: {name}', cond: '{name} ({type})' };
 const wd = (info) => ({ ...W0, ...(info.words || {}) });
 const fill = (text, o) => String(text).replace(/\{(\w+)\}/g, (_, k) => (o[k] !== undefined ? o[k] : ''));
@@ -146,7 +147,7 @@ export async function changesPdf(PDFLib, d, info) {
   let page = doc.addPage([PW, PH]), y = PH - M, no = 1;
   const cut = (txt, f, size, w) => { let x = winAnsi(txt); if (f.widthOfTextAtSize(x, size) <= w) return x; while (x.length > 1 && f.widthOfTextAtSize(x + '…', size) > w) x = x.slice(0, -1); return x + '…'; };
   const cell = (txt, c, size = 8.5, f = font, color = ink) => { const x = cut(String(txt), f, size, c.w); const w = f.widthOfTextAtSize(x, size); page.drawText(x, { x: c.a === 'r' ? c.x + c.w - w : c.x, y, size, font: f, color }); };
-  const foot = () => page.drawText(winAnsi(fill(W.page || 'Page {n}', { n: no })), { x: PW - M - 40, y: M - 22, size: 8, font, color: grey });
+  const foot = () => page.drawText(winAnsi(fill(W.page || 'Page {n}' /* i18n-ignore: fallback, the panel passes qc.w.page */, { n: no })), { x: PW - M - 40, y: M - 22, size: 8, font, color: grey });
   const need = (h) => { if (y - h < M + 10) { foot(); page = doc.addPage([PW, PH]); no++; y = PH - M; headRow(); } };
   const headRow = () => { T.head.forEach((h, i) => cell(h, cols[i], 8.5, bold, grey)); page.drawLine({ start: { x: M, y: y - 4 }, end: { x: PW - M, y: y - 4 }, thickness: 0.6, color: rule }); y -= 15; };
   page.drawText(winAnsi(W.title), { x: M, y, size: 20, font: bold, color: ink }); y -= 24;

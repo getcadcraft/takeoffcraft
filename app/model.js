@@ -546,6 +546,23 @@ export class Takeoff {
     return true;
   }
   isSeen(m) { return this.state.reviewed?.[m.id] === markSig(m); }
+  /** FX.1125: after a review, accept every mark still "to check": the flagged ones are unflagged and the ones nobody looked at are marked seen. One undo step
+   *  (the seen list is part of what Undo brings back). → how many marks were accepted; false when there is nothing to accept (or a handed-over takeoff). */
+  acceptAll() {
+    let n = 0;
+    const r = this.change(t('undo.accept.all'), (s) => {
+      const seen = { ...(s.reviewed || {}) };
+      for (const m of s.marks) {
+        let was = false;
+        if (m.flag) { delete m.flag; was = true; }
+        if (seen[m.id] !== markSig(m)) { seen[m.id] = markSig(m); was = true; }
+        if (was) n++;
+      }
+      if (!n) return false;
+      s.reviewed = seen;
+    });
+    return r === false ? 0 : n;
+  }
   /** What was reviewed: marks, seen ones, lines with no rate, pages with no marks. */
   reviewCounts() { return reviewCounts(this.state, this); }
   /** The takeoff file for a handover: the file as it stands plus the `handover` member. This takeoff stays as it is (editable). → { ok, json } | { ok: false, error: 'signoff' } */

@@ -544,7 +544,9 @@ html.cc-compact .tc-sheetbar-name, html.cc-compact .tc-sheetbar-scale { font-siz
 .tc-sec-head[data-af="closed"] .tc-linkbtn:hover { background: var(--sheet); }
 
 /* MW.354: Quantity changes (qchanges-ui.js) */
-.tc-dialog:has(.tc-qc) { width: min(62rem, calc(100vw - 2rem)); }
+.tc-qc-panel[open] { position: fixed; inset: auto 1rem 1rem auto; margin: 0; z-index: 60; width: min(44rem, calc(100vw - 2rem)); max-height: min(34rem, calc(100vh - 7rem)); display: flex; flex-direction: column; }   /* FX.1123: beside the drawing, not over it */
+.tc-qc-panel .tc-qc-body { flex: 1 1 auto; min-height: 0; overflow: auto; }
+.tc-qc-drag { cursor: move; touch-action: none; }
 .tc-qc { display: grid; gap: .5rem; min-width: 0; }
 .tc-qc-meta { display: grid; grid-template-columns: auto minmax(0, 1fr); gap: .15rem .75rem; margin: 0; font-size: .875rem; }
 .tc-qc-meta dt { color: var(--ink-2); font-weight: 600; }
