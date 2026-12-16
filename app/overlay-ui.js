@@ -8,9 +8,71 @@ import * as G from './geom.js';
 import * as CMK from './countmarker.js';
 import { t } from './i18n.js';
 import { measureMark } from './model.js';
+import { readHandlesSetting, markHandleColor } from './handles-item-to.js';   // 0.15 VX.9: handles in the item's color, under the Global switch
 
 export function mountOverlay(mc) {
   const { ST, model, app, selMore, selIds, isSel, renderTouchBar, drawPick, drawSnap, previewPts, arcHandles } = mc;
+  // 0.15 VX.9: Settings > Global handlesLayer (shared entry cc-settings-global), on by default; the shell sends cc-handles-setting on a change
+  let byItem = readHandlesSetting(localStorage);
+  window.addEventListener('cc-handles-setting', () => { byItem = readHandlesSetting(localStorage); mc.view.invalidate(); });
+  const handleOf = (m) => markHandleColor(model.item(m.item), byItem, ST.colors.sheet, ST.colors.action);
+
+  // ---- PERF.81: pan from a cached marks bitmap ----
+  // Exact for a pure translation (same zoom, rotation, size, dpr) by a whole number of device pixels. The cache holds only the marks loop (the
+  // static part); the notes layer, handles, drafts, previews, snaps and cursor are drawn on top every frame as before. Anything not in the key
+  // below, or any doubt, draws in full. The real full redraw happens when the pan ends (settle timer, and the sharp re-render's repaint).
+  const P81 = { cache: null, last: null, timer: 0, hits: 0, builds: 0 };
+  ST.perf81 = P81;
+  const P81_MIN_MARKS = 200, P81_MARGIN = 0.12;
+  const sel81 = () => [app.sel, ST.selMain, ...[...selMore].sort()].join(',');
+  function p81Key(dotPx) {
+    const v = mc.view, M = v.matrix;
+    return [model.version, model.state, model.state.marks, model.state.marks.length, model.state.items, ST.cur.key, sel81(), app.hl || '', app.curArea || '',
+      dotPx, v.z, M[0], M[1], M[2], M[3], v.w, v.h, v.dpr, mc.FLAG_COLOR];
+  }
+  const sameKey = (a, b) => !!a && !!b && a.length === b.length && a.every((x, i) => x === b[i]);
+  function marksLayer(ctx, paintMarks, S, dotPx, drag, mkTrace) {
+    const v = mc.view;
+    const direct = () => { P81.lastDraw = paintMarks(ctx); return P81.lastDraw; };
+    const eligible = !globalThis.__perf81Off && ctx.canvas === v.over && !drag && !app.cmp && !app.drag && ctx.canvas.width === Math.round(v.w * v.dpr) && ctx.canvas.height === Math.round(v.h * v.dpr);
+    if (!eligible) { P81.last = null; direct(); return; }
+    const key = p81Key(dotPx), M = v.matrix, last = P81.last;
+    const panning = last && sameKey(last.key, key) && (last.ox !== M[4] || last.oy !== M[5]);
+    P81.last = { key, ox: M[4], oy: M[5], pans: panning ? last.pans + 1 : 0 };
+    clearTimeout(P81.timer);
+    if (!panning || model.marksOn(ST.cur.key).length < P81_MIN_MARKS) { direct(); return; }
+    const d = v.dpr;
+    let c = P81.cache;
+    // a pan of one frame is not worth a cache: the bitmap is built on the second frame of a pan (or used at once if it is still good)
+    if (P81.last.pans < 2 && !(c && sameKey(c.key, key))) { direct(); return; }
+    const shift = () => c && sameKey(c.key, key) ? [(M[4] - c.ox) * d, (M[5] - c.oy) * d] : null;
+    let sh = shift();
+    const inside = (s) => s && Math.abs(s[0] - Math.round(s[0])) < 1e-6 && Math.abs(s[1] - Math.round(s[1])) < 1e-6 && Math.abs(s[0]) <= c.mx && Math.abs(s[1]) <= c.my;
+    if (sh && !inside(sh)) {
+      // out of the margin, or a part-pixel shift: a part-pixel shift would resample (not exact), so draw in full
+      const frac = Math.abs(sh[0]) <= c.mx && Math.abs(sh[1]) <= c.my;
+      if (frac) { direct(); return; }
+      sh = null;
+    }
+    if (!sh) {                                   // (re)build around the current view, with a margin each side so the exposed edge is already drawn
+      const mx = Math.round(v.w * d * P81_MARGIN), my = Math.round(v.h * d * P81_MARGIN);
+      const cv = c?.canvas || document.createElement('canvas');
+      cv.width = ctx.canvas.width + 2 * mx; cv.height = ctx.canvas.height + 2 * my;
+      const g = cv.getContext('2d');
+      g.setTransform(d, 0, 0, d, mx, my);
+      g.lineJoin = 'round'; g.lineCap = 'round';
+      const drew = paintMarks(g);
+      if (!drew) { P81.cache = null; direct(); return; }
+      c = P81.cache = { canvas: cv, key, ox: M[4], oy: M[5], mx, my, left: { lineWidth: g.lineWidth, strokeStyle: g.strokeStyle, fillStyle: g.fillStyle } };
+      sh = [0, 0]; P81.builds++;
+    } else P81.hits++;
+    ctx.save(); ctx.setTransform(1, 0, 0, 1, 0, 0);
+    ctx.drawImage(c.canvas, Math.round(sh[0]) - c.mx, Math.round(sh[1]) - c.my);
+    ctx.restore();
+    // the context state the marks loop leaves behind (later layers may lean on it)
+    ctx.globalAlpha = 1; ctx.setLineDash([]); ctx.lineWidth = c.left.lineWidth; ctx.strokeStyle = c.left.strokeStyle; ctx.fillStyle = c.left.fillStyle;
+    P81.timer = setTimeout(() => { P81.last = null; mc.view.overlayOnly(); }, 600);   // the pan has stopped: draw in full (the sharp re-render's repaint usually comes first and cancels this)
+  }
 
   function drawOverlay(ctx) {
     renderTouchBar();
@@ -18,22 +80,29 @@ export function mountOverlay(mc) {
     const items = new Map(model.state.items.map((i) => [i.id, i]));
     const M = mc.view.matrix;
     const S = (p) => G.apply(M, p);
-    const trace = (pts, close) => {
+    const mkTrace = (c) => (pts, close) => {      // PERF.81: bound to a context, so the marks layer can be drawn into the cache canvas as well
       for (const op of G.pathOps(pts, close)) {
-        if (op[0] === 'M') { const s = S(op[1]); ctx.moveTo(s.x, s.y); }
-        else if (op[0] === 'L') { const s = S(op[1]); ctx.lineTo(s.x, s.y); }
-        else if (op[0] === 'C') { const a = S(op[1]), b = S(op[2]), c = S(op[3]); ctx.bezierCurveTo(a.x, a.y, b.x, b.y, c.x, c.y); }
-        else ctx.closePath();
+        if (op[0] === 'M') { const s = S(op[1]); c.moveTo(s.x, s.y); }
+        else if (op[0] === 'L') { const s = S(op[1]); c.lineTo(s.x, s.y); }
+        else if (op[0] === 'C') { const a = S(op[1]), b = S(op[2]), d = S(op[3]); c.bezierCurveTo(a.x, a.y, b.x, b.y, d.x, d.y); }
+        else c.closePath();
       }
     };
+    const trace = mkTrace(ctx);
     const line = (pts, close) => { ctx.beginPath(); trace(pts, close); };
     ctx.lineJoin = 'round'; ctx.lineCap = 'round';
     mc.drawCompare(ctx);
     const drag = app.drag?.moved ? app.drag : null;
     const dotPx = CMK.markerPx(mc.settings.marker);        // 0.9.1: the count marker size set in Settings (6 px unless changed); the PDF draws the same size on paper
+    // PERF.81: the marks layer (the per-mark loop) is the cost of a pan frame. Drawn into `ctx` directly, or (while a pure pan is under way) blitted from a cached bitmap.
+    const paintMarks = (ctx) => {
+      const trace = mkTrace(ctx);
+      const line = (pts, close) => { ctx.beginPath(); trace(pts, close); };
+      let drew = 0;
     for (const m0 of model.marksOn(ST.cur.key)) {
       const it = items.get(m0.item);
       if (!it) continue;
+      drew++;
       const m = drag && drag.id === m0.id ? { ...m0, pts: drag.pts, holes: drag.holes } : m0;
       const dim = (app.hl && app.hl !== m.item) || (app.curArea && m.area !== app.curArea);
       ctx.globalAlpha = dim ? 0.22 : 1;
@@ -67,6 +136,9 @@ export function mountOverlay(mc) {
       }
     }
     ctx.globalAlpha = 1;
+      return drew;
+    };
+    marksLayer(ctx, paintMarks, S, dotPx, drag, mkTrace);
     mc.drawNotesLayer(ctx, S);
     // typical groups (T16): a dashed box round each group's marks on this sheet, with its name and repeat count
     const gbox = new Map();
@@ -91,6 +163,7 @@ export function mountOverlay(mc) {
       for (const id of selIds()) {
         const m = model.mark(id);
         if (m.sheet !== ST.cur.key) continue;
+        ctx.strokeStyle = handleOf(m);
         for (const ring of [m.pts, ...m.holes]) for (const p of ring) { const s = S(p); ctx.fillRect(s.x - 3, s.y - 3, 6, 6); ctx.strokeRect(s.x - 3, s.y - 3, 6, 6); }
       }
     }
@@ -98,7 +171,8 @@ export function mountOverlay(mc) {
     const sm = app.sel && !selMore.size && model.mark(app.sel);
     if (sm && sm.sheet === ST.cur.key) {
       const m = drag && drag.id === sm.id ? { ...sm, pts: drag.pts, holes: drag.holes } : sm;
-      ctx.lineWidth = 1.5; ctx.strokeStyle = ST.colors.action; ctx.fillStyle = ST.colors.sheet;
+      const hc = handleOf(m);
+      ctx.lineWidth = 1.5; ctx.strokeStyle = hc; ctx.fillStyle = ST.colors.sheet;
       const hs = ST.coarse ? 7 : 4;                       // corner handles: bigger for fingers (S.8)
       for (const ring of [m.pts, ...m.holes]) for (const p of ring) { const s = S(p); ctx.fillRect(s.x - hs, s.y - hs, 2 * hs, 2 * hs); ctx.strokeRect(s.x - hs, s.y - hs, 2 * hs, 2 * hs); }
       const sc = model.scaleOf(ST.cur.key);
@@ -115,7 +189,7 @@ export function mountOverlay(mc) {
       }
       if (sc && m.kind === 'area') { const r = measureMark(m, sc.ftPerUnit, model.item(m.item)); tag(ctx, S(G.centroid(m.pts)), mc.areaShow(r.areaSqft, model.item(m.item))); }
       // T11: a round handle in the middle of each arc (drag to bend), over the labels
-      ctx.lineWidth = 1.5; ctx.strokeStyle = ST.colors.action; ctx.fillStyle = ST.colors.sheet;
+      ctx.lineWidth = 1.5; ctx.strokeStyle = hc; ctx.fillStyle = ST.colors.sheet;
       for (const h of arcHandles(m)) { const s = S(h.at); ctx.beginPath(); ctx.arc(s.x, s.y, hs + 1, 0, Math.PI * 2); ctx.fill(); ctx.stroke(); }
     }
     // the draft

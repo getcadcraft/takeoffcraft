@@ -107,6 +107,8 @@ export function mountProject(ctx) {
       window.ccWorkspaceEngine?.refresh?.();   // the layout's title bar redraws now (the tab title follows host.document().name by its own poll)
     }
     ST.pricesUi?.saved();   // 0.8 EG.68: this job's prices are remembered
+    if (r.target?.handle || r.path) ST.docFile = r.target;
+    ST.startPicture?.();   // MW.670
     status(r.how === 'written' ? t('file.written', { file: r.path || r.name || name }) : t('file.saved', { file: name }));
     return true;
   }

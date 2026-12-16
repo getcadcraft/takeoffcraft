@@ -312,6 +312,9 @@ function init(root) {
   const PROJECT_TYPES = [{ description: 'TakeoffCraft', extensions: ['.takeoffcraft', '.json'] }];          // i18n-ignore: a file type the OS shows   // DC.130: Open takes the new name and the older .json
   const PROJECT_SAVE_TYPES = [{ description: 'TakeoffCraft', extensions: ['.takeoffcraft'] }];   // DC.130: Save writes .takeoffcraft (the same JSON inside)   // i18n-ignore: a file type the OS shows
   ST.projectTarget = null;      // the HostFile the takeoff was opened from, when it can be written in place
+  ST.docFile = null;            // MW.670: the HostFile whose start screen picture a save renews; any takeoff loaded forgets it
+  { const load = model.load.bind(model); model.load = (...a) => { ST.docFile = null; return load(...a); }; }
+  ST.startPicture = () => { if (ST.docFile) host.recentPicture(ST.docFile, d3.on && d3.view ? d3.view.canvas : [ui.base, ui.over]); };
   async function openHostFiles(list) {
     const handed = new Map();   // the File made from each HostFile, to tell the host which one was refused
     const named = [];
@@ -323,6 +326,7 @@ function init(root) {
     const before = model.version;
     await openFiles(named, { onRefused: (f) => (handed.has(f) ? host.recent.refused(handed.get(f)) : null) });
     if (proj && model.version !== before && !model.dirty) ST.projectTarget = proj.writable && !model.readOnly ? proj : null;   // opened (not refused)
+    if (proj && model.version !== before && !model.dirty && (proj.handle || proj.path)) ST.docFile = proj;
   }
   ui.filePdf.addEventListener('change', () => { const l = [...ui.filePdf.files]; ui.filePdf.value = ''; if (l.length) host.fromDrop(l).then(openHostFiles); });
   ui.fileProject.addEventListener('change', () => { const l = [...ui.fileProject.files]; ui.fileProject.value = ''; if (l.length) host.fromDrop(l.slice(0, 1)).then(openHostFiles); });
