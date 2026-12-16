@@ -1,7 +1,7 @@
 # Count every symbol in a plan set
 
 app: takeoffcraft
-version: 0.13
+version: 0.15
 status: ready
 license: Apache-2.0
 
@@ -14,7 +14,7 @@ The file is a public sample set, free to use: `takeoffcraft-count-everything.pdf
 ## Run it
 
 1. Open TakeoffCraft (in the browser at https://getcadcraft.com/use/takeoffcraft, or in CadCraft Studio). If a green "New to TakeoffCraft?" box shows, choose **No thanks**.
-2. Choose **File**, then **Open PDFs…**, and pick `takeoffcraft-count-everything.pdf`. Click the arrow at the right of the **Quantities** header to hide the table, then choose **Fit page**, so the legend on sheet 1 shows in full.
+2. Choose **File**, then **Open**, and pick `takeoffcraft-count-everything.pdf`. Click the arrow at the right of the **Quantities** header to hide the table, then choose **Fit page**, so the legend on sheet 1 shows in full.
 3. Choose **Count everything** in the Takeoff ribbon and drag a box around the SYMBOL LEGEND (the symbols and their names). The panel lists six symbols with their names.
 4. Choose **Count on 12 sheets**. When it says how many it found, scroll the panel and choose **Add 797 marks**.
 5. Bring the Quantities table back with the same arrow, and look at the **Items** list.
@@ -34,4 +34,4 @@ Smoke detector       67 EA
 
 Open any plan sheet (here, sheet 2) to see a colored mark on every symbol that was counted.
 
-![Count everything results in TakeoffCraft 0.13](screenshot.png)
+![Count everything results in TakeoffCraft 0.15](screenshot.png)

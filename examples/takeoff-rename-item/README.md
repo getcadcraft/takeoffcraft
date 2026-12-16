@@ -1,7 +1,7 @@
 # Rename and recolor an item
 
 app: takeoffcraft
-version: 0.13
+version: 0.15
 status: ready
 license: Apache-2.0
 
@@ -14,7 +14,7 @@ The two files are public sample files, free to use: `kitchen-plan-sheet.pdf` (th
 ## Run it
 
 1. Open TakeoffCraft (in the browser at https://getcadcraft.com/use/takeoffcraft, or in CadCraft Studio). If a green "New to TakeoffCraft?" box shows, choose **No thanks**.
-2. Choose **File**, then **Open PDFs…**, and pick `kitchen-plan-sheet.pdf`. Then choose **File**, then **Open a takeoff…**, and pick `takeoffcraft-kitchen-bid.takeoff.json`.
+2. Choose **File**, then **Open**, and pick `kitchen-plan-sheet.pdf`. Then choose **File**, then **Open a takeoff…**, and pick `takeoffcraft-kitchen-bid.takeoff.json`.
 3. In the **Items** list on the right, double-click **Paint walls**, type `Interior paint` and press **Enter**.
 4. With that item selected, click the hex box beside **Color** in the **Properties** panel on the left (it reads `#1f77b4`), select its text, type `#00a3a3` and press **Enter**.
 5. Scroll the mouse wheel over the sheet to zoom in, and look at the two blue boxes, and at the Quantities table.
@@ -30,4 +30,4 @@ Job total                     $1,969.10  $1,498.90  $3,468.00
 
 The header of the table still shows `Job total $3,468.00`.
 
-![The renamed, recolored item in TakeoffCraft 0.13](screenshot.png)
+![The renamed, recolored item in TakeoffCraft 0.15](screenshot.png)

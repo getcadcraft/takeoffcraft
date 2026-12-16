@@ -1,7 +1,7 @@
 # Kitchen job: quantities and job total
 
 app: takeoffcraft
-version: 0.13
+version: 0.15
 status: ready
 license: Apache-2.0
 
@@ -14,7 +14,7 @@ The two files are public sample files, free to use: `kitchen-plan-sheet.pdf` (th
 ## Run it
 
 1. Open TakeoffCraft (in the browser at https://getcadcraft.com/use/takeoffcraft, or in CadCraft Studio). If a green "New to TakeoffCraft?" box shows, choose **No thanks**.
-2. Choose **File**, then **Open PDFs…**, and pick `kitchen-plan-sheet.pdf`.
+2. Choose **File**, then **Open**, and pick `kitchen-plan-sheet.pdf`.
 3. Choose **File**, then **Open a takeoff…**, and pick `takeoffcraft-kitchen-bid.takeoff.json`. The status bar says it opened 7 items and 21 marks.
 4. Read the **Quantities** table at the bottom (scroll it for the last rows) and the **Job total** at the right of its header. Scroll the mouse wheel over the sheet to zoom in on the colored boxes and lines: each one is a mark of an item in the **Items** list.
 
@@ -36,4 +36,4 @@ Job total                              $1,969.10  $1,498.90  $3,468.00
 
 The header of the table shows `Job total $3,468.00`.
 
-![Quantities and job total in TakeoffCraft 0.13](screenshot.png)
+![Quantities and job total in TakeoffCraft 0.15](screenshot.png)

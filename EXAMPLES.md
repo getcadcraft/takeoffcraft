@@ -11,7 +11,7 @@ Small things you can run in TakeoffCraft in a minute, then read and change. Each
 Nothing to install: TakeoffCraft runs in the browser, and your files stay on your computer. This is **[Kitchen job: quantities and job total](examples/takeoff-kitchen-bid/)**.
 
 1. Open TakeoffCraft (in the browser at https://getcadcraft.com/use/takeoffcraft, or in CadCraft Studio). If a green "New to TakeoffCraft?" box shows, choose **No thanks**.
-2. Choose **File**, then **Open PDFs…**, and pick [`kitchen-plan-sheet.pdf`](examples/takeoff-kitchen-bid/kitchen-plan-sheet.pdf).
+2. Choose **File**, then **Open**, and pick [`kitchen-plan-sheet.pdf`](examples/takeoff-kitchen-bid/kitchen-plan-sheet.pdf).
 3. Choose **File**, then **Open a takeoff…**, and pick [`takeoffcraft-kitchen-bid.takeoff.json`](examples/takeoff-kitchen-bid/takeoffcraft-kitchen-bid.takeoff.json). The status bar says it opened 7 items and 21 marks.
 4. Read the **Quantities** table at the bottom (scroll it for the last rows) and the **Job total** at the right of its header. Scroll the mouse wheel over the sheet to zoom in on the colored boxes and lines: each one is a mark of an item in the **Items** list.
 
