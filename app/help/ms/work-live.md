@@ -1,13 +1,13 @@
 ---
-title: Ambil kuantiti satu kerja bersama Live TeamWork
-summary: Apa yang berubah dalam TakeoffCraft semasa anda berada dalam sesi Live TeamWork daripada CadCraft Studio: item dan tanda semua orang dalam satu pengukuran kuantiti, jumlah yang sama untuk semua, buat asal anda sendiri, dan menyertai daripada pelayar pada rangkaian yang sama.
+title: Ambil kuantiti satu kerja bersama TeamWork
+summary: Apa yang berubah dalam TakeoffCraft semasa anda berada dalam sesi TeamWork daripada CadCraft Studio: item dan tanda semua orang dalam satu pengukuran kuantiti, jumlah yang sama untuk semua, buat asal anda sendiri, dan menyertai daripada pelayar pada rangkaian yang sama.
 keywords: live, live teamwork, studio live, bersama, kerjasama, sesi, kongsi live, sertai, item, tanda, jumlah, anggaran, kursor, penunjuk, lihat antara satu sama lain, nama, warna, pilihan, buat asal, hos
-from: 902b35d8
+from: e90de6e4
 ---
 
 ## Apa yang akan anda pelajari
 
-Apa yang berlaku kepada pengukuran kuantiti apabila beberapa orang mengukur kerja yang sama pada masa yang sama. CadCraft Studio memulakan dan menyertai sesi Live TeamWork (Kongsi live, Sertai); halaman ini tentang pengukuran kuantiti itu sendiri.
+Apa yang berlaku kepada pengukuran kuantiti apabila beberapa orang mengukur kerja yang sama pada masa yang sama. CadCraft Studio memulakan dan menyertai sesi TeamWork (Kongsi live, Sertai); halaman ini tentang pengukuran kuantiti itu sendiri.
 
 ## Semua orang mengukur serentak
 

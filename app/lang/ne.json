@@ -191,6 +191,22 @@
   },
   "flag.note": "यस संशोधनमा यो चिह्नमुनिको रेखाचित्र परिवर्तन भएको छ। नयाँ रेखाचित्रसँग जाँच गर्नुहोस्, त्यसपछि जाँचिएको छान्नुहोस्।",
   "flag.checked": "जाँचिएको",
+  "flag.all.btn": "सबै स्वीकार गर्नुहोस्",
+  "flag.all.title.tip": "समीक्षापछि जाँच गर्न बाँकी रहेका सबै चिह्नलाई जाँच गरिएको मानी गणना गर्नुहोस्। एक पटकको पूर्ववत् गर्नुहोस् लगाउँदा यो फिर्ता हुन्छ।",
+  "flag.all.title": "सबै चिह्न स्वीकार गर्ने हो?",
+  "flag.all.text": {
+    "one": "1 चिह्न अझै जाँच गर्न बाँकी छ। यसलाई स्वीकार गर्दा यो जाँच गरिएको रूपमा गणना हुन्छ। एक पटकको पूर्ववत् गर्नुहोस् लगाउँदा यो फिर्ता हुन्छ।",
+    "other": "{n} चिह्न अझै जाँच गर्न बाँकी छन्। तिनीहरूलाई स्वीकार गर्दा सबै जाँच गरिएको रूपमा गणना हुन्छन्। एक पटकको पूर्ववत् गर्नुहोस् लगाउँदा तिनीहरू फिर्ता हुन्छन्।"
+  },
+  "flag.all.ok": {
+    "one": "1 चिह्न स्वीकार गर्नुहोस्",
+    "other": "{n} चिह्न स्वीकार गर्नुहोस्"
+  },
+  "flag.all.done": {
+    "one": "1 चिह्न जाँच गरिएको रूपमा स्वीकार गरियो।",
+    "other": "{n} चिह्न जाँच गरिएको रूपमा स्वीकार गरियो।"
+  },
+  "undo.accept.all": "सबै चिह्न स्वीकार गर्नुहोस्",
   "flag.none": "चिन्ह लगाइएका कुनै चिह्न बाँकी छैनन्।",
   "flag.at": "चिन्ह लगाइएको चिह्न: {i} मध्ये {n}।",
   "cmp.flagged": {
@@ -2269,6 +2285,7 @@
   },
   "cad.count.already": "यो वस्तुमा {n} पहिल्यै गणना गरिएको छ।",
   "cad.count.insideblocks": "{n} अन्य ब्लकभित्र छन्।",
+  "cad.count.legendskipped": "ड्रइङको लेजेन्डबाट {n} छोडियो।",
   "cad.count.hiddenskipped": "लुकेका लेयरका {n} छोडिए।",
   "cad.count.stacked": "{n} ठ्याक्कै उस्तै प्रकारको अर्कोमाथि छन् (छुट्टाछुट्टै वस्तु गणना गरिए)।",
   "cad.count.add": {
@@ -3408,6 +3425,15 @@
     "one": "{n} R10 / R12 रेकर्ड राख्न सकिएन: {what}",
     "other": "{n} R10 / R12 रेकर्डहरू राख्न सकिएन: {what}"
   },
+  "companyname.legend": "Company name",
+  "companyname.label": "Name shown in the header",
+  "companyname.ph": "Your company",
+  "companyname.help": "Shows your company name beside the app name in the header of Studio and all eight apps, for your company's own use. It is plain text, up to 24 characters, and follows your account to every computer. On screen only: saved files, exports, plots and shared sessions do not change. About and licence screens keep CadCraft's name. Leave it empty for the standard header.",
+  "companyname.needs": "A company name needs a paid license on your account. Without one the standard header shows.",
+  "companyname.signin": "Sign in to the website with an account that holds a paid license to set a company name. Signed out, the standard header shows.",
+  "companyname.saved": "Saved to your account.",
+  "companyname.cleared": "The standard header is back.",
+  "companyname.failed": "That could not be saved right now.",
   "m3d.tool.follow_me": "मलाई पछ्याउनुहोस्",
   "m3d.tool.place_component": "कम्पोनेन्ट राख्नुहोस्",
   "m3d.tool.stands_on_face": "सतहमा",
@@ -3456,6 +3482,13 @@
   "m3d.tool.touch_loose": "यस समूहमा रहेको छुट्टै ज्यामिति",
   "m3d.tool.copied_type_3x_for_more_copies": "प्रतिलिपि गरियो। लगातार थप प्रतिलिपिका लागि 3x टाइप गर्नुहोस्, वा दूरी भाग गर्न /3 टाइप गर्नुहोस्।",
   "m3d.tool.click_the_centre_of_rotation_on": "घुमाउने केन्द्रमा क्लिक गर्नुहोस् (यसको समतलमा घुमाउन सतहमा; तीर कुञ्जीले अक्ष छान्छ)।",
+  "m3d.tool.rotate_axis_edge": "Click a straight edge: the turn runs along it, through the center.",
+  "m3d.tool.rotate_axis_two": "Click a second point: the turn runs along the line from the center to it.",
+  "m3d.axis.label": "Axis",
+  "m3d.axis.auto": "Auto",
+  "m3d.axis.edge": "Edge",
+  "m3d.axis.two": "Two points",
+  "m3d.axis.title": "Rotate: which axis to turn about. Auto uses the arrow-key lock, the face or the blue axis; Edge takes the direction of an edge you click; Two points takes the line from the center to a second point.",
   "m3d.tool.click_a_point_to_start_the": "कोण सुरु गर्ने बिन्दुमा क्लिक गर्नुहोस्।",
   "m3d.tool.click_to_set_the_angle_or": "कोण सेट गर्न क्लिक गर्नुहोस्, वा डिग्री टाइप गर्नुहोस्।",
   "m3d.tool.rotate_copy_off": "Ctrl ले प्रतिलिपि बनाउँछ।",
@@ -3832,6 +3865,7 @@
   "m3d.tool.section_placed": "{name} राखियो र काटिँदैछ। यसलाई मोडेलभरि सार्न, उल्टाउन वा काट बन्द गर्न यसको रूपरेखा चयन गर्नुहोस्।",
   "m3d.undo.section": "सेक्सन समतल",
   "m3d.section.name": "सेक्सन {n}",
+  "m3d.section-styles.too_many": "Too many section styles ({max})",
   "m3d.tool.pick_a_group": "समूह वा कम्पोनेन्टमा क्लिक गर्नुहोस्।",
   "m3d.toolname.pick": "चयन",
   "m3d.toolname.axes": "अक्षहरू",
@@ -3952,5 +3986,14 @@
   "m3d.undo.leader_end": "लिडर बिन्दु सार्नुहोस्",
   "m3d.undo.leader_text": "लिडर शब्दहरू बदल्नुहोस्",
   "m3d.toolname.shapes": "आकारहरू",
-  "m3d.toolname.sectionbox": "सेक्सन बक्स"
+  "m3d.toolname.sectionbox": "सेक्सन बक्स",
+  "m3d.tool.plane_red": "Plane: facing red. Press Right again to release.",
+  "m3d.tool.plane_green": "Plane: facing green. Press Left again to release.",
+  "m3d.tool.plane_blue": "Plane: facing blue (level). Press Up again to release.",
+  "m3d.tool.plane_off": "Plane released: the shape follows the face or the ground under the pointer.",
+  "m3d.zone.overlap": "मापन गरिएन: संरक्षित क्षेत्र {a} र {b} मिल्छन् वा छुन्छन्। एउटा सार्नुहोस्, वा एउटा निष्क्रिय गर्नुहोस्।",
+  "m3d.zone.overlap_copies": "मापन गरिएन: संरक्षित क्षेत्र {a} का दुई प्रतिलिपि मिल्छन् वा छुन्छन्। एउटा सार्नुहोस्, वा एउटा निष्क्रिय गर्नुहोस्।",
+  "m3d.zone.too_small": "मापन गरिएन: वस्तु संरक्षित क्षेत्रभित्र खुम्चिन्छ। ठूलो गुणक प्रयोग गर्नुहोस्, वा क्षेत्र निष्क्रिय गर्नुहोस्।",
+  "m3d.zone.mesh": "मापन गरिएन: संरक्षित क्षेत्र जाली {name} मा पुग्छ, र जालीले अहिलेसम्म आफ्नै भाग राख्न सक्दैन। मापन गर्न क्षेत्र निष्क्रिय गर्नुहोस्।",
+  "m3d.zone.worked_out": "मापन गरिएन: संरक्षित क्षेत्र {name} मा पुग्छ, जसको आकार अर्को वस्तुबाट निकालिएको छ। पहिले यसलाई विस्फोट गर्नुहोस्, वा क्षेत्र निष्क्रिय गर्नुहोस्।"
 }

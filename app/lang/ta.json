@@ -191,6 +191,22 @@
   },
   "flag.note": "திருத்தத்தில் இந்தக் குறியீட்டின் கீழ் வரைபடம் மாறியது. புதிய வரைபடத்துடன் சரிபாருங்கள், பிறகு சரிபார்க்கப்பட்டது என்பதைத் தேர்ந்தெடுக்கவும்.",
   "flag.checked": "சரிபார்க்கப்பட்டது",
+  "flag.all.btn": "அனைத்தையும் ஏற்றுக்கொள்",
+  "flag.all.title.tip": "மதிப்பாய்வுக்குப் பின், சரிபார்க்க மீதமுள்ள அனைத்துக் குறிகளையும் சரிபார்க்கப்பட்டவையாக எண்ணு. ஒரு செயல்தவிர் அதைத் திரும்பப் பெறும்.",
+  "flag.all.title": "அனைத்துக் குறிகளையும் ஏற்கவா?",
+  "flag.all.text": {
+    "one": "1 குறி இன்னும் சரிபார்க்கப்பட வேண்டும். அதை ஏற்பது சரிபார்க்கப்பட்டதாக எண்ணும். ஒரு செயல்தவிர் அதைத் திரும்பப் பெறும்.",
+    "other": "{n} குறிகள் இன்னும் சரிபார்க்கப்பட வேண்டும். அவற்றை ஏற்பது அனைத்தையும் சரிபார்க்கப்பட்டவையாக எண்ணும். ஒரு செயல்தவிர் அவற்றைத் திரும்பப் பெறும்."
+  },
+  "flag.all.ok": {
+    "one": "1 குறியை ஏற்று",
+    "other": "{n} குறிகளை ஏற்று"
+  },
+  "flag.all.done": {
+    "one": "1 குறி சரிபார்க்கப்பட்டதாக ஏற்கப்பட்டது.",
+    "other": "{n} குறிகள் சரிபார்க்கப்பட்டதாக ஏற்கப்பட்டன."
+  },
+  "undo.accept.all": "அனைத்துக் குறிகளையும் ஏற்று",
   "flag.none": "குறிக்கப்பட்ட குறியீடுகள் எதுவும் இல்லை.",
   "flag.at": "குறிக்கப்பட்ட குறியீடு {i} / {n}.",
   "cmp.flagged": {
@@ -2269,6 +2285,7 @@
   },
   "cad.count.already": "இந்த உருப்படியில் ஏற்கனவே {n} எண்ணப்பட்டுள்ளன.",
   "cad.count.insideblocks": "{n} மற்ற தொகுதிகளுக்குள் உள்ளன.",
+  "cad.count.legendskipped": "வரைபடத்தின் விளக்கக்குறிப்பில் {n} விடுபட்டது.",
   "cad.count.hiddenskipped": "மறைந்த அடுக்குகளில் உள்ள {n} விடப்பட்டன.",
   "cad.count.stacked": "{n} அதே வகையின் மற்றொன்றின் மேல் சரியாக அமர்ந்துள்ளன (தனிப் பொருட்களாக எண்ணப்படுகின்றன).",
   "cad.count.add": {
@@ -3408,6 +3425,15 @@
     "one": "{n} R10 / R12 பதிவை வைக்க முடியவில்லை: {what}",
     "other": "{n} R10 / R12 பதிவுகளை வைக்க முடியவில்லை: {what}"
   },
+  "companyname.legend": "Company name",
+  "companyname.label": "Name shown in the header",
+  "companyname.ph": "Your company",
+  "companyname.help": "Shows your company name beside the app name in the header of Studio and all eight apps, for your company's own use. It is plain text, up to 24 characters, and follows your account to every computer. On screen only: saved files, exports, plots and shared sessions do not change. About and licence screens keep CadCraft's name. Leave it empty for the standard header.",
+  "companyname.needs": "A company name needs a paid license on your account. Without one the standard header shows.",
+  "companyname.signin": "Sign in to the website with an account that holds a paid license to set a company name. Signed out, the standard header shows.",
+  "companyname.saved": "Saved to your account.",
+  "companyname.cleared": "The standard header is back.",
+  "companyname.failed": "That could not be saved right now.",
   "m3d.tool.follow_me": "தொடர்ந்து செல்",
   "m3d.tool.place_component": "கூறை வை",
   "m3d.tool.stands_on_face": "ஒரு முகத்தில்",
@@ -3456,6 +3482,13 @@
   "m3d.tool.touch_loose": "இந்தக் குழுவிலுள்ள தனித்த வடிவியல்",
   "m3d.tool.copied_type_3x_for_more_copies": "நகலெடுக்கப்பட்டது. தொடர்ந்து மேலும் நகல்களுக்கு 3x என உள்ளிடவும், அல்லது தூரத்தைப் பிரிக்க /3 என உள்ளிடவும்.",
   "m3d.tool.click_the_centre_of_rotation_on": "சுழற்சியின் மையத்தைச் சொடுக்கவும் (முகத்தின் மீது என்றால் அதன் தளத்தில் திரும்பும்; அம்பு விசைகள் அச்சைத் தேர்ந்தெடுக்கும்).",
+  "m3d.tool.rotate_axis_edge": "Click a straight edge: the turn runs along it, through the center.",
+  "m3d.tool.rotate_axis_two": "Click a second point: the turn runs along the line from the center to it.",
+  "m3d.axis.label": "Axis",
+  "m3d.axis.auto": "Auto",
+  "m3d.axis.edge": "Edge",
+  "m3d.axis.two": "Two points",
+  "m3d.axis.title": "Rotate: which axis to turn about. Auto uses the arrow-key lock, the face or the blue axis; Edge takes the direction of an edge you click; Two points takes the line from the center to a second point.",
   "m3d.tool.click_a_point_to_start_the": "கோணம் தொடங்கும் புள்ளியைச் சொடுக்கவும்.",
   "m3d.tool.click_to_set_the_angle_or": "கோணத்தை அமைக்க சொடுக்கவும், அல்லது டிகிரியை உள்ளிடவும்.",
   "m3d.tool.rotate_copy_off": "Ctrl நகல் உருவாக்கும்.",
@@ -3832,6 +3865,7 @@
   "m3d.tool.section_placed": "{name} வைக்கப்பட்டு வெட்டுகிறது. மாதிரி வழியே சறுக்க, திசை மாற்ற அல்லது வெட்டை அணைக்க அதன் வெளிவரையைத் தேர்ந்தெடுக்கவும்.",
   "m3d.undo.section": "வெட்டுத்தளம்",
   "m3d.section.name": "வெட்டு {n}",
+  "m3d.section-styles.too_many": "Too many section styles ({max})",
   "m3d.tool.pick_a_group": "குழு அல்லது கூறைச் சொடுக்கவும்.",
   "m3d.toolname.pick": "தேர்ந்தெடு",
   "m3d.toolname.axes": "அச்சுகள்",
@@ -3952,5 +3986,14 @@
   "m3d.undo.leader_end": "வழிகாட்டிப் புள்ளியை நகர்த்து",
   "m3d.undo.leader_text": "வழிகாட்டிக் கோட்டின் சொற்களை மாற்று",
   "m3d.toolname.shapes": "வடிவங்கள்",
-  "m3d.toolname.sectionbox": "குறுக்குவெட்டுப் பெட்டி"
+  "m3d.toolname.sectionbox": "குறுக்குவெட்டுப் பெட்டி",
+  "m3d.tool.plane_red": "Plane: facing red. Press Right again to release.",
+  "m3d.tool.plane_green": "Plane: facing green. Press Left again to release.",
+  "m3d.tool.plane_blue": "Plane: facing blue (level). Press Up again to release.",
+  "m3d.tool.plane_off": "Plane released: the shape follows the face or the ground under the pointer.",
+  "m3d.zone.overlap": "அளவிடப்படவில்லை: பாதுகாக்கப்பட்ட மண்டலங்கள் {a} மற்றும் {b} ஒன்றையொன்று மேற்கொண்டுள்ளன அல்லது தொடுகின்றன. ஒன்றை நகர்த்தவும் அல்லது ஒன்றை அணைக்கவும்.",
+  "m3d.zone.overlap_copies": "அளவிடப்படவில்லை: பாதுகாக்கப்பட்ட மண்டலம் {a} இன் இரண்டு நகல்கள் ஒன்றையொன்று மேற்கொண்டுள்ளன அல்லது தொடுகின்றன. ஒன்றை நகர்த்தவும் அல்லது ஒன்றை அணைக்கவும்.",
+  "m3d.zone.too_small": "அளவிடப்படவில்லை: பொருள் ஒரு பாதுகாக்கப்பட்ட மண்டலத்துக்குள் சுருங்கிவிடும். பெரிய காரணியைப் பயன்படுத்தவும் அல்லது மண்டலத்தை அணைக்கவும்.",
+  "m3d.zone.mesh": "அளவிடப்படவில்லை: ஒரு பாதுகாக்கப்பட்ட மண்டலம் மெஷ் {name} ஐ எட்டுகிறது; மெஷ் தன்னுடைய ஒரு பகுதியை இன்னும் வைத்திருக்க முடியாது. அளவிட மண்டலத்தை அணைக்கவும்.",
+  "m3d.zone.worked_out": "அளவிடப்படவில்லை: ஒரு பாதுகாக்கப்பட்ட மண்டலம் {name} ஐ எட்டுகிறது; அதன் வடிவம் மற்றொரு பொருளிலிருந்து கணக்கிடப்படுகிறது. முதலில் அதை வெடிக்கச் செய்யவும்; அல்லது மண்டலத்தை அணைக்கவும்."
 }

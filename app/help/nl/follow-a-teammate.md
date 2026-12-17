@@ -2,7 +2,7 @@
 title: Een teamgenoot volgen in een Live-sessie
 summary: Zie wie er in de sessie zit, wat die doen, en verplaats uw weergave mee met die van hen.
 keywords: volgen, live, lijst met personen, klas, teamgenoten, aanwezigheid, cursor, sessie, iedereen vragen mij te volgen, lesgeven
-from: 2c8fc397
+from: e4884a4a
 ---
 
 ## Wat u gaat doen

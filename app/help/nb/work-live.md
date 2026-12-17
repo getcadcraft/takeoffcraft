@@ -1,13 +1,13 @@
 ---
-title: Ta av én jobb sammen med Live TeamWork
-summary: Hva som endres i TakeoffCraft mens du er i en Live TeamWork-økt fra CadCraft Studio: alles poster og markeringer i ett mengdeuttak, de samme sumene for alle, din egen angring, og å bli med fra en nettleser på samme nettverk.
+title: Ta av én jobb sammen med TeamWork
+summary: Hva som endres i TakeoffCraft mens du er i en TeamWork-økt fra CadCraft Studio: alles poster og markeringer i ett mengdeuttak, de samme sumene for alle, din egen angring, og å bli med fra en nettleser på samme nettverk.
 keywords: live, live teamwork, studio live, sammen, samarbeid, økt, del live, bli med, poster, markeringer, summer, kalkyle, markør, peker, se hverandre, navn, farge, utvalg, angre, vert
-from: 902b35d8
+from: e90de6e4
 ---
 
 ## Hva du lærer
 
-Hva som skjer med et mengdeuttak når flere personer måler samme jobb samtidig. CadCraft Studio starter og slutter seg til Live TeamWork-økten (Del live, Bli med). Denne siden handler om selve mengdeuttaket.
+Hva som skjer med et mengdeuttak når flere personer måler samme jobb samtidig. CadCraft Studio starter og slutter seg til TeamWork-økten (Del live, Bli med). Denne siden handler om selve mengdeuttaket.
 
 ## Alle måler samtidig
 

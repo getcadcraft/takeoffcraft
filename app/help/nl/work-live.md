@@ -1,13 +1,13 @@
 ---
-title: Eén klus samen opmeten met Live TeamWork
-summary: Wat er in TakeoffCraft verandert terwijl u in een Live TeamWork-sessie van CadCraft Studio zit: ieders posten en markeringen in één opmeting, dezelfde totalen voor iedereen, uw eigen ongedaan maken, en meedoen vanuit een browser op hetzelfde netwerk.
+title: Eén klus samen opmeten met TeamWork
+summary: Wat er in TakeoffCraft verandert terwijl u in een TeamWork-sessie van CadCraft Studio zit: ieders posten en markeringen in één opmeting, dezelfde totalen voor iedereen, uw eigen ongedaan maken, en meedoen vanuit een browser op hetzelfde netwerk.
 keywords: live, live teamwork, studio live, samen, samenwerken, sessie, live delen, deelnemen, posten, markeringen, totalen, raming, cursor, aanwijzer, elkaar zien, namen, kleur, selectie, ongedaan maken, host
-from: 902b35d8
+from: e90de6e4
 ---
 
 ## Wat u leert
 
-Wat er met een opmeting gebeurt terwijl meerdere personen dezelfde klus tegelijk meten. CadCraft Studio start en voegt u toe aan de Live TeamWork-sessie ({{ui:Live delen}}, {{ui:Deelnemen}}); deze pagina gaat over de opmeting zelf.
+Wat er met een opmeting gebeurt terwijl meerdere personen dezelfde klus tegelijk meten. CadCraft Studio start en voegt u toe aan de TeamWork-sessie ({{ui:Live delen}}, {{ui:Deelnemen}}); deze pagina gaat over de opmeting zelf.
 
 ## Iedereen meet tegelijk
 

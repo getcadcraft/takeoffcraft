@@ -1,13 +1,13 @@
 ---
-title: Faire un métré à plusieurs avec Live TeamWork
-summary: Ce qui change dans TakeoffCraft pendant une session Live TeamWork dans CadCraft Studio : les postes et repères de tout le monde dans un seul métré, les mêmes totaux pour tous, votre propre annulation, et la connexion depuis un navigateur sur le même réseau.
+title: Faire un métré à plusieurs avec TeamWork
+summary: Ce qui change dans TakeoffCraft pendant une session TeamWork dans CadCraft Studio : les postes et repères de tout le monde dans un seul métré, les mêmes totaux pour tous, votre propre annulation, et la connexion depuis un navigateur sur le même réseau.
 keywords: live, live teamwork, studio live, ensemble, collaborer, session, partager en direct, rejoindre, postes, repères, totaux, estimation, curseur, pointeur, se voir, noms, couleur, sélection, annuler, hôte
-from: 902b35d8
+from: e90de6e4
 ---
 
 ## Ce que vous allez apprendre
 
-Ce qui arrive à un métré lorsque plusieurs personnes mesurent le même chantier en même temps. CadCraft Studio démarre et rejoint la session Live TeamWork ({{ui:Partager en direct}}, {{ui:Rejoindre}}) ; cette page traite du métré lui-même.
+Ce qui arrive à un métré lorsque plusieurs personnes mesurent le même chantier en même temps. CadCraft Studio démarre et rejoint la session TeamWork ({{ui:Partager en direct}}, {{ui:Rejoindre}}) ; cette page traite du métré lui-même.
 
 ## Tout le monde mesure en même temps
 

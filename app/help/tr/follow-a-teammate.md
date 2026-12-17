@@ -2,7 +2,7 @@
 title: Canlı oturumda bir ekip arkadaşını takip edin
 summary: Oturumda kimin olduğunu, ne yaptığını görün ve görünümünüzü onunkiyle birlikte hareket ettirin.
 keywords: takip, canlı, kişi listesi, sınıf, ekip arkadaşları, varlık, imleç, oturum, herkesten beni takip etmesini iste, öğretim
-from: 2c8fc397
+from: e4884a4a
 ---
 
 ## Ne yapacaksınız

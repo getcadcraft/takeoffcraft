@@ -1,13 +1,13 @@
 ---
-title: Egy mennyiségkimutatás közös készítése Live TeamWork-kel
-summary: Mi változik a TakeoffCraft-ban, amíg a CadCraft Studio Live TeamWork-munkamenetében dolgozik: mindenki tételei és jelölései egy mennyiségkimutatásban, azonos összegek mindenkinek, saját visszavonás, és csatlakozás böngészőből ugyanazon a hálózaton.
+title: Egy mennyiségkimutatás közös készítése TeamWork-kel
+summary: Mi változik a TakeoffCraft-ban, amíg a CadCraft TeamWork TeamWork-munkamenetében dolgozik: mindenki tételei és jelölései egy mennyiségkimutatásban, azonos összegek mindenkinek, saját visszavonás, és csatlakozás böngészőből ugyanazon a hálózaton.
 keywords: live, live teamwork, studio live, együtt, együttműködés, munkamenet, live megosztás, csatlakozás, tételek, jelölések, összegek, költségvetés, kurzor, mutató, egymás látása, nevek, szín, kijelölés, visszavonás, házigazda
-from: 902b35d8
+from: e90de6e4
 ---
 
 ## Mit fog megtanulni
 
-Mi történik egy mennyiségkimutatással, amikor többen mérik ugyanazt a munkát egyszerre. A CadCraft Studio indítja és csatlakoztatja a Live TeamWork-munkamenetet (Live megosztása, Csatlakozás); ez az oldal magáról a mennyiségkimutatásról szól.
+Mi történik egy mennyiségkimutatással, amikor többen mérik ugyanazt a munkát egyszerre. A CadCraft Studio indítja és csatlakoztatja a TeamWork-munkamenetet (Live megosztása, Csatlakozás); ez az oldal magáról a mennyiségkimutatásról szól.
 
 ## Mindenki egyszerre mér
 

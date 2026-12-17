@@ -2,7 +2,7 @@
 title: Följ en medarbetare i en Live-session
 summary: Se vem som är med i sessionen och vad de gör, och flytta din vy med deras.
 keywords: följ, live, personlista, klass, medarbetare, närvaro, markör, session, be alla följa mig, undervisning
-from: 2c8fc397
+from: e4884a4a
 ---
 
 ## Vad du ska göra

@@ -1,13 +1,13 @@
 ---
-title: Doen een werk saam met Live TeamWork
-summary: Wat in TakeoffCraft verander terwyl jy in 'n Live TeamWork-sessie van CadCraft Studio is: almal se items en merke in een hoeveelheidsopname, dieselfde totale vir almal, jou eie ontdoen, en aansluiting vanaf 'n blaaier op dieselfde netwerk.
+title: Doen een werk saam met TeamWork
+summary: Wat in TakeoffCraft verander terwyl jy in 'n TeamWork-sessie van CadCraft Studio is: almal se items en merke in een hoeveelheidsopname, dieselfde totale vir almal, jou eie ontdoen, en aansluiting vanaf 'n blaaier op dieselfde netwerk.
 keywords: live, live teamwork, studio live, saam, samewerking, sessie, deel live, sluit aan, items, merke, totale, beraming, kursor, wyser, sien mekaar, name, kleur, keuse, ontdoen, gasheer
-from: 902b35d8
+from: e90de6e4
 ---
 
 ## Wat jy sal leer
 
-Wat met 'n hoeveelheidsopname gebeur terwyl verskeie mense dieselfde werk op dieselfde tyd meet. CadCraft Studio begin en sluit by die Live TeamWork-sessie aan (Deel live, Sluit aan); hierdie bladsy gaan oor die hoeveelheidsopname self.
+Wat met 'n hoeveelheidsopname gebeur terwyl verskeie mense dieselfde werk op dieselfde tyd meet. CadCraft Studio begin en sluit by die TeamWork-sessie aan (Deel live, Sluit aan); hierdie bladsy gaan oor die hoeveelheidsopname self.
 
 ## Almal meet tegelyk
 

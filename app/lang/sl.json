@@ -201,6 +201,28 @@
   },
   "flag.note": "Risba se je pod to oznako v popravku spremenila. Preverite jo z novo risbo, nato izberite Preverjeno.",
   "flag.checked": "Preverjeno",
+  "flag.all.btn": "Sprejmi vse",
+  "flag.all.title.tip": "Po pregledu štejte vse označbe, ki jih je še treba preveriti, kot preverjene. Ena razveljavitev to povrne.",
+  "flag.all.title": "Sprejmi vse označbe?",
+  "flag.all.text": {
+    "one": "1 označba je še treba preveriti. Sprejetje jo šteje kot preverjeno. Ena razveljavitev to povrne.",
+    "two": "{n} označbi sta še treba preveriti. Sprejetje ju šteje kot preverjeni. Ena razveljavitev ju povrne.",
+    "few": "{n} označbe je še treba preveriti. Sprejetje jih šteje kot preverjene. Ena razveljavitev jih povrne.",
+    "other": "{n} označb je še treba preveriti. Sprejetje jih šteje vse kot preverjene. Ena razveljavitev jih povrne."
+  },
+  "flag.all.ok": {
+    "one": "Sprejmi 1 označbo",
+    "two": "Sprejmi {n} označbi",
+    "few": "Sprejmi {n} označbe",
+    "other": "Sprejmi {n} označb"
+  },
+  "flag.all.done": {
+    "one": "1 označba sprejeta kot preverjena.",
+    "two": "{n} označbi sprejeti kot preverjeni.",
+    "few": "{n} označbe sprejete kot preverjene.",
+    "other": "{n} označb sprejetih kot preverjenih."
+  },
+  "undo.accept.all": "Sprejmi vse označbe",
   "flag.none": "Ni več označenih oznak.",
   "flag.at": "Označena oznaka {i} od {n}.",
   "cmp.flagged": {
@@ -2503,6 +2525,7 @@
   },
   "cad.count.already": "Že preštetih pri tej postavki: {n}.",
   "cad.count.insideblocks": "Znotraj drugih blokov: {n}.",
+  "cad.count.legendskipped": "Izpuščeno v legendi risbe: {n}",
   "cad.count.hiddenskipped": "Na skritih slojih izpuščenih: {n}.",
   "cad.count.stacked": "Točno na vrhu drugega iste vrste: {n} (štejejo se kot ločeni objekti).",
   "cad.count.add": {
@@ -3771,6 +3794,15 @@
     "few": "{n} zapisi R10 / R12 ni mogoče postaviti: {what}",
     "other": "{n} zapisov R10 / R12 ni mogoče postaviti: {what}"
   },
+  "companyname.legend": "Company name",
+  "companyname.label": "Name shown in the header",
+  "companyname.ph": "Your company",
+  "companyname.help": "Shows your company name beside the app name in the header of Studio and all eight apps, for your company's own use. It is plain text, up to 24 characters, and follows your account to every computer. On screen only: saved files, exports, plots and shared sessions do not change. About and licence screens keep CadCraft's name. Leave it empty for the standard header.",
+  "companyname.needs": "A company name needs a paid license on your account. Without one the standard header shows.",
+  "companyname.signin": "Sign in to the website with an account that holds a paid license to set a company name. Signed out, the standard header shows.",
+  "companyname.saved": "Saved to your account.",
+  "companyname.cleared": "The standard header is back.",
+  "companyname.failed": "That could not be saved right now.",
   "m3d.tool.follow_me": "Sledi poti",
   "m3d.tool.place_component": "Postavi komponento",
   "m3d.tool.stands_on_face": "Na ploskvi",
@@ -3819,6 +3851,13 @@
   "m3d.tool.touch_loose": "prosta geometrija v tej skupini",
   "m3d.tool.copied_type_3x_for_more_copies": "Kopirano. Vnesite 3x za več zaporednih kopij ali /3 za delitev razdalje.",
   "m3d.tool.click_the_centre_of_rotation_on": "Kliknite središče vrtenja (na ploskvi za vrtenje v njeni ravnini; puščične tipke izberejo os).",
+  "m3d.tool.rotate_axis_edge": "Click a straight edge: the turn runs along it, through the center.",
+  "m3d.tool.rotate_axis_two": "Click a second point: the turn runs along the line from the center to it.",
+  "m3d.axis.label": "Axis",
+  "m3d.axis.auto": "Auto",
+  "m3d.axis.edge": "Edge",
+  "m3d.axis.two": "Two points",
+  "m3d.axis.title": "Rotate: which axis to turn about. Auto uses the arrow-key lock, the face or the blue axis; Edge takes the direction of an edge you click; Two points takes the line from the center to a second point.",
   "m3d.tool.click_a_point_to_start_the": "Kliknite točko, od koder se začne kot.",
   "m3d.tool.click_to_set_the_angle_or": "Kliknite za določitev kota ali vnesite stopinje.",
   "m3d.tool.rotate_copy_off": "Ctrl naredi kopijo.",
@@ -4203,6 +4242,7 @@
   "m3d.tool.section_placed": "{name} je postavljena in reže. Izberite njen obris, da jo premaknete skozi model, obrnete ali izklopite prerez.",
   "m3d.undo.section": "Prerezna ravnina",
   "m3d.section.name": "Prerez {n}",
+  "m3d.section-styles.too_many": "Too many section styles ({max})",
   "m3d.tool.pick_a_group": "Kliknite skupino ali komponento.",
   "m3d.toolname.pick": "Izbira",
   "m3d.toolname.axes": "Osi",
@@ -4323,5 +4363,14 @@
   "m3d.undo.leader_end": "Premakni točko vodilke",
   "m3d.undo.leader_text": "Spremeni besedilo vodilke",
   "m3d.toolname.shapes": "Oblike",
-  "m3d.toolname.sectionbox": "Prerezni kvader"
+  "m3d.toolname.sectionbox": "Prerezni kvader",
+  "m3d.tool.plane_red": "Plane: facing red. Press Right again to release.",
+  "m3d.tool.plane_green": "Plane: facing green. Press Left again to release.",
+  "m3d.tool.plane_blue": "Plane: facing blue (level). Press Up again to release.",
+  "m3d.tool.plane_off": "Plane released: the shape follows the face or the ground under the pointer.",
+  "m3d.zone.overlap": "Ni raztegnjeno: zaščiteni coni {a} in {b} se prekrivata ali dotikata. Premaknite eno ali jo izklopite.",
+  "m3d.zone.overlap_copies": "Ni raztegnjeno: dve kopiji zaščitene cone {a} se prekrivata ali dotikata. Premaknite eno ali jo izklopite.",
+  "m3d.zone.too_small": "Ni raztegnjeno: predmet bi se skrčil v zaščiteno cono. Uporabite večji faktor ali izklopite cono.",
+  "m3d.zone.mesh": "Ni raztegnjeno: zaščitena cona sega do mreže {name}, mreža pa še ne more ohraniti dela sebe. Izklopite cono, da jo raztegnete.",
+  "m3d.zone.worked_out": "Ni raztegnjeno: zaščitena cona sega do {name}, katere oblika se izračuna iz drugega predmeta. Najprej jo razstavite ali izklopite cono."
 }

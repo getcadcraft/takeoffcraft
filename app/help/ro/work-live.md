@@ -1,13 +1,13 @@
 ---
-title: Antemăsurătoare comună cu Live TeamWork
-summary: Ce se schimbă în TakeoffCraft cât timp sunteți într-o sesiune Live TeamWork din CadCraft Studio: articolele și marcajele tuturor într-o singură antemăsurătoare, aceleași totaluri pentru toți, propria anulare și alăturarea din browser din aceeași rețea.
+title: Antemăsurătoare comună cu TeamWork
+summary: Ce se schimbă în TakeoffCraft cât timp sunteți într-o sesiune TeamWork din CadCraft Studio: articolele și marcajele tuturor într-o singură antemăsurătoare, aceleași totaluri pentru toți, propria anulare și alăturarea din browser din aceeași rețea.
 keywords: live, live teamwork, studio live, împreună, colaborare, sesiune, partajare live, alăturare, articole, marcaje, totaluri, deviz, cursor, indicator, vedeți-vă unii pe alții, nume, culoare, selecție, anulare, gazdă
-from: 902b35d8
+from: e90de6e4
 ---
 
 ## Ce veți învăța
 
-Ce se întâmplă cu o antemăsurătoare cât timp mai mulți oameni măsoară aceeași lucrare în același timp. CadCraft Studio pornește și se alătură sesiunii Live TeamWork (Partajare live, Alăturare); această pagină este despre antemăsurătoarea în sine.
+Ce se întâmplă cu o antemăsurătoare cât timp mai mulți oameni măsoară aceeași lucrare în același timp. CadCraft Studio pornește și se alătură sesiunii TeamWork (Partajare live, Alăturare); această pagină este despre antemăsurătoarea în sine.
 
 ## Toți măsoară simultan
 

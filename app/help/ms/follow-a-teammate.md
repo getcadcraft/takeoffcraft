@@ -2,7 +2,7 @@
 title: Ikuti rakan sepasukan dalam sesi Live
 summary: Lihat siapa yang berada dalam sesi, apa yang mereka lakukan, dan gerakkan pandangan anda bersama mereka.
 keywords: ikut, live, senarai orang, kelas, rakan sepasukan, kehadiran, kursor, sesi, minta semua orang ikut saya, pengajaran
-from: 2c8fc397
+from: e4884a4a
 ---
 
 ## Apa yang anda akan lakukan

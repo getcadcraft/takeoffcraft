@@ -1,8 +1,8 @@
 ---
-title: Eine Mengenermittlung zusammen mit Live TeamWork erstellen
+title: Eine Mengenermittlung zusammen mit TeamWork erstellen
 summary: Was sich in TakeoffCraft ändert, während Sie in einer Live-TeamWork-Sitzung aus CadCraft Studio sind: die Positionen und Markierungen aller in einer Mengenermittlung, dieselben Summen für alle, Ihr eigenes Rückgängig und der Beitritt aus einem Browser im selben Netzwerk.
 keywords: live, live teamwork, studio live, gemeinsam, zusammenarbeiten, sitzung, live teilen, beitreten, positionen, markierungen, summen, kalkulation, cursor, zeiger, einander sehen, namen, farbe, auswahl, rückgängig, host
-from: 902b35d8
+from: e90de6e4
 ---
 
 ## Was Sie hier lernen

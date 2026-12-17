@@ -1,13 +1,13 @@
 ---
-title: Výkaz výmer jednej zákazky spoločne s Live TeamWork
-summary: Čo sa mení v TakeoffCraft, keď ste v relácii Live TeamWork z CadCraft Studio: položky a značky všetkých v jednom výkaze výmer, rovnaké súčty pre všetkých, váš vlastný krok späť a pripojenie z prehliadača v tej istej sieti.
+title: Výkaz výmer jednej zákazky spoločne s TeamWork
+summary: Čo sa mení v TakeoffCraft, keď ste v relácii TeamWork z CadCraft Studio: položky a značky všetkých v jednom výkaze výmer, rovnaké súčty pre všetkých, váš vlastný krok späť a pripojenie z prehliadača v tej istej sieti.
 keywords: live, live teamwork, studio live, spolu, spolupráca, relácia, zdieľať naživo, pripojiť sa, položky, značky, súčty, rozpočet, kurzor, ukazovateľ, vidieť jeden druhého, mená, farba, výber, späť, hostiteľ
-from: 902b35d8
+from: e90de6e4
 ---
 
 ## Čo sa naučíte
 
-Čo sa deje s výkazom výmer, keď viacero ľudí meria tú istú zákazku súčasne. CadCraft Studio spúšťa a pripája reláciu Live TeamWork (Zdieľať naživo, Pripojiť sa); táto stránka sa týka samotného výkazu výmer.
+Čo sa deje s výkazom výmer, keď viacero ľudí meria tú istú zákazku súčasne. CadCraft Studio spúšťa a pripája reláciu TeamWork (Zdieľať naživo, Pripojiť sa); táto stránka sa týka samotného výkazu výmer.
 
 ## Všetci merajú naraz
 

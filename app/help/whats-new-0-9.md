@@ -6,7 +6,7 @@ order: 9
 keywords: whats new 0.9, earlier release, whats new, what's new, release notes, changelog, 0.9, show lengths as, meters, centimeters, millimeters, metric, follow global, units, display units, m2, square meters, wall area, scale presets, 1:75, 1:150, weight, kilograms, kg, tonne, ton, lb, temperature, celsius, fahrenheit, arc, arc methods, 3-point arc, radius, live, cursors, follow, people list, class, tooltips, layout, whats new, what's new, release notes, changelog, changes, 0.8, 0.8.1, version, new features, count everything, legend, symbol legend, whole set, price memory, past jobs, last job, typical price, supplier, stock, lead time, backorder, order list, shortage, problems panel, assistant, languages, input devices, toolbar rows, dwg
 ---
 
-This is what changed in TakeoffCraft 0.9, compared with 0.8.1. It is a small release for this app: lengths can now be read in meters, centimeters or millimeters, areas and scales follow metric work properly, and Arc has ten ways to draw. Live sessions also show who is where.
+This is what changed in TakeoffCraft 0.9, compared with 0.8.1. It is a small release for this app: lengths can now be read in meters, centimeters or millimeters, areas and scales follow metric work properly, and Arc has ten ways to draw. TeamWork sessions also show who is where.
 
 ## New
 
@@ -29,8 +29,8 @@ This is what changed in TakeoffCraft 0.9, compared with 0.8.1. It is a small rel
 
 ### Working together
 
-- **See each other's cursors.** In a Live session each person's pointer shows on the sheet with their name and color, with a dashed box round the marks they selected. People on another sheet are listed with that sheet's name. See [Work live with others](topic:work-live).
-- **Follow a person, and the people list.** The {{ui:People}} button in a Live session lists each person with the tool they run, the sheet they are on and when they last edited. {{ui:Follow}} moves your view with theirs, and the host can use {{ui:Ask everyone to follow me}}. See [Follow a teammate in a Live session](topic:follow-a-teammate).
+- **See each other's cursors.** In a TeamWork session each person's pointer shows on the sheet with their name and color, with a dashed box round the marks they selected. People on another sheet are listed with that sheet's name. See [Work live with others](topic:work-live).
+- **Follow a person, and the people list.** The {{ui:People}} button in a TeamWork session lists each person with the tool they run, the sheet they are on and when they last edited. {{ui:Follow}} moves your view with theirs, and the host can use {{ui:Ask everyone to follow me}}. See [Follow a teammate in a TeamWork session](topic:follow-a-teammate).
 
 ## In every app
 

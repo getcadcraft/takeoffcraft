@@ -2,7 +2,7 @@
 title: Følg en kollega i en Live-økt
 summary: Se hvem som er i økten, hva de gjør, og flytt visningen din med deres.
 keywords: følg, live, personliste, klasse, kolleger, tilstedeværelse, markør, økt, be alle om å følge meg, undervisning
-from: 2c8fc397
+from: e4884a4a
 ---
 
 ## Formål

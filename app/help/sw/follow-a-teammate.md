@@ -2,7 +2,7 @@
 title: Fuata mwenzako kwenye kipindi cha Moja kwa moja
 summary: Ona nani yuko kwenye kipindi, anafanya nini, na usogeze mwonekano wako pamoja na wake.
 keywords: fuata, moja kwa moja, orodha ya watu, darasa, wenzako, uwepo, kielekezi, kipindi, waambie wote wanifuate, kufundisha
-from: 2c8fc397
+from: e4884a4a
 ---
 
 ## Utakachofanya

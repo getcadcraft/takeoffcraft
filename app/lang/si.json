@@ -191,6 +191,22 @@
   },
   "flag.note": "මෙම ලකුණ යට ඇඳීම සංශෝධනයේදී වෙනස් වී ඇත. නව ඇඳීම හා සසඳා බලා, පසුව පරීක්ෂා කළා තෝරන්න.",
   "flag.checked": "පරීක්ෂා කළා",
+  "flag.all.btn": "සියල්ල පිළිගන්න",
+  "flag.all.title.tip": "සමාලෝචනයෙන් පසු පරීක්ෂා කළ යුතු සියලු සලකුණු පරීක්ෂා කළ ලෙස ගණන් ගන්න. එක අහෝසි කරන්න මගින් එය ආපසු ගනී.",
+  "flag.all.title": "සියලු සලකුණු පිළිගන්නවාද?",
+  "flag.all.text": {
+    "one": "පරීක්ෂා කළ යුතු සලකුණ 1ක් ඉතිරිව ඇත. එය පිළිගැනීමෙන් එය පරීක්ෂා කළ ලෙස ගණන් ගනී. එක අහෝසි කරන්න මගින් එය ආපසු ගනී.",
+    "other": "පරීක්ෂා කළ යුතු සලකුණු {n} ඉතිරිව ඇත. ඒවා පිළිගැනීමෙන් ඒවා සියල්ල පරීක්ෂා කළ ලෙස ගණන් ගනී. එක අහෝසි කරන්න මගින් ඒවා ආපසු ගනී."
+  },
+  "flag.all.ok": {
+    "one": "සලකුණ 1ක් පිළිගන්න",
+    "other": "සලකුණු {n} පිළිගන්න"
+  },
+  "flag.all.done": {
+    "one": "සලකුණ 1ක් පරීක්ෂා කළ ලෙස පිළිගන්නා ලදී.",
+    "other": "සලකුණු {n} පරීක්ෂා කළ ලෙස පිළිගන්නා ලදී."
+  },
+  "undo.accept.all": "සියලු සලකුණු පිළිගන්න",
   "flag.none": "සලකුණු කළ ලකුණු කිසිවක් ඉතිරි නැත.",
   "flag.at": "සලකුණු කළ ලකුණ {i} / {n}.",
   "cmp.flagged": {
@@ -2269,6 +2285,7 @@
   },
   "cad.count.already": "දැනටමත් මෙම අයිතමය මත ගණන් කළ {n}.",
   "cad.count.insideblocks": "{n} බ්ලොක් ඇතුළත ඇත.",
+  "cad.count.legendskipped": "ඇඳීමේ පුරාවෘත්තයෙන් {n} ඉවත් කරන ලදී.",
   "cad.count.hiddenskipped": "සැඟවුණු ලේයර මත {n} මඟ හැරිණි.",
   "cad.count.stacked": "{n} වෙනත් එකම වර්ගයක් මත හරියටම ඇත (වෙන වෙනම වස්තු ලෙස ගණන් කළා).",
   "cad.count.add": {
@@ -3408,6 +3425,15 @@
     "one": "R10 / R12 වාර්තා {n} තැබිය නොහැකි විය: {what}",
     "other": "R10 / R12 වාර්තා {n} තැබිය නොහැකි විය: {what}"
   },
+  "companyname.legend": "Company name",
+  "companyname.label": "Name shown in the header",
+  "companyname.ph": "Your company",
+  "companyname.help": "Shows your company name beside the app name in the header of Studio and all eight apps, for your company's own use. It is plain text, up to 24 characters, and follows your account to every computer. On screen only: saved files, exports, plots and shared sessions do not change. About and licence screens keep CadCraft's name. Leave it empty for the standard header.",
+  "companyname.needs": "A company name needs a paid license on your account. Without one the standard header shows.",
+  "companyname.signin": "Sign in to the website with an account that holds a paid license to set a company name. Signed out, the standard header shows.",
+  "companyname.saved": "Saved to your account.",
+  "companyname.cleared": "The standard header is back.",
+  "companyname.failed": "That could not be saved right now.",
   "m3d.tool.follow_me": "මා අනුගමනය කරන්න",
   "m3d.tool.place_component": "සංරචකය තබන්න",
   "m3d.tool.stands_on_face": "මුහුණතක",
@@ -3456,6 +3482,13 @@
   "m3d.tool.touch_loose": "මෙම සමූහයේ බැඳී නැති ජ‍යාමිතිය",
   "m3d.tool.copied_type_3x_for_more_copies": "පිටපත් කරන ලදී. එක දිගට වැඩි පිටපත් සඳහා 3x ටයිප් කරන්න, නැතහොත් දුර බෙදීමට /3 ටයිප් කරන්න.",
   "m3d.tool.click_the_centre_of_rotation_on": "භ්‍රමණ කේන්ද්‍රය ක්ලික් කරන්න (එහි තලය තුළ හැරවීමට මුහුණතක; ඊ යතුරු අක්ෂයක් තෝරයි).",
+  "m3d.tool.rotate_axis_edge": "Click a straight edge: the turn runs along it, through the center.",
+  "m3d.tool.rotate_axis_two": "Click a second point: the turn runs along the line from the center to it.",
+  "m3d.axis.label": "Axis",
+  "m3d.axis.auto": "Auto",
+  "m3d.axis.edge": "Edge",
+  "m3d.axis.two": "Two points",
+  "m3d.axis.title": "Rotate: which axis to turn about. Auto uses the arrow-key lock, the face or the blue axis; Edge takes the direction of an edge you click; Two points takes the line from the center to a second point.",
   "m3d.tool.click_a_point_to_start_the": "කෝණය ආරම්භ කළ යුතු ලක්ෂ්‍යය ක්ලික් කරන්න.",
   "m3d.tool.click_to_set_the_angle_or": "කෝණය සැකසීමට ක්ලික් කරන්න, නැතහොත් අංශ ටයිප් කරන්න.",
   "m3d.tool.rotate_copy_off": "Ctrl පිටපතක් සාදයි.",
@@ -3832,6 +3865,7 @@
   "m3d.tool.section_placed": "{name} තබා කපමින් ඇත. එය ආකෘතිය හරහා ලිස්සීමට, ආපසු හැරවීමට හෝ කප්පාදුව ඉවත් කිරීමට එහි දළ සටහන තෝරන්න.",
   "m3d.undo.section": "හරස්කඩ තලය",
   "m3d.section.name": "හරස්කඩ {n}",
+  "m3d.section-styles.too_many": "Too many section styles ({max})",
   "m3d.tool.pick_a_group": "කණ්ඩායමක් හෝ සංරචකයක් ක්ලික් කරන්න.",
   "m3d.toolname.pick": "තෝරන්න",
   "m3d.toolname.axes": "අක්ෂ",
@@ -3952,5 +3986,16 @@
   "m3d.undo.leader_end": "ඊතලයේ ලක්ෂ්‍යය ගෙන යන්න",
   "m3d.undo.leader_text": "ඊතලයේ වචන වෙනස් කරන්න",
   "m3d.toolname.shapes": "හැඩතල",
-  "m3d.toolname.sectionbox": "කොටස් පෙට්ටිය"
+  "m3d.toolname.sectionbox": "කොටස් පෙට්ටිය",
+  "m3d.tool.plane_red": "Plane: facing red. Press Right again to release.",
+  "m3d.tool.plane_green": "Plane: facing green. Press Left again to release.",
+  "m3d.tool.plane_blue": "Plane: facing blue (level). Press Up again to release.",
+  "m3d.tool.plane_off": "Plane released: the shape follows the face or the ground under the pointer.",
+  "m3d.zone.overlap": "පරිමාණය නොකළා: ආරක්ෂිත කලාප {a} සහ {b} අතිච්ඡාදනය වේ හෝ ස්පර්ශ වේ. එකක් ගෙන යන්න, හෝ එකක් අක්‍රිය කරන්න.",
+  "m3d.zone.overlap_copies": "පරිමාණය නොකළා: ආරක්ෂිත කලාප {a} හි පිටපත් දෙකක් අතිච්ඡාදනය වේ හෝ ස්පර්ශ වේ. එකක් ගෙන යන්න, හෝ එකක් අක්‍රිය කරන්න.",
+  "m3d.zone.too_small": "පරිමාණය නොකළා: වස්තුව ආරක්ෂිත කලාපයකට හැකිළේ. විශාල සාධකයක් භාවිත කරන්න, හෝ කලාපය අක්‍රිය කරන්න.",
+  "m3d.zone.mesh": "පරිමාණය නොකළා: ආරක්ෂිත කලාපයක් {name} දැල දක්වා ළඟා වේ, දැලකට තමන්ගේම කොටසක් තවම රඳවා ගත නොහැක. පරිමාණය කිරීමට කලාපය අක්‍රිය කරන්න.",
+  "m3d.zone.worked_out": "පරිමාණය නොකළා: ආරක්ෂිත කලාපයක් {name} දක්වා ළඟා වේ, එහි හැඩය වෙනත් වස්තුවකින් ගණනය කෙරේ. පළමුව එය විසුරුවන්න, හෝ කලාපය අක්‍රිය කරන්න.",
+  "assist.window.group": "බොත්තම් ඔබන්න සහ කවුළුවේ පින්තූර ගන්න (මෙයින් සංස්කරණය, සුරැකීම සහ අපනයනයද කළ හැක)",
+  "assist.window.short": "කවුළුව"
 }

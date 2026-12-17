@@ -2,7 +2,7 @@
 title: Prati člana tima u Live sesiji
 summary: Pogledajte ko je u sesiji, šta radi, i pomerite svoj pogled zajedno sa njegovim.
 keywords: prati, live, lista učesnika, nastava, članovi tima, prisustvo, kursor, sesija, zamoli sve da prate mene, podučavanje
-from: 2c8fc397
+from: e4884a4a
 ---
 
 ## Šta ćete uraditi

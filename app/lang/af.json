@@ -191,6 +191,22 @@
   },
   "flag.note": "Die tekening het onder hierdie merking in die hersiening verander. Gaan dit na teen die nuwe tekening en kies dan Nagegaan.",
   "flag.checked": "Nagegaan",
+  "flag.all.btn": "Aanvaar alles",
+  "flag.all.title.tip": "Tel elke merk wat nog nagesien moet word as nagesien, na 'n hersiening. Een Ontdoen neem dit terug.",
+  "flag.all.title": "Aanvaar alle merke?",
+  "flag.all.text": {
+    "one": "1 merk moet nog nagesien word. Aanvaarding tel dit as nagesien. Een Ontdoen neem dit terug.",
+    "other": "{n} merke moet nog nagesien word. Aanvaarding tel hulle almal as nagesien. Een Ontdoen neem hulle terug."
+  },
+  "flag.all.ok": {
+    "one": "Aanvaar 1 merk",
+    "other": "Aanvaar {n} merke"
+  },
+  "flag.all.done": {
+    "one": "1 merk as nagesien aanvaar.",
+    "other": "{n} merke as nagesien aanvaar."
+  },
+  "undo.accept.all": "Aanvaar alle merke",
   "flag.none": "Geen gemerkte merkings oor nie.",
   "flag.at": "Gemerkte merking {i} van {n}.",
   "cmp.flagged": {
@@ -2269,6 +2285,7 @@
   },
   "cad.count.already": "{n} reeds op hierdie item getel.",
   "cad.count.insideblocks": "{n} is binne ander blokke.",
+  "cad.count.legendskipped": "{n} in die tekening se legende weggelaat.",
   "cad.count.hiddenskipped": "{n} op versteekte lae uitgelaat.",
   "cad.count.stacked": "{n} lê presies op 'n ander van dieselfde soort (as afsonderlike voorwerpe getel).",
   "cad.count.add": {
@@ -3408,6 +3425,15 @@
     "one": "{n} R10 / R12-rekord kon nie geplaas word nie: {what}",
     "other": "{n} R10 / R12-rekords kon nie geplaas word nie: {what}"
   },
+  "companyname.legend": "Company name",
+  "companyname.label": "Name shown in the header",
+  "companyname.ph": "Your company",
+  "companyname.help": "Shows your company name beside the app name in the header of Studio and all eight apps, for your company's own use. It is plain text, up to 24 characters, and follows your account to every computer. On screen only: saved files, exports, plots and shared sessions do not change. About and licence screens keep CadCraft's name. Leave it empty for the standard header.",
+  "companyname.needs": "A company name needs a paid license on your account. Without one the standard header shows.",
+  "companyname.signin": "Sign in to the website with an account that holds a paid license to set a company name. Signed out, the standard header shows.",
+  "companyname.saved": "Saved to your account.",
+  "companyname.cleared": "The standard header is back.",
+  "companyname.failed": "That could not be saved right now.",
   "m3d.tool.follow_me": "Volg my",
   "m3d.tool.place_component": "Plaas komponent",
   "m3d.tool.stands_on_face": "Op 'n vlak",
@@ -3456,6 +3482,13 @@
   "m3d.tool.touch_loose": "los geometrie in hierdie groep",
   "m3d.tool.copied_type_3x_for_more_copies": "Gekopieer. Tik 3x vir meer kopieë agtermekaar, of /3 om die afstand te verdeel.",
   "m3d.tool.click_the_centre_of_rotation_on": "Klik die middelpunt van rotasie (op 'n oppervlak om in sy vlak te draai; pyltjiesleutels kies 'n as).",
+  "m3d.tool.rotate_axis_edge": "Click a straight edge: the turn runs along it, through the center.",
+  "m3d.tool.rotate_axis_two": "Click a second point: the turn runs along the line from the center to it.",
+  "m3d.axis.label": "Axis",
+  "m3d.axis.auto": "Auto",
+  "m3d.axis.edge": "Edge",
+  "m3d.axis.two": "Two points",
+  "m3d.axis.title": "Rotate: which axis to turn about. Auto uses the arrow-key lock, the face or the blue axis; Edge takes the direction of an edge you click; Two points takes the line from the center to a second point.",
   "m3d.tool.click_a_point_to_start_the": "Klik 'n punt waarvandaan die hoek begin.",
   "m3d.tool.click_to_set_the_angle_or": "Klik om die hoek te stel, of tik grade.",
   "m3d.tool.rotate_copy_off": "Ctrl maak 'n kopie.",
@@ -3832,6 +3865,7 @@
   "m3d.tool.section_placed": "{name} geplaas en sny. Kies sy omtrek om dit deur die model te skuif, om te draai of die snit af te skakel.",
   "m3d.undo.section": "Snitvlak",
   "m3d.section.name": "Snit {n}",
+  "m3d.section-styles.too_many": "Too many section styles ({max})",
   "m3d.tool.pick_a_group": "Klik 'n groep of 'n komponent.",
   "m3d.toolname.pick": "Kies",
   "m3d.toolname.axes": "Asse",
@@ -3952,5 +3986,16 @@
   "m3d.undo.leader_end": "Skuif leierpunt",
   "m3d.undo.leader_text": "Verander leierwoorde",
   "m3d.toolname.shapes": "Vorms",
-  "m3d.toolname.sectionbox": "Snitboks"
+  "m3d.toolname.sectionbox": "Snitboks",
+  "m3d.tool.plane_red": "Plane: facing red. Press Right again to release.",
+  "m3d.tool.plane_green": "Plane: facing green. Press Left again to release.",
+  "m3d.tool.plane_blue": "Plane: facing blue (level). Press Up again to release.",
+  "m3d.tool.plane_off": "Plane released: the shape follows the face or the ground under the pointer.",
+  "m3d.zone.overlap": "Nie geskaleer nie: die beskermde sones {a} en {b} oorvleuel of raak. Skuif een, of skakel een af.",
+  "m3d.zone.overlap_copies": "Nie geskaleer nie: twee kopieë van die beskermde sone {a} oorvleuel of raak. Skuif een, of skakel een af.",
+  "m3d.zone.too_small": "Nie geskaleer nie: die voorwerp sou in 'n beskermde sone krimp. Gebruik 'n groter faktor, of skakel die sone af.",
+  "m3d.zone.mesh": "Nie geskaleer nie: 'n beskermde sone raak die netwerk {name}, en 'n netwerk kan nog nie 'n deel van homself hou nie. Skakel die sone af om dit te skaleer.",
+  "m3d.zone.worked_out": "Nie geskaleer nie: 'n beskermde sone raak {name}, wie se vorm uit 'n ander voorwerp bereken word. Ontbind dit eers, of skakel die sone af.",
+  "assist.window.group": "Druk knoppe en neem foto's van die venster (dit kan ook wysig, stoor en uitvoer)",
+  "assist.window.short": "venster"
 }

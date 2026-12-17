@@ -1,13 +1,13 @@
 ---
-title: Peteĩ trabajo ojapo Live TeamWork-pe peteĩ jey
-summary: Mba'e ojehecha TakeoffCraft-pe Live TeamWork sesión-pe CadCraft Studio-gui: opa oñemoĩ ítems ha marcas takeoff-pe, total opavave-pe, nde undo, ha navegador-gui ojoaprái red-pe.
+title: Peteĩ trabajo ojapo TeamWork-pe peteĩ jey
+summary: Mba'e ojehecha TakeoffCraft-pe TeamWork sesión-pe CadCraft Studio-gui: opa oñemoĩ ítems ha marcas takeoff-pe, total opavave-pe, nde undo, ha navegador-gui ojoaprái red-pe.
 keywords: live, live teamwork, studio en vivo, juntos, colaborar, sesión, compartir en vivo, unirse, ítems, marcas, totales, presupuesto, cursor, punteró, verse, nombres, color, selección, undo, anfitrión
-from: 902b35d8
+from: e90de6e4
 ---
 
 ## Mba'e rekuaáta
 
-Mba'e ojehecha takeoff-pe ojeʼẽ hyeʼỹ kuimba'e ojemedi peteĩ trabajo ára peteĩ jey. CadCraft Studio oñepyrũ ha ojoaprái Live TeamWork sesión (Compartir en vivo, Unirse); ko tembiapo takeoff ryepýpe.
+Mba'e ojehecha takeoff-pe ojeʼẽ hyeʼỹ kuimba'e ojemedi peteĩ trabajo ára peteĩ jey. CadCraft Studio oñepyrũ ha ojoaprái TeamWork sesión (Compartir en vivo, Unirse); ko tembiapo takeoff ryepýpe.
 
 ## Opa oñemedi peteĩ jey
 

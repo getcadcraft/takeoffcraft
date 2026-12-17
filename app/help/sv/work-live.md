@@ -1,13 +1,13 @@
 ---
-title: Mängda ett jobb tillsammans med Live TeamWork
-summary: Vad som ändras i TakeoffCraft när du är i en Live TeamWork-session från CadCraft Studio: allas poster och markeringar i en mängdavtagning, samma summor för alla, din egen ångra-funktion och att ansluta från en webbläsare på samma nätverk.
+title: Mängda ett jobb tillsammans med TeamWork
+summary: Vad som ändras i TakeoffCraft när du är i en TeamWork-session från CadCraft Studio: allas poster och markeringar i en mängdavtagning, samma summor för alla, din egen ångra-funktion och att ansluta från en webbläsare på samma nätverk.
 keywords: live, live teamwork, studio live, tillsammans, samarbeta, session, dela live, ansluta, poster, markeringar, summor, kalkyl, markör, pekare, se varandra, namn, färg, markering, ångra, värd
-from: 902b35d8
+from: e90de6e4
 ---
 
 ## Vad du får lära dig
 
-Vad som händer med en mängdavtagning när flera personer mäter samma jobb samtidigt. CadCraft Studio startar och ansluter till Live TeamWork-sessionen (Dela live, Anslut); den här sidan handlar om själva mängdavtagningen.
+Vad som händer med en mängdavtagning när flera personer mäter samma jobb samtidigt. CadCraft Studio startar och ansluter till TeamWork-sessionen (Dela live, Anslut); den här sidan handlar om själva mängdavtagningen.
 
 ## Alla mäter samtidigt
 

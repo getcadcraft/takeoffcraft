@@ -201,6 +201,28 @@
   },
   "flag.note": "Чарцёж пад гэтай адзнакай у перагляду змяніўся. Праверце яе па новым чарцяжы, потым выберыце «Праверана».",
   "flag.checked": "Праверана",
+  "flag.all.btn": "Прыняць усе",
+  "flag.all.title.tip": "Пасля праверкі залічыць кожную паметку, якая яшчэ патрабуе праверкі, як правераную. Адно «Адрабіць» вяртае гэта назад.",
+  "flag.all.title": "Прыняць усе паметкі?",
+  "flag.all.text": {
+    "one": "{n} паметка яшчэ патрабуе праверкі. Прыманне залічыць яе як правераную. Адно «Адрабіць» вяртае гэта назад.",
+    "few": "{n} паметкі яшчэ патрабуюць праверкі. Прыманне залічыць іх як правераныя. Адно «Адрабіць» вяртае гэта назад.",
+    "many": "{n} паметак яшчэ патрабуюць праверкі. Прыманне залічыць іх як правераныя. Адно «Адрабіць» вяртае гэта назад.",
+    "other": "{n} паметкі яшчэ патрабуюць праверкі. Прыманне залічыць іх як правераныя. Адно «Адрабіць» вяртае гэта назад."
+  },
+  "flag.all.ok": {
+    "one": "Прыняць {n} паметку",
+    "few": "Прыняць {n} паметкі",
+    "many": "Прыняць {n} паметак",
+    "other": "Прыняць {n} паметкі"
+  },
+  "flag.all.done": {
+    "one": "{n} паметка прынятая як правераная.",
+    "few": "{n} паметкі прынятыя як правераныя.",
+    "many": "{n} паметак прынята як правераныя.",
+    "other": "{n} паметкі прынятыя як правераныя."
+  },
+  "undo.accept.all": "Прыняць усе паметкі",
   "flag.none": "Пазначаных для праверкі адзнак не засталося.",
   "flag.at": "Адзнака для праверкі {i} з {n}.",
   "cmp.flagged": {
@@ -2503,6 +2525,7 @@
   },
   "cad.count.already": "{n} ужо ўлічана ў гэтай пазіцыі.",
   "cad.count.insideblocks": "{n} знаходзяцца ўнутры іншых блокаў.",
+  "cad.count.legendskipped": "{n} з легенды чарцяжа прапушчана.",
   "cad.count.hiddenskipped": "{n} на схаваных пластах не ўлічана.",
   "cad.count.stacked": "{n} ляжаць дакладна адзін на адным з аб’ектам таго ж тыпу (палічаны як асобныя аб’екты).",
   "cad.count.add": {
@@ -3766,6 +3789,15 @@
     "many": "{n} запісаў R10 / R12 не ўдалося размясціць: {what}",
     "other": "{n} запісу R10 / R12 не ўдалося размясціць: {what}"
   },
+  "companyname.legend": "Company name",
+  "companyname.label": "Name shown in the header",
+  "companyname.ph": "Your company",
+  "companyname.help": "Shows your company name beside the app name in the header of Studio and all eight apps, for your company's own use. It is plain text, up to 24 characters, and follows your account to every computer. On screen only: saved files, exports, plots and shared sessions do not change. About and licence screens keep CadCraft's name. Leave it empty for the standard header.",
+  "companyname.needs": "A company name needs a paid license on your account. Without one the standard header shows.",
+  "companyname.signin": "Sign in to the website with an account that holds a paid license to set a company name. Signed out, the standard header shows.",
+  "companyname.saved": "Saved to your account.",
+  "companyname.cleared": "The standard header is back.",
+  "companyname.failed": "That could not be saved right now.",
   "m3d.tool.follow_me": "Ісці за мной",
   "m3d.tool.place_component": "Размясціць кампанент",
   "m3d.tool.stands_on_face": "На грані",
@@ -3814,6 +3846,13 @@
   "m3d.tool.touch_loose": "вольная геаметрыя ў гэтай групе",
   "m3d.tool.copied_type_3x_for_more_copies": "Скапіявана. Увядзіце 3x для больш копій запар або /3, каб падзяліць адлегласць.",
   "m3d.tool.click_the_centre_of_rotation_on": "Пстрыкніце цэнтр павароту (на грані — каб павярнуць у яе плоскасці; клавішы са стрэлкамі выбіраюць вось).",
+  "m3d.tool.rotate_axis_edge": "Click a straight edge: the turn runs along it, through the center.",
+  "m3d.tool.rotate_axis_two": "Click a second point: the turn runs along the line from the center to it.",
+  "m3d.axis.label": "Axis",
+  "m3d.axis.auto": "Auto",
+  "m3d.axis.edge": "Edge",
+  "m3d.axis.two": "Two points",
+  "m3d.axis.title": "Rotate: which axis to turn about. Auto uses the arrow-key lock, the face or the blue axis; Edge takes the direction of an edge you click; Two points takes the line from the center to a second point.",
   "m3d.tool.click_a_point_to_start_the": "Пстрыкніце кропку, ад якой адлічваць вугал.",
   "m3d.tool.click_to_set_the_angle_or": "Пстрыкніце, каб задаць вугал, або ўвядзіце градусы.",
   "m3d.tool.rotate_copy_off": "Ctrl робіць копію.",
@@ -4198,6 +4237,7 @@
   "m3d.tool.section_placed": "{name} пастаўлена і разрэзае. Вылучыце яе контур, каб перасунуць праз мадэль, адвярнуць або выключыць разрэз.",
   "m3d.undo.section": "Плоскасць разрэзу",
   "m3d.section.name": "Разрэз {n}",
+  "m3d.section-styles.too_many": "Too many section styles ({max})",
   "m3d.tool.pick_a_group": "Пстрыкніце групу або кампанент.",
   "m3d.toolname.pick": "Выбар",
   "m3d.toolname.axes": "Восі",
@@ -4318,5 +4358,14 @@
   "m3d.undo.leader_end": "Перамясціць кропку выноскі",
   "m3d.undo.leader_text": "Змяніць словы выноскі",
   "m3d.toolname.shapes": "Фігуры",
-  "m3d.toolname.sectionbox": "Бокс разрэзу"
+  "m3d.toolname.sectionbox": "Бокс разрэзу",
+  "m3d.tool.plane_red": "Plane: facing red. Press Right again to release.",
+  "m3d.tool.plane_green": "Plane: facing green. Press Left again to release.",
+  "m3d.tool.plane_blue": "Plane: facing blue (level). Press Up again to release.",
+  "m3d.tool.plane_off": "Plane released: the shape follows the face or the ground under the pointer.",
+  "m3d.zone.overlap": "Не маштабавана: ахоўныя зоны {a} і {b} перасякаюцца або датыкаюцца. Перамесціце адну або выключыце адну.",
+  "m3d.zone.overlap_copies": "Не маштабавана: дзве копіі ахоўнай зоны {a} перасякаюцца або датыкаюцца. Перамесціце адну або выключыце адну.",
+  "m3d.zone.too_small": "Не маштабавана: аб’ект усадзіўся б у ахоўную зону. Выберыце большы каэфіцыент або выключыце зону.",
+  "m3d.zone.mesh": "Не маштабавана: ахоўная зона датыкаецца сеткі {name}, а сетка пакуль не можа захаваць сваю частку. Выключыце зону, каб маштабаваць.",
+  "m3d.zone.worked_out": "Не маштабавана: ахоўная зона датыкаецца {name}, форма якога разлічваецца з іншага аб’екта. Спачатку разбярыце яго або выключыце зону."
 }

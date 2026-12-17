@@ -191,6 +191,22 @@
   },
   "flag.note": "Այս նշման տակ գծագիրը փոխվել է վերանայման մեջ։ Ստուգեք այն նոր գծագրի հետ, ապա ընտրեք «Ստուգված»։",
   "flag.checked": "Ստուգված",
+  "flag.all.btn": "Ընդունել բոլորը",
+  "flag.all.title.tip": "Վերանայումից հետո նշել մնացած բոլոր ստուգվելիք նշումները որպես ստուգված։ Մեկ Հետարկել-ը դա վերացնում է։",
+  "flag.all.title": "Բոլոր նշումների ընդունում",
+  "flag.all.text": {
+    "one": "Մնում է ստուգել 1 նշում։ Դրա ընդունումը նշում է այն որպես ստուգված։ Մեկ Հետարկել-ով այն վերադարձվում է։",
+    "other": "Մնում է ստուգել {n} նշում։ Դրանց ընդունումը նշում է դրանք բոլորը որպես ստուգված։ Մեկ Հետարկել-ով դրանք վերադարձվում են։"
+  },
+  "flag.all.ok": {
+    "one": "Ընդունել 1 նշում",
+    "other": "Ընդունել {n} նշում"
+  },
+  "flag.all.done": {
+    "one": "1 նշում ընդունված է որպես ստուգված։",
+    "other": "{n} նշում ընդունված է որպես ստուգված։"
+  },
+  "undo.accept.all": "Ընդունել բոլոր նշումները",
   "flag.none": "Նշված նշումներ չեն մնացել։",
   "flag.at": "Նշված նշում {i} {n}-ից։",
   "cmp.flagged": {
@@ -2269,6 +2285,7 @@
   },
   "cad.count.already": "Այս հոդվածում արդեն հաշվված է {n}։",
   "cad.count.insideblocks": "{n} գտնվում է այլ բլոկների ներսում։",
+  "cad.count.legendskipped": "Բաց է թողնված գծագրի լեգենդից՝ {n}։",
   "cad.count.hiddenskipped": "{n} թաքնված շերտերում բաց է թողնվել։",
   "cad.count.stacked": "{n} ճիշտ նույն տեսակի մեկ այլ օբյեկտի վրա է (հաշվվում են որպես առանձին օբյեկտներ)։",
   "cad.count.add": {
@@ -3408,6 +3425,15 @@
     "one": "{n} R10 / R12 գրառում չհաջողվեց տեղադրել՝ {what}",
     "other": "{n} R10 / R12 գրառում չհաջողվեց տեղադրել՝ {what}"
   },
+  "companyname.legend": "Company name",
+  "companyname.label": "Name shown in the header",
+  "companyname.ph": "Your company",
+  "companyname.help": "Shows your company name beside the app name in the header of Studio and all eight apps, for your company's own use. It is plain text, up to 24 characters, and follows your account to every computer. On screen only: saved files, exports, plots and shared sessions do not change. About and licence screens keep CadCraft's name. Leave it empty for the standard header.",
+  "companyname.needs": "A company name needs a paid license on your account. Without one the standard header shows.",
+  "companyname.signin": "Sign in to the website with an account that holds a paid license to set a company name. Signed out, the standard header shows.",
+  "companyname.saved": "Saved to your account.",
+  "companyname.cleared": "The standard header is back.",
+  "companyname.failed": "That could not be saved right now.",
   "m3d.tool.follow_me": "Հետևել ինձ",
   "m3d.tool.place_component": "Տեղադրել բաղադրիչ",
   "m3d.tool.stands_on_face": "Նիստի վրա",
@@ -3456,6 +3482,13 @@
   "m3d.tool.touch_loose": "այս խմբի ազատ երկրաչափություն",
   "m3d.tool.copied_type_3x_for_more_copies": "Պատճենված է։ Մուտքագրեք 3x՝ շարքով ավելի շատ պատճենների համար, կամ /3՝ հեռավորությունը բաժանելու համար։",
   "m3d.tool.click_the_centre_of_rotation_on": "Սեղմեք պտույտի կենտրոնը (նիստի վրա՝ նրա հարթությունում պտտելու համար․ սլաքի ստեղները ընտրում են առանցքը)։",
+  "m3d.tool.rotate_axis_edge": "Click a straight edge: the turn runs along it, through the center.",
+  "m3d.tool.rotate_axis_two": "Click a second point: the turn runs along the line from the center to it.",
+  "m3d.axis.label": "Axis",
+  "m3d.axis.auto": "Auto",
+  "m3d.axis.edge": "Edge",
+  "m3d.axis.two": "Two points",
+  "m3d.axis.title": "Rotate: which axis to turn about. Auto uses the arrow-key lock, the face or the blue axis; Edge takes the direction of an edge you click; Two points takes the line from the center to a second point.",
   "m3d.tool.click_a_point_to_start_the": "Սեղմեք կետ, որտեղից սկսել անկյունը։",
   "m3d.tool.click_to_set_the_angle_or": "Սեղմեք՝ անկյունը սահմանելու համար, կամ մուտքագրեք աստիճանները։",
   "m3d.tool.rotate_copy_off": "Ctrl-ը կատարում է պատճեն։",
@@ -3832,6 +3865,7 @@
   "m3d.tool.section_placed": "{name} տեղադրված է և կտրում է։ Ընտրեք դրա ուրվագիծը՝ այն մոդելի միջով սահեցնելու, հակադարձելու կամ կտրումը անջատելու համար։",
   "m3d.undo.section": "Կտրվածքի հարթություն",
   "m3d.section.name": "Կտրվածք {n}",
+  "m3d.section-styles.too_many": "Too many section styles ({max})",
   "m3d.tool.pick_a_group": "Սեղմեք խմբի կամ բաղադրիչի վրա։",
   "m3d.toolname.pick": "Ընտրում",
   "m3d.toolname.axes": "Առանցքներ",
@@ -3952,5 +3986,14 @@
   "m3d.undo.leader_end": "Տեղափոխել նշման կետը",
   "m3d.undo.leader_text": "Փոխել ցուցագծի բառերը",
   "m3d.toolname.shapes": "Ձևեր",
-  "m3d.toolname.sectionbox": "Հատվածի տուփ"
+  "m3d.toolname.sectionbox": "Հատվածի տուփ",
+  "m3d.tool.plane_red": "Plane: facing red. Press Right again to release.",
+  "m3d.tool.plane_green": "Plane: facing green. Press Left again to release.",
+  "m3d.tool.plane_blue": "Plane: facing blue (level). Press Up again to release.",
+  "m3d.tool.plane_off": "Plane released: the shape follows the face or the ground under the pointer.",
+  "m3d.zone.overlap": "Մասշտաբավորված չէ. պաշտպանված գոտիները {a} և {b} համընկնում են կամ դպչում են։ Տեղափոխեք մեկը կամ անջատեք մեկը։",
+  "m3d.zone.overlap_copies": "Մասշտաբավորված չէ. պաշտպանված գոտու {a} երկու պատճենները համընկնում են կամ դպչում են։ Տեղափոխեք մեկը կամ անջատեք մեկը։",
+  "m3d.zone.too_small": "Մասշտաբավորված չէ. օբյեկտը կկծկվեր պաշտպանված գոտու մեջ։ Օգտագործեք ավելի մեծ գործակից կամ անջատեք գոտին։",
+  "m3d.zone.mesh": "Մասշտաբավորված չէ. պաշտպանված գոտին հասնում է {name} ցանցին, իսկ ցանցը դեռ չի կարող պահել իր մասը։ Անջատեք գոտին՝ մասշտաբավորելու համար։",
+  "m3d.zone.worked_out": "Մասշտաբավորված չէ. պաշտպանված գոտին հասնում է {name} օբյեկտին, որի ձևը հաշվվում է մեկ այլ օբյեկտից։ Նախ ապամոնտաժեք այն կամ անջատեք գոտին։"
 }

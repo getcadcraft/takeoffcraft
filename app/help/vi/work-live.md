@@ -1,13 +1,13 @@
 ---
-title: Bóc tách một công trình cùng Live TeamWork
-summary: Những thay đổi trong TakeoffCraft khi bạn ở trong phiên Live TeamWork từ CadCraft Studio: các hạng mục và dấu của mọi người trong một takeoff, cùng tổng cho tất cả, hoàn tác riêng của bạn, và tham gia từ trình duyệt trên cùng mạng.
+title: Bóc tách một công trình cùng TeamWork
+summary: Những thay đổi trong TakeoffCraft khi bạn ở trong phiên TeamWork từ CadCraft Studio: các hạng mục và dấu của mọi người trong một takeoff, cùng tổng cho tất cả, hoàn tác riêng của bạn, và tham gia từ trình duyệt trên cùng mạng.
 keywords: live, live teamwork, studio live, cùng nhau, cộng tác, phiên, chia sẻ live, tham gia, hạng mục, dấu, tổng, dự toán, con trỏ, pointer, thấy nhau, tên, màu, vùng chọn, hoàn tác, máy chủ
-from: 902b35d8
+from: e90de6e4
 ---
 
 ## Những gì bạn sẽ học
 
-Điều gì xảy ra với một takeoff khi nhiều người cùng đo một công trình tại cùng thời điểm. CadCraft Studio khởi động và tham gia phiên Live TeamWork (Chia sẻ live, Tham gia); trang này nói về chính takeoff.
+Điều gì xảy ra với một takeoff khi nhiều người cùng đo một công trình tại cùng thời điểm. CadCraft Studio khởi động và tham gia phiên TeamWork (Chia sẻ live, Tham gia); trang này nói về chính takeoff.
 
 ## Mọi người cùng đo
 

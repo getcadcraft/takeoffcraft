@@ -2,7 +2,7 @@
 title: Canlı sessiyada komanda üzvünü izləyin
 summary: Sessiyada kimin olduğunu, nə etdiyini görün və öz görünüşünüzü onunla birlikdə hərəkət etdirin.
 keywords: izləmə, canlı, iştirakçılar siyahısı, sinif, komanda yoldaşları, mövcudluq, kursor, sessiya, hamıdan məni izləmələrini istə, tədris
-from: 2c8fc397
+from: e4884a4a
 ---
 
 ## Nə edəcəksiniz

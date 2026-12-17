@@ -2,7 +2,7 @@
 title: Seguire un collega in una sessione Live
 summary: Vedere chi è nella sessione, cosa sta facendo, e spostare la propria vista insieme alla sua.
 keywords: segui, live, elenco persone, classe, colleghi, presenza, cursore, sessione, chiedi a tutti di seguirmi, insegnamento
-from: 2c8fc397
+from: e4884a4a
 ---
 
 ## Cosa si fa

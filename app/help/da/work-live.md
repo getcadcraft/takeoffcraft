@@ -1,13 +1,13 @@
 ---
-title: Lav mængdeudtræk for ét job sammen med Live TeamWork
-summary: Hvad der ændrer sig i TakeoffCraft, mens du er i en Live TeamWork-session fra CadCraft Studio: alles poster og mærker i ét mængdeudtræk, de samme summer for alle, din egen fortrydelse og at deltage fra en browser på samme netværk.
+title: Lav mængdeudtræk for ét job sammen med TeamWork
+summary: Hvad der ændrer sig i TakeoffCraft, mens du er i en TeamWork-session fra CadCraft Studio: alles poster og mærker i ét mængdeudtræk, de samme summer for alle, din egen fortrydelse og at deltage fra en browser på samme netværk.
 keywords: live, live teamwork, studio live, sammen, samarbejde, session, del live, deltag, poster, mærker, summer, kalkulation, markør, pointer, se hinanden, navne, farve, valg, fortryd, vært
-from: 902b35d8
+from: e90de6e4
 ---
 
 ## Hvad du lærer
 
-Hvad der sker med et mængdeudtræk, mens flere personer måler på det samme job på samme tid. CadCraft Studio starter og deltager i Live TeamWork-sessionen (Del live, Deltag); denne side handler om selve mængdeudtrækket.
+Hvad der sker med et mængdeudtræk, mens flere personer måler på det samme job på samme tid. CadCraft Studio starter og deltager i TeamWork-sessionen (Del live, Deltag); denne side handler om selve mængdeudtrækket.
 
 ## Alle måler på én gang
 

@@ -1,13 +1,13 @@
 ---
-title: Výkaz jedné zakázky společně s Live TeamWork
-summary: Co se mění ve výkazu TakeoffCraft, když jste v relaci Live TeamWork z CadCraft Studio: všechny položky a značky v jednom výkazu, stejné součty pro všechny, váš vlastní krok zpět a připojení z prohlížeče ve stejné síti.
+title: Výkaz jedné zakázky společně s TeamWork
+summary: Co se mění ve výkazu TakeoffCraft, když jste v relaci TeamWork z CadCraft Studio: všechny položky a značky v jednom výkazu, stejné součty pro všechny, váš vlastní krok zpět a připojení z prohlížeče ve stejné síti.
 keywords: živě, live, live teamwork, studio live, společně, spolupráce, relace, sdílet živě, připojit, položky, značky, součty, odhad, kurzor, ukazatel, vidět se navzájem, jména, barva, výběr, zpět, hostitel
-from: 902b35d8
+from: e90de6e4
 ---
 
 ## Co se naučíte
 
-Co se stane s výkazem, když několik lidí měří stejnou zakázku ve stejnou dobu. CadCraft Studio spouští a připojuje relaci Live TeamWork (Sdílet živě, Připojit); tato stránka se týká výkazu samotného.
+Co se stane s výkazem, když několik lidí měří stejnou zakázku ve stejnou dobu. CadCraft Studio spouští a připojuje relaci TeamWork (Sdílet živě, Připojit); tato stránka se týká výkazu samotného.
 
 ## Všichni měří najednou
 

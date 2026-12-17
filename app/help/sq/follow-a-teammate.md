@@ -2,7 +2,7 @@
 title: Ndiq një kolegë në një seancë Live
 summary: Shih kush është në seancë, çfarë po bën, dhe lëviz pamjen tënde me atë të tij.
 keywords: ndiq, live, lista e njerëzve, klasë, kolegë, prani, kursor, seancë, kërko nga të gjithë të më ndjekin, mësim
-from: 2c8fc397
+from: e4884a4a
 ---
 
 ## Çfarë do të bësh

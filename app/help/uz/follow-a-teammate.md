@@ -2,7 +2,7 @@
 title: Jonli seansda jamoadoshni kuzatish
 summary: Seansda kim borligini, nima qilayotganini koʻring va koʻrinishingizni uning koʻrinishi bilan siljiting.
 keywords: kuzatish, jonli, ishtirokchilar roʻyxati, sinf, jamoadoshlar, ishtirok, kursor, seans, hammani meni kuzatishga chaqirish, oʻqitish
-from: 2c8fc397
+from: e4884a4a
 ---
 
 ## Nima qilasiz

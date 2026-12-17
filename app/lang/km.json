@@ -186,6 +186,19 @@
   },
   "flag.note": "គំនូរបានផ្លាស់ប្ដូរនៅក្រោមសញ្ញាសម្គាល់នេះក្នុងកំណែថ្មី។ សូមពិនិត្យវាជាមួយគំនូរថ្មី រួចជ្រើស បានពិនិត្យ។",
   "flag.checked": "បានពិនិត្យ",
+  "flag.all.btn": "យល់ព្រមទាំងអស់",
+  "flag.all.title.tip": "បន្ទាប់ពីការពិនិត្យ រាប់សញ្ញាសម្គាល់ទាំងអស់ដែលនៅត្រូវពិនិត្យ ថាបានពិនិត្យ។ មិនធ្វើវិញមួយដង អាចត្រឡប់វាមកវិញ។",
+  "flag.all.title": "យល់ព្រមសញ្ញាសម្គាល់ទាំងអស់?",
+  "flag.all.text": {
+    "other": "{n} សញ្ញាសម្គាល់នៅត្រូវពិនិត្យ។ ការយល់ព្រមនឹងរាប់ពួកវាទាំងអស់ថាបានពិនិត្យ។ មិនធ្វើវិញមួយដង អាចត្រឡប់វាមកវិញ។"
+  },
+  "flag.all.ok": {
+    "other": "យល់ព្រមសញ្ញាសម្គាល់ {n}"
+  },
+  "flag.all.done": {
+    "other": "បានយល់ព្រមសញ្ញាសម្គាល់ {n} ថាបានពិនិត្យ។"
+  },
+  "undo.accept.all": "យល់ព្រមសញ្ញាសម្គាល់ទាំងអស់",
   "flag.none": "គ្មានសញ្ញាសម្គាល់ដែលបានសម្គាល់នៅសល់ទេ។",
   "flag.at": "សញ្ញាសម្គាល់ដែលបានសម្គាល់ទី {i} នៃ {n}។",
   "cmp.flagged": {
@@ -2152,6 +2165,7 @@
   },
   "cad.count.already": "{n} ត្រូវបានរាប់រួចហើយលើធាតុនេះ។",
   "cad.count.insideblocks": "{n} នៅក្នុងប្លុកផ្សេងទៀត។",
+  "cad.count.legendskipped": "{n} ក្នុងតារាងនិមិត្តសញ្ញានៃគំនូរប្លង់ ត្រូវបានរំលង។",
   "cad.count.hiddenskipped": "{n} នៅលើស្រទាប់លាក់ត្រូវបានទុកចោល។",
   "cad.count.stacked": "{n} ស្ថិតនៅលើកំពូលនៃវត្ថុប្រភេទដូចគ្នាពិតប្រាកដ (រាប់ជាវត្ថុដាច់ដោយឡែក)។",
   "cad.count.add": {
@@ -3229,6 +3243,15 @@
   "ccdwg.read.r12_anomaly": {
     "other": "កំណត់ត្រា R10 / R12 {n} មិនអាចដាក់បានទេ៖ {what}"
   },
+  "companyname.legend": "Company name",
+  "companyname.label": "Name shown in the header",
+  "companyname.ph": "Your company",
+  "companyname.help": "Shows your company name beside the app name in the header of Studio and all eight apps, for your company's own use. It is plain text, up to 24 characters, and follows your account to every computer. On screen only: saved files, exports, plots and shared sessions do not change. About and licence screens keep CadCraft's name. Leave it empty for the standard header.",
+  "companyname.needs": "A company name needs a paid license on your account. Without one the standard header shows.",
+  "companyname.signin": "Sign in to the website with an account that holds a paid license to set a company name. Signed out, the standard header shows.",
+  "companyname.saved": "Saved to your account.",
+  "companyname.cleared": "The standard header is back.",
+  "companyname.failed": "That could not be saved right now.",
   "m3d.tool.follow_me": "ធ្វើតាមខ្ញុំ",
   "m3d.tool.place_component": "ដាក់សមាសធាតុ",
   "m3d.tool.stands_on_face": "នៅលើផ្ទៃមុខ",
@@ -3277,6 +3300,13 @@
   "m3d.tool.touch_loose": "ធរណីមាត្រដោយឡែកក្នុងក្រុមនេះ",
   "m3d.tool.copied_type_3x_for_more_copies": "បានចម្លង។ វាយ 3x សម្រាប់ច្បាប់បន្ថែមជាប់គ្នា ឬ /3 ដើម្បីចែកចម្ងាយ។",
   "m3d.tool.click_the_centre_of_rotation_on": "ចុចចំណុចកណ្ដាលនៃការបង្វិល (លើផ្ទៃដើម្បីបង្វិលក្នុងប្លង់របស់វា; គ្រាប់ចុចព្រួញជ្រើសអ័ក្ស)។",
+  "m3d.tool.rotate_axis_edge": "Click a straight edge: the turn runs along it, through the center.",
+  "m3d.tool.rotate_axis_two": "Click a second point: the turn runs along the line from the center to it.",
+  "m3d.axis.label": "Axis",
+  "m3d.axis.auto": "Auto",
+  "m3d.axis.edge": "Edge",
+  "m3d.axis.two": "Two points",
+  "m3d.axis.title": "Rotate: which axis to turn about. Auto uses the arrow-key lock, the face or the blue axis; Edge takes the direction of an edge you click; Two points takes the line from the center to a second point.",
   "m3d.tool.click_a_point_to_start_the": "ចុចចំណុចមួយដើម្បីចាប់ផ្តើមមុំ។",
   "m3d.tool.click_to_set_the_angle_or": "ចុចដើម្បីកំណត់មុំ ឬវាយជាដឺក្រេ។",
   "m3d.tool.rotate_copy_off": "Ctrl ធ្វើច្បាប់ចម្លង។",
@@ -3649,6 +3679,7 @@
   "m3d.tool.section_placed": "{name} ត្រូវបានដាក់ និងកំពុងកាត់។ ជ្រើសរើសគ្រោងរបស់វាដើម្បីរំកិលវាកាត់ម៉ូដែល បញ្ច្រាសវា ឬបិទការកាត់។",
   "m3d.undo.section": "ប្លង់កាត់",
   "m3d.section.name": "ប្លង់កាត់ {n}",
+  "m3d.section-styles.too_many": "Too many section styles ({max})",
   "m3d.tool.pick_a_group": "ចុចក្រុម ឬគ្រឿង។",
   "m3d.toolname.pick": "ជ្រើសរើស",
   "m3d.toolname.axes": "អ័ក្ស",
@@ -3769,5 +3800,14 @@
   "m3d.undo.leader_end": "ផ្លាស់ទីចំណុចចង្អុល",
   "m3d.undo.leader_text": "ប្តូរពាក្យខ្សែចង្អុល",
   "m3d.toolname.shapes": "រាង",
-  "m3d.toolname.sectionbox": "ប្រអប់កាត់"
+  "m3d.toolname.sectionbox": "ប្រអប់កាត់",
+  "m3d.tool.plane_red": "Plane: facing red. Press Right again to release.",
+  "m3d.tool.plane_green": "Plane: facing green. Press Left again to release.",
+  "m3d.tool.plane_blue": "Plane: facing blue (level). Press Up again to release.",
+  "m3d.tool.plane_off": "Plane released: the shape follows the face or the ground under the pointer.",
+  "m3d.zone.overlap": "មិនបានពង្រីក៖ តំបន់ការពារ {a} និង {b} ត្រួតគ្នា ឬប៉ះគ្នា។ រំកិលមួយ ឬបិទមួយ។",
+  "m3d.zone.overlap_copies": "មិនបានពង្រីក៖ ច្បាប់ចម្លងពីរនៃតំបន់ការពារ {a} ត្រួតគ្នា ឬប៉ះគ្នា។ រំកិលមួយ ឬបិទមួយ។",
+  "m3d.zone.too_small": "មិនបានពង្រីក៖ វត្ថុនឹងតូចចូលទៅក្នុងតំបន់ការពារ។ ប្រើកត្តាធំជាង ឬបិទតំបន់។",
+  "m3d.zone.mesh": "មិនបានពង្រីក៖ តំបន់ការពារទៅដល់ម៉ែស {name} ហើយម៉ែសមិនអាចរក្សាផ្នែកខ្លួនឯងនៅឡើយទេ។ បិទតំបន់ដើម្បីពង្រីកវា។",
+  "m3d.zone.worked_out": "មិនបានពង្រីក៖ តំបន់ការពារទៅដល់ {name} ដែលរូបរាងត្រូវបានគណនាពីវត្ថុមួយទៀត។ បំបែកវាជាមុនសិន ឬបិទតំបន់។"
 }

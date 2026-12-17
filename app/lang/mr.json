@@ -191,6 +191,22 @@
   },
   "flag.note": "सुधारणेत या खुणेखालील ड्रॉइंग बदलले आहे. नवीन ड्रॉइंगशी तपासा, मग तपासले निवडा.",
   "flag.checked": "तपासले",
+  "flag.all.btn": "सर्व स्वीकारा",
+  "flag.all.title.tip": "पुनरावलोकनानंतर तपासायची उरलेली प्रत्येक खूण तपासलेली म्हणून मोजा. एक पूर्ववत करा ती परत घेते.",
+  "flag.all.title": "सर्व खुणा स्वीकारायच्या?",
+  "flag.all.text": {
+    "one": "1 खूण अजून तपासायची आहे. ती स्वीकारल्यास ती तपासलेली म्हणून मोजली जाईल. एक पूर्ववत करा ती परत घेते.",
+    "other": "{n} खुणा अजून तपासायच्या आहेत. त्या स्वीकारल्यास त्या सर्व तपासलेल्या म्हणून मोजल्या जातील. एक पूर्ववत करा त्या परत घेते."
+  },
+  "flag.all.ok": {
+    "one": "1 खूण स्वीकारा",
+    "other": "{n} खुणा स्वीकारा"
+  },
+  "flag.all.done": {
+    "one": "1 खूण तपासलेली म्हणून स्वीकारली.",
+    "other": "{n} खुणा तपासलेल्या म्हणून स्वीकारल्या."
+  },
+  "undo.accept.all": "सर्व खुणा स्वीकारा",
   "flag.none": "चिन्हांकित खुणा शिल्लक नाहीत.",
   "flag.at": "चिन्हांकित खूण {i} / {n}.",
   "cmp.flagged": {
@@ -2269,6 +2285,7 @@
   },
   "cad.count.already": "{n} आधीच या आयटमवर मोजलेले आहेत.",
   "cad.count.insideblocks": "{n} इतर ब्लॉकच्या आत आहेत.",
+  "cad.count.legendskipped": "ड्रॉइंगच्या लीजेंडमधील {n} वगळले.",
   "cad.count.hiddenskipped": "{n} लपविलेल्या लेयरवरील वगळले.",
   "cad.count.stacked": "{n} एकाच प्रकारच्या दुसऱ्या वस्तूवर अगदी वर आहेत (स्वतंत्र वस्तू म्हणून मोजले).",
   "cad.count.add": {
@@ -3408,6 +3425,15 @@
     "one": "{n} R10 / R12 नोंद ठेवता आली नाही: {what}",
     "other": "{n} R10 / R12 नोंदी ठेवता आल्या नाहीत: {what}"
   },
+  "companyname.legend": "Company name",
+  "companyname.label": "Name shown in the header",
+  "companyname.ph": "Your company",
+  "companyname.help": "Shows your company name beside the app name in the header of Studio and all eight apps, for your company's own use. It is plain text, up to 24 characters, and follows your account to every computer. On screen only: saved files, exports, plots and shared sessions do not change. About and licence screens keep CadCraft's name. Leave it empty for the standard header.",
+  "companyname.needs": "A company name needs a paid license on your account. Without one the standard header shows.",
+  "companyname.signin": "Sign in to the website with an account that holds a paid license to set a company name. Signed out, the standard header shows.",
+  "companyname.saved": "Saved to your account.",
+  "companyname.cleared": "The standard header is back.",
+  "companyname.failed": "That could not be saved right now.",
   "m3d.tool.follow_me": "फॉलो मी",
   "m3d.tool.place_component": "घटक ठेवा",
   "m3d.tool.stands_on_face": "पृष्ठभागावर",
@@ -3456,6 +3482,13 @@
   "m3d.tool.touch_loose": "या गटातील सैल भूमिती",
   "m3d.tool.copied_type_3x_for_more_copies": "कॉपी केली. सलग अधिक कॉपीसाठी 3x टाइप करा, किंवा अंतर विभागण्यासाठी /3.",
   "m3d.tool.click_the_centre_of_rotation_on": "फिरवण्याचे केंद्र क्लिक करा (त्याच्या प्लेनमध्ये फिरवण्यासाठी पृष्ठभागावर; बाण की अक्ष निवडतात).",
+  "m3d.tool.rotate_axis_edge": "Click a straight edge: the turn runs along it, through the center.",
+  "m3d.tool.rotate_axis_two": "Click a second point: the turn runs along the line from the center to it.",
+  "m3d.axis.label": "Axis",
+  "m3d.axis.auto": "Auto",
+  "m3d.axis.edge": "Edge",
+  "m3d.axis.two": "Two points",
+  "m3d.axis.title": "Rotate: which axis to turn about. Auto uses the arrow-key lock, the face or the blue axis; Edge takes the direction of an edge you click; Two points takes the line from the center to a second point.",
   "m3d.tool.click_a_point_to_start_the": "कोन सुरू करण्यासाठी बिंदू क्लिक करा.",
   "m3d.tool.click_to_set_the_angle_or": "कोन निश्चित करण्यासाठी क्लिक करा, किंवा अंश टाइप करा.",
   "m3d.tool.rotate_copy_off": "Ctrl कॉपी तयार करते.",
@@ -3832,6 +3865,7 @@
   "m3d.tool.section_placed": "{name} ठेवले आणि कापत आहे. ते मॉडेलमधून सरकवण्यासाठी, उलटवण्यासाठी किंवा कट बंद करण्यासाठी त्याची बाह्यरेषा निवडा.",
   "m3d.undo.section": "सेक्शन समतल",
   "m3d.section.name": "सेक्शन {n}",
+  "m3d.section-styles.too_many": "Too many section styles ({max})",
   "m3d.tool.pick_a_group": "एक गट किंवा घटक क्लिक करा.",
   "m3d.toolname.pick": "निवडा",
   "m3d.toolname.axes": "अक्ष",
@@ -3952,5 +3986,16 @@
   "m3d.undo.leader_end": "लीडर बिंदू हलवा",
   "m3d.undo.leader_text": "लीडर शब्द बदला",
   "m3d.toolname.shapes": "आकार",
-  "m3d.toolname.sectionbox": "सेक्शन बॉक्स"
+  "m3d.toolname.sectionbox": "सेक्शन बॉक्स",
+  "m3d.tool.plane_red": "Plane: facing red. Press Right again to release.",
+  "m3d.tool.plane_green": "Plane: facing green. Press Left again to release.",
+  "m3d.tool.plane_blue": "Plane: facing blue (level). Press Up again to release.",
+  "m3d.tool.plane_off": "Plane released: the shape follows the face or the ground under the pointer.",
+  "m3d.zone.overlap": "स्केल केले नाही: संरक्षित क्षेत्रे {a} आणि {b} एकमेकांवर आहेत किंवा स्पर्श करतात. एक हलवा, किंवा एक बंद करा.",
+  "m3d.zone.overlap_copies": "स्केल केले नाही: संरक्षित क्षेत्र {a} च्या दोन प्रती एकमेकांवर आहेत किंवा स्पर्श करतात. एक हलवा, किंवा एक बंद करा.",
+  "m3d.zone.too_small": "स्केल केले नाही: वस्तू संरक्षित क्षेत्रात आकुंचन पावेल. मोठा गुणक वापरा, किंवा क्षेत्र बंद करा.",
+  "m3d.zone.mesh": "स्केल केले नाही: एक संरक्षित क्षेत्र मेश {name} पर्यंत पोहोचते, आणि मेश अजून स्वतःचा भाग ठेवू शकत नाही. स्केल करण्यासाठी क्षेत्र बंद करा.",
+  "m3d.zone.worked_out": "स्केल केले नाही: एक संरक्षित क्षेत्र {name} पर्यंत पोहोचते, ज्याचा आकार दुसऱ्या वस्तूवरून मोजला जातो. आधी ते एक्सप्लोड करा, किंवा क्षेत्र बंद करा.",
+  "assist.window.group": "विंडोची बटणे दाबा आणि तिचे फोटो घ्या (यातून संपादन, जतन आणि एक्स्पोर्टही करता येते)",
+  "assist.window.short": "विंडो"
 }

@@ -1,13 +1,13 @@
 ---
-title: Predizmera enega dela skupaj s sejo Live TeamWork
-summary: Kaj se spremeni v TakeoffCraft med sejo Live TeamWork iz CadCraft Studio: vse postavke in oznake vseh v eni predizmeri, enaki seštevki za vse, vaše lastno razveljavljanje in pridružitev iz brskalnika v istem omrežju.
+title: Predizmera enega dela skupaj s sejo TeamWork
+summary: Kaj se spremeni v TakeoffCraft med sejo TeamWork iz CadCraft Studio: vse postavke in oznake vseh v eni predizmeri, enaki seštevki za vse, vaše lastno razveljavljanje in pridružitev iz brskalnika v istem omrežju.
 keywords: live, live teamwork, studio live, skupaj, sodelovanje, seja, deli v živo, pridruži se, postavke, oznake, seštevki, predračun, kazalec, kurzor, drug drugega, imena, barva, izbor, razveljavitev, gostitelj
-from: 902b35d8
+from: e90de6e4
 ---
 
 ## Kaj se boste naučili
 
-Kaj se zgodi s predizmero, medtem ko več ljudi meri isto delo hkrati. CadCraft Studio zažene in pridruži sejo Live TeamWork (Deli v živo, Pridruži se); ta stran govori o samih predizmerah.
+Kaj se zgodi s predizmero, medtem ko več ljudi meri isto delo hkrati. CadCraft Studio zažene in pridruži sejo TeamWork (Deli v živo, Pridruži se); ta stran govori o samih predizmerah.
 
 ## Vsi merijo hkrati
 

@@ -1,13 +1,13 @@
 ---
-title: Live TeamWork ဖြင့် takeoff တစ်ခုကို အတူ လုပ်ဆောင်ပါ
-summary: CadCraft Studio မှ Live TeamWork session ထဲတွင် TakeoffCraft တွင် ဖြစ်ပေါ်သည်များ၊ items နှင့် အမှတ်အသား အားလုံးကို takeoff တစ်ခုတည်းတွင်၊ အားလုံးအတွက် စုစုပေါင်း တူညီခြင်း၊ ကိုယ်ပိုင် undo နှင့် browser မှ network တူတူတွင် ဝင်ရောက်ခြင်း။
+title: TeamWork ဖြင့် takeoff တစ်ခုကို အတူ လုပ်ဆောင်ပါ
+summary: CadCraft Studio မှ TeamWork session ထဲတွင် TakeoffCraft တွင် ဖြစ်ပေါ်သည်များ၊ items နှင့် အမှတ်အသား အားလုံးကို takeoff တစ်ခုတည်းတွင်၊ အားလုံးအတွက် စုစုပေါင်း တူညီခြင်း၊ ကိုယ်ပိုင် undo နှင့် browser မှ network တူတူတွင် ဝင်ရောက်ခြင်း။
 keywords: live, live teamwork, studio live, အတူတကွ, ပူးပေါင်း, session, live မျှဝေ, ဝင်ရောက်, items, အမှတ်အသားများ, စုစုပေါင်းများ, ခန့်မှန်းချက်, cursor, pointer, တစ်ဦးကိုတစ်ဦး မြင်ခြင်း, အမည်များ, အရောင်, ရွေးချယ်မှု, undo, host
-from: 902b35d8
+from: e90de6e4
 ---
 
 ## ဤအကြောင်းကို သင်ယူရမည်
 
-takeoff တစ်ခုသည် လူများစွာ တစ်ပြိုင်နက် job တစ်ခုကို တိုင်းနေစဉ် ဘာဖြစ်သည်ကို။ CadCraft Studio သည် Live TeamWork session ကို စတင်ပြီး ဝင်ရောက်သည် (live မျှဝေရန်၊ ဝင်ရောက်ရန်); ဤစာမျက်နှာသည် takeoff ကိုယ်တိုင်အကြောင်း ဖြစ်သည်။
+takeoff တစ်ခုသည် လူများစွာ တစ်ပြိုင်နက် job တစ်ခုကို တိုင်းနေစဉ် ဘာဖြစ်သည်ကို။ CadCraft Studio သည် TeamWork session ကို စတင်ပြီး ဝင်ရောက်သည် (live မျှဝေရန်၊ ဝင်ရောက်ရန်); ဤစာမျက်နှာသည် takeoff ကိုယ်တိုင်အကြောင်း ဖြစ်သည်။
 
 ## အားလုံး တစ်ပြိုင်နက် တိုင်းခြင်း
 

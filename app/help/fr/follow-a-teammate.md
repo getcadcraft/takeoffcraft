@@ -2,7 +2,7 @@
 title: Suivre un coéquipier dans une session Live
 summary: Voyez qui est dans la session, ce que chacun fait, et alignez votre vue sur celle d'un coéquipier.
 keywords: suivre, live, liste des participants, classe, coéquipiers, présence, curseur, session, demander à tous de me suivre, enseignement
-from: 2c8fc397
+from: e4884a4a
 ---
 
 ## Ce que vous allez faire

@@ -2,7 +2,7 @@
 title: Landela umuntu ohlanganyela esikhathini se-Live
 summary: Bona ubani osesikhathini, ayenzani, futhi uhambise ukubuka kwakho kanye nokwakhe.
 keywords: landela, live, uhlu lwabantu, ikilasi, abahlanganyeli, ukukhona, isikhombisi, isikhathi, cela wonke umuntu andilandele, ukufundisa
-from: 2c8fc397
+from: e4884a4a
 ---
 
 ## Okuzokwenzeka

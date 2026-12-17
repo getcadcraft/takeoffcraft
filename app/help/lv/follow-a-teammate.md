@@ -2,7 +2,7 @@
 title: Komandas biedra sekošana Live sesijā
 summary: Skatiet, kas ir sesijā, ko viņi dara, un pārvietojiet savu skatu kopā ar viņu.
 keywords: sekot, live, dalībnieku saraksts, klase, komandas biedri, klātbūtne, kursors, sesija, lūgt visus sekot man, mācīšana
-from: 2c8fc397
+from: e4884a4a
 ---
 
 ## Ko jūs darīsiet

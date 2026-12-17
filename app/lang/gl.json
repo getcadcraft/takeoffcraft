@@ -191,6 +191,22 @@
   },
   "flag.note": "O debuxo cambiou debaixo desta marca na revisión. Compróbeo co debuxo novo e despois escolla Revisado.",
   "flag.checked": "Revisado",
+  "flag.all.btn": "Aceptar todas",
+  "flag.all.title.tip": "Contar como revisada cada marca que aínda queda por comprobar, despois dunha revisión. Un Desfacer o revirte.",
+  "flag.all.title": "Aceptar todas as marcas?",
+  "flag.all.text": {
+    "one": "Aínda hai 1 marca por comprobar. Aceptala conta como comprobada. Un Desfacer a revirte.",
+    "other": "Aínda hai {n} marcas por comprobar. Aceptalas conta como comprobadas. Un Desfacer as revirte."
+  },
+  "flag.all.ok": {
+    "one": "Aceptar 1 marca",
+    "other": "Aceptar {n} marcas"
+  },
+  "flag.all.done": {
+    "one": "1 marca aceptada como comprobada.",
+    "other": "{n} marcas aceptadas como comprobadas."
+  },
+  "undo.accept.all": "Aceptar todas as marcas",
   "flag.none": "Non quedan marcas marcadas.",
   "flag.at": "Marca marcada {i} de {n}.",
   "cmp.flagged": {
@@ -2269,6 +2285,7 @@
   },
   "cad.count.already": "{n} xa contados nesta partida.",
   "cad.count.insideblocks": "{n} están dentro doutros bloques.",
+  "cad.count.legendskipped": "Omitidos {n} da lenda do debuxo.",
   "cad.count.hiddenskipped": "{n} en capas ocultas deixados fóra.",
   "cad.count.stacked": "{n} están exactamente enriba doutro do mesmo tipo (contados como obxectos separados).",
   "cad.count.add": {
@@ -3408,6 +3425,15 @@
     "one": "{n} rexistro R10 / R12 non se puido colocar: {what}",
     "other": "{n} rexistros R10 / R12 non se puideron colocar: {what}"
   },
+  "companyname.legend": "Company name",
+  "companyname.label": "Name shown in the header",
+  "companyname.ph": "Your company",
+  "companyname.help": "Shows your company name beside the app name in the header of Studio and all eight apps, for your company's own use. It is plain text, up to 24 characters, and follows your account to every computer. On screen only: saved files, exports, plots and shared sessions do not change. About and licence screens keep CadCraft's name. Leave it empty for the standard header.",
+  "companyname.needs": "A company name needs a paid license on your account. Without one the standard header shows.",
+  "companyname.signin": "Sign in to the website with an account that holds a paid license to set a company name. Signed out, the standard header shows.",
+  "companyname.saved": "Saved to your account.",
+  "companyname.cleared": "The standard header is back.",
+  "companyname.failed": "That could not be saved right now.",
   "m3d.tool.follow_me": "Seguir o camiño",
   "m3d.tool.place_component": "Colocar compoñente",
   "m3d.tool.stands_on_face": "Nunha cara",
@@ -3456,6 +3482,13 @@
   "m3d.tool.touch_loose": "xeometría solta neste grupo",
   "m3d.tool.copied_type_3x_for_more_copies": "Copiado. Escriba 3x para máis copias seguidas, ou /3 para dividir a distancia.",
   "m3d.tool.click_the_centre_of_rotation_on": "Prema o centro de xiro (nunha cara para xirar no seu plano; as teclas de frecha escollen un eixe).",
+  "m3d.tool.rotate_axis_edge": "Click a straight edge: the turn runs along it, through the center.",
+  "m3d.tool.rotate_axis_two": "Click a second point: the turn runs along the line from the center to it.",
+  "m3d.axis.label": "Axis",
+  "m3d.axis.auto": "Auto",
+  "m3d.axis.edge": "Edge",
+  "m3d.axis.two": "Two points",
+  "m3d.axis.title": "Rotate: which axis to turn about. Auto uses the arrow-key lock, the face or the blue axis; Edge takes the direction of an edge you click; Two points takes the line from the center to a second point.",
   "m3d.tool.click_a_point_to_start_the": "Prema un punto para comezar a medir o ángulo.",
   "m3d.tool.click_to_set_the_angle_or": "Prema para fixar o ángulo, ou escriba os graos.",
   "m3d.tool.rotate_copy_off": "Ctrl fai unha copia.",
@@ -3832,6 +3865,7 @@
   "m3d.tool.section_placed": "{name} situado e cortando. Seleccione o seu contorno para deslizalo polo modelo, invertelo ou desactivar o corte.",
   "m3d.undo.section": "Plano de sección",
   "m3d.section.name": "Sección {n}",
+  "m3d.section-styles.too_many": "Too many section styles ({max})",
   "m3d.tool.pick_a_group": "Prema un grupo ou un compoñente.",
   "m3d.toolname.pick": "Escoller",
   "m3d.toolname.axes": "Eixos",
@@ -3952,5 +3986,16 @@
   "m3d.undo.leader_end": "Mover punto da chamada",
   "m3d.undo.leader_text": "Cambiar as palabras da chamada",
   "m3d.toolname.shapes": "Formas",
-  "m3d.toolname.sectionbox": "Caixa de corte"
+  "m3d.toolname.sectionbox": "Caixa de corte",
+  "m3d.tool.plane_red": "Plane: facing red. Press Right again to release.",
+  "m3d.tool.plane_green": "Plane: facing green. Press Left again to release.",
+  "m3d.tool.plane_blue": "Plane: facing blue (level). Press Up again to release.",
+  "m3d.tool.plane_off": "Plane released: the shape follows the face or the ground under the pointer.",
+  "m3d.zone.overlap": "Non escalado: as zonas protexidas {a} e {b} solápanse ou tocan. Mova unha ou desactive unha.",
+  "m3d.zone.overlap_copies": "Non escalado: dúas copias da zona protexida {a} solápanse ou tocan. Mova unha ou desactive unha.",
+  "m3d.zone.too_small": "Non escalado: o obxecto encollería dentro dunha zona protexida. Use un factor maior ou desactive a zona.",
+  "m3d.zone.mesh": "Non escalado: unha zona protexida alcanza a malla {name}, e unha malla aínda non pode conservar unha parte de si mesma. Desactive a zona para escalala.",
+  "m3d.zone.worked_out": "Non escalado: unha zona protexida alcanza {name}, cuxa forma se calcula a partir doutro obxecto. Descompóñao primeiro, ou desactive a zona.",
+  "assist.window.group": "Prema botóns e faga capturas da xanela (isto tamén pode editar, gardar e exportar)",
+  "assist.window.short": "xanela"
 }

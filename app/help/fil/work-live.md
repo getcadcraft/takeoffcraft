@@ -1,13 +1,13 @@
 ---
-title: Gumawa ng isang takeoff nang magkasama gamit ang Live TeamWork
-summary: Ano ang nagbabago sa TakeoffCraft habang nasa Live TeamWork session ka mula sa CadCraft Studio: ang mga item at marka ng lahat sa iisang takeoff, parehong kabuuan para sa lahat, sarili mong undo, at pagsali mula sa browser sa parehong network.
+title: Gumawa ng isang takeoff nang magkasama gamit ang TeamWork
+summary: Ano ang nagbabago sa TakeoffCraft habang nasa TeamWork session ka mula sa CadCraft Studio: ang mga item at marka ng lahat sa iisang takeoff, parehong kabuuan para sa lahat, sarili mong undo, at pagsali mula sa browser sa parehong network.
 keywords: live, live teamwork, studio live, magkasama, makipagtulungan, session, ibahagi nang live, sumali, item, marka, kabuuan, estimate, cursor, pointer, makita ang isa't isa, pangalan, kulay, pagpili, undo, host
-from: 902b35d8
+from: e90de6e4
 ---
 
 ## Ano ang matututunan mo
 
-Ano ang nangyayari sa isang takeoff habang maraming tao ang sumusukat sa parehong job nang sabay. Sinisimulan at sinasalihan ng CadCraft Studio ang Live TeamWork session (Ibahagi nang live, Sumali); ang pahinang ito ay tungkol sa mismong takeoff.
+Ano ang nangyayari sa isang takeoff habang maraming tao ang sumusukat sa parehong job nang sabay. Sinisimulan at sinasalihan ng CadCraft Studio ang TeamWork session (Ibahagi nang live, Sumali); ang pahinang ito ay tungkol sa mismong takeoff.
 
 ## Sabay-sabay ang lahat ng sukat
 

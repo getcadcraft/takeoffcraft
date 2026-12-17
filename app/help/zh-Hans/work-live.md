@@ -1,13 +1,13 @@
 ---
-title: 使用 Live TeamWork 协同完成一个项目的算量
-summary: 在从 CadCraft Studio 进行 Live TeamWork 协作时，TakeoffCraft 中会发生哪些变化：所有人的项目和标记位于同一个算量中、合计相同、各自的撤销，以及从同一网络中的浏览器加入。
+title: 使用 TeamWork 协同完成一个项目的算量
+summary: 在从 CadCraft Studio 进行 TeamWork 协作时，TakeoffCraft 中会发生哪些变化：所有人的项目和标记位于同一个算量中、合计相同、各自的撤销，以及从同一网络中的浏览器加入。
 keywords: live, live teamwork, studio live, 一起, 协作, 会话, 共享实时, 加入, 项目, 标记, 合计, 造价估算, 指针, 相互查看, 名称, 颜色, 选择, 撤销, 主持人
-from: 902b35d8
+from: e90de6e4
 ---
 
 ## 本页内容
 
-多人同时测量同一项目时，算量会发生什么变化。CadCraft Studio 负责启动和加入 Live TeamWork 会话（共享实时、加入）；本页说明的是算量本身。
+多人同时测量同一项目时，算量会发生什么变化。CadCraft Studio 负责启动和加入 TeamWork 会话（共享实时、加入）；本页说明的是算量本身。
 
 ## 所有人同时测量
 

@@ -186,6 +186,19 @@
   },
   "flag.note": "Lukisan berubah di bawah tanda ini dalam semakan. Semak dengan lukisan baharu, kemudian pilih Telah disemak.",
   "flag.checked": "Telah disemak",
+  "flag.all.btn": "Terima semua",
+  "flag.all.title.tip": "Kira setiap tanda yang masih perlu disemak sebagai telah disemak, selepas semakan. Satu Buat asal akan membatalkannya.",
+  "flag.all.title": "Terima semua tanda?",
+  "flag.all.text": {
+    "other": "{n} tanda masih perlu disemak. Menerimanya akan mengira kesemuanya sebagai telah disemak. Satu Buat asal akan membatalkan semuanya."
+  },
+  "flag.all.ok": {
+    "other": "Terima {n} tanda"
+  },
+  "flag.all.done": {
+    "other": "{n} tanda diterima sebagai telah disemak."
+  },
+  "undo.accept.all": "Terima semua tanda",
   "flag.none": "Tiada tanda bertanda lagi.",
   "flag.at": "Tanda bertanda {i} daripada {n}.",
   "cmp.flagged": {
@@ -2152,6 +2165,7 @@
   },
   "cad.count.already": "{n} sudah dikira pada item ini.",
   "cad.count.insideblocks": "{n} berada di dalam blok lain.",
+  "cad.count.legendskipped": "{n} dalam legenda lukisan diabaikan.",
   "cad.count.hiddenskipped": "{n} pada lapisan tersembunyi ditinggalkan.",
   "cad.count.stacked": "{n} betul-betul di atas objek lain yang sama jenisnya (dikira sebagai objek berasingan).",
   "cad.count.add": {
@@ -3229,6 +3243,15 @@
   "ccdwg.read.r12_anomaly": {
     "other": "{n} rekod R10 / R12 tidak dapat diletakkan: {what}"
   },
+  "companyname.legend": "Company name",
+  "companyname.label": "Name shown in the header",
+  "companyname.ph": "Your company",
+  "companyname.help": "Shows your company name beside the app name in the header of Studio and all eight apps, for your company's own use. It is plain text, up to 24 characters, and follows your account to every computer. On screen only: saved files, exports, plots and shared sessions do not change. About and licence screens keep CadCraft's name. Leave it empty for the standard header.",
+  "companyname.needs": "A company name needs a paid license on your account. Without one the standard header shows.",
+  "companyname.signin": "Sign in to the website with an account that holds a paid license to set a company name. Signed out, the standard header shows.",
+  "companyname.saved": "Saved to your account.",
+  "companyname.cleared": "The standard header is back.",
+  "companyname.failed": "That could not be saved right now.",
   "m3d.tool.follow_me": "Ikut saya",
   "m3d.tool.place_component": "Letak komponen",
   "m3d.tool.stands_on_face": "Pada muka",
@@ -3277,6 +3300,13 @@
   "m3d.tool.touch_loose": "geometri longgar dalam kumpulan ini",
   "m3d.tool.copied_type_3x_for_more_copies": "Disalin. Taip 3x untuk lebih banyak salinan berturut-turut, atau /3 untuk membahagikan jarak.",
   "m3d.tool.click_the_centre_of_rotation_on": "Klik pusat putaran (pada muka untuk memutar dalam satahnya; kekunci anak panah memilih paksi).",
+  "m3d.tool.rotate_axis_edge": "Click a straight edge: the turn runs along it, through the center.",
+  "m3d.tool.rotate_axis_two": "Click a second point: the turn runs along the line from the center to it.",
+  "m3d.axis.label": "Axis",
+  "m3d.axis.auto": "Auto",
+  "m3d.axis.edge": "Edge",
+  "m3d.axis.two": "Two points",
+  "m3d.axis.title": "Rotate: which axis to turn about. Auto uses the arrow-key lock, the face or the blue axis; Edge takes the direction of an edge you click; Two points takes the line from the center to a second point.",
   "m3d.tool.click_a_point_to_start_the": "Klik satu titik untuk mula sudut dari.",
   "m3d.tool.click_to_set_the_angle_or": "Klik untuk tetapkan sudut, atau taip darjah.",
   "m3d.tool.rotate_copy_off": "Ctrl membuat salinan.",
@@ -3649,6 +3679,7 @@
   "m3d.tool.section_placed": "{name} diletakkan dan sedang memotong. Pilih garis luarnya untuk menggelongsorkannya melalui model, membalikkannya atau mematikan potongan.",
   "m3d.undo.section": "Satah bahagian",
   "m3d.section.name": "Bahagian {n}",
+  "m3d.section-styles.too_many": "Too many section styles ({max})",
   "m3d.tool.pick_a_group": "Klik kumpulan atau komponen.",
   "m3d.toolname.pick": "Pilih",
   "m3d.toolname.axes": "Paksi",
@@ -3769,5 +3800,14 @@
   "m3d.undo.leader_end": "Alih titik petunjuk",
   "m3d.undo.leader_text": "Tukar perkataan petunjuk",
   "m3d.toolname.shapes": "Bentuk",
-  "m3d.toolname.sectionbox": "Kotak keratan"
+  "m3d.toolname.sectionbox": "Kotak keratan",
+  "m3d.tool.plane_red": "Plane: facing red. Press Right again to release.",
+  "m3d.tool.plane_green": "Plane: facing green. Press Left again to release.",
+  "m3d.tool.plane_blue": "Plane: facing blue (level). Press Up again to release.",
+  "m3d.tool.plane_off": "Plane released: the shape follows the face or the ground under the pointer.",
+  "m3d.zone.overlap": "Tidak diskalakan: zon dilindungi {a} dan {b} bertindih atau bersentuhan. Alih salah satu, atau matikan salah satu.",
+  "m3d.zone.overlap_copies": "Tidak diskalakan: dua salinan zon dilindungi {a} bertindih atau bersentuhan. Alih salah satu, atau matikan salah satu.",
+  "m3d.zone.too_small": "Tidak diskalakan: objek akan mengecut ke dalam zon dilindungi. Gunakan faktor yang lebih besar, atau matikan zon.",
+  "m3d.zone.mesh": "Tidak diskalakan: zon dilindungi mencecah jejaring {name}, dan jejaring tidak boleh mengekalkan sebahagian daripada dirinya lagi. Matikan zon untuk menskalakannya.",
+  "m3d.zone.worked_out": "Tidak diskalakan: zon dilindungi mencecah {name}, yang bentuknya dikira daripada objek lain. Nyahpecahkan dahulu, atau matikan zon."
 }

@@ -191,6 +191,22 @@
   },
   "flag.note": "El plano cambió debajo de esta marca en la revisión. Controlala contra el plano nuevo, y luego elegí Revisado.",
   "flag.checked": "Revisado",
+  "flag.all.btn": "Aceptar todo",
+  "flag.all.title.tip": "Después de una revisión, contar como verificada cada marca que todavía falta revisar. Un Deshacer la devuelve.",
+  "flag.all.title": "¿Aceptar todas las marcas?",
+  "flag.all.text": {
+    "one": "1 marca todavía falta verificar. Aceptarla la cuenta como verificada. Un Deshacer la devuelve.",
+    "other": "{n} marcas todavía faltan verificar. Aceptarlas las cuenta todas como verificadas. Un Deshacer las devuelve."
+  },
+  "flag.all.ok": {
+    "one": "Aceptar 1 marca",
+    "other": "Aceptar {n} marcas"
+  },
+  "flag.all.done": {
+    "one": "1 marca aceptada como verificada.",
+    "other": "{n} marcas aceptadas como verificadas."
+  },
+  "undo.accept.all": "Aceptar todas las marcas",
   "flag.none": "No quedan marcas marcadas.",
   "flag.at": "Marca marcada {i} de {n}.",
   "cmp.flagged": {
@@ -2269,6 +2285,7 @@
   },
   "cad.count.already": "{n} ya contados en este ítem.",
   "cad.count.insideblocks": "{n} están dentro de otros bloques.",
+  "cad.count.legendskipped": "{n} de la leyenda del plano omitidos.",
   "cad.count.hiddenskipped": "{n} en capas ocultas dejados afuera.",
   "cad.count.stacked": "{n} están exactamente encima de otro del mismo tipo (contados como objetos separados).",
   "cad.count.add": {
@@ -3408,6 +3425,15 @@
     "one": "{n} registro R10 / R12 no pudo colocarse: {what}",
     "other": "{n} registros R10 / R12 no pudieron colocarse: {what}"
   },
+  "companyname.legend": "Company name",
+  "companyname.label": "Name shown in the header",
+  "companyname.ph": "Your company",
+  "companyname.help": "Shows your company name beside the app name in the header of Studio and all eight apps, for your company's own use. It is plain text, up to 24 characters, and follows your account to every computer. On screen only: saved files, exports, plots and shared sessions do not change. About and licence screens keep CadCraft's name. Leave it empty for the standard header.",
+  "companyname.needs": "A company name needs a paid license on your account. Without one the standard header shows.",
+  "companyname.signin": "Sign in to the website with an account that holds a paid license to set a company name. Signed out, the standard header shows.",
+  "companyname.saved": "Saved to your account.",
+  "companyname.cleared": "The standard header is back.",
+  "companyname.failed": "That could not be saved right now.",
   "m3d.tool.follow_me": "Seguir trayecto",
   "m3d.tool.place_component": "Colocar componente",
   "m3d.tool.stands_on_face": "En una cara",
@@ -3456,6 +3482,13 @@
   "m3d.tool.touch_loose": "geometría suelta en este grupo",
   "m3d.tool.copied_type_3x_for_more_copies": "Copiado. Escriba 3x para más copias seguidas, o /3 para dividir la distancia.",
   "m3d.tool.click_the_centre_of_rotation_on": "Haga clic en el centro de giro (sobre una cara para girar en su plano; las flechas eligen un eje).",
+  "m3d.tool.rotate_axis_edge": "Click a straight edge: the turn runs along it, through the center.",
+  "m3d.tool.rotate_axis_two": "Click a second point: the turn runs along the line from the center to it.",
+  "m3d.axis.label": "Axis",
+  "m3d.axis.auto": "Auto",
+  "m3d.axis.edge": "Edge",
+  "m3d.axis.two": "Two points",
+  "m3d.axis.title": "Rotate: which axis to turn about. Auto uses the arrow-key lock, the face or the blue axis; Edge takes the direction of an edge you click; Two points takes the line from the center to a second point.",
   "m3d.tool.click_a_point_to_start_the": "Haga clic en un punto desde donde empezar el ángulo.",
   "m3d.tool.click_to_set_the_angle_or": "Haga clic para fijar el ángulo, o escriba los grados.",
   "m3d.tool.rotate_copy_off": "Ctrl hace una copia.",
@@ -3832,6 +3865,7 @@
   "m3d.tool.section_placed": "{name} omoĩ ha ojecorta. Emboty su contorno ojeguejy vaerã modelo rupi, ojeguapy jey térã corte ojejoko.",
   "m3d.undo.section": "Plano de sección",
   "m3d.section.name": "Sección {n}",
+  "m3d.section-styles.too_many": "Too many section styles ({max})",
   "m3d.tool.pick_a_group": "Emboty grupo térã componente.",
   "m3d.toolname.pick": "Elegir",
   "m3d.toolname.axes": "Ejes",
@@ -3952,5 +3986,14 @@
   "m3d.undo.leader_end": "Mover punto de la guía",
   "m3d.undo.leader_text": "Cambiar textos de guía",
   "m3d.toolname.shapes": "Formas",
-  "m3d.toolname.sectionbox": "Caja de corte"
+  "m3d.toolname.sectionbox": "Caja de corte",
+  "m3d.tool.plane_red": "Plane: facing red. Press Right again to release.",
+  "m3d.tool.plane_green": "Plane: facing green. Press Left again to release.",
+  "m3d.tool.plane_blue": "Plane: facing blue (level). Press Up again to release.",
+  "m3d.tool.plane_off": "Plane released: the shape follows the face or the ground under the pointer.",
+  "m3d.zone.overlap": "No escalado: las zonas protegidas {a} y {b} se superponen o se tocan. Mueva una, o desactive una.",
+  "m3d.zone.overlap_copies": "No escalado: dos copias de la zona protegida {a} se superponen o se tocan. Mueva una, o desactive una.",
+  "m3d.zone.too_small": "No escalado: el objeto se achicaría dentro de una zona protegida. Use un factor mayor, o desactive la zona.",
+  "m3d.zone.mesh": "No escalado: una zona protegida alcanza la malla {name}, y una malla todavía no puede mantener una parte de sí misma. Desactive la zona para escalarla.",
+  "m3d.zone.worked_out": "No escalado: una zona protegida alcanza {name}, cuya forma se calcula a partir de otro objeto. Descomponga primero ese objeto, o desactive la zona."
 }

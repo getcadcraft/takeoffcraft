@@ -1,13 +1,13 @@
 ---
-title: Hal xisaabin oo wada ah ku samee Live TeamWork
-summary: Waxa isbeddela TakeoffCraft inta aad ku jirto fadhiga Live TeamWork ee CadCraft Studio: walxaha iyo calaamadaha qof kasta hal xisaabin, wadarta isku mid ah dhammaantood, undo-gaaga gaarka ah, iyo ku biirista browser-ka isla shabakadda.
+title: Hal xisaabin oo wada ah ku samee TeamWork
+summary: Waxa isbeddela TakeoffCraft inta aad ku jirto fadhiga TeamWork ee CadCraft Studio: walxaha iyo calaamadaha qof kasta hal xisaabin, wadarta isku mid ah dhammaantood, undo-gaaga gaarka ah, iyo ku biirista browser-ka isla shabakadda.
 keywords: live, live teamwork, studio live, wada, iskaashi, fadhi, wadaag live, ku biir, walxo, calaamado, wadar, qiyaas, cursor, dhibic, is arag, magacyo, midab, xulasho, undo, martiqaad
-from: 902b35d8
+from: e90de6e4
 ---
 
 ## Waxa aad baran doontid
 
-Waxa ka dhaca xisaabinta markii dhowr qof ay isla shaqada isla waqtiga cabbiraan. CadCraft Studio wuxuu bilaabaa oo ku biiraa fadhiga Live TeamWork (Wadaag live, Ku biir); bogaggan waxay ka hadlayaan xisaabinta laftiisa.
+Waxa ka dhaca xisaabinta markii dhowr qof ay isla shaqada isla waqtiga cabbiraan. CadCraft Studio wuxuu bilaabaa oo ku biiraa fadhiga TeamWork (Wadaag live, Ku biir); bogaggan waxay ka hadlayaan xisaabinta laftiisa.
 
 ## Qof walba isla waqtiga cabbira
 

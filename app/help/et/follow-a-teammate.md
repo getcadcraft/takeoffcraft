@@ -2,7 +2,7 @@
 title: Kaasaja jälgimine Live-seansil
 summary: Vaata, kes seansil on, mida nad teevad, ja liiguta oma vaadet koos nendega.
 keywords: jälgi, live, osalejate loend, klass, meeskonnakaaslased, kohalolek, kursor, seanss, palu kõigil mind jälgida, õpetamine
-from: 2c8fc397
+from: e4884a4a
 ---
 
 ## Mida sa teed

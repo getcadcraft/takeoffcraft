@@ -2,7 +2,7 @@
 title: Seguir a un compañero en una sesión en vivo
 summary: Vea quién está en la sesión, qué está haciendo y mueva su vista junto con la de esa persona.
 keywords: seguir, en vivo, lista de personas, clase, compañeros, presencia, cursor, sesión, pedir a todos que me sigan, enseñanza
-from: 2c8fc397
+from: e4884a4a
 ---
 
 ## Qué hará

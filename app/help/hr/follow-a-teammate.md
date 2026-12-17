@@ -2,7 +2,7 @@
 title: Praćenje suradnika u Live sesiji
 summary: Vidite tko je u sesiji, što radi, i pomičete svoj prikaz zajedno s njegovim.
 keywords: prati, live, popis sudionika, razred, suradnici, prisutnost, kursor, sesija, zamoli sve da me prate, podučavanje
-from: 2c8fc397
+from: e4884a4a
 ---
 
 ## Što ćete učiniti

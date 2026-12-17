@@ -2,7 +2,7 @@
 title: Sekti kolegą tiesioginėje sesijoje
 summary: Pamatykite, kas yra sesijoje, ką jie daro, ir perkelkite savo vaizdą kartu su jų.
 keywords: sekti, tiesiogiai, dalyvių sąrašas, klasė, kolegos, buvimas, žymeklis, sesija, paprašyti visų sekti mane, mokymas
-from: 2c8fc397
+from: e4884a4a
 ---
 
 ## Ką darysite

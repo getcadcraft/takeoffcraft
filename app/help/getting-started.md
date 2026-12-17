@@ -3,7 +3,7 @@ title: Getting started with TakeoffCraft
 summary: What TakeoffCraft does, where it runs, and your first measured and priced item from a PDF plan set.
 section: start
 order: 10
-keywords: start, first takeoff, quick start, introduction, estimate, quantity takeoff, plan set, pdf
+keywords: start, first takeoff, quick start, introduction, estimate, quantity takeoff, plan set, pdf, list of files, file list, CSV, spreadsheet, file register
 ---
 
 TakeoffCraft measures plan sets, PDFs and DWG or DXF drawings, and turns the measurements into a priced estimate. You open the files (a drawing counts straight from its blocks: see [Open a DWG or DXF drawing](topic:open-a-drawing)), give each sheet a scale (a drawing brings its own), make **items** (a wall type, a floor finish, a fixture), and click on the sheets to take them off. Quantities, costs and the job total update as you go. You can export the estimate as a spreadsheet and a copy of the PDFs with your takeoff drawn in.
@@ -19,7 +19,7 @@ TakeoffCraft runs in your web browser. Open TakeoffCraft and the screen is ready
 - It works with no internet connection once you choose {{ui:Save for offline}} in the app bar and it says {{ui:Offline ready}}. See [Working offline](common:offline).
 - Cloud saving is not available yet. For a desktop app, TakeoffCraft comes in CadCraft Studio, with the other seven apps.
 
-**Recent files on the start screen** appear as tiles with a small picture of each file as it looked at its last save; the two buttons beside {{ui:Recent files}} switch to a plain list and back. The pictures stay on this computer, are never sent anywhere, and go when you take a file off the list. {{ui:Add a description}} under a tile or row takes one line of your own words (up to 200 characters); it is kept with that file's entry on this computer only, not written into the file. Files are listed in Chrome, Edge and CadCraft Studio; where saving is a download, the picture goes to the file you opened. A picture is taken when you save the takeoff. Press Enter to keep a description, or Escape to leave it as it was. The start screen shows the six newest files and remembers for each app whether you chose tiles or the list. A file not saved since the pictures arrived shows a plain icon until its next save.
+**Recent files on the start screen** appear as tiles with a small picture of each file as it looked at its last save; the two buttons beside {{ui:Recent files}} switch to a plain list and back. The pictures stay on this computer, are never sent anywhere, and go when you take a file off the list. {{ui:Add a description}} under a tile or row takes one line of your own words (up to 200 characters); it is kept with that file's entry on this computer only, not written into the file. Files are listed in Chrome, Edge and CadCraft Studio; where saving is a download, the picture goes to the file you opened. A picture is taken when you save the takeoff. Press Enter to keep a description, or Escape to leave it as it was. The start screen shows the six newest files and remembers for each app whether you chose tiles or the list. A file not saved since the pictures arrived shows a plain icon until its next save. In the lab build, {{ui:Save list}} under the list saves recent-files.csv, a spreadsheet file with one line for each file of this app in the recent list: name, folder, size in bytes, last changed, last opened, last saved here and your description. It includes the files past those shown, up to the twenty the app keeps, so it is a list of recent files and not of every file in a folder. In a browser the file is downloaded and the folder column is empty; CadCraft Studio asks where to save it. A file saved as a download has no size. Text that a spreadsheet would run as a formula is kept as text, with an apostrophe in front. A phone's short start card does not show the button.
 
 ## Your first takeoff in ten steps
 
@@ -45,6 +45,10 @@ This walk-through measures one wall type and prices it. It takes a few minutes o
 :::tip
 Press {{key:Esc}} to stop whatever you are doing and go back to the {{ui:Select}} tool. {{key:Mod+Z}} undoes any change.
 :::
+
+In the lab build, {{ui:Tour of the screen}} goes over the tools, the sheet, the sheet list, Properties, Quantities, command search and Help, one at a time, on the layout you have. Open it from {{ui:Help}} or from the start card; a part your layout does not show is skipped.
+
+In the lab build, a first start offers a short card: {{ui:Show me around}} opens it, and its second step, {{ui:Choose your layout}}, draws up to four screen layouts with the one in use selected. Pick one and the app changes at once; going on without a pick keeps what you have. The last step offers the {{ui:Tour of the screen}} for the layout you chose. The first thing you draw closes the card, and on a phone the layout step is left out.
 
 ## What to read next
 

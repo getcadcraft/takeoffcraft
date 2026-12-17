@@ -2,7 +2,7 @@
 title: Raac xubin kale Live session-ka
 summary: Arag cida ku jirta session-ka, waxay sameynayaan, oo u dhaqaaq aragtaada iyada oo raacaysa qofkaas.
 keywords: raac, live, liiska dadka, fasal, asxaab, jiritaan, cursor, session, ku dalbo dhammaan inay i raacaan, barasho
-from: 2c8fc397
+from: e4884a4a
 ---
 
 ## Waxa aad samaynayso

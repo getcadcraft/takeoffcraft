@@ -1,13 +1,13 @@
 ---
-title: Izrada jednog predmjera zajedno uz Live TeamWork
-summary: Što se mijenja u TakeoffCraftu dok ste u sesiji Live TeamWork iz CadCraft Studija: stavke i oznake svih u jednom predmjeru, isti zbrojevi za sve, vaše vlastito poništavanje i pridruživanje iz preglednika na istoj mreži.
+title: Izrada jednog predmjera zajedno uz TeamWork
+summary: Što se mijenja u TakeoffCraftu dok ste u sesiji TeamWork iz CadCraft Studija: stavke i oznake svih u jednom predmjeru, isti zbrojevi za sve, vaše vlastito poništavanje i pridruživanje iz preglednika na istoj mreži.
 keywords: uživo, live teamwork, studio uživo, zajedno, suradnja, sesija, dijeljenje uživo, pridruži se, stavke, oznake, zbrojevi, predračun, kursor, pokazivač, vidjeti jedni druge, imena, boja, odabir, poništavanje, domaćin
-from: 902b35d8
+from: e90de6e4
 ---
 
 ## Što ćete naučiti
 
-Što se događa s predmjerom dok više ljudi mjeri isti posao u isto vrijeme. CadCraft Studio pokreće i pridružuje se sesiji Live TeamWork (Dijeli uživo, Pridruži se); ova stranica govori o samom predmjeru.
+Što se događa s predmjerom dok više ljudi mjeri isti posao u isto vrijeme. CadCraft Studio pokreće i pridružuje se sesiji TeamWork (Dijeli uživo, Pridruži se); ova stranica govori o samom predmjeru.
 
 ## Svi mjere istovremeno
 

@@ -2,7 +2,7 @@
 title: Seuraa tiimiläistä Live-istunnossa
 summary: Katso, kuka on istunnossa ja mitä hän tekee, ja siirrä näkymäsi hänen näkymänsä mukaan.
 keywords: seuranta, seuraa, live, henkilöluettelo, luokka, tiimiläiset, läsnäolo, kursori, istunto, pyydä kaikkia seuraamaan minua, opetus
-from: 2c8fc397
+from: e4884a4a
 ---
 
 ## Mitä teet

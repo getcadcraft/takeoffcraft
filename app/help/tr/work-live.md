@@ -1,13 +1,13 @@
 ---
-title: Live TeamWork ile tek bir işi birlikte metrajlayın
-summary: CadCraft Studio'daki bir Live TeamWork oturumundayken TakeoffCraft'ta neyin değiştiği: herkesin kalem ve işaretleri tek bir metrajda, herkes için aynı toplamlar, kendi geri almanız ve aynı ağdaki bir tarayıcıdan katılma.
+title: TeamWork ile tek bir işi birlikte metrajlayın
+summary: CadCraft Studio'daki bir TeamWork oturumundayken TakeoffCraft'ta neyin değiştiği: herkesin kalem ve işaretleri tek bir metrajda, herkes için aynı toplamlar, kendi geri almanız ve aynı ağdaki bir tarayıcıdan katılma.
 keywords: canlı, live teamwork, studio canlı, birlikte, işbirliği, oturum, canlı paylaş, katıl, kalemler, işaretler, toplamlar, keşif, imleç, işaretçi, birbirini görme, adlar, renk, seçim, geri al, ev sahibi
-from: 902b35d8
+from: e90de6e4
 ---
 
 ## Neler öğreneceksiniz
 
-Birkaç kişi aynı işi aynı anda ölçerken bir metrajın neler yaşadığını. CadCraft Studio, Live TeamWork oturumunu başlatır ve oturuma katılır (Canlı paylaş, Katıl); bu sayfa metrajın kendisi hakkındadır.
+Birkaç kişi aynı işi aynı anda ölçerken bir metrajın neler yaşadığını. CadCraft Studio, TeamWork oturumunu başlatır ve oturuma katılır (Canlı paylaş, Katıl); bu sayfa metrajın kendisi hakkındadır.
 
 ## Herkes aynı anda ölçer
 

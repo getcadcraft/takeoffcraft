@@ -2,7 +2,7 @@
 title: Følg en holdkammerat i en Live-session
 summary: Se hvem der er i sessionen, hvad de laver, og flyt din visning sammen med deres.
 keywords: følg, live, personliste, klasse, holdkammerater, tilstedeværelse, markør, session, bed alle om at følge mig, undervisning
-from: 2c8fc397
+from: e4884a4a
 ---
 
 ## Hvad du skal gøre

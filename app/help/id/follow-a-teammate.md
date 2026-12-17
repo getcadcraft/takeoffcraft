@@ -2,7 +2,7 @@
 title: Ikuti rekan dalam sesi Live
 summary: Lihat siapa yang ada di sesi, apa yang sedang mereka kerjakan, dan geser tampilan Anda mengikuti tampilan mereka.
 keywords: ikuti, live, daftar orang, kelas, rekan, kehadiran, kursor, sesi, minta semua orang mengikuti saya, mengajar
-from: 2c8fc397
+from: e4884a4a
 ---
 
 ## Yang akan Anda lakukan

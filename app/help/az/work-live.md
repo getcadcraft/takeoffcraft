@@ -1,13 +1,13 @@
 ---
-title: Live TeamWork ilə bir hesablamanı birlikdə aparın
-summary: TakeoffCraft-da CadCraft Studio-dan Live TeamWork sessiyasında olanda nə dəyişir: hamının elementləri və işarələri bir hesablamada, hamı üçün eyni cəmlər, öz geri qaytarmanız və eyni şəbəkədəki brauzerdən qoşulma.
+title: TeamWork ilə bir hesablamanı birlikdə aparın
+summary: TakeoffCraft-da CadCraft Studio-dan TeamWork sessiyasında olanda nə dəyişir: hamının elementləri və işarələri bir hesablamada, hamı üçün eyni cəmlər, öz geri qaytarmanız və eyni şəbəkədəki brauzerdən qoşulma.
 keywords: canlı, canlı teamwork, studio canlı, birlikdə, əməkdaşlıq, sessiya, canlı paylaş, qoşul, elementlər, işarələr, cəmlər, smeta, kursor, göstərici, bir-birini görün, adlar, rəng, seçim, geri qaytarma, sessiya sahibi
-from: 902b35d8
+from: e90de6e4
 ---
 
 ## Nə öyrənəcəksiniz
 
-Bir neçə nəfər eyni anda eyni işi ölçəndə hesablamaya nə olur. CadCraft Studio Live TeamWork sessiyasını başladır və ona qoşulur (**Canlı paylaş**, **Qoşul**); bu səhifə hesablamanın özü haqqındadır.
+Bir neçə nəfər eyni anda eyni işi ölçəndə hesablamaya nə olur. CadCraft TeamWork TeamWork sessiyasını başladır və ona qoşulur (**Canlı paylaş**, **Qoşul**); bu səhifə hesablamanın özü haqqındadır.
 
 ## Hamı eyni anda ölçür
 

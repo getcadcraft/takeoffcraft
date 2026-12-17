@@ -1,13 +1,13 @@
 ---
-title: Cuantificar un trabajo en equipo con Live TeamWork
-summary: Qué cambia en TakeoffCraft mientras está en una sesión de Live TeamWork desde CadCraft Studio: las partidas y marcas de todos en una sola cuantificación, los mismos totales para todos, su propio deshacer, y unirse desde un navegador en la misma red.
+title: Cuantificar un trabajo en equipo con TeamWork
+summary: Qué cambia en TakeoffCraft mientras está en una sesión de TeamWork desde CadCraft Studio: las partidas y marcas de todos en una sola cuantificación, los mismos totales para todos, su propio deshacer, y unirse desde un navegador en la misma red.
 keywords: en vivo, live, live teamwork, studio live, juntos, colaborar, sesión, compartir en vivo, unirse, partidas, marcas, totales, presupuesto, cursor, puntero, verse unos a otros, nombres, color, selección, deshacer, anfitrión
-from: 902b35d8
+from: e90de6e4
 ---
 
 ## Lo que aprenderá
 
-Lo que pasa con una cuantificación mientras varias personas miden el mismo trabajo al mismo tiempo. CadCraft Studio inicia y se une a la sesión de Live TeamWork (Compartir en vivo, Unirse); esta página trata sobre la cuantificación en sí.
+Lo que pasa con una cuantificación mientras varias personas miden el mismo trabajo al mismo tiempo. CadCraft Studio inicia y se une a la sesión de TeamWork (Compartir en vivo, Unirse); esta página trata sobre la cuantificación en sí.
 
 ## Todos miden a la vez
 

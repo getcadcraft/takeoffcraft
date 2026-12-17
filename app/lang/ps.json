@@ -191,6 +191,22 @@
   },
   "flag.note": "دا نښه په بیاکتنه کې د نقشې بدلون سره ده. نوې نقشه سره یې وګورئ، بیا کتل شوي وټاکئ.",
   "flag.checked": "کتل شوي",
+  "flag.all.btn": "ټول ومنل",
+  "flag.all.title.tip": "د بیاکتنې وروسته، هره نښه چې لاهم کتل پاتې ده د کتل شوې په توګه وشمېرئ. یو ځل بېرته کول یې بېرته اخلي.",
+  "flag.all.title": "ټولې نښې ومنل؟",
+  "flag.all.text": {
+    "one": "1 نښه لاهم کتل پاتې ده. منل یې د کتل شوې په توګه شمیرل کېږي. یو ځل بېرته کول یې بېرته اخلي.",
+    "other": "{n} نښې لاهم کتل پاتې دي. منل یې ټولې د کتل شوې په توګه شمیرل کېږي. یو ځل بېرته کول یې بېرته اخلي."
+  },
+  "flag.all.ok": {
+    "one": "1 نښه ومنل",
+    "other": "{n} نښې ومنل"
+  },
+  "flag.all.done": {
+    "one": "1 نښه د کتل شوې په توګه ومنل شوه.",
+    "other": "{n} نښې د کتل شوې په توګه ومنل شوې."
+  },
+  "undo.accept.all": "ټولې نښې ومنل",
   "flag.none": "پاتې نښه نشته چې وکتل شي.",
   "flag.at": "ساتل شوې نښه {i} له {n}.",
   "cmp.flagged": {
@@ -2269,6 +2285,7 @@
   },
   "cad.count.already": "{n} دمخه په دې توکي کې شمېرل شوي.",
   "cad.count.insideblocks": "{n} د نورو بلاکونو په دننه دي.",
+  "cad.count.legendskipped": "د نقشې په لیجنډ کې {n} پرېښودل شوي.",
   "cad.count.hiddenskipped": "{n} په پټو لایو کې پرېښودل شوي.",
   "cad.count.stacked": "{n} په بل همدې ډول شي باندې دقیقاً ایښودل شوي (د جلا شیانو په توګه شمېرل شوي).",
   "cad.count.add": {
@@ -3411,6 +3428,15 @@
     "one": "{n} R10 / R12 ریکارډ ځایول نشو: {what}",
     "other": "{n} R10 / R12 ریکارډونه ځایول نشول: {what}"
   },
+  "companyname.legend": "Company name",
+  "companyname.label": "Name shown in the header",
+  "companyname.ph": "Your company",
+  "companyname.help": "Shows your company name beside the app name in the header of Studio and all eight apps, for your company's own use. It is plain text, up to 24 characters, and follows your account to every computer. On screen only: saved files, exports, plots and shared sessions do not change. About and licence screens keep CadCraft's name. Leave it empty for the standard header.",
+  "companyname.needs": "A company name needs a paid license on your account. Without one the standard header shows.",
+  "companyname.signin": "Sign in to the website with an account that holds a paid license to set a company name. Signed out, the standard header shows.",
+  "companyname.saved": "Saved to your account.",
+  "companyname.cleared": "The standard header is back.",
+  "companyname.failed": "That could not be saved right now.",
   "m3d.tool.follow_me": "تعقیب کول",
   "m3d.tool.place_component": "برخه ایښودل",
   "m3d.tool.stands_on_face": "په یو مخ کې",
@@ -3459,6 +3485,13 @@
   "m3d.tool.touch_loose": "په دې ډله کې بېل جیومېټري",
   "m3d.tool.copied_type_3x_for_more_copies": "کاپي شو. په پرله‌پسې ډول د ډېرو کاپیو لپاره 3x ولیکئ، یا د واټن ویشلو لپاره /3.",
   "m3d.tool.click_the_centre_of_rotation_on": "د څرخښت مرکز ته کلیک وکړئ (په مخ کې د هغه په سطحه کې د اوښتلو لپاره؛ د تیرو کیلي محور ټاکي).",
+  "m3d.tool.rotate_axis_edge": "Click a straight edge: the turn runs along it, through the center.",
+  "m3d.tool.rotate_axis_two": "Click a second point: the turn runs along the line from the center to it.",
+  "m3d.axis.label": "Axis",
+  "m3d.axis.auto": "Auto",
+  "m3d.axis.edge": "Edge",
+  "m3d.axis.two": "Two points",
+  "m3d.axis.title": "Rotate: which axis to turn about. Auto uses the arrow-key lock, the face or the blue axis; Edge takes the direction of an edge you click; Two points takes the line from the center to a second point.",
   "m3d.tool.click_a_point_to_start_the": "د زاویې د پیل لپاره ټکي ته کلیک وکړئ.",
   "m3d.tool.click_to_set_the_angle_or": "د زاویې ټاکلو لپاره کلیک وکړئ، یا درجې ولیکئ.",
   "m3d.tool.rotate_copy_off": "Ctrl یوه کاپي جوړوي.",
@@ -3835,6 +3868,7 @@
   "m3d.tool.section_placed": "{name} ځای پر ځای شو او پرې کوي. د ماډل له لارې د لغزولو، معکوسولو یا پرې کول بندولو لپاره یې کرښه وټاکئ.",
   "m3d.undo.section": "مقطعي سطحه",
   "m3d.section.name": "مقطع {n}",
+  "m3d.section-styles.too_many": "Too many section styles ({max})",
   "m3d.tool.pick_a_group": "یوه ډله یا برخه کلیک وکړئ.",
   "m3d.toolname.pick": "ټاکل",
   "m3d.toolname.axes": "محورونه",
@@ -3955,5 +3989,16 @@
   "m3d.undo.leader_end": "د اشارې ټکی لېږدول",
   "m3d.undo.leader_text": "د لارښود کرښې متن بدلول",
   "m3d.toolname.shapes": "بڼې",
-  "m3d.toolname.sectionbox": "د برخې بکس"
+  "m3d.toolname.sectionbox": "د برخې بکس",
+  "m3d.tool.plane_red": "Plane: facing red. Press Right again to release.",
+  "m3d.tool.plane_green": "Plane: facing green. Press Left again to release.",
+  "m3d.tool.plane_blue": "Plane: facing blue (level). Press Up again to release.",
+  "m3d.tool.plane_off": "Plane released: the shape follows the face or the ground under the pointer.",
+  "m3d.zone.overlap": "پیمانه نه شوه: محافظت شوې سیمې {a} او {b} یو بل ته ننوتې یا لګېږي. یوه یې حرکت کړئ یا یوه بنده کړئ.",
+  "m3d.zone.overlap_copies": "پیمانه نه شوه: د محافظت شوې سیمې {a} دوه نقلونه یو بل ته ننوتي یا لګېږي. یو یې حرکت کړئ یا یو یې بنده کړئ.",
+  "m3d.zone.too_small": "پیمانه نه شوه: شی به د محافظت شوې سیمې دننه کوچنی شي. لوی فکتور وکاروئ یا سیمه بنده کړئ.",
+  "m3d.zone.mesh": "پیمانه نه شوه: محافظت شوې سیمه شبکې {name} ته رسېږي، او شبکه تر اوسه د ځان برخه نشي ساتلی. د پیمانې لپاره سیمه بنده کړئ.",
+  "m3d.zone.worked_out": "پیمانه نه شوه: محافظت شوې سیمه {name} ته رسېږي، چې شکل یې له بل شي څخه جوړېږي. لومړی یې تقسیم کړئ یا سیمه بنده کړئ.",
+  "assist.window.group": "تڼۍ وټکوئ او د کړکۍ انځورونه واخلئ (دا کولای شي سمون، خوندي کول او صادرول هم وکړي)",
+  "assist.window.short": "کړکۍ"
 }

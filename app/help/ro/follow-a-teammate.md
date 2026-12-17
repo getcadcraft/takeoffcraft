@@ -2,7 +2,7 @@
 title: Urmărirea unui coleg într-o sesiune Live
 summary: Vedeți cine este în sesiune, ce face fiecare și sincronizați vizualizarea cu cea a unei persoane.
 keywords: urmărire, live, listă de persoane, clasă, colegi, prezență, cursor, sesiune, cereți tuturor să mă urmărească, predare
-from: 2c8fc397
+from: e4884a4a
 ---
 
 ## Ce veți face

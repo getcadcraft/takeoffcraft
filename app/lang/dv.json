@@ -191,6 +191,22 @@
   },
   "flag.note": "މި މާކުގެ ދަށުން ރިވިޒަނުގައި ޑްރޯއިންග ބަދަލުވެއްޖެ. އާ ޑްރޯއިންގާ ބަލާ، ދެން ބަލާފައި ހޮވާ.",
   "flag.checked": "ބަލާފައި",
+  "flag.all.btn": "ހުރިހާ ގަބޫލުކުރޭ",
+  "flag.all.title.tip": "ރިވިޔު ކުރުމަށްފަހު، ބެލުމަށް ބާކީ ހުރި ހުރިހާ މާކެއް ބެލިކަމުގައި ގުނޭ. އަނބުރާ ކުރުމުން އެކަން ފަހަނައަޅާލެވޭ.",
+  "flag.all.title": "ހުރިހާ މާކް ގަބޫލުކުރެއްވުމަށް ޔަޤީންތޯ؟",
+  "flag.all.text": {
+    "one": "މާކް 1 ބެލުމަށް ބާކީ އޮވެއެވެ. ގަބޫލުކުރުމުން އެ މާކް ބެލިކަމުގައި ގުނެވޭ. އަނބުރާ ކުރުމުން އެކަން ފަހަނައަޅާލެވޭ.",
+    "other": "މާކް {n} ބެލުމަށް ބާކީ އޮވެއެވެ. ގަބޫލުކުރުމުން ހުރިހާ މާކެއް ބެލިކަމުގައި ގުނެވޭ. އަނބުރާ ކުރުމުން ހުރިހާ އެކަން ފަހަނައަޅާލެވޭ."
+  },
+  "flag.all.ok": {
+    "one": "މާކް 1 ގަބޫލުކުރޭ",
+    "other": "މާކް {n} ގަބޫލުކުރޭ"
+  },
+  "flag.all.done": {
+    "one": "މާކް 1 ބެލިކަމުގައި ގަބޫލުކުރެވިއްޖެ.",
+    "other": "މާކް {n} ބެލިކަމުގައި ގަބޫލުކުރެވިއްޖެ."
+  },
+  "undo.accept.all": "ހުރިހާ މާކް ގަބޫލުކުރޭ",
   "flag.none": "ފްލެގް ކުރެވުނު މާކެއް ނެތް.",
   "flag.at": "ފްލެގް ކުރެވުނު މާކު {i} / {n}.",
   "cmp.flagged": {
@@ -2269,6 +2285,7 @@
   },
   "cad.count.already": "މި އައިޓަމުގައި {n} ކުރިން ވެސް ގުނެވިފައެއް.",
   "cad.count.insideblocks": "{n} ބްލޮކްތަކުގެ ތެރޭގައި ހުރެއެވެ.",
+  "cad.count.legendskipped": "ޑްރޯއިންގުގެ ލެޖެންޑު: {n} ހިސާބުން ޚާރިޖުކުރެވިއްޖެ.",
   "cad.count.hiddenskipped": "ފޮރުވިފައިވާ ލޭޔަރުތަކުގައި {n} ނިކުމެއްޖެ.",
   "cad.count.stacked": "{n} ހުރީ އެއް ޖިންސުގެ އެއް އަމިއްލަ މައްޗަށް ރުޅި (ވަކި އޮބްޖެކްޓްތަކެއްގެ ގޮތުގައި ގުނެވިފައި).",
   "cad.count.add": {
@@ -3408,6 +3425,15 @@
     "one": "{n} R10 / R12 ރެކޯޑް ބެހެއްޓޭކަށް ނެތް: {what}",
     "other": "{n} R10 / R12 ރެކޯޑް ބެހެއްޓޭކަށް ނެތް: {what}"
   },
+  "companyname.legend": "Company name",
+  "companyname.label": "Name shown in the header",
+  "companyname.ph": "Your company",
+  "companyname.help": "Shows your company name beside the app name in the header of Studio and all eight apps, for your company's own use. It is plain text, up to 24 characters, and follows your account to every computer. On screen only: saved files, exports, plots and shared sessions do not change. About and licence screens keep CadCraft's name. Leave it empty for the standard header.",
+  "companyname.needs": "A company name needs a paid license on your account. Without one the standard header shows.",
+  "companyname.signin": "Sign in to the website with an account that holds a paid license to set a company name. Signed out, the standard header shows.",
+  "companyname.saved": "Saved to your account.",
+  "companyname.cleared": "The standard header is back.",
+  "companyname.failed": "That could not be saved right now.",
   "m3d.tool.follow_me": "Follow me",
   "m3d.tool.place_component": "ކޮމްޕޯނަންޓް ޖައްސާ",
   "m3d.tool.stands_on_face": "ފަރާތެއްގައި",
@@ -3456,6 +3482,13 @@
   "m3d.tool.touch_loose": "މި ގްރޫޕުގެ ބޭރު ޖިއޮމެޓްރީ",
   "m3d.tool.copied_type_3x_for_more_copies": "ކޮޕީ ކުރެވިފައި. ފަހިއަކަށް ކޮޕީ ކުރުމަށް 3x ލިޔޭ، ނުވަތަ ދުރު ބައިކޮޅު ކުރުމަށް /3 ލިޔޭ.",
   "m3d.tool.click_the_centre_of_rotation_on": "ރޮޓޭޝަނުގެ މެދު ކްލިކްކުރޭ (ފަރާތެއްގެ މައްޗަށް އެ ޕްލޭނުގައި އަރާ؛ އެރޭ ކީތައް އެކްސިސް ޚިޔާރުކުރޭ).",
+  "m3d.tool.rotate_axis_edge": "Click a straight edge: the turn runs along it, through the center.",
+  "m3d.tool.rotate_axis_two": "Click a second point: the turn runs along the line from the center to it.",
+  "m3d.axis.label": "Axis",
+  "m3d.axis.auto": "Auto",
+  "m3d.axis.edge": "Edge",
+  "m3d.axis.two": "Two points",
+  "m3d.axis.title": "Rotate: which axis to turn about. Auto uses the arrow-key lock, the face or the blue axis; Edge takes the direction of an edge you click; Two points takes the line from the center to a second point.",
   "m3d.tool.click_a_point_to_start_the": "ކޯނާ ފެށޭ ނުކުތާ ކްލިކްކުރޭ.",
   "m3d.tool.click_to_set_the_angle_or": "ކޯނާ ކަނޑައަޅާނަށް ކްލިކްކުރޭ، ނުވަތަ ޑިގްރީ ލިޔޭ.",
   "m3d.tool.rotate_copy_off": "Ctrl ކޮޕީ ހަދާ.",
@@ -3832,6 +3865,7 @@
   "m3d.tool.section_placed": "{name} ބާއްވައި ކަނޑަމުންދެއެވެ. އޭގެ ދަރަނި ޚިޔާރުކޮށް މޮޑެލް ތެރޭގައި ސްލައިޑް ކުރޭ، އުނި ކުރޭ ނުވަތަ ކަނޑުން ފޮހެލާ.",
   "m3d.undo.section": "ސެކްޝަން ޕްލޭން",
   "m3d.section.name": "ސެކްޝަން {n}",
+  "m3d.section-styles.too_many": "Too many section styles ({max})",
   "m3d.tool.pick_a_group": "ގްރޫޕަކަށް ނުވަތަ ކޮމްޕޮނަންޓަކަށް ކްލިކް ކުރޭ.",
   "m3d.toolname.pick": "ޚިޔާރުކުރޭ",
   "m3d.toolname.axes": "އެކްސިސް",
@@ -3952,5 +3986,16 @@
   "m3d.undo.leader_end": "ލީޑަރ ނުކުތާ ހިއްލާ",
   "m3d.undo.leader_text": "ލީޑަރ ލިޔުން ބަދަލުކުރޭ",
   "m3d.toolname.shapes": "ޝޭޕްސް",
-  "m3d.toolname.sectionbox": "ސެކްޝަން ބޯކްސް"
+  "m3d.toolname.sectionbox": "ސެކްޝަން ބޯކްސް",
+  "m3d.tool.plane_red": "Plane: facing red. Press Right again to release.",
+  "m3d.tool.plane_green": "Plane: facing green. Press Left again to release.",
+  "m3d.tool.plane_blue": "Plane: facing blue (level). Press Up again to release.",
+  "m3d.tool.plane_off": "Plane released: the shape follows the face or the ground under the pointer.",
+  "m3d.zone.overlap": "ސްކޭލް ނުކުރެވުނު: ޕްރޮޓެކްޓެޑް ޒޯންތައް {a} އާއި {b} އޮވާލައިގެން ނުވަތަ ޓަޗު ވެއެވެ. އެއް ހިއްލާ ކުރޭ، ނުވަތަ އެއް އޮފް ކުރޭ.",
+  "m3d.zone.overlap_copies": "ސްކޭލް ނުކުރެވުނު: ޕްރޮޓެކްޓެޑް ޒޯން {a}، ދެ ކޮޕީ އޮވާލައިގެން ނުވަތަ ޓަޗު ވެއެވެ. އެއް ހިއްލާ ކުރޭ، ނުވަތަ އެއް އޮފް ކުރޭ.",
+  "m3d.zone.too_small": "ސްކޭލް ނުކުރެވުނު: އޮބްޖެކްޓް ޕްރޮޓެކްޓެޑް ޒޯނެއްގެ ތެރޭ ކުޑަވެގެންދާނެ. ގިނަ ފެކްޓަރެއް ބޭނުންކުރޭ، ނުވަތަ ޒޯން އޮފް ކުރޭ.",
+  "m3d.zone.mesh": "ސްކޭލް ނުކުރެވުނު: ޕްރޮޓެކްޓެޑް ޒޯނެއް މެޝް {name} ޓަޗު ކުރެއެވެ، އަދި މެޝަކަށް އަމިއްލަ ބައެއް ރައްކާ ކުރެވޭ ހާލު އަދި ނެތެވެ. ސްކޭލް ކުރުމަށް ޒޯން އޮފް ކުރޭ.",
+  "m3d.zone.worked_out": "ސްކޭލް ނުކުރެވުނު: ޕްރޮޓެކްޓެޑް ޒޯނެއް {name} ޓަޗު ކުރެއެވެ، އެގެ ޝޭޕް އެހެން އޮބްޖެކްޓަކުން ހަދާފައިވާ. ފުރަތަމަ އެކްސްޕްލޯޑް ކުރޭ، ނުވަތަ ޒޯން އޮފް ކުރޭ.",
+  "assist.window.group": "ބަޓަން ފިތާ ކުރޭ އަދި ވިންޑޯގެ ފޮޓޯ ނަގާ (މިއީ އެޑިޓް، ސޭވް އަދި އެކްސްޕޯޓް ވެސް ކުރެވޭ)",
+  "assist.window.short": "ވިންޑޯ"
 }

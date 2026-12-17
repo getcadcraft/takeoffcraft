@@ -191,6 +191,22 @@
   },
   "flag.note": "Цртежот се променил под оваа ознака во ревизијата. Провери ја според новиот цртеж, па избери Проверено.",
   "flag.checked": "Проверено",
+  "flag.all.btn": "Прифати ги сите",
+  "flag.all.title.tip": "По прегледот, секоја ознака што е уште за проверка се брои како проверена. Со една команда Врати се враќа.",
+  "flag.all.title": "Да се прифатат сите ознаки?",
+  "flag.all.text": {
+    "one": "1 ознака е уште за проверка. Прифаќањето ја брои како проверена. Со една команда Врати се враќа.",
+    "other": "{n} ознаки се уште за проверка. Прифаќањето ги брои сите како проверени. Со една команда Врати се враќаат."
+  },
+  "flag.all.ok": {
+    "one": "Прифати 1 ознака",
+    "other": "Прифати {n} ознаки"
+  },
+  "flag.all.done": {
+    "one": "1 ознака е прифатена како проверена.",
+    "other": "{n} ознаки се прифатени како проверени."
+  },
+  "undo.accept.all": "Прифати ги сите ознаки",
   "flag.none": "Нема означени ознаки за проверка.",
   "flag.at": "Означена ознака {i} од {n}.",
   "cmp.flagged": {
@@ -2269,6 +2285,7 @@
   },
   "cad.count.already": "{n} веќе се броени на оваа ставка.",
   "cad.count.insideblocks": "{n} се во други блокови.",
+  "cad.count.legendskipped": "{n} од легендата на цртежот се изоставени.",
   "cad.count.hiddenskipped": "{n} на скриени слоеви се изоставени.",
   "cad.count.stacked": "{n} се точно еден врз друг со друг од ист вид (бројат како посебни објекти).",
   "cad.count.add": {
@@ -3408,6 +3425,15 @@
     "one": "{n} запис R10 / R12 не можеше да се постави: {what}",
     "other": "{n} записи R10 / R12 не можеа да се постават: {what}"
   },
+  "companyname.legend": "Company name",
+  "companyname.label": "Name shown in the header",
+  "companyname.ph": "Your company",
+  "companyname.help": "Shows your company name beside the app name in the header of Studio and all eight apps, for your company's own use. It is plain text, up to 24 characters, and follows your account to every computer. On screen only: saved files, exports, plots and shared sessions do not change. About and licence screens keep CadCraft's name. Leave it empty for the standard header.",
+  "companyname.needs": "A company name needs a paid license on your account. Without one the standard header shows.",
+  "companyname.signin": "Sign in to the website with an account that holds a paid license to set a company name. Signed out, the standard header shows.",
+  "companyname.saved": "Saved to your account.",
+  "companyname.cleared": "The standard header is back.",
+  "companyname.failed": "That could not be saved right now.",
   "m3d.tool.follow_me": "Следи ме",
   "m3d.tool.place_component": "Постави компонента",
   "m3d.tool.stands_on_face": "На страна",
@@ -3456,6 +3482,13 @@
   "m3d.tool.touch_loose": "слободна геометрија во оваа група",
   "m3d.tool.copied_type_3x_for_more_copies": "Копирано. Внеси 3x за повеќе копии по ред или /3 за делење на растојанието.",
   "m3d.tool.click_the_centre_of_rotation_on": "Кликни на центарот на ротација (на лице за да се сврти во својата рамнина; стрелките избираат оска).",
+  "m3d.tool.rotate_axis_edge": "Click a straight edge: the turn runs along it, through the center.",
+  "m3d.tool.rotate_axis_two": "Click a second point: the turn runs along the line from the center to it.",
+  "m3d.axis.label": "Axis",
+  "m3d.axis.auto": "Auto",
+  "m3d.axis.edge": "Edge",
+  "m3d.axis.two": "Two points",
+  "m3d.axis.title": "Rotate: which axis to turn about. Auto uses the arrow-key lock, the face or the blue axis; Edge takes the direction of an edge you click; Two points takes the line from the center to a second point.",
   "m3d.tool.click_a_point_to_start_the": "Кликни точка од која ќе го почнеш аголот.",
   "m3d.tool.click_to_set_the_angle_or": "Кликни за аголот или внеси степени.",
   "m3d.tool.rotate_copy_off": "Ctrl прави копија.",
@@ -3832,6 +3865,7 @@
   "m3d.tool.section_placed": "{name} е поставена и сече. Изберете го нејзиниот контур за да ја поместите низ моделот, да ја свртите или да го исклучите пресекот.",
   "m3d.undo.section": "Рамнина на пресек",
   "m3d.section.name": "Пресек {n}",
+  "m3d.section-styles.too_many": "Too many section styles ({max})",
   "m3d.tool.pick_a_group": "Кликнете на група или компонента.",
   "m3d.toolname.pick": "Избери",
   "m3d.toolname.axes": "Оски",
@@ -3952,5 +3986,14 @@
   "m3d.undo.leader_end": "Премести точка на водилка",
   "m3d.undo.leader_text": "Промени ги зборовите на ознаката",
   "m3d.toolname.shapes": "Облици",
-  "m3d.toolname.sectionbox": "Кутија за пресек"
+  "m3d.toolname.sectionbox": "Кутија за пресек",
+  "m3d.tool.plane_red": "Plane: facing red. Press Right again to release.",
+  "m3d.tool.plane_green": "Plane: facing green. Press Left again to release.",
+  "m3d.tool.plane_blue": "Plane: facing blue (level). Press Up again to release.",
+  "m3d.tool.plane_off": "Plane released: the shape follows the face or the ground under the pointer.",
+  "m3d.zone.overlap": "Не е скалирано: заштитените зони {a} и {b} се преклопуваат или допираат. Поместете една или исклучете една.",
+  "m3d.zone.overlap_copies": "Не е скалирано: две копии на заштитената зона {a} се преклопуваат или допираат. Поместете една или исклучете една.",
+  "m3d.zone.too_small": "Не е скалирано: објектот би се стиснал во заштитена зона. Користете поголем фактор или исклучете ја зоната.",
+  "m3d.zone.mesh": "Не е скалирано: заштитена зона допира до мрежата {name}, а мрежа сè уште не може да задржи дел од себе. Исклучете ја зоната за да ја скалирате.",
+  "m3d.zone.worked_out": "Не е скалирано: заштитена зона допира до {name}, чиј облик се пресметува од друг објект. Прво раскинете го или исклучете ја зоната."
 }

@@ -2,7 +2,7 @@
 title: Sledování člena týmu v relaci Live
 summary: Zobrazte, kdo je v relaci, co dělá, a posouvejte svůj pohled spolu s jeho pohledem.
 keywords: sledování, live, seznam osob, třída, členové týmu, přítomnost, kurzor, relace, požádat všechny, aby mě sledovali, výuka
-from: 2c8fc397
+from: e4884a4a
 ---
 
 ## Co budete dělat

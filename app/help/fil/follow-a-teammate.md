@@ -2,7 +2,7 @@
 title: Sundan ang kasamahan sa Live session
 summary: Tingnan kung sino ang nasa session, ano ang ginagawa nila, at ilipat ang view mo kasabay ng sa kanila.
 keywords: follow, live, listahan ng tao, klase, kasamahan, presence, cursor, session, hilingin sa lahat na sundan ako, pagtuturo
-from: 2c8fc397
+from: e4884a4a
 ---
 
 ## Ang gagawin mo

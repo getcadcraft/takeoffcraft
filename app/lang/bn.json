@@ -191,6 +191,22 @@
   },
   "flag.note": "সংশোধনে এই চিহ্নের নিচে ড্রয়িং বদলেছে। নতুন ড্রয়িংয়ের সঙ্গে মিলিয়ে দেখুন, তারপর যাচাই করা হয়েছে বেছে নিন।",
   "flag.checked": "যাচাই করা হয়েছে",
+  "flag.all.btn": "সব চিহ্ন গ্রহণ করুন",
+  "flag.all.title.tip": "একটি পর্যালোচনার পর এখনও যাচাই বাকি থাকা প্রতিটি চিহ্নকে যাচাইকৃত হিসেবে গণ্য করুন। একটি পূর্বাবস্থায় ফিরুন এটি ফিরিয়ে নেয়।",
+  "flag.all.title": "সব চিহ্ন গ্রহণ করবেন?",
+  "flag.all.text": {
+    "one": "1টি চিহ্ন এখনও যাচাই করা বাকি। এটি গ্রহণ করলে এটি যাচাইকৃত হিসেবে গণ্য হবে। একটি পূর্বাবস্থায় ফিরুন এটি ফিরিয়ে নেয়।",
+    "other": "{n}টি চিহ্ন এখনও যাচাই করা বাকি। সেগুলো গ্রহণ করলে সবগুলো যাচাইকৃত হিসেবে গণ্য হবে। একটি পূর্বাবস্থায় ফিরুন সেগুলো ফিরিয়ে নেয়।"
+  },
+  "flag.all.ok": {
+    "one": "1টি চিহ্ন গ্রহণ করুন",
+    "other": "{n}টি চিহ্ন গ্রহণ করুন"
+  },
+  "flag.all.done": {
+    "one": "1টি চিহ্ন যাচাইকৃত হিসেবে গ্রহণ করা হয়েছে।",
+    "other": "{n}টি চিহ্ন যাচাইকৃত হিসেবে গ্রহণ করা হয়েছে।"
+  },
+  "undo.accept.all": "সব চিহ্ন গ্রহণ করুন",
   "flag.none": "আর কোনো চিহ্নিত চিহ্ন বাকি নেই।",
   "flag.at": "চিহ্নিত চিহ্ন {i}/{n}।",
   "cmp.flagged": {
@@ -2269,6 +2285,7 @@
   },
   "cad.count.already": "এই আইটেমে {n}টি আগে থেকেই গণনা করা আছে।",
   "cad.count.insideblocks": "{n}টি অন্য ব্লকের ভেতরে আছে।",
+  "cad.count.legendskipped": "ড্রয়িংয়ের লেজেন্ড থেকে {n} বাদ দেওয়া হয়েছে।",
   "cad.count.hiddenskipped": "লুকানো লেয়ারের {n}টি বাদ দেওয়া হয়েছে।",
   "cad.count.stacked": "{n}টি ঠিক একই ধরনের অন্যটির উপরে আছে (আলাদা বস্তু হিসেবে গণনা করা হয়েছে)।",
   "cad.count.add": {
@@ -3408,6 +3425,15 @@
     "one": "{n}টি R10 / R12 রেকর্ড বসানো যায়নি: {what}",
     "other": "{n}টি R10 / R12 রেকর্ড বসানো যায়নি: {what}"
   },
+  "companyname.legend": "Company name",
+  "companyname.label": "Name shown in the header",
+  "companyname.ph": "Your company",
+  "companyname.help": "Shows your company name beside the app name in the header of Studio and all eight apps, for your company's own use. It is plain text, up to 24 characters, and follows your account to every computer. On screen only: saved files, exports, plots and shared sessions do not change. About and licence screens keep CadCraft's name. Leave it empty for the standard header.",
+  "companyname.needs": "A company name needs a paid license on your account. Without one the standard header shows.",
+  "companyname.signin": "Sign in to the website with an account that holds a paid license to set a company name. Signed out, the standard header shows.",
+  "companyname.saved": "Saved to your account.",
+  "companyname.cleared": "The standard header is back.",
+  "companyname.failed": "That could not be saved right now.",
   "m3d.tool.follow_me": "অনুসরণ করুন",
   "m3d.tool.place_component": "কম্পোনেন্ট স্থাপন করুন",
   "m3d.tool.stands_on_face": "একটি মুখে",
@@ -3456,6 +3482,13 @@
   "m3d.tool.touch_loose": "এই গ্রুপের আলগা জ্যামিতি",
   "m3d.tool.copied_type_3x_for_more_copies": "কপি হয়েছে। একসঙ্গে আরও কপির জন্য 3x টাইপ করুন, অথবা দূরত্ব ভাগ করতে /3।",
   "m3d.tool.click_the_centre_of_rotation_on": "ঘূর্ণনের কেন্দ্রে ক্লিক করুন (ফেসে ক্লিক করলে তার সমতলে ঘুরবে; তীর কী দিয়ে অক্ষ বেছে নিন)।",
+  "m3d.tool.rotate_axis_edge": "Click a straight edge: the turn runs along it, through the center.",
+  "m3d.tool.rotate_axis_two": "Click a second point: the turn runs along the line from the center to it.",
+  "m3d.axis.label": "Axis",
+  "m3d.axis.auto": "Auto",
+  "m3d.axis.edge": "Edge",
+  "m3d.axis.two": "Two points",
+  "m3d.axis.title": "Rotate: which axis to turn about. Auto uses the arrow-key lock, the face or the blue axis; Edge takes the direction of an edge you click; Two points takes the line from the center to a second point.",
   "m3d.tool.click_a_point_to_start_the": "কোণ শুরু করতে একটি বিন্দুতে ক্লিক করুন।",
   "m3d.tool.click_to_set_the_angle_or": "কোণ নির্ধারণ করতে ক্লিক করুন, অথবা ডিগ্রি টাইপ করুন।",
   "m3d.tool.rotate_copy_off": "Ctrl দিলে কপি হবে।",
@@ -3835,6 +3868,7 @@
   "m3d.tool.section_placed": "{name} বসানো হয়েছে ও কাটছে। মডেলের ভিতর দিয়ে সরাতে, উল্টাতে বা কাট বন্ধ করতে এর রূপরেখা নির্বাচন করুন।",
   "m3d.undo.section": "সেকশন প্লেন",
   "m3d.section.name": "সেকশন {n}",
+  "m3d.section-styles.too_many": "Too many section styles ({max})",
   "m3d.tool.pick_a_group": "একটি গ্রুপ বা কম্পোনেন্টে ক্লিক করুন।",
   "m3d.toolname.pick": "বাছাই",
   "m3d.toolname.axes": "অক্ষ",
@@ -3955,5 +3989,14 @@
   "m3d.undo.leader_end": "লিডারের বিন্দু সরানো",
   "m3d.undo.leader_text": "লিডারের লেখা বদলান",
   "m3d.toolname.shapes": "আকৃতি",
-  "m3d.toolname.sectionbox": "সেকশন বক্স"
+  "m3d.toolname.sectionbox": "সেকশন বক্স",
+  "m3d.tool.plane_red": "Plane: facing red. Press Right again to release.",
+  "m3d.tool.plane_green": "Plane: facing green. Press Left again to release.",
+  "m3d.tool.plane_blue": "Plane: facing blue (level). Press Up again to release.",
+  "m3d.tool.plane_off": "Plane released: the shape follows the face or the ground under the pointer.",
+  "m3d.zone.overlap": "স্কেল করা হয়নি: সুরক্ষিত অঞ্চল {a} ও {b} ওভারল্যাপ করছে বা একে অপরকে ছুঁয়েছে। একটি সরান, বা একটি বন্ধ করুন।",
+  "m3d.zone.overlap_copies": "স্কেল করা হয়নি: সুরক্ষিত অঞ্চল {a}-এর দুটি কপি ওভারল্যাপ করছে বা একে অপরকে ছুঁয়েছে। একটি সরান, বা একটি বন্ধ করুন।",
+  "m3d.zone.too_small": "স্কেল করা হয়নি: বস্তুটি একটি সুরক্ষিত অঞ্চলের ভিতরে ছোট হয়ে যাবে। বড় ফ্যাক্টর ব্যবহার করুন, বা অঞ্চলটি বন্ধ করুন।",
+  "m3d.zone.mesh": "স্কেল করা হয়নি: একটি সুরক্ষিত অঞ্চল মেশ {name} পর্যন্ত পৌঁছায়, এবং মেশ এখনও নিজের একটি অংশ ধরে রাখতে পারে না। স্কেল করতে অঞ্চলটি বন্ধ করুন।",
+  "m3d.zone.worked_out": "স্কেল করা হয়নি: একটি সুরক্ষিত অঞ্চল {name} পর্যন্ত পৌঁছায়, যার আকৃতি অন্য বস্তু থেকে হিসাব করা হয়। আগে এটি বিচ্ছিন্ন করুন, বা অঞ্চলটি বন্ধ করুন।"
 }

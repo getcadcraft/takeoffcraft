@@ -191,6 +191,22 @@
   },
   "flag.note": "El plànol ha canviat sota aquesta marca en la revisió. Compareu-la amb el plànol nou i després trieu Revisat.",
   "flag.checked": "Revisat",
+  "flag.all.btn": "Accepta-ho tot",
+  "flag.all.title.tip": "Després de revisar-ho, compta com a revisades totes les marques que encara falten per revisar. Una Desfés les torna enrere.",
+  "flag.all.title": "Acceptar totes les marques?",
+  "flag.all.text": {
+    "one": "Encara falta revisar 1 marca. En acceptar-la, es compta com a revisada. Una Desfés la torna enrere.",
+    "other": "Encara falta revisar {n} marques. En acceptar-les, es comptaran totes com a revisades. Una Desfés les torna enrere."
+  },
+  "flag.all.ok": {
+    "one": "Accepta 1 marca",
+    "other": "Accepta {n} marques"
+  },
+  "flag.all.done": {
+    "one": "1 marca acceptada com a revisada.",
+    "other": "{n} marques acceptades com a revisades."
+  },
+  "undo.accept.all": "Accepta totes les marques",
   "flag.none": "No queden marques marcades.",
   "flag.at": "Marca marcada {i} de {n}.",
   "cmp.flagged": {
@@ -2269,6 +2285,7 @@
   },
   "cad.count.already": "{n} ja comptats en aquest element.",
   "cad.count.insideblocks": "{n} són dins d'altres blocs.",
+  "cad.count.legendskipped": "{n} de la llegenda del dibuix, sense incloure.",
   "cad.count.hiddenskipped": "{n} en capes ocultes deixats fora.",
   "cad.count.stacked": "{n} són exactament sobre un altre del mateix tipus (comptats com a objectes separats).",
   "cad.count.add": {
@@ -3408,6 +3425,15 @@
     "one": "{n} registre R10 / R12 no s'ha pogut col·locar: {what}",
     "other": "{n} registres R10 / R12 no s'han pogut col·locar: {what}"
   },
+  "companyname.legend": "Company name",
+  "companyname.label": "Name shown in the header",
+  "companyname.ph": "Your company",
+  "companyname.help": "Shows your company name beside the app name in the header of Studio and all eight apps, for your company's own use. It is plain text, up to 24 characters, and follows your account to every computer. On screen only: saved files, exports, plots and shared sessions do not change. About and licence screens keep CadCraft's name. Leave it empty for the standard header.",
+  "companyname.needs": "A company name needs a paid license on your account. Without one the standard header shows.",
+  "companyname.signin": "Sign in to the website with an account that holds a paid license to set a company name. Signed out, the standard header shows.",
+  "companyname.saved": "Saved to your account.",
+  "companyname.cleared": "The standard header is back.",
+  "companyname.failed": "That could not be saved right now.",
   "m3d.tool.follow_me": "Segueix-me",
   "m3d.tool.place_component": "Col·loca el component",
   "m3d.tool.stands_on_face": "En una cara",
@@ -3456,6 +3482,13 @@
   "m3d.tool.touch_loose": "geometria solta en aquest grup",
   "m3d.tool.copied_type_3x_for_more_copies": "Copiat. Introduïu 3x per fer més còpies seguides, o /3 per dividir la distància.",
   "m3d.tool.click_the_centre_of_rotation_on": "Feu clic al centre de rotació (sobre una cara per girar-la en el seu pla; les tecles de fletxa trien un eix).",
+  "m3d.tool.rotate_axis_edge": "Click a straight edge: the turn runs along it, through the center.",
+  "m3d.tool.rotate_axis_two": "Click a second point: the turn runs along the line from the center to it.",
+  "m3d.axis.label": "Axis",
+  "m3d.axis.auto": "Auto",
+  "m3d.axis.edge": "Edge",
+  "m3d.axis.two": "Two points",
+  "m3d.axis.title": "Rotate: which axis to turn about. Auto uses the arrow-key lock, the face or the blue axis; Edge takes the direction of an edge you click; Two points takes the line from the center to a second point.",
   "m3d.tool.click_a_point_to_start_the": "Feu clic en un punt per iniciar l'angle.",
   "m3d.tool.click_to_set_the_angle_or": "Feu clic per fixar l'angle, o introduïu els graus.",
   "m3d.tool.rotate_copy_off": "Ctrl fa una còpia.",
@@ -3832,6 +3865,7 @@
   "m3d.tool.section_placed": "{name} col·locat i tallant. Seleccioneu-ne el contorn per fer-lo lliscar pel model, invertir-lo o desactivar el tall.",
   "m3d.undo.section": "Pla de secció",
   "m3d.section.name": "Secció {n}",
+  "m3d.section-styles.too_many": "Too many section styles ({max})",
   "m3d.tool.pick_a_group": "Feu clic en un grup o en un component.",
   "m3d.toolname.pick": "Tria",
   "m3d.toolname.axes": "Eixos",
@@ -3952,5 +3986,14 @@
   "m3d.undo.leader_end": "Mou el punt de la crida",
   "m3d.undo.leader_text": "Canvia les paraules de la línia de crida",
   "m3d.toolname.shapes": "Formes",
-  "m3d.toolname.sectionbox": "Caixa de secció"
+  "m3d.toolname.sectionbox": "Caixa de secció",
+  "m3d.tool.plane_red": "Plane: facing red. Press Right again to release.",
+  "m3d.tool.plane_green": "Plane: facing green. Press Left again to release.",
+  "m3d.tool.plane_blue": "Plane: facing blue (level). Press Up again to release.",
+  "m3d.tool.plane_off": "Plane released: the shape follows the face or the ground under the pointer.",
+  "m3d.zone.overlap": "No escalat: les zones protegides {a} i {b} se superposen o es toquen. Mogueu-ne una o desactiveu-ne una.",
+  "m3d.zone.overlap_copies": "No escalat: dues còpies de la zona protegida {a} se superposen o es toquen. Mogueu-ne una o desactiveu-ne una.",
+  "m3d.zone.too_small": "No escalat: l'objecte s'encongiria dins d'una zona protegida. Useu un factor més gran o desactiveu la zona.",
+  "m3d.zone.mesh": "No escalat: una zona protegida arriba a la malla {name}, i una malla encara no pot conservar una part de si mateixa. Desactiveu la zona per escalar-la.",
+  "m3d.zone.worked_out": "No escalat: una zona protegida arriba a {name}, la forma del qual es calcula a partir d'un altre objecte. Descomponeu-lo primer o desactiveu la zona."
 }

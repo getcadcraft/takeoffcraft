@@ -191,6 +191,22 @@
   },
   "flag.note": "Nagbago ang drawing sa ilalim ng markang ito sa revision. Suriin ito laban sa bagong drawing, saka piliin ang Sinuri.",
   "flag.checked": "Sinuri",
+  "flag.all.btn": "I-accept lahat",
+  "flag.all.title.tip": "Bilangin na na-check ang bawat mark na chine-check pa, pagkatapos ng review. Ibabalik ito ng isang Undo.",
+  "flag.all.title": "I-accept ang lahat ng mark?",
+  "flag.all.text": {
+    "one": "1 mark ang chine-check pa. Ang pag-accept nito ay bibilangin itong na-check. Ibabalik ito ng isang Undo.",
+    "other": "{n} marks ang chine-check pa. Ang pag-accept sa mga ito ay bibilangin silang lahat na na-check. Ibabalik sila ng isang Undo."
+  },
+  "flag.all.ok": {
+    "one": "I-accept ang 1 mark",
+    "other": "I-accept ang {n} marks"
+  },
+  "flag.all.done": {
+    "one": "1 mark ang na-accept bilang na-check.",
+    "other": "{n} marks ang na-accept bilang na-check."
+  },
+  "undo.accept.all": "I-accept ang lahat ng marks",
   "flag.none": "Wala nang minarkahang marka.",
   "flag.at": "Minarkahang marka {i} ng {n}.",
   "cmp.flagged": {
@@ -2272,6 +2288,7 @@
   },
   "cad.count.already": "{n} na ang nabilang sa item na ito.",
   "cad.count.insideblocks": "{n} ay nasa loob ng ibang block.",
+  "cad.count.legendskipped": "{n} sa legend ng drawing ang hindi isinama.",
   "cad.count.hiddenskipped": "{n} sa hidden layer ang hindi isinama.",
   "cad.count.stacked": "{n} ay eksaktong nakapatong sa isa pang kaparehong uri (binilang bilang hiwalay na object).",
   "cad.count.add": {
@@ -3414,6 +3431,15 @@
     "one": "Hindi mailagay ang {n} R10 / R12 record: {what}",
     "other": "Hindi mailagay ang {n} R10 / R12 record: {what}"
   },
+  "companyname.legend": "Company name",
+  "companyname.label": "Name shown in the header",
+  "companyname.ph": "Your company",
+  "companyname.help": "Shows your company name beside the app name in the header of Studio and all eight apps, for your company's own use. It is plain text, up to 24 characters, and follows your account to every computer. On screen only: saved files, exports, plots and shared sessions do not change. About and licence screens keep CadCraft's name. Leave it empty for the standard header.",
+  "companyname.needs": "A company name needs a paid license on your account. Without one the standard header shows.",
+  "companyname.signin": "Sign in to the website with an account that holds a paid license to set a company name. Signed out, the standard header shows.",
+  "companyname.saved": "Saved to your account.",
+  "companyname.cleared": "The standard header is back.",
+  "companyname.failed": "That could not be saved right now.",
   "m3d.tool.follow_me": "Follow me",
   "m3d.tool.place_component": "Ilagay ang component",
   "m3d.tool.stands_on_face": "Nasa isang face",
@@ -3462,6 +3488,13 @@
   "m3d.tool.touch_loose": "hiwalay na geometry sa grupong ito",
   "m3d.tool.copied_type_3x_for_more_copies": "Nakopya. I-type ang 3x para sa mas maraming kopya sa isang hanay, o /3 para hatiin ang distansya.",
   "m3d.tool.click_the_centre_of_rotation_on": "I-click ang gitna ng rotation (sa face para umikot sa eroplano nito; pumili ng axis gamit ang arrow keys).",
+  "m3d.tool.rotate_axis_edge": "Click a straight edge: the turn runs along it, through the center.",
+  "m3d.tool.rotate_axis_two": "Click a second point: the turn runs along the line from the center to it.",
+  "m3d.axis.label": "Axis",
+  "m3d.axis.auto": "Auto",
+  "m3d.axis.edge": "Edge",
+  "m3d.axis.two": "Two points",
+  "m3d.axis.title": "Rotate: which axis to turn about. Auto uses the arrow-key lock, the face or the blue axis; Edge takes the direction of an edge you click; Two points takes the line from the center to a second point.",
   "m3d.tool.click_a_point_to_start_the": "I-click ang punto kung saan magsisimula ang anggulo.",
   "m3d.tool.click_to_set_the_angle_or": "I-click para itakda ang anggulo, o i-type ang degrees.",
   "m3d.tool.rotate_copy_off": "Gagawa ng kopya ang Ctrl.",
@@ -3838,6 +3871,7 @@
   "m3d.tool.section_placed": "Nailagay na ang {name} at pumuputol na. Piliin ang outline nito para i-slide sa model, baligtarin, o i-off ang cut.",
   "m3d.undo.section": "Section plane",
   "m3d.section.name": "Section {n}",
+  "m3d.section-styles.too_many": "Too many section styles ({max})",
   "m3d.tool.pick_a_group": "I-click ang group o component.",
   "m3d.toolname.pick": "Pick",
   "m3d.toolname.axes": "Axes",
@@ -3958,5 +3992,16 @@
   "m3d.undo.leader_end": "Ilipat ang punto ng leader",
   "m3d.undo.leader_text": "Baguhin ang teksto ng leader",
   "m3d.toolname.shapes": "Mga Shape",
-  "m3d.toolname.sectionbox": "Section box"
+  "m3d.toolname.sectionbox": "Section box",
+  "m3d.tool.plane_red": "Plane: facing red. Press Right again to release.",
+  "m3d.tool.plane_green": "Plane: facing green. Press Left again to release.",
+  "m3d.tool.plane_blue": "Plane: facing blue (level). Press Up again to release.",
+  "m3d.tool.plane_off": "Plane released: the shape follows the face or the ground under the pointer.",
+  "m3d.zone.overlap": "Hindi na-scale: nagsasapawan o nagdidikit ang mga protektadong zone na {a} at {b}. Ilipat ang isa, o i-off ang isa.",
+  "m3d.zone.overlap_copies": "Hindi na-scale: nagsasapawan o nagdidikit ang dalawang kopya ng protektadong zone na {a}. Ilipat ang isa, o i-off ang isa.",
+  "m3d.zone.too_small": "Hindi na-scale: lumiliit ang bagay papasok sa isang protektadong zone. Gumamit ng mas malaking factor, o i-off ang zone.",
+  "m3d.zone.mesh": "Hindi na-scale: umaabot ang isang protektadong zone sa mesh na {name}, at hindi pa kayang panatilihin ng mesh ang bahagi ng sarili nito. I-off ang zone para ma-scale ito.",
+  "m3d.zone.worked_out": "Hindi na-scale: umaabot ang isang protektadong zone sa {name}, na ang hugis ay kinukuha mula sa ibang bagay. I-explode muna ito, o i-off ang zone.",
+  "assist.window.group": "Pindutin ang mga button at kumuha ng larawan ng window (puwede ring mag-edit, mag-save, at mag-export)",
+  "assist.window.short": "window"
 }

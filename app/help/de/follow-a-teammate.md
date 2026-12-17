@@ -2,7 +2,7 @@
 title: Einem Teammitglied in einer Live-Sitzung folgen
 summary: Sehen Sie, wer in der Sitzung ist und was diese Person tut, und bewegen Sie Ihre Ansicht mit ihrer.
 keywords: folgen, live, Personenliste, Kurs, Teammitglieder, Anwesenheit, Cursor, Sitzung, alle bitten, mir zu folgen, Unterricht
-from: 2c8fc397
+from: e4884a4a
 ---
 
 ## Was Sie tun

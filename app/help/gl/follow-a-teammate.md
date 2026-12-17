@@ -2,7 +2,7 @@
 title: Seguir a un compañeiro nunha sesión en directo
 summary: Vexa quen está na sesión, o que fai cada un, e mova a súa vista coa dun compañeiro.
 keywords: seguir, en directo, lista de persoas, clase, compañeiros, presenza, cursor, sesión, pedir a todos que me sigan, ensino
-from: 2c8fc397
+from: e4884a4a
 ---
 
 ## Que vai facer

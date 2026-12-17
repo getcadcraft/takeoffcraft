@@ -1,13 +1,13 @@
 ---
-title: Fer un amidament conjunt amb Live TeamWork
-summary: Què canvia a TakeoffCraft mentre sou en una sessió Live TeamWork de CadCraft Studio: els elements i les marques de tothom en un sol amidament, els mateixos totals per a tots, el vostre propi desfer, i unir-vos des d'un navegador a la mateixa xarxa.
+title: Fer un amidament conjunt amb TeamWork
+summary: Què canvia a TakeoffCraft mentre sou en una sessió TeamWork de CadCraft Studio: els elements i les marques de tothom en un sol amidament, els mateixos totals per a tots, el vostre propi desfer, i unir-vos des d'un navegador a la mateixa xarxa.
 keywords: live, live teamwork, studio live, junts, col·laborar, sessió, compartir en directe, unir-se, elements, marques, totals, estimació, cursor, punter, veure's, noms, color, selecció, desfer, amfitrió
-from: 902b35d8
+from: e90de6e4
 ---
 
 ## Què aprendreu
 
-Què passa amb un amidament mentre diverses persones mesuren la mateixa obra al mateix temps. CadCraft Studio inicia i s'uneix a la sessió Live TeamWork (Comparteix en directe, Uneix-te); aquesta pàgina tracta de l'amidament en si.
+Què passa amb un amidament mentre diverses persones mesuren la mateixa obra al mateix temps. CadCraft Studio inicia i s'uneix a la sessió TeamWork (Comparteix en directe, Uneix-te); aquesta pàgina tracta de l'amidament en si.
 
 ## Tothom mesura alhora
 

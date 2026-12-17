@@ -191,6 +191,22 @@
   },
   "flag.note": "Yenilənmədə bu nişanın altındakı çertyoj dəyişib. Onu yeni çertyojla yoxlayın, sonra «Yoxlanıldı» seçin.",
   "flag.checked": "Yoxlanıldı",
+  "flag.all.btn": "Hamısını qəbul et",
+  "flag.all.title.tip": "Yoxlanılmalı olan bütün işarələri, baxışdan sonra, yoxlanılmış kimi sayın. Bir Geri qaytar bunu geri alır.",
+  "flag.all.title": "Bütün işarələr qəbul edilsin?",
+  "flag.all.text": {
+    "one": "Hələ 1 işarə yoxlanılmalıdır. Onu qəbul etmək yoxlanılmış kimi sayır. Bir Geri qaytar bunu geri alır.",
+    "other": "Hələ {n} işarə yoxlanılmalıdır. Onları qəbul etmək hamısını yoxlanılmış kimi sayır. Bir Geri qaytar onları geri alır."
+  },
+  "flag.all.ok": {
+    "one": "1 işarəni qəbul et",
+    "other": "{n} işarəni qəbul et"
+  },
+  "flag.all.done": {
+    "one": "1 işarə yoxlanılmış kimi qəbul edildi.",
+    "other": "{n} işarə yoxlanılmış kimi qəbul edildi."
+  },
+  "undo.accept.all": "Bütün işarələri qəbul et",
   "flag.none": "Qalmış işarəli nişan yoxdur.",
   "flag.at": "İşarəli nişan {i} / {n}.",
   "cmp.flagged": {
@@ -2272,6 +2288,7 @@
   },
   "cad.count.already": "{n} artıq bu maddədə sayılıb.",
   "cad.count.insideblocks": "{n} başqa blokların içindədir.",
+  "cad.count.legendskipped": "Çertyoj legendasından {n} element buraxıldı.",
   "cad.count.hiddenskipped": "{n} gizli qatlarda olanlar buraxıldı.",
   "cad.count.stacked": "{n} eyni növdən başqasının tam üstündədir (ayrıca obyektlər kimi sayılıb).",
   "cad.count.add": {
@@ -3414,6 +3431,15 @@
     "one": "{n} R10 / R12 qeydi yerləşdirilə bilmədi: {what}",
     "other": "{n} R10 / R12 qeydi yerləşdirilə bilmədi: {what}"
   },
+  "companyname.legend": "Company name",
+  "companyname.label": "Name shown in the header",
+  "companyname.ph": "Your company",
+  "companyname.help": "Shows your company name beside the app name in the header of Studio and all eight apps, for your company's own use. It is plain text, up to 24 characters, and follows your account to every computer. On screen only: saved files, exports, plots and shared sessions do not change. About and licence screens keep CadCraft's name. Leave it empty for the standard header.",
+  "companyname.needs": "A company name needs a paid license on your account. Without one the standard header shows.",
+  "companyname.signin": "Sign in to the website with an account that holds a paid license to set a company name. Signed out, the standard header shows.",
+  "companyname.saved": "Saved to your account.",
+  "companyname.cleared": "The standard header is back.",
+  "companyname.failed": "That could not be saved right now.",
   "m3d.tool.follow_me": "Məni izlə",
   "m3d.tool.place_component": "Komponent yerləşdir",
   "m3d.tool.stands_on_face": "Üzdə",
@@ -3462,6 +3488,13 @@
   "m3d.tool.touch_loose": "bu qrupdakı sərbəst həndəsə",
   "m3d.tool.copied_type_3x_for_more_copies": "Kopyalandı. Ardıcıl daha çox kopya üçün 3x yazın, və ya məsafəni bölmək üçün /3.",
   "m3d.tool.click_the_centre_of_rotation_on": "Fırlanma mərkəzinə klikləyin (üz üzərində onun müstəvisində döndərmək üçün; ox düymələri ox seçir).",
+  "m3d.tool.rotate_axis_edge": "Click a straight edge: the turn runs along it, through the center.",
+  "m3d.tool.rotate_axis_two": "Click a second point: the turn runs along the line from the center to it.",
+  "m3d.axis.label": "Axis",
+  "m3d.axis.auto": "Auto",
+  "m3d.axis.edge": "Edge",
+  "m3d.axis.two": "Two points",
+  "m3d.axis.title": "Rotate: which axis to turn about. Auto uses the arrow-key lock, the face or the blue axis; Edge takes the direction of an edge you click; Two points takes the line from the center to a second point.",
   "m3d.tool.click_a_point_to_start_the": "Bucağın başlanğıcı üçün nöqtəyə klikləyin.",
   "m3d.tool.click_to_set_the_angle_or": "Bucağı təyin etmək üçün klikləyin və ya dərəcə yazın.",
   "m3d.tool.rotate_copy_off": "Ctrl kopya yaradır.",
@@ -3838,6 +3871,7 @@
   "m3d.tool.section_placed": "{name} yerləşdirildi və kəsir. Modelin içindən sürüşdürmək, əksinə çevirmək və ya kəsiyi söndürmək üçün onun konturunu seçin.",
   "m3d.undo.section": "Kəsik müstəvisi",
   "m3d.section.name": "Kəsik {n}",
+  "m3d.section-styles.too_many": "Too many section styles ({max})",
   "m3d.tool.pick_a_group": "Qrupa və ya komponentə klikləyin.",
   "m3d.toolname.pick": "Seç",
   "m3d.toolname.axes": "Oxlar",
@@ -3958,5 +3992,14 @@
   "m3d.undo.leader_end": "Qeyd nöqtəsini köçür",
   "m3d.undo.leader_text": "Qeyd sözlərini dəyiş",
   "m3d.toolname.shapes": "Fiqurlar",
-  "m3d.toolname.sectionbox": "Kəsik qutusu"
+  "m3d.toolname.sectionbox": "Kəsik qutusu",
+  "m3d.tool.plane_red": "Plane: facing red. Press Right again to release.",
+  "m3d.tool.plane_green": "Plane: facing green. Press Left again to release.",
+  "m3d.tool.plane_blue": "Plane: facing blue (level). Press Up again to release.",
+  "m3d.tool.plane_off": "Plane released: the shape follows the face or the ground under the pointer.",
+  "m3d.zone.overlap": "Miqyaslanmadı: {a} və {b} qorunan zonaları üst-üstə düşür və ya toxunur. Birini köçürün və ya birini söndürün.",
+  "m3d.zone.overlap_copies": "Miqyaslanmadı: {a} qorunan zonasının iki surəti üst-üstə düşür və ya toxunur. Birini köçürün və ya birini söndürün.",
+  "m3d.zone.too_small": "Miqyaslanmadı: obyekt qorunan zonaya sıxılardı. Daha böyük əmsal istifadə edin və ya zonanı söndürün.",
+  "m3d.zone.mesh": "Miqyaslanmadı: qorunan zona {name} şəbəkəsinə çatır, şəbəkə hələ öz hissəsini saxlaya bilmir. Miqyaslamaq üçün zonanı söndürün.",
+  "m3d.zone.worked_out": "Miqyaslanmadı: qorunan zona {name}-ə çatır, onun forması başqa obyektdən hesablanır. Əvvəlcə onu ayırın və ya zonanı söndürün."
 }

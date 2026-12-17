@@ -1,13 +1,13 @@
 ---
-title: Fanya ukadiriaji wa kazi moja pamoja kupitia Live TeamWork
-summary: Kinachobadilika kwenye TakeoffCraft unapokuwa kwenye kipindi cha Live TeamWork kutoka CadCraft Studio: vipengee na alama za kila mtu kwenye ukadiriaji mmoja, jumla zilezile kwa wote, kutendua kwako mwenyewe, na kujiunga kutoka kivinjari kwenye mtandao uleule.
+title: Fanya ukadiriaji wa kazi moja pamoja kupitia TeamWork
+summary: Kinachobadilika kwenye TakeoffCraft unapokuwa kwenye kipindi cha TeamWork kutoka CadCraft Studio: vipengee na alama za kila mtu kwenye ukadiriaji mmoja, jumla zilezile kwa wote, kutendua kwako mwenyewe, na kujiunga kutoka kivinjari kwenye mtandao uleule.
 keywords: moja kwa moja, live teamwork, studio moja kwa moja, pamoja, shirikiana, kipindi, shiriki moja kwa moja, jiunge, vipengee, alama, jumla, makadirio, kielekezi, pointer, onana, majina, rangi, uteuzi, kutendua, mwenyeji
-from: 902b35d8
+from: e90de6e4
 ---
 
 ## Utajifunza nini
 
-Kinachotokea kwenye ukadiriaji wakati watu kadhaa wanapima kazi moja kwa wakati mmoja. CadCraft Studio huanzisha na kujiunga na kipindi cha Live TeamWork (Shiriki moja kwa moja, Jiunge); ukurasa huu unahusu ukadiriaji wenyewe.
+Kinachotokea kwenye ukadiriaji wakati watu kadhaa wanapima kazi moja kwa wakati mmoja. CadCraft Studio huanzisha na kujiunga na kipindi cha TeamWork (Shiriki moja kwa moja, Jiunge); ukurasa huu unahusu ukadiriaji wenyewe.
 
 ## Kila mtu anapima kwa wakati mmoja
 

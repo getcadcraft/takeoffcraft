@@ -1,13 +1,13 @@
 ---
-title: Computare un lavoro insieme con Live TeamWork
-summary: Cosa cambia nel computo in TakeoffCraft mentre si è in una sessione Live TeamWork da CadCraft Studio: voci e segni di tutti in un unico computo, gli stessi totali per tutti, il proprio annullamento e l'accesso da un browser sulla stessa rete.
+title: Computare un lavoro insieme con TeamWork
+summary: Cosa cambia nel computo in TakeoffCraft mentre si è in una sessione TeamWork da CadCraft Studio: voci e segni di tutti in un unico computo, gli stessi totali per tutti, il proprio annullamento e l'accesso da un browser sulla stessa rete.
 keywords: live, live teamwork, studio live, insieme, collaborare, sessione, condividi live, unisciti, voci, segni, totali, stima, cursore, puntatore, vedersi a vicenda, nomi, colore, selezione, annullamento, host
-from: 902b35d8
+from: e90de6e4
 ---
 
 ## Obiettivo
 
-Cosa succede a un computo mentre più persone misurano lo stesso lavoro nello stesso momento. CadCraft Studio avvia e collega la sessione Live TeamWork (Condividi live, Unisciti); questa pagina riguarda il computo stesso.
+Cosa succede a un computo mentre più persone misurano lo stesso lavoro nello stesso momento. CadCraft Studio avvia e collega la sessione TeamWork (Condividi live, Unisciti); questa pagina riguarda il computo stesso.
 
 ## Tutti misurano insieme
 

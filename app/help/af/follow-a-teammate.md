@@ -2,7 +2,7 @@
 title: Volg 'n spanmaat in 'n Live-sessie
 summary: Sien wie in die sessie is, wat hulle doen, en skuif jou aansig saam met hulle.
 keywords: volg, live, mense-lys, klas, spanmaats, teenwoordigheid, wyser, sessie, vra almal om my te volg, onderrig
-from: 2c8fc397
+from: e4884a4a
 ---
 
 ## Wat jy gaan doen

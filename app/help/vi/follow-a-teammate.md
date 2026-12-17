@@ -2,7 +2,7 @@
 title: Theo dõi đồng đội trong phiên Live
 summary: Xem ai đang có trong phiên, họ đang làm gì, và di chuyển khung nhìn của bạn theo họ.
 keywords: theo dõi, live, danh sách người, lớp học, đồng đội, hiện diện, con trỏ, phiên, yêu cầu mọi người theo dõi, giảng dạy
-from: 2c8fc397
+from: e4884a4a
 ---
 
 ## Bạn sẽ làm gì

@@ -2,7 +2,7 @@
 title: Seguir um colega em uma sessão Live
 summary: Veja quem está na sessão, o que cada pessoa está fazendo, e mova sua visualização junto com a dela.
 keywords: seguir, live, lista de pessoas, turma, colegas, presença, cursor, sessão, pedir a todos que me sigam, ensino
-from: 2c8fc397
+from: e4884a4a
 ---
 
 ## O que você vai fazer

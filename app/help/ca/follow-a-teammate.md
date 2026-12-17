@@ -2,7 +2,7 @@
 title: Seguir un company en una sessió Live
 summary: Vegeu qui és a la sessió, què fa i mogueu la vostra vista amb la seva.
 keywords: seguir, live, llista de persones, classe, companys, presència, cursor, sessió, demana a tothom que em segueixi, ensenyament
-from: 2c8fc397
+from: e4884a4a
 ---
 
 ## Què fareu

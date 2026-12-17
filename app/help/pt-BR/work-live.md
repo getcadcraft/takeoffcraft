@@ -1,13 +1,13 @@
 ---
-title: Levantar um trabalho em conjunto com o Live TeamWork
-summary: O que muda no TakeoffCraft enquanto você está em uma sessão Live TeamWork do CadCraft Studio: os itens e marcações de todos em um só levantamento, os mesmos totais para todos, seu próprio desfazer e a entrada a partir de um navegador na mesma rede.
+title: Levantar um trabalho em conjunto com o TeamWork
+summary: O que muda no TakeoffCraft enquanto você está em uma sessão TeamWork do CadCraft Studio: os itens e marcações de todos em um só levantamento, os mesmos totais para todos, seu próprio desfazer e a entrada a partir de um navegador na mesma rede.
 keywords: live, live teamwork, studio live, juntos, colaborar, sessão, compartilhar ao vivo, entrar, itens, marcações, totais, orçamento, cursor, ponteiro, ver uns aos outros, nomes, cor, seleção, desfazer, anfitrião
-from: 902b35d8
+from: e90de6e4
 ---
 
 ## O que você vai aprender
 
-O que acontece com um levantamento enquanto várias pessoas medem o mesmo trabalho ao mesmo tempo. O CadCraft Studio inicia e entra na sessão Live TeamWork (Compartilhar ao vivo, Entrar); esta página trata do próprio levantamento.
+O que acontece com um levantamento enquanto várias pessoas medem o mesmo trabalho ao mesmo tempo. O CadCraft Studio inicia e entra na sessão TeamWork (Compartilhar ao vivo, Entrar); esta página trata do próprio levantamento.
 
 ## Todos medem ao mesmo tempo
 

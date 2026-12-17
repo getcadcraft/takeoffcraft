@@ -1,13 +1,13 @@
 ---
-title: Ühe töö koguste arvestus koos Live TeamWorkiga
+title: Ühe töö koguste arvestus koos TeamWorkiga
 summary: Mis muutub TakeoffCraftis, kui oled reaalajas TeamWorki sessioonis CadCraft Studios: kõigi üksused ja märgised ühes koguste arvestuses, samad summad kõigile, oma tagasivõtmine ja liitumine brauserist samas võrgus.
 keywords: live, live teamwork, studio live, koos, koostöö, sessioon, jaga reaalajas, liitu, üksused, märgised, summad, hinnang, kursor, osuti, üksteise nägemine, nimed, värv, valik, tagasivõtmine, korraldaja
-from: 902b35d8
+from: e90de6e4
 ---
 
 ## Mida õpid
 
-Mis juhtub koguste arvestusega, kui mitu inimest mõõdavad sama tööd samal ajal. CadCraft Studio alustab Live TeamWorki sessiooni ja liitub sellega (Jaga reaalajas, Liitu); see leht räägib ainult koguste arvestusest endast.
+Mis juhtub koguste arvestusega, kui mitu inimest mõõdavad sama tööd samal ajal. CadCraft Studio alustab TeamWorki sessiooni ja liitub sellega (Jaga reaalajas, Liitu); see leht räägib ainult koguste arvestusest endast.
 
 ## Kõik mõõdavad korraga
 

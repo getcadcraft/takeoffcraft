@@ -1,13 +1,13 @@
 ---
-title: Viena darba apjomu aprēķins kopā ar Live TeamWork
-summary: Kas TakeoffCraft mainās, kamēr atrodaties Live TeamWork sesijā no CadCraft Studio: visu vienumi un atzīmes vienā apjomu aprēķinā, vienādas kopsummas visiem, jūsu pašu atsaukšana un pievienošanās no pārlūka tajā pašā tīklā.
+title: Viena darba apjomu aprēķins kopā ar TeamWork
+summary: Kas TakeoffCraft mainās, kamēr atrodaties TeamWork sesijā no CadCraft Studio: visu vienumi un atzīmes vienā apjomu aprēķinā, vienādas kopsummas visiem, jūsu pašu atsaukšana un pievienošanās no pārlūka tajā pašā tīklā.
 keywords: live, live teamwork, studio live, kopā, sadarboties, sesija, kopīgot tiešraidē, pievienoties, vienumi, atzīmes, kopsummas, tāme, kursors, rādītājs, redzēt viens otru, vārdi, krāsa, atlase, atsaukt, vadītājs
-from: 902b35d8
+from: e90de6e4
 ---
 
 ## Ko jūs uzzināsiet
 
-Kas notiek ar apjomu aprēķinu, kad vairāki cilvēki mēra vienu un to pašu darbu vienlaikus. CadCraft Studio sāk un pievienojas Live TeamWork sesijai (Kopīgot tiešraidē, Pievienoties); šī lapa ir par pašu apjomu aprēķinu.
+Kas notiek ar apjomu aprēķinu, kad vairāki cilvēki mēra vienu un to pašu darbu vienlaikus. CadCraft Studio sāk un pievienojas TeamWork sesijai (Kopīgot tiešraidē, Pievienoties); šī lapa ir par pašu apjomu aprēķinu.
 
 ## Visi mēra vienlaikus
 

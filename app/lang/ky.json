@@ -191,6 +191,22 @@
   },
   "flag.note": "Оңдоодо бул белгинин астындагы чийме өзгөрдү. Аны жаңы чийме менен салыштырып текшериңиз, андан кийин «Текшерилген» тандаңыз.",
   "flag.checked": "Текшерилген",
+  "flag.all.btn": "Баарын кабыл алуу",
+  "flag.all.title.tip": "Текшерүүдөн кийин дагы текшерилиши керек бардык белгилерди текшерилген деп эсептөө. Бир Артка кайтаруу аны калыбына келтирет.",
+  "flag.all.title": "Бардык белгилерди кабыл аласызбы?",
+  "flag.all.text": {
+    "one": "1 белги дагы текшерилиши керек. Аны кабыл алуу текшерилген деп эсептейт. Бир Артка кайтаруу аны калыбына келтирет.",
+    "other": "{n} белги дагы текшерилиши керек. Аларды кабыл алуу бардыгын текшерилген деп эсептейт. Бир Артка кайтаруу аларды калыбына келтирет."
+  },
+  "flag.all.ok": {
+    "one": "1 белгини кабыл алуу",
+    "other": "{n} белгини кабыл алуу"
+  },
+  "flag.all.done": {
+    "one": "1 белги текшерилген деп кабыл алынды.",
+    "other": "{n} белги текшерилген деп кабыл алынды."
+  },
+  "undo.accept.all": "Бардык белгилерди кабыл алуу",
   "flag.none": "Белгиленген белгилер калган жок.",
   "flag.at": "Белгиленген белги {i} / {n}.",
   "cmp.flagged": {
@@ -2269,6 +2285,7 @@
   },
   "cad.count.already": "Бул элементте {n} буга чейин эсепке алынган.",
   "cad.count.insideblocks": "{n} башка блоктордун ичинде турат.",
+  "cad.count.legendskipped": "Чийменин легендасынан {n} калтырылды.",
   "cad.count.hiddenskipped": "Жашырылган катмарлардагы {n} калтырылды.",
   "cad.count.stacked": "{n} ошол эле түрдөгү башкасынын үстүндө турат (өзүнчө объекттер катарында эсепке алынган).",
   "cad.count.add": {
@@ -3408,6 +3425,15 @@
     "one": "{n} R10 / R12 жазуу жайгаштырыла алган жок: {what}",
     "other": "{n} R10 / R12 жазуу жайгаштырыла алган жок: {what}"
   },
+  "companyname.legend": "Company name",
+  "companyname.label": "Name shown in the header",
+  "companyname.ph": "Your company",
+  "companyname.help": "Shows your company name beside the app name in the header of Studio and all eight apps, for your company's own use. It is plain text, up to 24 characters, and follows your account to every computer. On screen only: saved files, exports, plots and shared sessions do not change. About and licence screens keep CadCraft's name. Leave it empty for the standard header.",
+  "companyname.needs": "A company name needs a paid license on your account. Without one the standard header shows.",
+  "companyname.signin": "Sign in to the website with an account that holds a paid license to set a company name. Signed out, the standard header shows.",
+  "companyname.saved": "Saved to your account.",
+  "companyname.cleared": "The standard header is back.",
+  "companyname.failed": "That could not be saved right now.",
   "m3d.tool.follow_me": "Мени ээрчи",
   "m3d.tool.place_component": "Компонентти жайгаштыруу",
   "m3d.tool.stands_on_face": "Бетинде",
@@ -3456,6 +3482,13 @@
   "m3d.tool.touch_loose": "бул топтогу бош геометрия",
   "m3d.tool.copied_type_3x_for_more_copies": "Көчүрүлдү. Катар дагы көчүрмө үчүн 3x териңиз же аралыкты бөлүү үчүн /3 териңиз.",
   "m3d.tool.click_the_centre_of_rotation_on": "Буруунун борборун чыкылдатыңыз (тегиздигинде буруу үчүн бетте; багыт тандоо үчүн жебе баскычтары).",
+  "m3d.tool.rotate_axis_edge": "Click a straight edge: the turn runs along it, through the center.",
+  "m3d.tool.rotate_axis_two": "Click a second point: the turn runs along the line from the center to it.",
+  "m3d.axis.label": "Axis",
+  "m3d.axis.auto": "Auto",
+  "m3d.axis.edge": "Edge",
+  "m3d.axis.two": "Two points",
+  "m3d.axis.title": "Rotate: which axis to turn about. Auto uses the arrow-key lock, the face or the blue axis; Edge takes the direction of an edge you click; Two points takes the line from the center to a second point.",
   "m3d.tool.click_a_point_to_start_the": "Бурчтун башталышын чыкылдатыңыз.",
   "m3d.tool.click_to_set_the_angle_or": "Бурчту коюу үчүн чыкылдатыңыз же градуста териңиз.",
   "m3d.tool.rotate_copy_off": "Ctrl көчүрмө жасайт.",
@@ -3832,6 +3865,7 @@
   "m3d.tool.section_placed": "{name} коюлуп, кесип жатат. Аны моделдин ичинен жылдыруу, кайра буруу же кесимди өчүрүү үчүн анын контурун тандаңыз.",
   "m3d.undo.section": "Кесим тегиздиги",
   "m3d.section.name": "Кесим {n}",
+  "m3d.section-styles.too_many": "Too many section styles ({max})",
   "m3d.tool.pick_a_group": "Топту же компонентти басыңыз.",
   "m3d.toolname.pick": "Тандоо",
   "m3d.toolname.axes": "Октор",
@@ -3952,5 +3986,14 @@
   "m3d.undo.leader_end": "Жетектөөчү чекитти жылдыруу",
   "m3d.undo.leader_text": "Жетектөөчү сөздөрүн өзгөртүү",
   "m3d.toolname.shapes": "Фигуралар",
-  "m3d.toolname.sectionbox": "Кесилиш кутусу"
+  "m3d.toolname.sectionbox": "Кесилиш кутусу",
+  "m3d.tool.plane_red": "Plane: facing red. Press Right again to release.",
+  "m3d.tool.plane_green": "Plane: facing green. Press Left again to release.",
+  "m3d.tool.plane_blue": "Plane: facing blue (level). Press Up again to release.",
+  "m3d.tool.plane_off": "Plane released: the shape follows the face or the ground under the pointer.",
+  "m3d.zone.overlap": "Масштабталган эмес: {a} жана {b} корголгон зоналар кесилишет же тийишет. Бирин жылдырыңыз же бирин өчүрүңүз.",
+  "m3d.zone.overlap_copies": "Масштабталган эмес: {a} корголгон зонасынын эки көчүрмөсү кесилишет же тийишет. Бирин жылдырыңыз же өчүрүңүз.",
+  "m3d.zone.too_small": "Масштабталган эмес: объект корголгон зонага кысылып калат. Чоңураак коэффициентти колдонуңуз же зонаны өчүрүңүз.",
+  "m3d.zone.mesh": "Масштабталган эмес: корголгон зона бул торго жетет: {name}; тор өзүнүн бир бөлүгүн азырынча сактай албайт. Масштабтоо үчүн зонаны өчүрүңүз.",
+  "m3d.zone.worked_out": "Масштабталган эмес: корголгон зона бул объектке жетет: {name}. Анын формасы башка объекттен эсептелет. Алгач аны жарылтыңыз же зонаны өчүрүңүз."
 }

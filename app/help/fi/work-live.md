@@ -1,13 +1,13 @@
 ---
-title: Tee yhden työn määrälaskenta yhdessä Live TeamWorkilla
-summary: Mitä TakeoffCraftissa muuttuu, kun olet Live TeamWork -istunnossa CadCraft Studiosta: kaikkien nimikkeet ja merkinnät yhdessä määrälaskennassa, samat summat kaikille, oma kumoaminen ja liittyminen selaimesta samassa verkossa.
+title: Tee yhden työn määrälaskenta yhdessä TeamWorkilla
+summary: Mitä TakeoffCraftissa muuttuu, kun olet TeamWork -istunnossa CadCraft Studiosta: kaikkien nimikkeet ja merkinnät yhdessä määrälaskennassa, samat summat kaikille, oma kumoaminen ja liittyminen selaimesta samassa verkossa.
 keywords: live, live teamwork, studio live, yhdessä, yhteistyö, istunto, jaa live, liity, nimikkeet, merkinnät, summat, kustannusarvio, kursori, osoitin, näe toisesi, nimet, väri, valinta, kumoa, isäntä
-from: 902b35d8
+from: e90de6e4
 ---
 
 ## Mitä opit
 
-Mitä määrälaskennalle tapahtuu, kun useat ihmiset mittaavat samaa työtä samaan aikaan. CadCraft Studio käynnistää ja liittää Live TeamWork -istunnon (Jaa live, Liity); tämä sivu koskee itse määrälaskentaa.
+Mitä määrälaskennalle tapahtuu, kun useat ihmiset mittaavat samaa työtä samaan aikaan. CadCraft Studio käynnistää ja liittää TeamWork -istunnon (Jaa live, Liity); tämä sivu koskee itse määrälaskentaa.
 
 ## Kaikki mittaavat yhtä aikaa
 

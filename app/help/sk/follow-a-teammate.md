@@ -2,7 +2,7 @@
 title: Sledovanie člena tímu v relácii naživo
 summary: Pozrite, kto je v relácii, čo robí, a posúvajte svoj pohľad spolu s ním.
 keywords: sledovanie, naživo, zoznam ľudí, trieda, členovia tímu, prítomnosť, kurzor, relácia, požiadať všetkých, aby ma sledovali, výučba
-from: 2c8fc397
+from: e4884a4a
 ---
 
 ## Čo budete robiť

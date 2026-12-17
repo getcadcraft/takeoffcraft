@@ -1,13 +1,13 @@
 ---
-title: Sebenza kokubalwa kwemisebenzi ndawonye nge-Live TeamWork
-summary: Okushintsha ku-TakeoffCraft uma usesikhathini se-Live TeamWork esivela ku-CadCraft Studio: izinto nezimaki zawo wonke umuntu kokubalwa kunye, izinani ezifanayo kubo bonke, ukuhlehlisa kwakho, nokujoyina kusuka kusiphequluli esifanayo kwinethiwekhi.
+title: Sebenza kokubalwa kwemisebenzi ndawonye nge-TeamWork
+summary: Okushintsha ku-TakeoffCraft uma usesikhathini se-TeamWork esivela ku-CadCraft Studio: izinto nezimaki zawo wonke umuntu kokubalwa kunye, izinani ezifanayo kubo bonke, ukuhlehlisa kwakho, nokujoyina kusuka kusiphequluli esifanayo kwinethiwekhi.
 keywords: live, live teamwork, studio live, ndawonye, sebenzisana, isikhathi sokuhlangana, yabelana live, joyina, izinto, izimaki, izinani, isilinganiso, isikhombisi, ukubona, amagama, umbala, ukukhetha, hlehlisa, umphathi
-from: 902b35d8
+from: e90de6e4
 ---
 
 ## Okuzofunda
 
-Okwenzeka kokubalwa lapho abantu abaningana belinganisa umsebenzi ofanayo ngesikhathi esifanayo. I-CadCraft Studio iqalisa futhi ijoyine isikhathi se-Live TeamWork (Share live, Join); leli khasi likhuluma ngokubalwa uqobo.
+Okwenzeka kokubalwa lapho abantu abaningana belinganisa umsebenzi ofanayo ngesikhathi esifanayo. I-CadCraft Studio iqalisa futhi ijoyine isikhathi se-TeamWork (Share live, Join); leli khasi likhuluma ngokubalwa uqobo.
 
 ## Wonke umuntuulinganisa ngesikhathi esisodwa
 

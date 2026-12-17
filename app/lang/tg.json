@@ -191,6 +191,22 @@
   },
   "flag.note": "Нақша зери ин нишона дар варақи тағйирёфта тағйир ёфтааст. Онро бо нақшаи нав санҷед, сипас «Санҷида шуд»-ро интихоб кунед.",
   "flag.checked": "Санҷида шуд",
+  "flag.all.btn": "Ҳамаро қабул кардан",
+  "flag.all.title.tip": "Пас аз баррасӣ ҳар як қайди ҳанӯз санҷидашавандаро санҷидашуда ҳисоб кунед. Як маротиба Баргардондан онро бармегардонад.",
+  "flag.all.title": "Ҳамаи қайдҳо қабул карда шаванд?",
+  "flag.all.text": {
+    "one": "1 қайд ҳанӯз санҷида нашудааст. Қабул кардани он онро санҷидашуда ҳисоб мекунад. Як маротиба Баргардондан онро бармегардонад.",
+    "other": "{n} қайд ҳанӯз санҷида нашудаанд. Қабул кардани онҳо ҳамаашонро санҷидашуда ҳисоб мекунад. Як маротиба Баргардондан онҳоро бармегардонад."
+  },
+  "flag.all.ok": {
+    "one": "Қабул кардани 1 қайд",
+    "other": "Қабул кардани {n} қайд"
+  },
+  "flag.all.done": {
+    "one": "1 қайд ҳамчун санҷидашуда қабул карда шуд.",
+    "other": "{n} қайд ҳамчун санҷидашуда қабул карда шуд."
+  },
+  "undo.accept.all": "Ҳамаи қайдҳоро қабул кардан",
   "flag.none": "Нишонаҳои тираи боқӣ нестанд.",
   "flag.at": "Нишонаи тираи {i} аз {n}.",
   "cmp.flagged": {
@@ -2269,6 +2285,7 @@
   },
   "cad.count.already": "{n} аллакай дар ин ашё шумурда шудааст.",
   "cad.count.insideblocks": "{n} дар дохили блокҳои дигар ҷойгиранд.",
+  "cad.count.legendskipped": "{n} дар легендаи нақша гузаронда шуд.",
   "cad.count.hiddenskipped": "{n} дар қабатҳои пинҳон партофта шуд.",
   "cad.count.stacked": "{n} дақиқан дар болои дигари ҳамон навъ ҷойгиранд (ҳамчун объектҳои алоҳида шумурда шуданд).",
   "cad.count.add": {
@@ -3411,6 +3428,15 @@
     "one": "{n} сабти R10 / R12 ҷойгир карда нашуд: {what}",
     "other": "{n} сабти R10 / R12 ҷойгир карда нашуд: {what}"
   },
+  "companyname.legend": "Company name",
+  "companyname.label": "Name shown in the header",
+  "companyname.ph": "Your company",
+  "companyname.help": "Shows your company name beside the app name in the header of Studio and all eight apps, for your company's own use. It is plain text, up to 24 characters, and follows your account to every computer. On screen only: saved files, exports, plots and shared sessions do not change. About and licence screens keep CadCraft's name. Leave it empty for the standard header.",
+  "companyname.needs": "A company name needs a paid license on your account. Without one the standard header shows.",
+  "companyname.signin": "Sign in to the website with an account that holds a paid license to set a company name. Signed out, the standard header shows.",
+  "companyname.saved": "Saved to your account.",
+  "companyname.cleared": "The standard header is back.",
+  "companyname.failed": "That could not be saved right now.",
   "m3d.tool.follow_me": "Пайравӣ",
   "m3d.tool.place_component": "Гузоштани компонент",
   "m3d.tool.stands_on_face": "Дар рӯй",
@@ -3459,6 +3485,13 @@
   "m3d.tool.touch_loose": "геометрияи озод дар ин гурӯҳ",
   "m3d.tool.copied_type_3x_for_more_copies": "Нусха бардошта шуд. Барои нусхаҳои бештар дар паи ҳам 3x ворид кунед ё барои тақсим кардани масофа /3.",
   "m3d.tool.click_the_centre_of_rotation_on": "Маркази гардишро пахш кунед (ба рӯй барои гардиш дар ҳавопаймояш; тугмаҳои тир меҳварро интихоб мекунанд).",
+  "m3d.tool.rotate_axis_edge": "Click a straight edge: the turn runs along it, through the center.",
+  "m3d.tool.rotate_axis_two": "Click a second point: the turn runs along the line from the center to it.",
+  "m3d.axis.label": "Axis",
+  "m3d.axis.auto": "Auto",
+  "m3d.axis.edge": "Edge",
+  "m3d.axis.two": "Two points",
+  "m3d.axis.title": "Rotate: which axis to turn about. Auto uses the arrow-key lock, the face or the blue axis; Edge takes the direction of an edge you click; Two points takes the line from the center to a second point.",
   "m3d.tool.click_a_point_to_start_the": "Барои оғози кунҷ нуқтаеро пахш кунед.",
   "m3d.tool.click_to_set_the_angle_or": "Барои танзими кунҷ пахш кунед ё дараҷаҳоро ворид кунед.",
   "m3d.tool.rotate_copy_off": "Ctrl нусха месозад.",
@@ -3835,6 +3868,7 @@
   "m3d.tool.section_placed": "{name} ҷойгир шуд ва мебурад. Тарҳи онро интихоб кунед, то дар модел ба поён гузаронед, баръакс кунед ё бурриро хомӯш кунед.",
   "m3d.undo.section": "Ҳамвории бурриш",
   "m3d.section.name": "Бурриш {n}",
+  "m3d.section-styles.too_many": "Too many section styles ({max})",
   "m3d.tool.pick_a_group": "Барои интихоб гурӯҳ ё ҷузъро клик кунед.",
   "m3d.toolname.pick": "Интихоб",
   "m3d.toolname.axes": "Меҳварҳо",
@@ -3955,5 +3989,14 @@
   "m3d.undo.leader_end": "Ҷойивазкунии нуқтаи выноска",
   "m3d.undo.leader_text": "Тағйир додани калимаҳои выноска",
   "m3d.toolname.shapes": "Шаклҳо",
-  "m3d.toolname.sectionbox": "Қуттии буррӣ"
+  "m3d.toolname.sectionbox": "Қуттии буррӣ",
+  "m3d.tool.plane_red": "Plane: facing red. Press Right again to release.",
+  "m3d.tool.plane_green": "Plane: facing green. Press Left again to release.",
+  "m3d.tool.plane_blue": "Plane: facing blue (level). Press Up again to release.",
+  "m3d.tool.plane_off": "Plane released: the shape follows the face or the ground under the pointer.",
+  "m3d.zone.overlap": "Миқёс нашуд: минтақаҳои муҳофизатшудаи {a} ва {b} ба ҳам мепайванданд ё мерасанд. Яктоаро ҷойивазкунед ё хомӯш кунед.",
+  "m3d.zone.overlap_copies": "Миқёс нашуд: ду нусхаи минтақаи муҳофизатшудаи {a} ба ҳам мерасанд. Яктоаро ҷойивазкунед ё хомӯш кунед.",
+  "m3d.zone.too_small": "Миқёс нашуд: объект ба минтақаи муҳофизатшуда хурд мешавад. Коэффитсиенти калонтар истифода баред ё минтақаро хомӯш кунед.",
+  "m3d.zone.mesh": "Миқёс нашуд: минтақаи муҳофизатшуда ба тӯри {name} мерасад, ва тӯр ҳоло наметавонад қисми худро нигоҳ дорад. Барои миқёс, минтақаро хомӯш кунед.",
+  "m3d.zone.worked_out": "Миқёс нашуд: минтақаи муҳофизатшуда ба {name} мерасад, шакли он аз объекти дигар ҳисоб мешавад. Аввал онро ҷудо кунед ё минтақаро хомӯш кунед."
 }

@@ -1,13 +1,13 @@
 ---
-title: Mengerjakan satu pekerjaan bersama Live TeamWork
-summary: Yang berubah di TakeoffCraft saat Anda berada dalam sesi Live TeamWork dari CadCraft Studio: item dan tanda semua orang dalam satu takeoff, total yang sama untuk semua, urungkan milik Anda sendiri, serta bergabung dari peramban di jaringan yang sama.
+title: Mengerjakan satu pekerjaan bersama TeamWork
+summary: Yang berubah di TakeoffCraft saat Anda berada dalam sesi TeamWork dari CadCraft Studio: item dan tanda semua orang dalam satu takeoff, total yang sama untuk semua, urungkan milik Anda sendiri, serta bergabung dari peramban di jaringan yang sama.
 keywords: live, live teamwork, studio live, bersama, kolaborasi, sesi, bagikan live, gabung, item, tanda, total, estimasi, kursor, penunjuk, saling melihat, nama, warna, pilihan, urungkan, host
-from: 902b35d8
+from: e90de6e4
 ---
 
 ## Yang akan Anda pelajari
 
-Apa yang terjadi pada sebuah takeoff saat beberapa orang mengukur pekerjaan yang sama pada waktu yang sama. CadCraft Studio memulai dan mengikuti sesi Live TeamWork (Bagikan live, Gabung); halaman ini membahas takeoff itu sendiri.
+Apa yang terjadi pada sebuah takeoff saat beberapa orang mengukur pekerjaan yang sama pada waktu yang sama. CadCraft Studio memulai dan mengikuti sesi TeamWork (Bagikan live, Gabung); halaman ini membahas takeoff itu sendiri.
 
 ## Semua orang mengukur sekaligus
 

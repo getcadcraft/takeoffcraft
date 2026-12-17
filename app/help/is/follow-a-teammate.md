@@ -2,7 +2,7 @@
 title: Fylgdu samstarfsmanni í Live-lotu
 summary: Sjáðu hver er í lotunni, hvað hann er að gera, og færðu sýn þína með hans.
 keywords: fylgja, live, fólkslisti, kennslustofa, samstarfsmenn, viðvera, bendill, lota, biðja alla um að fylgja mér, kennsla
-from: 2c8fc397
+from: e4884a4a
 ---
 
 ## Hvað þú gerir

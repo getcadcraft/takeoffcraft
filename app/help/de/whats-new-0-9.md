@@ -2,7 +2,7 @@
 title: Neuheiten in 0.9 (früher)
 summary: Längen in Metern, Zentimetern oder Millimetern lesen, metrische Flächen in m2 mit Wandfläche, Maßstabsvoreinstellungen 1:75 und 1:150, Gewichts- und Temperatureinheiten, Bogen mit zehn Methoden sowie Live-Cursor, Folgen und eine Personenliste.
 keywords: Neuheiten 0.9, früheres Release, Neuheiten, Versionshinweise, Änderungsprotokoll, 0.9, Längen anzeigen als, Meter, Zentimeter, Millimeter, metrisch, Wie Global, Einheiten, Anzeigeeinheiten, m2, Quadratmeter, Wandfläche, Maßstabsvoreinstellungen, 1:75, 1:150, Gewicht, Kilogramm, kg, Tonne, t, lb, Temperatur, Celsius, Fahrenheit, Bogen, Bogenmethoden, Dreipunktbogen, Radius, live, Cursor, folgen, Personenliste, Klasse, QuickInfos, Layout, Änderungen, 0.8, 0.8.1, Version, neue Funktionen, Alles zählen, Legende, Symbollegende, ganzer Satz, Preisgedächtnis, frühere Aufträge, letzter Auftrag, typischer Preis, Lieferant, Bestand, Lieferzeit, Nachlieferung, Bestellliste, Engpass, Problemliste, KI-Assistent, Sprachen, Eingabegeräte, Symbolleistenzeilen, dwg
-from: 861f74f4
+from: a5e84c83
 ---
 
 Dies hat sich in TakeoffCraft 0.9 gegenüber 0.8.1 geändert. Es ist eine kleine Version für diese App: Längen lassen sich jetzt in Metern, Zentimetern oder Millimetern lesen, metrische Flächen und Maßstäbe funktionieren richtig, und Bogen hat zehn Arten zu zeichnen. Live-Sitzungen zeigen außerdem, wer wo ist.

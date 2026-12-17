@@ -1,13 +1,13 @@
 ---
-title: Live TeamWork bilan bitta hajmni birgalikda bajarish
-summary: CadCraft Studio'dagi Live TeamWork sessiyasida TakeoffCraft'da nima oʻzgarishi: hammaning elementlari va belgilari bitta hajmda, hamma uchun bir xil jamilar, oʻz ortga qaytarishingiz va brauzerdan bir tarmoqda qoʻshilish.
+title: TeamWork bilan bitta hajmni birgalikda bajarish
+summary: CadCraft Studio'dagi TeamWork sessiyasida TakeoffCraft'da nima oʻzgarishi: hammaning elementlari va belgilari bitta hajmda, hamma uchun bir xil jamilar, oʻz ortga qaytarishingiz va brauzerdan bir tarmoqda qoʻshilish.
 keywords: live, live teamwork, studio live, birgalikda, hamkorlik, sessiya, jonli ulashish, qoʻshilish, elementlar, belgilar, jamilar, smeta, kursor, koʻrsatkich, bir-birini koʻrish, nomlar, rang, tanlov, ortga qaytarish, boshlovchi
-from: 902b35d8
+from: e90de6e4
 ---
 
 ## Nima oʻrganasiz
 
-Bir nechta odam bir vaqtda bir xil ishni oʻlchayotganda hajmga nima boʻlishi. CadCraft Studio Live TeamWork sessiyasini boshlaydi va unga qoʻshiladi (Jonli ulashish, Qoʻshilish); bu sahifa hajmning oʻzi haqida.
+Bir nechta odam bir vaqtda bir xil ishni oʻlchayotganda hajmga nima boʻlishi. CadCraft TeamWork TeamWork sessiyasini boshlaydi va unga qoʻshiladi (Jonli ulashish, Qoʻshilish); bu sahifa hajmning oʻzi haqida.
 
 ## Hamma bir vaqtda oʻlchaydi
 

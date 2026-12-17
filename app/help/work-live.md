@@ -1,6 +1,6 @@
 ---
-title: Take off one job together with Live TeamWork
-summary: What changes in TakeoffCraft while you are in a Live TeamWork session from CadCraft Studio: everyone's items and marks in one takeoff, the same totals for all, your own undo, and joining from a browser on the same network.
+title: Take off one job together with TeamWork
+summary: What changes in TakeoffCraft while you are in a TeamWork session from CadCraft Studio: everyone's items and marks in one takeoff, the same totals for all, your own undo, and joining from a browser on the same network.
 section: tasks
 order: 119
 keywords: live, live teamwork, studio live, together, collaborate, session, share live, join, items, marks, totals, estimate, cursor, pointer, see each other, names, color, selection, undo, host
@@ -8,7 +8,7 @@ keywords: live, live teamwork, studio live, together, collaborate, session, shar
 
 ## What you will learn
 
-What happens to a takeoff while several people measure the same job at the same time. CadCraft Studio starts and joins the Live TeamWork session (Share live, Join); this page is about the takeoff itself.
+What happens to a takeoff while several people measure the same job at the same time. CadCraft Studio starts and joins the TeamWork session (Share live, Join); this page is about the takeoff itself.
 
 ## Everyone measures at once
 

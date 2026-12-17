@@ -191,6 +191,22 @@
   },
   "flag.note": "በዚህ ክለሳ ሥዕሉ ከዚህ ምልክት ስር ተለውጧል። ከአዲሱ ሥዕል ጋር ያረጋግጡ፤ ከዚያ «ተረጋግጧል»ን ይምረጡ።",
   "flag.checked": "ተረጋግጧል",
+  "flag.all.btn": "ሁሉንም ተቀበል",
+  "flag.all.title.tip": "ከተገመገመ በኋላ ገና ያልተረጋገጡ ምልክቶችን ሁሉ እንደተረጋገጡ ይቁጠሩ። ቀልብስ አንድ ጊዜ ይመልሰዋል።",
+  "flag.all.title": "ምልክቶቹን ሁሉ ይቀበሉ?",
+  "flag.all.text": {
+    "one": "{n} ምልክት ገና ለማረጋገጥ ይቀራል። መቀበሉ እንደተረጋገጠ ይቆጥረዋል። ቀልብስ አንድ ጊዜ ይመልሰዋል።",
+    "other": "{n} ምልክቶች ገና ለማረጋገጥ ይቀራሉ። መቀበላቸው ሁሉንም እንደተረጋገጡ ይቆጥራቸዋል። ቀልብስ አንድ ጊዜ ይመልሳቸዋል።"
+  },
+  "flag.all.ok": {
+    "one": "{n} ምልክት ተቀበል",
+    "other": "{n} ምልክቶችን ተቀበል"
+  },
+  "flag.all.done": {
+    "one": "{n} ምልክት እንደተረጋገጠ ተቀባይነት አግኝቷል።",
+    "other": "{n} ምልክቶች እንደተረጋገጡ ተቀባይነት አግኝተዋል።"
+  },
+  "undo.accept.all": "ምልክቶችን ሁሉ ተቀበል",
   "flag.none": "ቀሪ የተጠቆሙ ምልክቶች የሉም።",
   "flag.at": "የተጠቆመ ምልክት {i} ከ {n}።",
   "cmp.flagged": {
@@ -2269,6 +2285,7 @@
   },
   "cad.count.already": "{n} በዚህ ዕቃ ላይ ቀድሞ ተቆጥረዋል።",
   "cad.count.insideblocks": "{n} በሌሎች ብሎኮች ውስጥ ይገኛሉ።",
+  "cad.count.legendskipped": "{n} በንድፉ አፈ ታሪክ ውስጥ ተዘሏል።",
   "cad.count.hiddenskipped": "{n} በተደበቁ ንብርብሮች ላይ ቀርተዋል።",
   "cad.count.stacked": "{n} ልክ በሌላ ተመሳሳይ ዓይነት ላይ ተቀምጠዋል (እንደ የተለዩ ነገሮች ተቆጥረዋል)።",
   "cad.count.add": {
@@ -3411,6 +3428,15 @@
     "one": "{n} R10 / R12 መዝገብ ሊቀመጥ አልተቻለም: {what}",
     "other": "{n} R10 / R12 መዝገቦች ሊቀመጡ አልተቻለም: {what}"
   },
+  "companyname.legend": "Company name",
+  "companyname.label": "Name shown in the header",
+  "companyname.ph": "Your company",
+  "companyname.help": "Shows your company name beside the app name in the header of Studio and all eight apps, for your company's own use. It is plain text, up to 24 characters, and follows your account to every computer. On screen only: saved files, exports, plots and shared sessions do not change. About and licence screens keep CadCraft's name. Leave it empty for the standard header.",
+  "companyname.needs": "A company name needs a paid license on your account. Without one the standard header shows.",
+  "companyname.signin": "Sign in to the website with an account that holds a paid license to set a company name. Signed out, the standard header shows.",
+  "companyname.saved": "Saved to your account.",
+  "companyname.cleared": "The standard header is back.",
+  "companyname.failed": "That could not be saved right now.",
   "m3d.tool.follow_me": "ተከተለኝ",
   "m3d.tool.place_component": "አካል አስቀምጥ",
   "m3d.tool.stands_on_face": "በፊት ላይ",
@@ -3459,6 +3485,13 @@
   "m3d.tool.touch_loose": "በዚህ ቡድን ውስጥ ያለ ነጻ ጂኦሜትሪ",
   "m3d.tool.copied_type_3x_for_more_copies": "ተገልብጧል። በተከታታይ ለተጨማሪ ቅጂዎች 3x ይተይቡ፣ ወይም ርቀቱን ለመከፋፈል /3 ይተይቡ።",
   "m3d.tool.click_the_centre_of_rotation_on": "የማዞሪያውን መሃል ጠቅ ያድርጉ (በፊት ላይ ሲሆን በፕላኑ ውስጥ ይዞራል፤ የቀስት ቁልፎች ዘንግ ይመርጣሉ)።",
+  "m3d.tool.rotate_axis_edge": "Click a straight edge: the turn runs along it, through the center.",
+  "m3d.tool.rotate_axis_two": "Click a second point: the turn runs along the line from the center to it.",
+  "m3d.axis.label": "Axis",
+  "m3d.axis.auto": "Auto",
+  "m3d.axis.edge": "Edge",
+  "m3d.axis.two": "Two points",
+  "m3d.axis.title": "Rotate: which axis to turn about. Auto uses the arrow-key lock, the face or the blue axis; Edge takes the direction of an edge you click; Two points takes the line from the center to a second point.",
   "m3d.tool.click_a_point_to_start_the": "አንግሉ የሚጀምርበትን ነጥብ ጠቅ ያድርጉ።",
   "m3d.tool.click_to_set_the_angle_or": "አንግሉን ለማስገባት ጠቅ ያድርጉ፣ ወይም በዲግሪ ይተይቡ።",
   "m3d.tool.rotate_copy_off": "Ctrl ቅጂ ይሰራል።",
@@ -3835,6 +3868,7 @@
   "m3d.tool.section_placed": "{name} ተቀምጦ እየቆረጠ ነው። ወደ ሞዴሉ ለማንሸራተት፣ ለመገልበጥ ወይም መቁረጡን ለማጥፋት ዝርዝሩን ይምረጡ።",
   "m3d.undo.section": "የክፍል ፕላን",
   "m3d.section.name": "ክፍል {n}",
+  "m3d.section-styles.too_many": "Too many section styles ({max})",
   "m3d.tool.pick_a_group": "ቡድን ወይም ክፍል ጠቅ ያድርጉ።",
   "m3d.toolname.pick": "ምረጥ",
   "m3d.toolname.axes": "ዘንጎች",
@@ -3955,5 +3989,16 @@
   "m3d.undo.leader_end": "የማብራሪያ ነጥብ አንቀሳቅስ",
   "m3d.undo.leader_text": "የመሪ ቃላትን ቀይር",
   "m3d.toolname.shapes": "ቅርጾች",
-  "m3d.toolname.sectionbox": "የክፍል ሳጥን"
+  "m3d.toolname.sectionbox": "የክፍል ሳጥን",
+  "m3d.tool.plane_red": "Plane: facing red. Press Right again to release.",
+  "m3d.tool.plane_green": "Plane: facing green. Press Left again to release.",
+  "m3d.tool.plane_blue": "Plane: facing blue (level). Press Up again to release.",
+  "m3d.tool.plane_off": "Plane released: the shape follows the face or the ground under the pointer.",
+  "m3d.zone.overlap": "አልተመጠነም: የተጠበቁ ዞኖች {a} እና {b} ይደራረባሉ ወይም ይነካካሉ። አንዱን ያንቀሳቅሱ ወይም አንዱን ያጥፉ።",
+  "m3d.zone.overlap_copies": "አልተመጠነም: የተጠበቀው ዞን {a} ሁለት ቅጂዎች ይደራረባሉ ወይም ይነካካሉ። አንዱን ያንቀሳቅሱ ወይም አንዱን ያጥፉ።",
+  "m3d.zone.too_small": "አልተመጠነም: ነገሩ ወደ ተጠበቀ ዞን ይጠባል። ትልቅ ምክንያት ይጠቀሙ ወይም ዞኑን ያጥፉ።",
+  "m3d.zone.mesh": "አልተመጠነም: የተጠበቀ ዞን ሜሹ {name} ላይ ይደርሳል፤ ሜሽም እስካሁን የራሱን ክፍል ማቆየት አይችልም። ለመመጠን ዞኑን ያጥፉ።",
+  "m3d.zone.worked_out": "አልተመጠነም: የተጠበቀ ዞን {name} ላይ ይደርሳል፤ ቅርጹ ከሌላ ነገር የሚሠራ ነው። መጀመሪያ ይበትኑት ወይም ዞኑን ያጥፉ።",
+  "assist.window.group": "ቁልፎችን ተጫን እና የመስኮቱን ምስል አንሳ (ይህ ደግሞ ማረም፣ ማስቀመጥና ማውጣትም ይችላል)",
+  "assist.window.short": "መስኮት"
 }

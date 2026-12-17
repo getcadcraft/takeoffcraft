@@ -191,6 +191,22 @@
   },
   "flag.note": "نقشه زیر این علامت در بازنگری تغییر کرده است. آن را با نقشه‌ی جدید بررسی کنید، سپس «بررسی‌شده» را انتخاب کنید.",
   "flag.checked": "بررسی‌شده",
+  "flag.all.btn": "تأیید همه",
+  "flag.all.title.tip": "پس از بازبینی، همه نشانه‌هایی که هنوز باید بررسی شوند به‌عنوان بررسی‌شده شمرده می‌شوند. یک بار واگرد آن را برمی‌گرداند.",
+  "flag.all.title": "همه نشانه‌ها تأیید شوند؟",
+  "flag.all.text": {
+    "one": "1 نشانه هنوز باید بررسی شود. تأیید آن به‌عنوان بررسی‌شده شمرده می‌شود. یک بار واگرد آن را برمی‌گرداند.",
+    "other": "{n} نشانه هنوز باید بررسی شود. تأیید آنها به‌عنوان بررسی‌شده شمرده می‌شود. یک بار واگرد همه را برمی‌گرداند."
+  },
+  "flag.all.ok": {
+    "one": "تأیید 1 نشانه",
+    "other": "تأیید {n} نشانه"
+  },
+  "flag.all.done": {
+    "one": "1 نشانه به‌عنوان بررسی‌شده تأیید شد.",
+    "other": "{n} نشانه به‌عنوان بررسی‌شده تأیید شد."
+  },
+  "undo.accept.all": "تأیید همه نشانه‌ها",
   "flag.none": "علامت برای بررسی باقی نمانده است.",
   "flag.at": "علامت برای بررسی {i} از {n}.",
   "cmp.flagged": {
@@ -2269,6 +2285,7 @@
   },
   "cad.count.already": "{n} از قبل روی این مورد شمرده شده است.",
   "cad.count.insideblocks": "{n} درون بلوک‌های دیگر قرار دارند.",
+  "cad.count.legendskipped": "{n} مورد در راهنمای نقشه کنار گذاشته شد.",
   "cad.count.hiddenskipped": "{n} روی لایه‌های پنهان کنار گذاشته شد.",
   "cad.count.stacked": "{n} دقیقاً روی یکی دیگر از همان نوع قرار دارند (به‌عنوان اشیای جدا شمرده شدند).",
   "cad.count.add": {
@@ -3411,6 +3428,15 @@
     "one": "{n} رکورد R10 / R12 را نمی‌شد قرار داد: {what}",
     "other": "{n} رکورد R10 / R12 را نمی‌شد قرار داد: {what}"
   },
+  "companyname.legend": "Company name",
+  "companyname.label": "Name shown in the header",
+  "companyname.ph": "Your company",
+  "companyname.help": "Shows your company name beside the app name in the header of Studio and all eight apps, for your company's own use. It is plain text, up to 24 characters, and follows your account to every computer. On screen only: saved files, exports, plots and shared sessions do not change. About and licence screens keep CadCraft's name. Leave it empty for the standard header.",
+  "companyname.needs": "A company name needs a paid license on your account. Without one the standard header shows.",
+  "companyname.signin": "Sign in to the website with an account that holds a paid license to set a company name. Signed out, the standard header shows.",
+  "companyname.saved": "Saved to your account.",
+  "companyname.cleared": "The standard header is back.",
+  "companyname.failed": "That could not be saved right now.",
   "m3d.tool.follow_me": "Follow Me",
   "m3d.tool.place_component": "قرار دادن مؤلفه",
   "m3d.tool.stands_on_face": "روی یک وجه",
@@ -3459,6 +3485,13 @@
   "m3d.tool.touch_loose": "هندسه آزاد در این گروه",
   "m3d.tool.copied_type_3x_for_more_copies": "کپی شد. برای کپی‌های بیشتر پشت‌سرهم 3x وارد کنید، یا /3 برای تقسیم فاصله.",
   "m3d.tool.click_the_centre_of_rotation_on": "مرکز چرخش را کلیک کنید (روی یک وجه برای چرخش در صفحه آن؛ کلیدهای فلش محور را انتخاب می‌کنند).",
+  "m3d.tool.rotate_axis_edge": "Click a straight edge: the turn runs along it, through the center.",
+  "m3d.tool.rotate_axis_two": "Click a second point: the turn runs along the line from the center to it.",
+  "m3d.axis.label": "Axis",
+  "m3d.axis.auto": "Auto",
+  "m3d.axis.edge": "Edge",
+  "m3d.axis.two": "Two points",
+  "m3d.axis.title": "Rotate: which axis to turn about. Auto uses the arrow-key lock, the face or the blue axis; Edge takes the direction of an edge you click; Two points takes the line from the center to a second point.",
   "m3d.tool.click_a_point_to_start_the": "نقطه‌ای را برای شروع زاویه کلیک کنید.",
   "m3d.tool.click_to_set_the_angle_or": "برای تعیین زاویه کلیک کنید یا درجه را وارد کنید.",
   "m3d.tool.rotate_copy_off": "Ctrl کپی می‌سازد.",
@@ -3838,6 +3871,7 @@
   "m3d.tool.section_placed": "{name} قرار گرفت و برش می‌زند. طرح بیرونی آن را انتخاب کنید تا در مدل جابه‌جا شود، جهتش برعکس شود یا برش خاموش شود.",
   "m3d.undo.section": "صفحهٔ برش",
   "m3d.section.name": "برش {n}",
+  "m3d.section-styles.too_many": "Too many section styles ({max})",
   "m3d.tool.pick_a_group": "روی یک گروه یا یک مؤلفه کلیک کنید.",
   "m3d.toolname.pick": "انتخاب",
   "m3d.toolname.axes": "محورها",
@@ -3958,5 +3992,14 @@
   "m3d.undo.leader_end": "جابه‌جایی نقطه راهنما",
   "m3d.undo.leader_text": "تغییر متن خط راهنما",
   "m3d.toolname.shapes": "شکل‌ها",
-  "m3d.toolname.sectionbox": "کادر برش"
+  "m3d.toolname.sectionbox": "کادر برش",
+  "m3d.tool.plane_red": "Plane: facing red. Press Right again to release.",
+  "m3d.tool.plane_green": "Plane: facing green. Press Left again to release.",
+  "m3d.tool.plane_blue": "Plane: facing blue (level). Press Up again to release.",
+  "m3d.tool.plane_off": "Plane released: the shape follows the face or the ground under the pointer.",
+  "m3d.zone.overlap": "مقیاس نشد: ناحیه‌های محافظت‌شده {a} و {b} هم‌پوشانی دارند یا لمس می‌کنند. یکی را جابه‌جا کنید یا یکی را خاموش کنید.",
+  "m3d.zone.overlap_copies": "مقیاس نشد: دو نسخه از ناحیه محافظت‌شده {a} هم‌پوشانی دارند یا لمس می‌کنند. یکی را جابه‌جا کنید یا یکی را خاموش کنید.",
+  "m3d.zone.too_small": "مقیاس نشد: شیء داخل یک ناحیه محافظت‌شده کوچک می‌شود. ضریب بزرگ‌تری بدهید یا ناحیه را خاموش کنید.",
+  "m3d.zone.mesh": "مقیاس نشد: یک ناحیه محافظت‌شده به شبکه {name} می‌رسد و شبکه هنوز نمی‌تواند بخشی از خودش را نگه دارد. برای مقیاس، ناحیه را خاموش کنید.",
+  "m3d.zone.worked_out": "مقیاس نشد: یک ناحیه محافظت‌شده به {name} می‌رسد که شکلش از شیء دیگری ساخته می‌شود. ابتدا آن را تجزیه کنید یا ناحیه را خاموش کنید."
 }

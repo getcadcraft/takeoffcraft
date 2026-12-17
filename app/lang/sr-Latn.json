@@ -196,6 +196,25 @@
   },
   "flag.note": "Crtež se u reviziji promenio ispod ove oznake. Proveri je u odnosu na novi crtež, pa izaberi Provereno.",
   "flag.checked": "Provereno",
+  "flag.all.btn": "Prihvati sve",
+  "flag.all.title.tip": "Računaj svaku oznaku koja još treba proveru kao proverenu nakon pregleda. Jedno Opozovi to vraća.",
+  "flag.all.title": "Prihvatiti sve oznake?",
+  "flag.all.text": {
+    "one": "1 oznaka još treba da se proveri. Prihvatanjem se računa kao provereno. Jedno Opozovi to vraća.",
+    "few": "{n} oznake još treba da se provere. Prihvatanjem se računaju kao provereno. Jedno Opozovi to vraća.",
+    "other": "{n} oznaka još treba da se proveri. Prihvatanjem se sve računaju kao provereno. Jedno Opozovi to vraća."
+  },
+  "flag.all.ok": {
+    "one": "Prihvati 1 oznaku",
+    "few": "Prihvati {n} oznake",
+    "other": "Prihvati {n} oznaka"
+  },
+  "flag.all.done": {
+    "one": "1 oznaka prihvaćena kao proverena.",
+    "few": "{n} oznake prihvaćene kao proverene.",
+    "other": "{n} oznaka prihvaćeno kao provereno."
+  },
+  "undo.accept.all": "Prihvati sve oznake",
   "flag.none": "Nema više označenih oznaka.",
   "flag.at": "Označena oznaka {i} od {n}.",
   "cmp.flagged": {
@@ -2386,6 +2405,7 @@
   },
   "cad.count.already": "{n} već izbrojano na ovoj stavci.",
   "cad.count.insideblocks": "Unutar drugih blokova: {n}.",
+  "cad.count.legendskipped": "{n} iz legende crteža je izostavljeno.",
   "cad.count.hiddenskipped": "Na skrivenim slojevima izostavljeno: {n}.",
   "cad.count.stacked": "Tačno jedan na drugom istog tipa: {n} (brojeno kao zasebni objekti).",
   "cad.count.add": {
@@ -3587,6 +3607,15 @@
     "few": "{n} R10 / R12 zapisa nisu mogla da se postave: {what}",
     "other": "{n} R10 / R12 zapisa nije moglo da se postavi: {what}"
   },
+  "companyname.legend": "Company name",
+  "companyname.label": "Name shown in the header",
+  "companyname.ph": "Your company",
+  "companyname.help": "Shows your company name beside the app name in the header of Studio and all eight apps, for your company's own use. It is plain text, up to 24 characters, and follows your account to every computer. On screen only: saved files, exports, plots and shared sessions do not change. About and licence screens keep CadCraft's name. Leave it empty for the standard header.",
+  "companyname.needs": "A company name needs a paid license on your account. Without one the standard header shows.",
+  "companyname.signin": "Sign in to the website with an account that holds a paid license to set a company name. Signed out, the standard header shows.",
+  "companyname.saved": "Saved to your account.",
+  "companyname.cleared": "The standard header is back.",
+  "companyname.failed": "That could not be saved right now.",
   "m3d.tool.follow_me": "Prati me",
   "m3d.tool.place_component": "Postavi komponentu",
   "m3d.tool.stands_on_face": "Na strani",
@@ -3635,6 +3664,13 @@
   "m3d.tool.touch_loose": "slobodna geometrija u ovoj grupi",
   "m3d.tool.copied_type_3x_for_more_copies": "Kopirano. Unesi 3x za više kopija u nizu, ili /3 da podeliš udaljenost.",
   "m3d.tool.click_the_centre_of_rotation_on": "Klikni centar rotacije (na strani da okreneš u njenoj ravni; tasteri sa strelicama biraju osu).",
+  "m3d.tool.rotate_axis_edge": "Click a straight edge: the turn runs along it, through the center.",
+  "m3d.tool.rotate_axis_two": "Click a second point: the turn runs along the line from the center to it.",
+  "m3d.axis.label": "Axis",
+  "m3d.axis.auto": "Auto",
+  "m3d.axis.edge": "Edge",
+  "m3d.axis.two": "Two points",
+  "m3d.axis.title": "Rotate: which axis to turn about. Auto uses the arrow-key lock, the face or the blue axis; Edge takes the direction of an edge you click; Two points takes the line from the center to a second point.",
   "m3d.tool.click_a_point_to_start_the": "Klikni tačku od koje počinje ugao.",
   "m3d.tool.click_to_set_the_angle_or": "Klikni za ugao ili unesi stepene.",
   "m3d.tool.rotate_copy_off": "Ctrl pravi kopiju.",
@@ -4015,6 +4051,7 @@
   "m3d.tool.section_placed": "{name} je postavljen i seče. Izaberi njegov obris da ga pomeriš kroz model, obrneš ga ili isključiš sečenje.",
   "m3d.undo.section": "Ravan preseka",
   "m3d.section.name": "Presek {n}",
+  "m3d.section-styles.too_many": "Too many section styles ({max})",
   "m3d.tool.pick_a_group": "Klikni grupu ili komponentu.",
   "m3d.toolname.pick": "Izaberi",
   "m3d.toolname.axes": "Ose",
@@ -4135,5 +4172,16 @@
   "m3d.undo.leader_end": "Pomeri tačku pokazne linije",
   "m3d.undo.leader_text": "Promeni reči pokazne linije",
   "m3d.toolname.shapes": "Oblici",
-  "m3d.toolname.sectionbox": "Kutija preseka"
+  "m3d.toolname.sectionbox": "Kutija preseka",
+  "m3d.tool.plane_red": "Plane: facing red. Press Right again to release.",
+  "m3d.tool.plane_green": "Plane: facing green. Press Left again to release.",
+  "m3d.tool.plane_blue": "Plane: facing blue (level). Press Up again to release.",
+  "m3d.tool.plane_off": "Plane released: the shape follows the face or the ground under the pointer.",
+  "m3d.zone.overlap": "Nije skalirano: zaštićene zone {a} i {b} se preklapaju ili dodiruju. Pomerite jednu ili isključite jednu.",
+  "m3d.zone.overlap_copies": "Nije skalirano: dve kopije zaštićene zone {a} se preklapaju ili dodiruju. Pomerite jednu ili isključite jednu.",
+  "m3d.zone.too_small": "Nije skalirano: objekat bi se smanjio u zaštićenu zonu. Koristite veći faktor ili isključite zonu.",
+  "m3d.zone.mesh": "Nije skalirano: zaštićena zona dopire do mreže {name}, a mreža za sada ne može da zadrži deo sebe. Isključite zonu da biste je skalirali.",
+  "m3d.zone.worked_out": "Nije skalirano: zaštićena zona dopire do {name}, čiji se oblik izračunava iz drugog objekta. Prvo ga razložite ili isključite zonu.",
+  "assist.window.group": "Pritiskaj dugmad i snimaj prozor (ovo može i da menja, čuva i izvozi)",
+  "assist.window.short": "prozor"
 }

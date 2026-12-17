@@ -2,7 +2,7 @@
 title: Podążanie za członkiem zespołu w sesji Live
 summary: Zobacz, kto jest w sesji i co robi, oraz przesuwaj swój widok razem z jego widokiem.
 keywords: podążanie, live, lista osób, zajęcia, zespół, obecność, kursor, sesja, poproś wszystkich, aby podążali za mną, nauczanie
-from: 2c8fc397
+from: e4884a4a
 ---
 
 ## Co zrobisz

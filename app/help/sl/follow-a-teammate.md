@@ -2,7 +2,7 @@
 title: Sledenje sodelavcu v seji v živo
 summary: Oglejte si, kdo je v seji, kaj počne, in premaknite svoj pogled skupaj z njegovim.
 keywords: sledi, v živo, seznam ljudi, razred, sodelavci, prisotnost, kazalec, seja, naj vsi sledijo meni, poučevanje
-from: 2c8fc397
+from: e4884a4a
 ---
 
 ## Kaj boste naredili

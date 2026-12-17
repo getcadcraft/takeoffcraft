@@ -2,7 +2,7 @@
 title: Csapattárs követése Live-munkamenetben
 summary: Lássa, ki van a munkamenetben, mit csinál, és igazítsa a nézetét az övéhez.
 keywords: követés, live, résztvevők listája, osztály, csapattársak, jelenlét, kurzor, munkamenet, mindenki követése, tanítás
-from: 2c8fc397
+from: e4884a4a
 ---
 
 ## Mit fog csinálni

@@ -1,13 +1,13 @@
 ---
-title: 與Live TeamWork一同進行一個案子的數量計算
-summary: 在CadCraft Studio的Live TeamWork工作階段中，TakeoffCraft會有哪些變化：所有人的項目與標記位於同一個數量計算中、大家的總計相同、各自的復原，以及從同一網路的瀏覽器加入。
+title: 與TeamWork一同進行一個案子的數量計算
+summary: 在CadCraft Studio的TeamWork工作階段中，TakeoffCraft會有哪些變化：所有人的項目與標記位於同一個數量計算中、大家的總計相同、各自的復原，以及從同一網路的瀏覽器加入。
 keywords: live, live teamwork, studio live, 一同, 協作, 工作階段, 分享, 加入, 項目, 標記, 總計, 估價, 游標, 指標, 彼此看見, 名稱, 顏色, 選取, 復原, 主持人
-from: 902b35d8
+from: e90de6e4
 ---
 
 ## 你將學到的內容
 
-當多人同時量測同一個案子時，數量計算會有什麼變化。CadCraft Studio會啟動並加入Live TeamWork工作階段（分享即時協作、加入）；本頁說明的是數量計算本身。
+當多人同時量測同一個案子時，數量計算會有什麼變化。CadCraft Studio會啟動並加入TeamWork工作階段（分享即時協作、加入）；本頁說明的是數量計算本身。
 
 ## 所有人同時量測
 

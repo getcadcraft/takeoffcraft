@@ -1,13 +1,13 @@
 ---
-title: Punoni një llogaritje sasish së bashku me Live TeamWork
-summary: Çfarë ndryshon në TakeoffCraft ndërsa jeni në një seancë Live TeamWork nga CadCraft Studio: artikujt dhe shenjat e të gjithëve në një llogaritje, të njëjtat totale për të gjithë, zhbërja juaj, dhe bashkimi nga një shfletues në të njëjtin rrjet.
+title: Punoni një llogaritje sasish së bashku me TeamWork
+summary: Çfarë ndryshon në TakeoffCraft ndërsa jeni në një seancë TeamWork nga CadCraft Studio: artikujt dhe shenjat e të gjithëve në një llogaritje, të njëjtat totale për të gjithë, zhbërja juaj, dhe bashkimi nga një shfletues në të njëjtin rrjet.
 keywords: live, live teamwork, studio live, bashkë, bashkëpunim, seancë, ndaj live, bashkohu, artikuj, shenja, totale, preventiv, kursor, tregues, shihni njëri-tjetrin, emra, ngjyrë, përzgjedhje, zhbërje, pritës
-from: 902b35d8
+from: e90de6e4
 ---
 
 ## Çfarë do të mësoni
 
-Çfarë ndodh me një llogaritje sasish kur disa persona e matin të njëjtën punë në të njëjtën kohë. CadCraft Studio nis dhe bashkohet me seancën Live TeamWork (Share live, Join); kjo faqe ka të bëjë me vetë llogaritjen sasish.
+Çfarë ndodh me një llogaritje sasish kur disa persona e matin të njëjtën punë në të njëjtën kohë. CadCraft Studio nis dhe bashkohet me seancën TeamWork (Share live, Join); kjo faqe ka të bëjë me vetë llogaritjen sasish.
 
 ## Të gjithë matin njëkohësisht
 

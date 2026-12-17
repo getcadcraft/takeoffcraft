@@ -1,13 +1,13 @@
 ---
-title: Facer unha medición xuntos con Live TeamWork
-summary: Que cambia en TakeoffCraft cando está nunha sesión de Live TeamWork desde CadCraft Studio: as partidas e marcas de todos nunha mesma medición, os mesmos totais para todos, o seu propio desfacer, e a entrada desde un navegador na mesma rede.
+title: Facer unha medición xuntos con TeamWork
+summary: Que cambia en TakeoffCraft cando está nunha sesión de TeamWork desde CadCraft Studio: as partidas e marcas de todos nunha mesma medición, os mesmos totais para todos, o seu propio desfacer, e a entrada desde un navegador na mesma rede.
 keywords: en directo, live teamwork, studio en directo, xuntos, colaborar, sesión, compartir en directo, unirse, partidas, marcas, totais, orzamento, cursor, punteiro, verse uns a outros, nomes, cor, selección, desfacer, anfitrión
-from: 902b35d8
+from: e90de6e4
 ---
 
 ## O que vai aprender
 
-Que pasa cunha medición mentres varias persoas miden o mesmo traballo ao mesmo tempo. CadCraft Studio inicia e une a sesión de Live TeamWork (Compartir en directo, Unirse); esta páxina trata da propia medición.
+Que pasa cunha medición mentres varias persoas miden o mesmo traballo ao mesmo tempo. CadCraft Studio inicia e une a sesión de TeamWork (Compartir en directo, Unirse); esta páxina trata da propia medición.
 
 ## Todos miden ao mesmo tempo
 

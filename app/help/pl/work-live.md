@@ -1,13 +1,13 @@
 ---
-title: Jeden przedmiar razem w Live TeamWork
-summary: Co zmienia się w TakeoffCraft podczas sesji Live TeamWork w CadCraft Studio: pozycje i znaczniki wszystkich w jednym przedmiarze, takie same sumy dla wszystkich, własne cofanie i dołączanie z przeglądarki w tej samej sieci.
+title: Jeden przedmiar razem w TeamWork
+summary: Co zmienia się w TakeoffCraft podczas sesji TeamWork w CadCraft Studio: pozycje i znaczniki wszystkich w jednym przedmiarze, takie same sumy dla wszystkich, własne cofanie i dołączanie z przeglądarki w tej samej sieci.
 keywords: live, live teamwork, studio live, razem, współpraca, sesja, udostępnij na żywo, dołącz, pozycje, znaczniki, sumy, kosztorys, kursor, wskaźnik, widzenie siebie nawzajem, nazwy, kolor, zaznaczenie, cofnij, gospodarz
-from: 902b35d8
+from: e90de6e4
 ---
 
 ## Czego się dowiesz
 
-Co dzieje się z przedmiarem, gdy kilka osób mierzy tę samą pracę w tym samym czasie. CadCraft Studio uruchamia i dołącza do sesji Live TeamWork (Udostępnij na żywo, Dołącz); ta strona dotyczy samego przedmiaru.
+Co dzieje się z przedmiarem, gdy kilka osób mierzy tę samą pracę w tym samym czasie. CadCraft Studio uruchamia i dołącza do sesji TeamWork (Udostępnij na żywo, Dołącz); ta strona dotyczy samego przedmiaru.
 
 ## Wszyscy mierzą naraz
 

@@ -1,13 +1,13 @@
 ---
-title: Atlikti vieną kiekių skaičiavimą kartu su Live TeamWork
-summary: Kas keičiasi TakeoffCraft, kai esate Live TeamWork sesijoje iš CadCraft Studio: visų elementai ir žymos viename kiekių skaičiavime, bendros sumos visiems, jūsų pačių anuliavimas ir prisijungimas iš naršyklės tame pačiame tinkle.
+title: Atlikti vieną kiekių skaičiavimą kartu su TeamWork
+summary: Kas keičiasi TakeoffCraft, kai esate TeamWork sesijoje iš CadCraft Studio: visų elementai ir žymos viename kiekių skaičiavime, bendros sumos visiems, jūsų pačių anuliavimas ir prisijungimas iš naršyklės tame pačiame tinkle.
 keywords: live, live teamwork, studio live, kartu, bendradarbiauti, sesija, bendrinti tiesiogiai, prisijungti, elementai, žymos, sumos, sąmata, žymeklis, rodyklė, matyti vienas kitą, vardai, spalva, pasirinkimas, anuliavimas, šeimininkas
-from: 902b35d8
+from: e90de6e4
 ---
 
 ## Ką sužinosite
 
-Kas nutinka kiekių skaičiavimui, kai keli žmonės matuoja tą patį objektą tuo pačiu metu. CadCraft Studio pradeda ir prisijungia prie Live TeamWork sesijos (Bendrinti tiesiogiai, Prisijungti); šis puslapis apie pats kiekių skaičiavimą.
+Kas nutinka kiekių skaičiavimui, kai keli žmonės matuoja tą patį objektą tuo pačiu metu. CadCraft Studio pradeda ir prisijungia prie TeamWork sesijos (Bendrinti tiesiogiai, Prisijungti); šis puslapis apie pats kiekių skaičiavimą.
 
 ## Visi matuoja vienu metu
 

@@ -1,13 +1,13 @@
 ---
-title: Medir um trabalho em conjunto com o Live TeamWork
-summary: O que muda no TakeoffCraft durante uma sessão Live TeamWork do CadCraft Studio: os artigos e marcas de todos numa só medição, os mesmos totais para todos, a sua própria anulação e a entrada a partir de um navegador na mesma rede.
+title: Medir um trabalho em conjunto com o TeamWork
+summary: O que muda no TakeoffCraft durante uma sessão TeamWork do CadCraft Studio: os artigos e marcas de todos numa só medição, os mesmos totais para todos, a sua própria anulação e a entrada a partir de um navegador na mesma rede.
 keywords: live, live teamwork, studio live, em conjunto, colaborar, sessão, partilhar live, entrar, artigos, marcas, totais, orçamento, cursor, ponteiro, ver uns aos outros, nomes, cor, seleção, anular, anfitrião
-from: 902b35d8
+from: e90de6e4
 ---
 
 ## O que vai aprender
 
-O que acontece a uma medição quando várias pessoas medem o mesmo trabalho ao mesmo tempo. O CadCraft Studio inicia e entra na sessão Live TeamWork (Partilhar Live, Entrar); esta página trata da própria medição.
+O que acontece a uma medição quando várias pessoas medem o mesmo trabalho ao mesmo tempo. O CadCraft Studio inicia e entra na sessão TeamWork (Partilhar Live, Entrar); esta página trata da própria medição.
 
 ## Todos medem ao mesmo tempo
 
