@@ -64,13 +64,21 @@ export class PageView {
   get pxPerUnit() { return this.z; }
 
   // ---- view changes ----
+  /** FX.1182: how far down the floating sheet bar reaches into the stage (0 when it is not floating over it, or when the stage is too short to spare it). */
+  barInset() {
+    const stage = this.base.closest('[data-stage]'), bar = stage?.querySelector('[data-sheetbar]');
+    if (!bar || bar.hidden || getComputedStyle(bar).position !== 'absolute') return 0;
+    const b = bar.getBoundingClientRect(), s = (this.sizeEl || this.base.parentElement).getBoundingClientRect();
+    const inset = Math.max(0, Math.ceil(b.bottom - s.top));
+    return this.h - inset >= 160 ? inset : 0;
+  }
   fit(mode = 'page') {
     if (!this.info) return;
-    const pad = 16, W = this.info.width, H = this.info.height;
-    const zw = (this.w - pad * 2) / W, zh = (this.h - pad * 2) / H;
+    const pad = 16, W = this.info.width, H = this.info.height, top = this.barInset();   // the bar hid the top of a wide drawing (FX.1182)
+    const zw = (this.w - pad * 2) / W, zh = (this.h - top - pad * 2) / H;
     this.z = mode === 'width' ? zw : Math.min(zw, zh);
     this.ox = (this.w - W * this.z) / 2;
-    this.oy = mode === 'width' ? pad : (this.h - H * this.z) / 2;
+    this.oy = mode === 'width' ? pad + top : top + (this.h - top - H * this.z) / 2;
     this.invalidate(true);
   }
   /** Fit a rectangle given in user space. */

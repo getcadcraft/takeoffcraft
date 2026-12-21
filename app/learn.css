@@ -32,6 +32,7 @@
   .tc-learn-acts { width: 100%; justify-content: flex-start; }
 }
 .tc-learn-field { display: flex; flex-direction: column; gap: .25rem; font-weight: 600; font-size: .8125rem; }
+.tc-learn-field.tc-learn-check { flex-direction: row; align-items: center; gap: .5rem; }   /* a checkbox with its words beside it (FX.1060) */
 
 /* 0.11 MT.1: the model takeoff dialog (modeltakeoff-takeoff.js; the table's own layout is the shared panel's) */
 .tc-dialog.tc-learn.tc-mt { width: min(72rem, calc(100vw - 2rem)); }

@@ -234,8 +234,8 @@ export function mountCountAll(ctx) {
           el('div', { className: 'tc-learn-main' },
             el('input', { className: 'tc-input', type: 'text', maxLength: 80, value: e.name, disabled: !!e.problem || st.running, 'aria-label': t('eg67.name'), onchange: (ev) => { e.name = ev.target.value.trim().slice(0, 80); } }),
             e.problem ? el('span', { className: 'tc-learn-sub' }, t('eg67.problem', { why: e.problem })) : null)))),
-        el('label', { className: 'tc-learn-field' }, el('input', { type: 'checkbox', checked: !!st.anyAngle, disabled: st.running, dataset: { caAny: '' }, onchange: (ev) => { st.anyAngle = ev.target.checked; render(); } }), ' ' + t('eg67.any')),
-        st.anyAngle ? el('p', { className: 'tc-learn-sub' }, t('eg67.any.hint')) : null,
+        el('label', { className: 'tc-learn-field tc-learn-check' }, el('input', { type: 'checkbox', checked: !!st.anyAngle, disabled: st.running, dataset: { caAny: '' }, onchange: (ev) => { st.anyAngle = ev.target.checked; render(); } }), ' ' + t('eg67.any')),
+        st.anyAngle ? el('p', { className: 'tc-learn-sub' }, t('eg67.any.hint')) : '',
         st.running
           ? el('div', { className: 'tc-learn-top' }, el('progress', { max: 1, value: st.progress || 0, dataset: { caProgress: '' } }), el('span', { className: 'tc-learn-sub', dataset: { caWhere: '' } }, ''), small(t('btn.cancel'), () => stop(), { caStop: '' }))
           : el('div', { className: 'tc-learn-top' }, el('button', { type: 'button', className: 'btn-plot btn-sm-cc', dataset: { caStart: '' }, disabled: !n || !order.length, onclick: start }, t('eg67.start', { n: t('ac.sheets', { n: order.length }) })), small(t('btn.cancel'), () => close(), { caCancel: '' })));
@@ -248,7 +248,7 @@ export function mountCountAll(ctx) {
       el('p', { className: 'tc-learn-intro', dataset: { caSummary: '' } }, t('eg67.found', { n: nLive, sheets: t('ac.sheets', { n: st.tal.sheets.length }), s: Math.max(0.1, Math.round(st.ms / 100) / 10) }) + (st.skipped ? ' ' + t('eg67.skipped', { n: st.skipped }) : '')),
       el('label', { className: 'tc-learn-field' }, t('eg67.level', { pct: Math.round(st.th * 100) }),
         el('input', { type: 'range', min: String(FLOOR), max: '1', step: '0.01', value: String(st.th), dataset: { caLevel: '' }, oninput: (ev) => { st.th = Number(ev.target.value); decideNow(); render(); ctx.overlay(); } })),
-      st.mixed.size ? el('p', { className: 'tc-learn-note', role: 'note' }, [...st.mixed].map(([k, c]) => t('eg67.mixed', { a: nameOf(k.split('|')[0]), b: nameOf(k.split('|')[1]), n: c })).join(' ')) : null,
+      st.mixed.size ? el('p', { className: 'tc-learn-note', role: 'note' }, [...st.mixed].map(([k, c]) => t('eg67.mixed', { a: nameOf(k.split('|')[0]), b: nameOf(k.split('|')[1]), n: c })).join(' ')) : '',
       el('ul', { className: 'tc-learn-list' }, st.entries.filter((e) => e.on && !e.problem).map((e) => el('li', { className: 'tc-learn-row', dataset: { caResult: e.id } },
         thumb(e),
         el('div', { className: 'tc-learn-main' },

@@ -18,6 +18,8 @@ const I18N = await pc('i18n.js');
 I18N.init({ strings: JSON.parse(fs.readFileSync(DEV + 'lang/en.json', 'utf8')) });
 const P = await pc('part.js'), A = await pc('assembly.js'), D = await pc('drawing.js'), R = await pc('drawing-revtable.js'), T = await pc('drawing-template.js');
 const { sheetSvg } = await pc('drawing-svg.js');
+const { sheetDxf } = await pc('drawing-dxf.js');
+const { sheetDwgModel } = await pc('drawing-dwg.js');
 const widths = (l) => l.cols.map((c) => c.k + ':' + +c.w.toFixed(3)).join(' ');
 
 // ---- the layout
@@ -41,15 +43,15 @@ const rows = [{ rev: 'A', desc: 'First', date: '2026-12-01', by: 'RK' }, { rev: 
 const part = P.newPart('t');
 part.drawing = { section: null, detail: null, notes: [], revisions: rows, revTable: mine };
 const json = P.toJSON(part);
-ok(P.fileVersion(part) === P.VERSION && JSON.stringify(P.readPart(json).drawing.revTable) === JSON.stringify(R.readRevTable(mine)), 'a part keeps it, under the newest file number');
+ok(P.fileVersion(part) === 138 && JSON.stringify(P.readPart(json).drawing.revTable) === JSON.stringify(R.readRevTable(mine)), 'a part keeps it, under file number 138');
 ok(P.readPart(json).drawing.revisions[1].rid === 'r1', 'rid and issued stay');
 for (const [name, cols] of Object.entries(bad)) { let why = ''; const j = JSON.parse(json); j.drawing.revTable = { cols }; try { P.readPart(JSON.stringify(j)); } catch (e) { why = e.message; } ok(why === I18N.t('file.drawing.revtable_bad'), 'file refused with words: ' + name + ' ' + why); }
 delete part.drawing.revTable;
-ok(!('revTable' in JSON.parse(P.toJSON(part)).drawing) && P.fileVersion(part) < P.VERSION, 'no key: not written, the old file number');
+ok(!('revTable' in JSON.parse(P.toJSON(part)).drawing) && P.fileVersion(part) < 138, 'no key: not written, the old file number');
 const asm = A.newAssembly ? A.newAssembly('a') : null;
 if (asm) {
   asm.drawing = { section: null, detail: null, notes: [], revisions: rows, revTable: mine };
-  ok(A.fileVersion(asm) === A.VERSION && JSON.stringify(A.readAssembly(A.toJSON(asm)).drawing.revTable) === JSON.stringify(R.readRevTable(mine)), 'an assembly keeps it');
+  ok(A.fileVersion(asm) === 33 && JSON.stringify(A.readAssembly(A.toJSON(asm)).drawing.revTable) === JSON.stringify(R.readRevTable(mine)), 'an assembly keeps it');
 }
 
 // ---- templates
@@ -75,6 +77,16 @@ try {
   const at = (s) => sheet.texts.find((q) => q.text === s).x;
   ok(Math.abs(at('Mod') - (420 - 10 - 115 + 1.5)) < 1e-9 && Math.abs(at('Dated') - at('Mod') - 10) < 1e-9 && Math.abs(at('Change') - at('Dated') - 25) < 1e-9, 'where the columns stand');
   ok(sheetSvg(sheet).includes('Dated'), 'the SVG too');
+  const dxf = String(sheetDxf(sheet)), dwg = JSON.stringify(sheetDwgModel(sheet), (k, x) => (typeof x === 'bigint' ? String(x) : x));
+  ok(['Mod', 'Dated', 'Change'].every((w) => dxf.includes(w) && dwg.includes(w)) && !dxf.includes('Description'), 'DXF and the DWG model carry the headings');
+  // a sheet table with a tall row, a centered cell and a header row
+  const TB = await pc('draftkit/tables.js');
+  let tb = TB.newTable({ rows: 2, cols: 2, title: false, header: false });
+  tb = TB.setRowKind(TB.setRowHeight(TB.setCell(tb, 1, 1, 'MIDDLE', { a: 'MC' }), 1, 12), 1, 'h');
+  const ts = compose({ items: [{ id: 'i1', kind: 'table', sheet: 's1', at: [50, 200], table: tb }] });
+  const q = ts.texts.find((w) => w.text === 'MIDDLE');
+  ok(q && q.anchor === 'middle' && q.bold && Math.abs(q.x - (50 + tb.cols[0] + tb.cols[1] / 2)) < 1e-9, 'a sheet table: centered header cell');
+  ok(String(sheetDxf(ts)).includes('MIDDLE') && sheetSvg(ts).includes('MIDDLE'), 'and in DXF and SVG');
   const old = compose({ revisions: rows }), oat = (s) => old.texts.find((q) => q.text === s && q.y === 282)?.x;
   ok(oat('Rev.') === 261.5 && oat('Description') === 273.5 && oat('Date') === 371.5 && oat('By') === 393.5, 'no key: today\'s columns stand where they did');
 } catch (e) { ok(false, 'composing: ' + e.stack); }

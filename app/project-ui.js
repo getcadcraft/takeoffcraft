@@ -86,6 +86,8 @@ export function mountProject(ctx) {
   }
 
   /** Save the takeoff (host.save: in place on the desktop, a download in the browser). → true when it was saved. */
+  // MW.1212 (lab): the open takeoff for About > Report a problem's "Attach a copy of the open file": what Save writes now, built only at Send
+  window.ccAboutFile = { name: () => safeName(model.state.name || 'Takeoff') + '.takeoffcraft', size: () => null, bytes: () => new Blob([JSON.stringify(model.toJSON(), null, 1)], { type: 'application/json' }) };   // i18n-ignore: a file name
   async function saveProject() {
     if (model.readOnly) { status(t('handover.save.refused'), 9000); return false; }   // MW.446
     const name = safeName(model.state.name || 'Takeoff') + '.takeoffcraft';   // i18n-ignore: a file name   // DC.130: was .takeoff.json; the content is the same JSON

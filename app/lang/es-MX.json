@@ -3996,6 +3996,8 @@
   "m3d.zone.too_small": "No se escaló: el objeto se encogería dentro de una zona protegida. Use un factor mayor o desactive la zona.",
   "m3d.zone.mesh": "No se escaló: una zona protegida alcanza la malla {name}, y una malla todavía no puede conservar una parte de sí misma. Desactive la zona para escalarla.",
   "m3d.zone.worked_out": "No se escaló: una zona protegida alcanza {name}, cuya forma se calcula a partir de otro objeto. Descomponga primero ese objeto o desactive la zona.",
+  "assist.window.group": "Presione botones y tome imágenes de la ventana (esto también puede editar, guardar y exportar)",
+  "assist.window.short": "ventana",
   "tour.menu": "Tour de la pantalla",
   "tour.title": "Tour de la pantalla",
   "tour.close": "Cerrar",
