@@ -4,8 +4,8 @@
  * assistant tools (civil-agent.js), loaded from the build. Its libraries (delaunator, robust-predicates, proj4) resolve to
  * the vendor folders through apps.mjs, as the page's import map does.
  *
- *   const s = await CivilSession.open(bytes, 'Site.civilcraft.json');   // or a points file (.csv .txt .pnezd), or blank()
- *   s.project · s.notes · s.save() → bytes (.civilcraft.json)
+ *   const s = await CivilSession.open(bytes, 'Site.civilcraft');   // or an older Site.civilcraft.json, a points file (.csv .txt .pnezd), or blank()
+ *   s.project · s.notes · s.save() → bytes (.civilcraft)
  *
  * LandXML is not opened here: turning a LandXML file into a project is the CivilCraft window's (civilcraft.js
  * openLandXml), as is its DWG export (the drawing comes from its panels). Both are said in `cadcraft tools`.
@@ -70,8 +70,8 @@ export class CivilSession {
       if (r.duplicates) notes.push(r.duplicates + ' duplicate point number(s) kept once.');
       return new CivilSession(p, notes);
     }
-    if (extOf(base) === 'xml') throw new Error('LandXML is opened in the CivilCraft window for now (it builds the project there); open a .civilcraft.json project or a points file here.');
-    throw new Error('CivilCraft opens .civilcraft.json projects and points files (.csv, .txt); "' + base + '" is neither.');
+    if (extOf(base) === 'xml') throw new Error('LandXML is opened in the CivilCraft window for now (it builds the project there); open a .civilcraft project (or an older .civilcraft.json) or a points file here.');
+    throw new Error('CivilCraft opens .civilcraft projects (and older .civilcraft.json ones) and points files (.csv, .txt); "' + base + '" is neither.');
   }
 
   /** The project file, as the app's Save writes it. */
