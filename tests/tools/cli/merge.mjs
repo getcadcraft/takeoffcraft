@@ -17,7 +17,8 @@
  * BimCraft models (.ifc) merge too, object by object (tools/cli/merge/ifc-merge.mjs; objects are matched by GlobalId):
  *   *.ifc merge=cadcraft
  *
- * git:  .gitattributes   *.takeoff.json merge=cadcraft     git config merge.cadcraft.driver "node /path/to/tools/cli/merge.mjs %O %A %B"
+ * git:  .gitattributes   *.takeoffcraft merge=cadcraft     git config merge.cadcraft.driver "node /path/to/tools/cli/merge.mjs %O %A %B"
+ *       the same line for *.civilcraft and *.detailcraft, and for files under the older names (*.takeoff.json, …)
  */
 import fs from 'node:fs';
 import path from 'node:path';

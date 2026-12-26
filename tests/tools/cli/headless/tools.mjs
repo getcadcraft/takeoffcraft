@@ -520,7 +520,7 @@ export function headlessTools(env) {
   // ---- CivilCraft (0.7 AS.3): the live window's tools (civil-agent.js) on a project a handle names ----
   if (CIVIL) {
     T({ name: 'site_open', group: 'read', title: 'Open a civil site',
-      description: 'Open a CivilCraft project (.civilcraft.json) or a points file (.csv, .txt: PNEZD and the other orders, as CivilCraft reads them) for the CivilCraft tools. Returns a handle and what site_describe says. LandXML is opened in the CivilCraft window for now.',
+      description: 'Open a CivilCraft project (.civilcraft, or an older .civilcraft.json) or a points file (.csv, .txt: PNEZD and the other orders, as CivilCraft reads them) for the CivilCraft tools. Returns a handle and what site_describe says. LandXML is opened in the CivilCraft window for now.',
       inputSchema: obj({ path: S.path }, ['path']),
       run: async (a) => {
         const { real, bytes } = readFile(env, a.path);
@@ -556,7 +556,7 @@ export function headlessTools(env) {
         } });
     }
     T({ name: 'site_save', group: 'save', title: 'Save a civil site',
-      description: 'Write the CivilCraft project (.civilcraft.json, as the app\'s Save writes it): to the file it was opened from (a project) or a new path.',
+      description: 'Write the CivilCraft project (.civilcraft, as the app\'s Save writes it): to the file it was opened from (a project) or a new path. An older .civilcraft.json name still works.',
       inputSchema: obj({ doc: S.doc, path: S.path, overwrite: S.overwrite }, ['doc']),
       run: async (a) => {
         const d = get(env, a.doc, 'civil');
@@ -733,7 +733,7 @@ export function headlessTools(env) {
 
   // ---- TakeoffCraft ----
   T({ name: 'takeoff_open', group: 'read', title: 'Open a takeoff',
-    description: 'Open a TakeoffCraft project (.takeoff.json: items, marks, the PDFs or drawings it was measured on and their scales), or start a new takeoff on a DWG / DXF drawing (its sheets: Model, then each layout, scaled from the drawing\'s units and viewports as TakeoffCraft does). `drawings`: the .dwg / .dxf files a saved takeoff was made on (matched by their SHA-256), for the cad_* tools.',
+    description: 'Open a TakeoffCraft project (.takeoffcraft, or an older .takeoff.json: items, marks, the PDFs or drawings it was measured on and their scales), or start a new takeoff on a DWG / DXF drawing (its sheets: Model, then each layout, scaled from the drawing\'s units and viewports as TakeoffCraft does). `drawings`: the .dwg / .dxf files a saved takeoff was made on (matched by their SHA-256), for the cad_* tools.',
     inputSchema: obj({ path: S.path, drawings: { type: 'array', items: S.path, minItems: 1, maxItems: 20 } }, ['path']),
     run: async (a) => {
       const { TakeoffSession } = await import('./takeoff.mjs');
@@ -742,7 +742,7 @@ export function headlessTools(env) {
       let s;
       try { s = cad ? await TakeoffSession.openDrawing(bytes, path.basename(real)) : await TakeoffSession.open(bytes, real); } catch (e) { throw new Error(path.basename(real) + ': ' + (e.message || e)); }
       for (const p of a.drawings || []) { const d = readFile(env, p); try { await s.attach(d.bytes, path.basename(d.real)); } catch (e) { throw new Error(path.basename(d.real) + ': ' + (e.message || e)); } }
-      return { doc: keep(env, 'takeoff', s, cad ? null : real), ...(cad ? { drawing: real, note: 'A new takeoff: save it with takeoff_save and a .takeoff.json path.' } : {}), ...s.summary() };
+      return { doc: keep(env, 'takeoff', s, cad ? null : real), ...(cad ? { drawing: real, note: 'A new takeoff: save it with takeoff_save and a .takeoffcraft path.' } : {}), ...s.summary() };
     } });
 
   // ---- TakeoffCraft on a DWG / DXF (0.7 AS.6, session assistants-gaps): the window's own functions (takeoffcraft agents.js) ----
@@ -771,7 +771,7 @@ export function headlessTools(env) {
       inputSchema: (() => { const sc = JSON.parse(JSON.stringify(TA.ITEMS_ADD_SCHEMA)); return { ...sc, properties: { doc: S.doc, ...sc.properties }, required: ['doc', ...sc.required] }; })(),
       run: async (a) => TA.addItemsTo(get(env, a.doc, 'takeoff').s.model, a.items) });
     T({ name: 'takeoff_save', group: 'save', title: 'Save a takeoff',
-      description: 'Write the takeoff (.takeoff.json, as TakeoffCraft\'s Save writes it: items, marks, scales and the names and SHA-256 of the drawings and PDFs it was made on): to its own file (default) or a new path.',
+      description: 'Write the takeoff (.takeoffcraft, as TakeoffCraft\'s Save writes it: items, marks, scales and the names and SHA-256 of the drawings and PDFs it was made on): to its own file (default) or a new path. An older .takeoff.json name still works.',
       inputSchema: obj({ doc: S.doc, path: S.path, overwrite: S.overwrite }, ['doc']),
       run: async (a) => {
         const d = get(env, a.doc, 'takeoff');

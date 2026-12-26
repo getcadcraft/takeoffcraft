@@ -3,7 +3,7 @@
  * takeoff.mjs — TakeoffCraft's quantities and estimate without a screen (docs/AGENTS-SPEC.md §2): the app's own model.js
  * (readProject validates the file as the app does), quantities(), estimate() and export.js.
  *
- *   const s = await TakeoffSession.open(text, 'Job.takeoff.json');
+ *   const s = await TakeoffSession.open(text, 'Job.takeoffcraft');   // or an older Job.takeoff.json: the same JSON
  *   s.summary(); s.quantities({by: 'item' | 'sheet'}); s.estimate(); await s.export('csv' | 'xlsx'); s.save() → bytes
  *   0.7 AS.6 (session assistants-gaps), a takeoff on a DWG / DXF (takeoff-cad's cadset.js and the shared readers):
  *   const s = await TakeoffSession.openDrawing(bytes, 'plan.dwg')   a new takeoff on that drawing's sheets, scaled as the app scales them
@@ -29,7 +29,7 @@ async function cadMods() {
 }
 
 export class TakeoffSession {
-  static async open(text, name = 'takeoff.takeoff.json') {
+  static async open(text, name = 'takeoff.takeoffcraft') {
     const m = await mods();
     let json;
     try { json = JSON.parse(typeof text === 'string' ? text : new TextDecoder().decode(text)); } catch { throw new Error('"' + name + '" is not JSON.'); }
@@ -46,7 +46,7 @@ export class TakeoffSession {
     const base = String(name).replace(/^.*[\\/]/, '');
     const t = new m.model.Takeoff();
     t.state.name = base.replace(/\.(dwg|dxf)$/i, '');
-    const s = new TakeoffSession(t, base.replace(/\.(dwg|dxf)$/i, '') + '.takeoff.json', m);
+    const s = new TakeoffSession(t, base.replace(/\.(dwg|dxf)$/i, '') + '.takeoffcraft', m);
     s.warnings = [];
     await s.attach(bytes, base);
     t.undoStack = []; t.redoStack = []; t.markSaved();   // the drawing's own scales are where the takeoff starts, not an edit
@@ -107,6 +107,6 @@ export class TakeoffSession {
     throw new Error('Exports: csv, xlsx.');
   }
 
-  /** The takeoff file (.takeoff.json), as the app's Save writes it. */
+  /** The takeoff file (.takeoffcraft), as the app's Save writes it. */
   save() { const b = new TextEncoder().encode(JSON.stringify(this.model.toJSON(), null, 1)); this.model.markSaved(); return b; }
 }
