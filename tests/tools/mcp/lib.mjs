@@ -32,7 +32,7 @@ export class CadCraftError extends Error {
 const OPENERS = [
   [/\.(dwg|dxf)$/i, 'drawing_open', 'drawing'],
   [/\.ifc(zip|xml)?$/i, 'ifc_open', 'ifc'],
-  [/\.takeoff\.json$/i, 'takeoff_open', 'takeoff'],
+  [/\.(takeoffcraft|takeoff\.json)$/i, 'takeoff_open', 'takeoff'],   // DC.130: the app's new file name or the older one
   [/\.partcraft(\.json)?$/i, 'part_open', 'part'],
   [/\.(civilcraft(\.json)?|csv)$/i, 'site_open', 'site'],
   [/\.ccproject$/i, 'super_open', 'project'],

@@ -209,7 +209,7 @@ Keep folders out of \`--root\` when that matters.
     cadcraft render house.modelcraft -o house.png --width 1280 --height 720 --samples 64
     cadcraft plot house.ifc sheets.pdf --all-levels --skip-empty --prefix A- --start 101
     cadcraft check *.dwg --rules rules.json
-    cadcraft convert site.civilcraft.json site.xml
+    cadcraft convert site.civilcraft site.xml
     cadcraft convert bracket.partcraft.json bracket.stl
     cadcraft convert bracket.partcraft.json bracket.usdz
     cadcraft convert linkage.partcraft-manual.json linkage.pdf

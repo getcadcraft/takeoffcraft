@@ -117,7 +117,7 @@ const d = createDispatcher({
   howToAllow: (g) => 'The person can restart the server with --allow ' + [...new Set([...allowed, g])].join(',') + '.',
   instructions: () => 'CadCraft tools for DWG/DXF drawings (CadCraft), IFC models (BimCraft), CivilCraft sites, PartCraft parts and manuals, takeoffs (TakeoffCraft, on PDFs or straight from a DWG/DXF) and PDF markups (MarkupCraft). '
     + 'Files: only inside ' + (env.roots.any ? env.roots.list.map((r) => (modelOnly ? modelOnly.text(r) : r)).join(', ') : 'no folders (no --root was given)') + '. Allowed: ' + [...allowed].join(', ') + '. '
-    + 'Open a file first (drawing_open, ifc_open, site_open, part_open, takeoff_open — a .takeoff.json or a .dwg/.dxf for the cad_* tools; markups_list and illustrate_export take a path) and pass the handle it returns. command_run types at CadCraft\'s command line, one prompt answer per list item; every edit is one undo step labelled "Assistant: …".',
+    + 'Open a file first (drawing_open, ifc_open, site_open, part_open, takeoff_open — a .takeoffcraft or older .takeoff.json, or a .dwg/.dxf for the cad_* tools; markups_list and illustrate_export take a path) and pass the handle it returns. command_run types at CadCraft\'s command line, one prompt answer per list item; every edit is one undo step labelled "Assistant: …".',
   log: (entry) => {
     if (logFile) { try { fs.appendFileSync(logFile, JSON.stringify(entry) + '\n'); } catch (e) { err('cadcraft-mcp: could not write the log: ' + e.message); } }
     if (opts.verbose) err('[' + entry.time + '] ' + entry.tool + ' ' + entry.outcome + ' ' + entry.ms + ' ms' + (entry.message ? ' — ' + entry.message : ''));
