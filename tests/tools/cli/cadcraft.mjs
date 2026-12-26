@@ -6,7 +6,7 @@
  *
  *   cadcraft render <model> -o <out.png|.exr> [--width n] [--height n] [--samples n] [--scene <name>] [--seconds n] [--threads n] [--no-denoise]
  *                                                (a ModelCraft picture with no window and no graphics card, headless/model.mjs)
- *   cadcraft info <file…>                        a drawing (.dwg .dxf), an IFC model, a takeoff (.takeoff.json) or a PDF
+ *   cadcraft info <file…>                        a drawing (.dwg .dxf), an IFC model, a takeoff (.takeoffcraft, or an older .takeoff.json) or a PDF
  *   cadcraft run <script.scr|.lsp> <drawing> (-o <out.dwg|.dxf> | --in-place) [--version 2018]
  *   cadcraft run <script> <drawing…> (<folder> [--to dwg|dxf] | --in-place)  (many drawings, one exit code: 0 all passed, 1 some failed, 2 usage)
  *   cadcraft convert <in.dwg|.dxf> <out.dwg|.dxf> [--version 2018] [--format dwg|dxf2000|dxf2004..dxf2018|dxf2018b|dxf]
@@ -29,7 +29,7 @@
  *   cadcraft count <drawing> (--block <name> | --text <text> | --layer <layer> [--type CIRCLE]) [--sheet <name>] [--drawing]
  *                                                (0.7 AS.6: a PartCraft manual exported; TakeoffCraft's exact counts on a DWG / DXF)
  *   cadcraft merge <base> <ours> <theirs> [-o <out>]   three-way merge for git, Fossil or Mercurial: a CadCraft drawing (.dwg .dxf) object by object,
-                                             or a project .json file; writes over <ours> unless -o. Exit 0 clean, 1 conflicts (ours kept), 2 cannot run
+                                             or a JSON project file (.takeoffcraft, .civilcraft, .detailcraft, .json, …); writes over <ours> unless -o. Exit 0 clean, 1 conflicts (ours kept), 2 cannot run
   cadcraft tools                               the tools the MCP server offers (cadcraft-mcp)
  *
  * Every command takes --json (one JSON object on stdout). Exit codes: 0 ok · 1 problems (unreadable file, a script or
@@ -48,11 +48,12 @@ const USAGE = `cadcraft ${PACKAGE_VERSION} — the CadCraft apps from the comman
                  [--scene <name>] [--seconds <n>] [--threads <n>] [--no-denoise]
                                              a ModelCraft picture by path tracing, with no window and no graphics card; --seconds stops early
                                              with what it has (a noisier picture); sky, sun and exposure are the file's Render settings
-  cadcraft info <file…>                      .dwg .dxf · .ifc .ifczip .ifcxml .ifcjson .sqlite .h5 · .takeoff.json · .civilcraft.json · .partcraft.json · .pdf
+  cadcraft info <file…>                      .dwg .dxf · .ifc .ifczip .ifcxml .ifcjson .sqlite .h5 · .takeoffcraft · .civilcraft · .partcraft.json · .pdf
+                                             (the older names .takeoff.json and .civilcraft.json are read too)
   cadcraft run <script.scr|.lsp> <drawing> (-o <out.dwg|.dxf> | --in-place) [--version 2018]
   cadcraft run <script.scr|.lsp> <drawing…> (<folder> [--to dwg|dxf] | --in-place)   one script over many drawings, one exit code
   cadcraft convert <in> <out.dwg|.dxf> [--version 2000|2004|2007|2010|2013|2018] [--format dwg|dxf2000|dxf2004..dxf2018|dxf2018b|dxf]
-  cadcraft convert <site.civilcraft.json|points.csv> <out.xml>   LandXML 1.2 (CivilCraft)
+  cadcraft convert <site.civilcraft|points.csv> <out.xml>   LandXML 1.2 (CivilCraft; an older .civilcraft.json too)
   cadcraft convert <model.ifc|.ifczip|.ifcxml> <out.json> --as ifcjson   IFC as JSON
   cadcraft convert <model.json|.ifcjson> <out.ifc>     IFC written as JSON, back to IFC
   cadcraft convert <model.ifc|.ifczip|.ifcxml> <out.sqlite|.h5>   IFC in SQLite or HDF5
@@ -90,7 +91,8 @@ const USAGE = `cadcraft ${PACKAGE_VERSION} — the CadCraft apps from the comman
 
   Several files: cadcraft convert <in…> <folder> --to dwg|dxf · cadcraft plot <in…> <folder> [--to pdf|svg]
   cadcraft merge <base> <ours> <theirs> [-o <out>]   three-way merge for git, Fossil or Mercurial: a CadCraft drawing (.dwg .dxf) object by
-                                             object, or a project .json file; writes over <ours> unless -o. Exit 0 clean, 1 conflicts (ours kept)
+                                             object, or a JSON project file (.takeoffcraft, .civilcraft, .detailcraft, .json, …); writes over <ours> unless -o.
+                                             Exit 0 clean, 1 conflicts (ours kept)
   cadcraft tools                             the tools the MCP server (cadcraft-mcp) offers
   cadcraft serve (--print-token | --token <t>) [--root <folder>]… [--allow read,edit,save,export] [--port 8787] [--host 127.0.0.1]
                  [--cors <origin>]… [--timeout <seconds>] [--max-body <MB>] [--max-store <MB>]
@@ -532,7 +534,7 @@ const commands = {
       for (const x of sh) out.text.push('  ' + x.sheet + ': ' + x.markups + ' markup' + (x.markups === 1 ? '' : 's'));
       return 0;
     }
-    throw new Usage('cadcraft info reads .dwg, .dxf, .ifc, .ifczip, .ifcxml, IFC as JSON, in SQLite or HDF5, .takeoff.json, .civilcraft.json, .partcraft.json and .pdf files.');
+    throw new Usage('cadcraft info reads .dwg, .dxf, .ifc, .ifczip, .ifcxml, IFC as JSON, in SQLite or HDF5, .takeoffcraft (or .takeoff.json), .civilcraft (or .civilcraft.json), .partcraft.json and .pdf files.');
   },
 
   async run([script, file, batchOut, batchText], f, out) {   // batchOut, batchText: set by batchJobs when several drawings run in one call
