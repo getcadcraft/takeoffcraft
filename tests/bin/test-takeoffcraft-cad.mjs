@@ -73,8 +73,11 @@ section('No second parser: the CAD modules are byte-identical copies');
 {
   const a = execFileSync('node', [path.join(ROOT, 'tools/dwg-test/writer-sync.mjs'), '--check', 'takeoffcraft'], { encoding: 'utf8' });
   ok(/all copies identical/.test(a), 'dwg/ is lib/dwg (tools/dwg-test/writer-sync.mjs --check takeoffcraft)', a.trim().split('\n').pop());
+  if (!['cadcraft', 'bimcraft'].every((n) => fs.existsSync(path.join(ROOT, 'public_html/assets/apps', n, 'dev')))) console.log('  note cadcraft/dev and bimcraft/dev are not here (a one-app clone): the copy check is skipped');
+  else {
   const b = execFileSync('node', [path.join(ROOT, 'tools/takeoffcraft-test/cad-sync.mjs'), '--check'], { encoding: 'utf8' });
   ok(/all copies identical/.test(b), 'dxf-model.js, dxf-decode.js (CadCraft) and dwg-compile.js, dwg-dynamic.js (BimCraft) are copies', b.trim().split('\n').pop());
+  }
   const imports = ['cadset.js', 'cadcount.js', 'cadmarks.js', 'cadcount-ui.js'].flatMap((f) => [...fs.readFileSync(path.join(APP, f), 'utf8').matchAll(/from '(\.\/[^']+)'/g)].map((m) => m[1]));
   ok(imports.every((i) => fs.existsSync(path.join(APP, i))), 'every import of the CAD modules resolves inside takeoffcraft/' + BUILD);
 }

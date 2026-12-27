@@ -2631,7 +2631,8 @@ section('3D');
   ok(!/^import .*from '\.\/(view3d|scene3d)\.js'/m.test(appJs) && /import\('\.\/view3d\.js'\)/.test(appJs) && /import\('\.\/scene3d\.js'\)/.test(appJs), 'the 3D modules (and so three.js) load lazily with import()');
   ok(!/\.\.\/\.\.\/modelcraft|apps\/modelcraft/.test(src3('view3d.js') + src3('scene3d.js') + appJs), 'nothing imports from ModelCraft\'s folder');
   const man = JSON.parse(src3('manifest.json'));
-  eq(man.imports.three, '/assets/vendor/three/current/three.module.js', 'manifest maps "three" to the vendored three.js');
+  // "current" in the lab, the exact version in a release
+  ok(/^\/assets\/vendor\/three\/(current|\d+\.\d+\.\d+)\/three\.module\.js$/.test(man.imports.three) && fs.existsSync(path.join(ROOT, 'public_html', man.imports.three)), 'manifest maps "three" to the vendored three.js', man.imports.three);
 
   const S3 = await load('scene3d.js');
   const t = new M.Takeoff();
