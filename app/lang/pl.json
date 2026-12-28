@@ -192,7 +192,7 @@
   "cmp.scale.keep": "Przenieś mimo to",
   "cmp.scale.cancel": "Anuluj",
   "cmp.same_sheet": "Wybierz inny arkusz: ten jest już na ekranie.",
-  "flag.next.title": "Pokaż następne oznaczenie oznaczone do sprawdzenia (rysunek się zmienił pod nim)",
+  "flag.next.title": "Pokaż następny znacznik do sprawdzenia: oznaczony do przeglądu albo jeszcze nieobejrzany",
   "flag.count": {
     "one": "1 do sprawdzenia",
     "few": "{n} do sprawdzenia",
@@ -291,8 +291,8 @@
   "tool.new-takeoff.title": "Zacznij nowy, pusty przedmiar",
   "tool.close-takeoff": "Zamknij",
   "tool.close-takeoff.title": "Zamknij otwarty przedmiar i jego plany",
-  "tool.open-pdf": "Otwórz PDF",
-  "tool.open-pdf.title": "Otwórz jeden lub więcej plików PDF (Ctrl+O)",
+  "tool.open-pdf": "Otwórz",
+  "tool.open-pdf.title": "Otwórz pliki planów (PDF, DWG lub DXF) albo model budynku IFC (Ctrl+O)",
   "tool.open-project": "Otwórz przedmiar",
   "tool.open-project.title": "Otwórz projekt .takeoff.json",
   "tool.save-project": "Zapisz przedmiar",
@@ -368,7 +368,7 @@
   "stage.aria": "Arkusz",
   "stage.canvas": "Otwarty arkusz. Wybierz narzędzie, potem kliknij na arkuszu, aby mierzyć.",
   "hint.h": "Mierz rysunki. Licz pracę. Wyceń robotę.",
-  "hint.1": "(albo upuść je tutaj). Otwierają się na tym komputerze; nic nie jest wysyłane.",
+  "hint.1": "(lub upuść je tutaj): plany PDF, DWG lub DXF albo model IFC do policzenia obiektów. Są otwierane na tym komputerze; nic nie jest przesyłane.",
   "hint.2a": "Ustaw skalę każdego arkusza: wybierz",
   "hint.2b": ", albo",
   "hint.2c": "na znanym wymiarze.",
@@ -1201,7 +1201,7 @@
   "d3.pick.count": "Oznaczenie liczenia „{item}”. Delete je usuwa; {mod}+C je kopiuje.",
   "d3.pick.linear": "Oznaczenie liniowe „{item}”. Delete je usuwa; {mod}+C je kopiuje.",
   "d3.pick.area": "Oznaczenie pola „{item}”. Delete je usuwa; {mod}+C je kopiuje.",
-  "start.status": "Otwórz zestaw planów, aby zacząć: Otwórz PDF albo upuść je na stronę.",
+  "start.status": "Otwórz zestaw planów, aby rozpocząć: użyj Otwórz albo upuść pliki na stronie.",
   "open.busy": "Otwieranie {file}…",
   "open.project.done": "Otwarto {file}: {items}, {marks}.",
   "n.items": {
@@ -1888,7 +1888,7 @@
   "live.camera.follow": "Follow {name}",
   "live.follow.elsewhere": "{name} jest w: {where}",
   "input.cmd.file.new": "Nowy przedmiar",
-  "input.cmd.file.open-pdf": "Otwórz PDF-y…",
+  "input.cmd.file.open-pdf": "Otwórz",
   "input.cmd.file.open-project": "Otwórz przedmiar…",
   "input.cmd.file.save": "Zapisz przedmiar",
   "input.cmd.file.close": "Zamknij przedmiar",
@@ -2020,7 +2020,7 @@
   "ws.pb.noest": "Nic jeszcze nie wyceniono.",
   "ws.pb.showqty": "Pokaż tabelę ilości",
   "ws.opt.title": "Zaznacz",
-  "ws.opt.open": "Otwórz PDF lub rysunek, aby zacząć.",
+  "ws.opt.open": "Otwórz PDF, rysunek albo model IFC, aby rozpocząć.",
   "ws.opt.busy": "Pracuję…",
   "ws.opt.select": "Wskaż warunek, potem narzędzie; kliknij znacznik, aby go zaznaczyć.",
   "ws.opt.sel": {
@@ -2212,7 +2212,7 @@
     "many": "za krótki, aby być plikiem DWG ({n} bajtów)",
     "other": "za krótki, aby być plikiem DWG ({n} bajta)"
   },
-  "ccdwg.open.version": "Wersja DWG {version} nie jest obsługiwana (tylko R13 do R2018: AC1012–AC1032)",
+  "ccdwg.open.version": "Wersja DWG {version} nie jest obsługiwana (tylko R10 i R12 oraz R13–R2018: AC1006, AC1009, AC1012–AC1032)",
   "ccdwg.open.not_dwg": "to nie jest plik DWG (zaczyna się od „{start}”)",
   "ccdwg.open.r13_header": "uszkodzony nagłówek pliku R13–R15 (lokatorów sekcji: {n})",
   "ccdwg.open.r13_locators": "uszkodzony plik R13–R15: lokatory sekcji wskazują poza plik",
@@ -4390,5 +4390,6 @@
   "tour.search.t": "Command search",
   "tour.search.s": "Type a few letters of what you want to do and run the command from the list, without hunting through menus.",
   "tour.help.t": "Help",
-  "tour.help.s": "Pomoc wyjaśnia ekran, na którym jesteś. F1 otwiera ją w każdej chwili."
+  "tour.help.s": "Pomoc wyjaśnia ekran, na którym jesteś. F1 otwiera ją w każdej chwili.",
+  "mt.note.curve": "Dla {n} objętość lub pole powierzchni obliczono z ich rzeczywistych krzywych."
 }

@@ -184,7 +184,7 @@
   "cmp.scale.keep": "කෙසේ හෝ ගෙන යන්න",
   "cmp.scale.cancel": "අවලංගු කරන්න",
   "cmp.same_sheet": "වෙනත් පත්‍රයක් තෝරන්න: එය තිරයේ ඇති එකයි.",
-  "flag.next.title": "සමාලෝචනය සඳහා සලකුණු කළ ඊළඟ ලකුණ පෙන්වන්න (එය යට ඇඳීම වෙනස් වී ඇත)",
+  "flag.next.title": "සමාලෝචනය සඳහා සලකුණු කළ හෝ තවම නොබැලූ ඊළඟ සලකුණ පෙන්වන්න",
   "flag.count": {
     "one": "පරීක්ෂා කළ යුතු: {n}",
     "other": "පරීක්ෂා කළ යුතු: {n}"
@@ -269,8 +269,8 @@
   "tool.new-takeoff.title": "නව, හිස් ප්‍රමාණ ගණනයක් ආරම්භ කරන්න",
   "tool.close-takeoff": "වසන්න",
   "tool.close-takeoff.title": "විවෘත ප්‍රමාණ ගණනය සහ එහි සැලසුම් වසන්න",
-  "tool.open-pdf": "සැලසුම් විවෘත කරන්න",
-  "tool.open-pdf.title": "සැලසුම් ගොනු එකක් හෝ කිහිපයක් විවෘත කරන්න: PDF, DWG හෝ DXF (Ctrl+O)",
+  "tool.open-pdf": "විවෘත කරන්න",
+  "tool.open-pdf.title": "සැලසුම් ගොනු (PDF, DWG හෝ DXF) හෝ IFC ගොඩනැගිලි ආකෘතියක් විවෘත කරන්න (Ctrl+O)",
   "tool.open-project": "ප්‍රමාණ ගණනය විවෘත කරන්න",
   "tool.open-project.title": ".takeoff.json ව්‍යාපෘතියක් විවෘත කරන්න",
   "tool.save-project": "ප්‍රමාණ ගණනය සුරකින්න",
@@ -346,7 +346,7 @@
   "stage.aria": "පත්‍රය",
   "stage.canvas": "විවෘත පත්‍රය. මෙවලමක් තෝරා, මැනීමට පත්‍රය මත ක්ලික් කරන්න.",
   "hint.h": "ඇඳීම් මනින්න. වැඩ ගණන් කරන්න. වැඩයේ මිල ගණනය කරන්න.",
-  "hint.1": "(හෝ මෙහි දමන්න). ඒවා මෙම පරිගණකයේ විවෘත වේ; කිසිවක් උඩුගත නොකෙරේ.",
+  "hint.1": "(හෝ ඒවා මෙතැනට ඇද දමන්න): PDF, DWG හෝ DXF සැලසුම්, හෝ වස්තු ගණනය කිරීමට IFC ආකෘතියක්. ඒවා මෙම පරිගණකයෙහි විවෘත වේ; කිසිවක් උඩුගත නොවේ.",
   "hint.2a": "සෑම පත්‍රයකටම පරිමාණයක් දෙන්න: එකක් තෝරන්න",
   "hint.2b": ", නැතහොත්",
   "hint.2c": "ඔබ දන්නා මානයක් මත.",
@@ -1095,7 +1095,7 @@
   "d3.pick.count": "\"{item}\" හි ගණන් ලකුණ. Delete ඉවත් කරයි; {mod}+C පිටපත් කරයි.",
   "d3.pick.linear": "\"{item}\" හි රේඛීය ලකුණ. Delete ඉවත් කරයි; {mod}+C පිටපත් කරයි.",
   "d3.pick.area": "\"{item}\" හි ප්‍රදේශ ලකුණ. Delete ඉවත් කරයි; {mod}+C පිටපත් කරයි.",
-  "start.status": "ආරම්භ කිරීමට සැලසුම් කට්ටලයක් විවෘත කරන්න: සැලසුම් විවෘත කරන්න, නැතහොත් ඒවා පිටුව මතට ඇද දමන්න.",
+  "start.status": "ආරම්භ කිරීමට සැලසුම් කට්ටලයක් විවෘත කරන්න: විවෘත කරන්න, නැතහොත් ඒවා පිටුවට ඇද දමන්න.",
   "open.busy": "{file} විවෘත කරමින්…",
   "open.project.done": "{file} විවෘත කළා: {items}, {marks}.",
   "n.items": {
@@ -1714,7 +1714,7 @@
   "live.camera.follow": "Follow {name}",
   "live.follow.elsewhere": "{name} සිටින්නේ {where} හි",
   "input.cmd.file.new": "නව ප්‍රමාණ ගණනය",
-  "input.cmd.file.open-pdf": "PDF විවෘත කරන්න…",
+  "input.cmd.file.open-pdf": "විවෘත කරන්න",
   "input.cmd.file.open-project": "ප්‍රමාණ ගණනයක් විවෘත කරන්න…",
   "input.cmd.file.save": "ප්‍රමාණ ගණනය සුරකින්න",
   "input.cmd.file.close": "ප්‍රමාණ ගණනය වසන්න",
@@ -1846,7 +1846,7 @@
   "ws.pb.noest": "තවම මිල දමා නැත.",
   "ws.pb.showqty": "ප්‍රමාණ වගුව පෙන්වන්න",
   "ws.opt.title": "තෝරන්න",
-  "ws.opt.open": "ආරම්භ කිරීමට PDF එකක් හෝ ඇඳීමක් විවෘත කරන්න.",
+  "ws.opt.open": "ආරම්භ කිරීමට PDF, ඇඳීමක් හෝ IFC ආකෘතියක් විවෘත කරන්න.",
   "ws.opt.busy": "වැඩ කරමින්…",
   "ws.opt.select": "කොන්දේසියක් තෝරන්න, ඉන්පසු මෙවලමක්; සලකුණක් තේරීමට එය ක්ලික් කරන්න.",
   "ws.opt.sel": {
@@ -2030,7 +2030,7 @@
     "one": "DWG ගොනුවක් වීමට නොතරම් කෙටියි (බයිට {n})",
     "other": "DWG ගොනුවක් වීමට නොතරම් කෙටියි (බයිට {n})"
   },
-  "ccdwg.open.version": "DWG අනුවාදය {version} සහාය නොදක්වයි (R13 සිට R2018 දක්වා පමණි: AC1012–AC1032)",
+  "ccdwg.open.version": "DWG අනුවාදය {version} සහාය නොදක්වයි (R10 සහ R12 පමණයි, සහ R13 සිට R2018 දක්වා: AC1006, AC1009, AC1012–AC1032)",
   "ccdwg.open.not_dwg": "DWG ගොනුවක් නොවේ (එය \"{start}\" ලෙස ආරම්භ වේ)",
   "ccdwg.open.r13_header": "හානියට පත් R13–R15 ගොනු ශීර්ෂය ({n} කොටස් දර්ශක)",
   "ccdwg.open.r13_locators": "හානියට පත් R13–R15 ගොනුව: කොටස් දර්ශක ගොනුවෙන් පිටත ලක්ෂ්‍ය කරයි",
@@ -4018,5 +4018,13 @@
   "tour.search.t": "Command search",
   "tour.search.s": "Type a few letters of what you want to do and run the command from the list, without hunting through menus.",
   "tour.help.t": "Help",
-  "tour.help.s": "ඔබ සිටින තිරය උදව් මගින් පැහැදිලි කරයි. F1 ඕනෑම වේලාවක එය විවෘත කරයි."
+  "tour.help.s": "ඔබ සිටින තිරය උදව් මගින් පැහැදිලි කරයි. F1 ඕනෑම වේලාවක එය විවෘත කරයි.",
+  "mt.note.curve": "{n} ක් ඒවායේ සැබෑ වක්‍ර වලින් ගණනය කෙරේ.",
+  "issues.kind.change": "වෙනස්කම් ඇණවුම",
+  "issues.status.change.open": "යෝජිත",
+  "issues.status.change.approved": "අනුමත",
+  "issues.status.change.closed": "ප්‍‍රතික්ෂේප කළ",
+  "issues.r.change": "ව්‍‍යාපෘති අදියරවල වෙනස් කරන්න",
+  "issues.r.filter": "පෙන්වන්න",
+  "issues.r.filter.all": "සියලු වාර්තා"
 }

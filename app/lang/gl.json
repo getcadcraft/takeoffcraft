@@ -184,7 +184,7 @@
   "cmp.scale.keep": "Mover igualmente",
   "cmp.scale.cancel": "Cancelar",
   "cmp.same_sheet": "Escolla outra folla: esa é a que está en pantalla.",
-  "flag.next.title": "Mostrar a seguinte marca marcada para revisar (o debuxo cambiou debaixo dela)",
+  "flag.next.title": "Mostrar a seguinte marca para revisar: unha marcada para revisión ou unha aínda sen revisar",
   "flag.count": {
     "one": "1 por revisar",
     "other": "{n} por revisar"
@@ -269,8 +269,8 @@
   "tool.new-takeoff.title": "Iniciar unha medición nova e baleira",
   "tool.close-takeoff": "Pechar",
   "tool.close-takeoff.title": "Pechar a medición aberta e os seus planos",
-  "tool.open-pdf": "Abrir planos",
-  "tool.open-pdf.title": "Abrir un ou máis ficheiros de planos: PDF, DWG ou DXF (Ctrl+O)",
+  "tool.open-pdf": "Abrir",
+  "tool.open-pdf.title": "Abrir planos (PDF, DWG ou DXF) ou un modelo de edificio IFC (Ctrl+O)",
   "tool.open-project": "Abrir medición",
   "tool.open-project.title": "Abrir un proxecto .takeoff.json",
   "tool.save-project": "Gardar medición",
@@ -346,7 +346,7 @@
   "stage.aria": "Folla",
   "stage.canvas": "A folla aberta. Escolla unha ferramenta e logo prema na folla para medir.",
   "hint.h": "Mida os debuxos. Conte o traballo. Calcule o prezo da obra.",
-  "hint.1": "(ou solte aquí). Ábrense neste ordenador; non se envía nada.",
+  "hint.1": "(ou solte aquí): planos PDF, DWG ou DXF, ou un modelo IFC para contar os seus obxectos. Ábrense neste ordenador; non se envía nada.",
   "hint.2a": "Dé a cada folla unha escala: escolla unha",
   "hint.2b": ", ou",
   "hint.2c": "nunha cota que coñeza.",
@@ -1095,7 +1095,7 @@
   "d3.pick.count": "Marca de reconto de «{item}». Supr elimínaa; {mod}+C cópiaa.",
   "d3.pick.linear": "Marca lineal de «{item}». Supr elimínaa; {mod}+C cópiaa.",
   "d3.pick.area": "Marca de superficie de «{item}». Supr elimínaa; {mod}+C cópiaa.",
-  "start.status": "Abra un conxunto de planos para comezar: prema en Abrir planos ou solteos na páxina.",
+  "start.status": "Abra un conxunto de planos para comezar: use Abrir ou solte os na páxina.",
   "open.busy": "Abrindo {file}…",
   "open.project.done": "Aberto {file}: {items}, {marks}.",
   "n.items": {
@@ -1714,7 +1714,7 @@
   "live.camera.follow": "Follow {name}",
   "live.follow.elsewhere": "{name} está en {where}",
   "input.cmd.file.new": "Nova medición",
-  "input.cmd.file.open-pdf": "Abrir PDF…",
+  "input.cmd.file.open-pdf": "Abrir",
   "input.cmd.file.open-project": "Abrir unha medición…",
   "input.cmd.file.save": "Gardar a medición",
   "input.cmd.file.close": "Pechar a medición",
@@ -1846,7 +1846,7 @@
   "ws.pb.noest": "Aínda non hai nada valorado.",
   "ws.pb.showqty": "Amosar a táboa de cantidades",
   "ws.opt.title": "Seleccionar",
-  "ws.opt.open": "Abra un PDF ou un debuxo para comezar.",
+  "ws.opt.open": "Abra un PDF, un debuxo ou un modelo IFC para comezar.",
   "ws.opt.busy": "Traballando…",
   "ws.opt.select": "Escolla unha condición e despois unha ferramenta; prema nunha marca para seleccionala.",
   "ws.opt.sel": {
@@ -2030,7 +2030,7 @@
     "one": "demasiado curto para ser un ficheiro DWG ({n} byte)",
     "other": "demasiado curto para ser un ficheiro DWG ({n} bytes)"
   },
-  "ccdwg.open.version": "A versión DWG {version} non é compatible (só de R13 a R2018: AC1012–AC1032)",
+  "ccdwg.open.version": "A versión DWG {version} non é compatible (só R10 e R12, e R13 a R2018: AC1006, AC1009, AC1012–AC1032)",
   "ccdwg.open.not_dwg": "non é un ficheiro DWG (comeza por «{start}»)",
   "ccdwg.open.r13_header": "cabeceira do ficheiro R13–R15 danada ({n} localizadores de seccións)",
   "ccdwg.open.r13_locators": "ficheiro R13–R15 danado: os localizadores de seccións apuntan fóra do ficheiro",
@@ -4018,5 +4018,6 @@
   "tour.search.t": "Command search",
   "tour.search.s": "Type a few letters of what you want to do and run the command from the list, without hunting through menus.",
   "tour.help.t": "Help",
-  "tour.help.s": "A axuda explica a pantalla na que está. F1 ábreaa en calquera momento."
+  "tour.help.s": "A axuda explica a pantalla na que está. F1 ábreaa en calquera momento.",
+  "mt.note.curve": "{n} calculáronse a partir das súas curvas reais."
 }

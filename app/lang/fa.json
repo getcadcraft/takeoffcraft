@@ -184,7 +184,7 @@
   "cmp.scale.keep": "با این حال منتقل کن",
   "cmp.scale.cancel": "لغو",
   "cmp.same_sheet": "برگه‌ی دیگری انتخاب کنید: همان برگه‌ای است که روی صفحه است.",
-  "flag.next.title": "نشان دادن علامت بعدی که برای بررسی علامت خورده (نقشه زیر آن تغییر کرده است)",
+  "flag.next.title": "نمایش نشانه بعدی برای بررسی: نشانه‌ای که برای بازبینی علامت خورده، یا نشانه‌ای که هنوز بررسی نشده است",
   "flag.count": {
     "one": "1 برای بررسی",
     "other": "{n} برای بررسی"
@@ -269,8 +269,8 @@
   "tool.new-takeoff.title": "شروع یک متره‌ی جدید و خالی",
   "tool.close-takeoff": "بستن",
   "tool.close-takeoff.title": "بستن متره باز و نقشه‌های آن",
-  "tool.open-pdf": "باز کردن نقشه‌ها",
-  "tool.open-pdf.title": "باز کردن یک یا چند فایل نقشه: PDF، DWG یا DXF (Ctrl+O)",
+  "tool.open-pdf": "باز کردن",
+  "tool.open-pdf.title": "باز کردن فایل‌های نقشه (PDF، DWG یا DXF) یا مدل ساختمانی IFC (Ctrl+O)",
   "tool.open-project": "باز کردن متره",
   "tool.open-project.title": "باز کردن یک پروژه‌ی .takeoff.json",
   "tool.save-project": "ذخیره متره",
@@ -346,7 +346,7 @@
   "stage.aria": "برگه",
   "stage.canvas": "برگه باز است. یک ابزار انتخاب کنید، سپس برای اندازه‌گیری روی برگه کلیک کنید.",
   "hint.h": "نقشه‌ها را اندازه بگیرید. کار را بشمارید. کار را قیمت‌گذاری کنید.",
-  "hint.1": "(یا آنها را اینجا رها کنید). فایل‌ها روی همین رایانه باز می‌شوند؛ چیزی بارگذاری نمی‌شود.",
+  "hint.1": "(یا آن‌ها را اینجا رها کنید): نقشه‌های PDF، DWG یا DXF، یا مدل IFC برای شمارش اجزای آن. فایل‌ها روی این رایانه باز می‌شوند؛ چیزی بارگذاری نمی‌شود.",
   "hint.2a": "برای هر برگه یک مقیاس تعیین کنید: یکی از",
   "hint.2b": "، یا",
   "hint.2c": "روی اندازه‌ای که می‌دانید.",
@@ -1095,7 +1095,7 @@
   "d3.pick.count": "نشانه شمارش \"{item}\". کلید Delete آن را حذف می‌کند؛ {mod}+C آن را کپی می‌کند.",
   "d3.pick.linear": "نشانه خطی \"{item}\". کلید Delete آن را حذف می‌کند؛ {mod}+C آن را کپی می‌کند.",
   "d3.pick.area": "نشانه مساحت \"{item}\". کلید Delete آن را حذف می‌کند؛ {mod}+C آن را کپی می‌کند.",
-  "start.status": "برای شروع، مجموعه نقشه‌ای را باز کنید: باز کردن نقشه‌ها، یا آن‌ها را روی صفحه رها کنید.",
+  "start.status": "برای شروع، یک مجموعه نقشه را باز کنید: روی باز کردن بزنید یا آن‌ها را روی صفحه رها کنید.",
   "open.busy": "در حال باز کردن {file}…",
   "open.project.done": "{file} باز شد: {items}، {marks}.",
   "n.items": {
@@ -1714,7 +1714,7 @@
   "live.camera.follow": "Follow {name}",
   "live.follow.elsewhere": "{name} روی {where} است",
   "input.cmd.file.new": "متره جدید",
-  "input.cmd.file.open-pdf": "باز کردن فایل‌های PDF…",
+  "input.cmd.file.open-pdf": "باز کردن",
   "input.cmd.file.open-project": "باز کردن متره…",
   "input.cmd.file.save": "ذخیره متره",
   "input.cmd.file.close": "بستن متره",
@@ -1846,7 +1846,7 @@
   "ws.pb.noest": "هنوز چیزی قیمت‌گذاری نشده است.",
   "ws.pb.showqty": "نمایش جدول مقادیر",
   "ws.opt.title": "انتخاب",
-  "ws.opt.open": "برای شروع، یک PDF یا نقشه باز کنید.",
+  "ws.opt.open": "برای شروع، یک PDF، نقشه یا مدل IFC را باز کنید.",
   "ws.opt.busy": "در حال کار…",
   "ws.opt.select": "یک شرط و سپس یک ابزار انتخاب کنید؛ برای انتخاب یک علامت، روی آن کلیک کنید.",
   "ws.opt.sel": {
@@ -2030,7 +2030,7 @@
     "one": "برای یک فایل DWG خیلی کوتاه است ({n} بایت)",
     "other": "برای یک فایل DWG خیلی کوتاه است ({n} بایت)"
   },
-  "ccdwg.open.version": "نسخه DWG {version} پشتیبانی نمی‌شود (فقط R13 تا R2018: AC1012–AC1032)",
+  "ccdwg.open.version": "نسخه DWG {version} پشتیبانی نمی‌شود (فقط R10 و R12، و R13 تا R2018: AC1006، AC1009، AC1012–AC1032)",
   "ccdwg.open.not_dwg": "فایل DWG نیست (با «{start}» شروع می‌شود)",
   "ccdwg.open.r13_header": "سرآیند فایل R13–R15 خراب است ({n} نشانگر بخش)",
   "ccdwg.open.r13_locators": "فایل R13–R15 خراب است: نشانگرهای بخش به بیرون از فایل اشاره می‌کنند",
@@ -4024,5 +4024,6 @@
   "tour.search.t": "Command search",
   "tour.search.s": "Type a few letters of what you want to do and run the command from the list, without hunting through menus.",
   "tour.help.t": "Help",
-  "tour.help.s": "راهنما صفحه‌ای را که در آن هستید توضیح می‌دهد. F1 هر زمان آن را باز می‌کند."
+  "tour.help.s": "راهنما صفحه‌ای را که در آن هستید توضیح می‌دهد. F1 هر زمان آن را باز می‌کند.",
+  "mt.note.curve": "{n} با توجه به منحنی‌های واقعی‌شان محاسبه شده‌اند."
 }

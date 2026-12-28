@@ -180,7 +180,7 @@
   "cmp.scale.keep": "Alih juga",
   "cmp.scale.cancel": "Batal",
   "cmp.same_sheet": "Pilih helaian lain: itulah yang ada pada skrin.",
-  "flag.next.title": "Tunjukkan tanda bertanda seterusnya untuk semakan (lukisan berubah di bawahnya)",
+  "flag.next.title": "Tunjukkan tanda seterusnya untuk disemak: satu yang ditandai untuk semakan, atau satu yang belum diperiksa",
   "flag.count": {
     "other": "{n} untuk disemak"
   },
@@ -258,8 +258,8 @@
   "tool.new-takeoff.title": "Mulakan takeoff baharu yang kosong",
   "tool.close-takeoff": "Tutup",
   "tool.close-takeoff.title": "Tutup pengukuran kuantiti yang terbuka dan pelan-pelannya",
-  "tool.open-pdf": "Buka pelan",
-  "tool.open-pdf.title": "Buka satu atau lebih fail pelan: PDF, DWG atau DXF (Ctrl+O)",
+  "tool.open-pdf": "Buka",
+  "tool.open-pdf.title": "Buka fail pelan (PDF, DWG atau DXF) atau model bangunan IFC (Ctrl+O)",
   "tool.open-project": "Buka takeoff",
   "tool.open-project.title": "Buka projek .takeoff.json",
   "tool.save-project": "Simpan takeoff",
@@ -335,7 +335,7 @@
   "stage.aria": "Helaian",
   "stage.canvas": "Helaian yang dibuka. Pilih alat, kemudian klik pada helaian untuk mengukur.",
   "hint.h": "Ukur lukisan. Kira kerja. Tentukan harga kerja.",
-  "hint.1": "(atau seret ke sini). Ia dibuka pada komputer ini; tiada apa-apa dimuat naik.",
+  "hint.1": "(atau lepaskan di sini): pelan PDF, DWG atau DXF, atau model IFC untuk mengira objeknya. Fail dibuka pada komputer ini; tiada apa-apa dimuat naik.",
   "hint.2a": "Beri setiap helaian skala dengan memilih",
   "hint.2b": ", atau",
   "hint.2c": "pada dimensi yang anda tahu.",
@@ -1042,7 +1042,7 @@
   "d3.pick.count": "Penanda kiraan bagi \"{item}\". Delete membuangnya; {mod}+C menyalinnya.",
   "d3.pick.linear": "Penanda linear bagi \"{item}\". Delete membuangnya; {mod}+C menyalinnya.",
   "d3.pick.area": "Penanda kawasan bagi \"{item}\". Delete membuangnya; {mod}+C menyalinnya.",
-  "start.status": "Buka set pelan untuk bermula: Buka pelan, atau lepaskannya pada halaman.",
+  "start.status": "Buka set pelan untuk bermula: Buka, atau lepaskan fail pada halaman.",
   "open.busy": "Membuka {file}…",
   "open.project.done": "Dibuka {file}: {items}, {marks}.",
   "n.items": {
@@ -1627,7 +1627,7 @@
   "live.camera.follow": "Follow {name}",
   "live.follow.elsewhere": "{name} berada di {where}",
   "input.cmd.file.new": "Pengukuran kuantiti baharu",
-  "input.cmd.file.open-pdf": "Buka PDF…",
+  "input.cmd.file.open-pdf": "Buka",
   "input.cmd.file.open-project": "Buka pengukuran kuantiti…",
   "input.cmd.file.save": "Simpan pengukuran kuantiti",
   "input.cmd.file.close": "Tutup pengukuran kuantiti",
@@ -1759,7 +1759,7 @@
   "ws.pb.noest": "Belum ada apa-apa yang dipriskan.",
   "ws.pb.showqty": "Tunjukkan jadual kuantiti",
   "ws.opt.title": "Pilih",
-  "ws.opt.open": "Buka PDF atau lukisan untuk bermula.",
+  "ws.opt.open": "Buka PDF, lukisan atau model IFC untuk bermula.",
   "ws.opt.busy": "Sedang berfungsi…",
   "ws.opt.select": "Pilih keadaan, kemudian alat; klik tanda untuk memilihnya.",
   "ws.opt.sel": {
@@ -1939,7 +1939,7 @@
   "ccdwg.open.too_short": {
     "other": "terlalu pendek untuk menjadi fail DWG ({n} bait)"
   },
-  "ccdwg.open.version": "Versi DWG {version} tidak disokong (hanya R13 hingga R2018: AC1012–AC1032)",
+  "ccdwg.open.version": "Versi DWG {version} tidak disokong (hanya R10 dan R12, dan R13 hingga R2018: AC1006, AC1009, AC1012–AC1032)",
   "ccdwg.open.not_dwg": "bukan fail DWG (ia bermula dengan \"{start}\")",
   "ccdwg.open.r13_header": "pengepala fail R13–R15 rosak ({n} penunjuk bahagian)",
   "ccdwg.open.r13_locators": "fail R13–R15 rosak: penunjuk bahagian menunjuk ke luar fail",
@@ -3832,5 +3832,6 @@
   "tour.search.t": "Command search",
   "tour.search.s": "Type a few letters of what you want to do and run the command from the list, without hunting through menus.",
   "tour.help.t": "Help",
-  "tour.help.s": "Bantuan menerangkan skrin yang anda sedang lihat. F1 membukanya pada bila-bila masa."
+  "tour.help.s": "Bantuan menerangkan skrin yang anda sedang lihat. F1 membukanya pada bila-bila masa.",
+  "mt.note.curve": "{n} dikira daripada lengkung sebenar."
 }

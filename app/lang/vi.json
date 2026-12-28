@@ -180,7 +180,7 @@
   "cmp.scale.keep": "Vẫn chuyển",
   "cmp.scale.cancel": "Hủy",
   "cmp.same_sheet": "Hãy chọn tờ khác: đó chính là tờ đang hiển thị.",
-  "flag.next.title": "Hiển thị dấu kế tiếp được đánh dấu để xem lại (bản vẽ đã thay đổi bên dưới nó)",
+  "flag.next.title": "Hiển thị dấu tiếp theo cần kiểm tra: dấu được đánh cờ để xem xét, hoặc dấu chưa được xem",
   "flag.count": {
     "other": "{n} cần kiểm tra"
   },
@@ -258,8 +258,8 @@
   "tool.new-takeoff.title": "Bắt đầu một bóc tách mới, trống",
   "tool.close-takeoff": "Đóng",
   "tool.close-takeoff.title": "Đóng bóc tách khối lượng đang mở và các bản vẽ của nó",
-  "tool.open-pdf": "Mở bản vẽ",
-  "tool.open-pdf.title": "Mở một hoặc nhiều tệp bản vẽ: PDF, DWG hoặc DXF (Ctrl+O)",
+  "tool.open-pdf": "Mở",
+  "tool.open-pdf.title": "Mở tệp bản vẽ mặt bằng (PDF, DWG hoặc DXF) hoặc mô hình tòa nhà IFC (Ctrl+O)",
   "tool.open-project": "Mở bóc tách",
   "tool.open-project.title": "Mở một dự án .takeoff.json",
   "tool.save-project": "Lưu bóc tách",
@@ -335,7 +335,7 @@
   "stage.aria": "Tờ",
   "stage.canvas": "Tờ đang mở. Chọn một công cụ, rồi nhấp lên tờ để đo.",
   "hint.h": "Đo bản vẽ. Đếm khối lượng. Định giá công trình.",
-  "hint.1": "(hoặc thả vào đây). Chúng mở trên máy tính này; không có gì được tải lên.",
+  "hint.1": "(hoặc kéo thả vào đây): bản vẽ mặt bằng PDF, DWG hoặc DXF, hoặc mô hình IFC để đếm đối tượng. Tệp được mở trên máy tính này; không có gì được tải lên.",
   "hint.2a": "Đặt tỷ lệ cho mỗi tờ: chọn một",
   "hint.2b": ", hoặc",
   "hint.2c": "trên một kích thước bạn biết.",
@@ -1042,7 +1042,7 @@
   "d3.pick.count": "Dấu đếm của \"{item}\". Delete để xóa; {mod}+C để sao chép.",
   "d3.pick.linear": "Dấu tuyến tính của \"{item}\". Delete để xóa; {mod}+C để sao chép.",
   "d3.pick.area": "Dấu diện tích của \"{item}\". Delete để xóa; {mod}+C để sao chép.",
-  "start.status": "Mở một bộ bản vẽ để bắt đầu: Mở bản vẽ, hoặc thả chúng vào trang.",
+  "start.status": "Mở một bộ bản vẽ để bắt đầu: Mở, hoặc kéo thả vào trang.",
   "open.busy": "Đang mở {file}…",
   "open.project.done": "Đã mở {file}: {items}, {marks}.",
   "n.items": {
@@ -1627,7 +1627,7 @@
   "live.camera.follow": "Follow {name}",
   "live.follow.elsewhere": "{name} đang ở {where}",
   "input.cmd.file.new": "Bóc tách mới",
-  "input.cmd.file.open-pdf": "Mở PDF…",
+  "input.cmd.file.open-pdf": "Mở",
   "input.cmd.file.open-project": "Mở bóc tách…",
   "input.cmd.file.save": "Lưu bóc tách",
   "input.cmd.file.close": "Đóng bóc tách khối lượng",
@@ -1759,7 +1759,7 @@
   "ws.pb.noest": "Chưa có gì được tính giá.",
   "ws.pb.showqty": "Hiện bảng khối lượng",
   "ws.opt.title": "Chọn",
-  "ws.opt.open": "Mở PDF hoặc bản vẽ để bắt đầu.",
+  "ws.opt.open": "Mở PDF, bản vẽ hoặc mô hình IFC để bắt đầu.",
   "ws.opt.busy": "Đang xử lý…",
   "ws.opt.select": "Chọn một điều kiện, rồi một công cụ; nhấp vào dấu để chọn nó.",
   "ws.opt.sel": {
@@ -1939,7 +1939,7 @@
   "ccdwg.open.too_short": {
     "other": "quá ngắn để là tệp DWG ({n} byte)"
   },
-  "ccdwg.open.version": "Phiên bản DWG {version} không được hỗ trợ (chỉ R13 đến R2018: AC1012–AC1032)",
+  "ccdwg.open.version": "Phiên bản DWG {version} không được hỗ trợ (chỉ R10 và R12, và R13 đến R2018: AC1006, AC1009, AC1012–AC1032)",
   "ccdwg.open.not_dwg": "không phải tệp DWG (bắt đầu bằng \"{start}\")",
   "ccdwg.open.r13_header": "đầu tệp R13–R15 bị hỏng ({n} bộ định vị phần)",
   "ccdwg.open.r13_locators": "tệp R13–R15 bị hỏng: các bộ định vị phần trỏ ra ngoài tệp",
@@ -3832,5 +3832,13 @@
   "tour.search.t": "Command search",
   "tour.search.s": "Type a few letters of what you want to do and run the command from the list, without hunting through menus.",
   "tour.help.t": "Help",
-  "tour.help.s": "Trợ giúp giải thích màn hình bạn đang xem. F1 mở trợ giúp bất cứ lúc nào."
+  "tour.help.s": "Trợ giúp giải thích màn hình bạn đang xem. F1 mở trợ giúp bất cứ lúc nào.",
+  "mt.note.curve": "{n} được tính từ các đường tròn thật của chúng.",
+  "issues.kind.change": "Lệnh thay đổi",
+  "issues.status.change.open": "Đề xuất",
+  "issues.status.change.approved": "Đã duyệt",
+  "issues.status.change.closed": "Từ chối",
+  "issues.r.change": "Đổi trong Giai đoạn dự án",
+  "issues.r.filter": "Hiển thị",
+  "issues.r.filter.all": "Tất cả bản ghi"
 }

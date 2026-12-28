@@ -187,7 +187,7 @@
   "cmp.scale.keep": "Pārvietot tik un tā",
   "cmp.scale.cancel": "Atcelt",
   "cmp.same_sheet": "Izvēlieties citu lapu: šī ir tā, kas redzama ekrānā.",
-  "flag.next.title": "Parādīt nākamo atzīmi, kas atzīmēta pārskatīšanai (rasējums zem tās ir mainījies)",
+  "flag.next.title": "Parādīt nākamo pārbaudei atzīmēto atzīmi vai vēl neapskatītu atzīmi",
   "flag.count": {
     "zero": "{n} jāpārbauda",
     "one": "1 jāpārbauda",
@@ -277,8 +277,8 @@
   "tool.new-takeoff.title": "Sākt jaunu, tukšu apjomu aprēķinu",
   "tool.close-takeoff": "Aizvērt",
   "tool.close-takeoff.title": "Aizvērt atvērto apjomu aprēķinu un tā plānus",
-  "tool.open-pdf": "Atvērt plānus",
-  "tool.open-pdf.title": "Atvērt vienu vai vairākus plānu failus: PDF, DWG vai DXF (Ctrl+O)",
+  "tool.open-pdf": "Atvērt",
+  "tool.open-pdf.title": "Atvērt plānu failus (PDF, DWG vai DXF) vai IFC ēkas modeli (Ctrl+O)",
   "tool.open-project": "Atvērt apjomu aprēķinu",
   "tool.open-project.title": "Atvērt .takeoff.json projektu",
   "tool.save-project": "Saglabāt apjomu aprēķinu",
@@ -354,7 +354,7 @@
   "stage.aria": "Lapa",
   "stage.canvas": "Atvērtā lapa. Izvēlieties rīku un pēc tam noklikšķiniet uz lapas, lai izmērītu.",
   "hint.h": "Izmēriet rasējumus. Saskaitiet darbu. Izcenojiet darbu.",
-  "hint.1": "(vai ievelciet tos šeit). Tie tiek atvērti šajā datorā; nekas netiek augšupielādēts.",
+  "hint.1": "(vai velciet tos šeit): PDF, DWG vai DXF plāni vai IFC modelis objektu skaitīšanai. Tie tiek atvērti šajā datorā; nekas netiek augšupielādēts.",
   "hint.2a": "Katrai lapai piešķiriet mērogu. Izvēlieties",
   "hint.2b": ", vai",
   "hint.2c": "pēc zināma izmēra.",
@@ -1145,7 +1145,7 @@
   "d3.pick.count": "Skaitīšanas atzīme pozīcijai \"{item}\". Delete noņem to; {mod}+C kopē to.",
   "d3.pick.linear": "Lineārā atzīme pozīcijai \"{item}\". Delete noņem to; {mod}+C kopē to.",
   "d3.pick.area": "Laukuma atzīme pozīcijai \"{item}\". Delete noņem to; {mod}+C kopē to.",
-  "start.status": "Lai sāktu, atveriet plānu komplektu: Atvērt plānus vai nometiet tos lapā.",
+  "start.status": "Lai sāktu, atveriet plānu komplektu: pogu Atvērt vai velciet failus lapā.",
   "open.busy": "Notiek {file} atvēršana…",
   "open.project.done": "Atvērts fails: {file} — {items}, {marks}.",
   "n.items": {
@@ -1798,7 +1798,7 @@
   "live.camera.follow": "Follow {name}",
   "live.follow.elsewhere": "{name} atrodas: {where}",
   "input.cmd.file.new": "Jauns apjomu aprēķins",
-  "input.cmd.file.open-pdf": "Atvērt PDF…",
+  "input.cmd.file.open-pdf": "Atvērt",
   "input.cmd.file.open-project": "Atvērt apjomu aprēķinu…",
   "input.cmd.file.save": "Saglabāt apjomu aprēķinu",
   "input.cmd.file.close": "Aizvērt apjomu aprēķinu",
@@ -1930,7 +1930,7 @@
   "ws.pb.noest": "Nekas vēl nav novērtēts.",
   "ws.pb.showqty": "Rādīt daudzumu tabulu",
   "ws.opt.title": "Atlasīt",
-  "ws.opt.open": "Lai sāktu, atveriet PDF vai rasējumu.",
+  "ws.opt.open": "Lai sāktu, atveriet PDF, rasējumu vai IFC modeli.",
   "ws.opt.busy": "Notiek darbs…",
   "ws.opt.select": "Izvēlieties nosacījumu, pēc tam rīku; noklikšķiniet uz atzīmes, lai to atlasītu.",
   "ws.opt.sel": {
@@ -2118,7 +2118,7 @@
     "one": "pārāk īss, lai būtu DWG fails ({n} baits)",
     "other": "pārāk īss, lai būtu DWG fails ({n} baiti)"
   },
-  "ccdwg.open.version": "DWG versija {version} netiek atbalstīta (tikai R13 līdz R2018: AC1012–AC1032)",
+  "ccdwg.open.version": "DWG versija {version} netiek atbalstīta (tikai R10 un R12, kā arī R13 līdz R2018: AC1006, AC1009, AC1012–AC1032)",
   "ccdwg.open.not_dwg": "nav DWG fails (tas sākas ar \"{start}\")",
   "ccdwg.open.r13_header": "bojāta R13–R15 faila galvene (sekciju norādes: {n})",
   "ccdwg.open.r13_locators": "bojāts R13–R15 fails: sekciju norādes ir ārpus faila",
@@ -4205,5 +4205,6 @@
   "tour.search.t": "Command search",
   "tour.search.s": "Type a few letters of what you want to do and run the command from the list, without hunting through menus.",
   "tour.help.t": "Help",
-  "tour.help.s": "Palīdzība izskaidro ekrānu, kurā atrodaties. F1 to atver jebkurā brīdī."
+  "tour.help.s": "Palīdzība izskaidro ekrānu, kurā atrodaties. F1 to atver jebkurā brīdī.",
+  "mt.note.curve": "Aprēķināts no patiesajiem riņķiem, nevis no plakanajām malām, ar kurām tie zīmēti: {n} elementi."
 }

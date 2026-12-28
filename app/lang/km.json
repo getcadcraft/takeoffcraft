@@ -180,7 +180,7 @@
   "cmp.scale.keep": "ផ្លាស់ទីតែម្ដង",
   "cmp.scale.cancel": "បោះបង់",
   "cmp.same_sheet": "សូមជ្រើសសន្លឹកផ្សេង៖ នោះគឺជាសន្លឹកដែលនៅលើអេក្រង់។",
-  "flag.next.title": "បង្ហាញសញ្ញាសម្គាល់បន្ទាប់ដែលបានសម្គាល់ដើម្បីពិនិត្យ (គំនូរបានផ្លាស់ប្ដូរនៅក្រោមវា)",
+  "flag.next.title": "បង្ហាញចំណុចសម្គាល់បន្ទាប់ដែលត្រូវពិនិត្យ ឬមិនទាន់បានមើល",
   "flag.count": {
     "other": "{n} ត្រូវពិនិត្យ"
   },
@@ -258,8 +258,8 @@
   "tool.new-takeoff.title": "ចាប់ផ្ដើមការគណនាបរិមាណថ្មី ទទេ",
   "tool.close-takeoff": "បិទ",
   "tool.close-takeoff.title": "បិទការគណនាបរិមាណដែលបើក និងប្លង់របស់វា",
-  "tool.open-pdf": "បើកប្លង់",
-  "tool.open-pdf.title": "បើកឯកសារប្លង់មួយ ឬច្រើន៖ PDF, DWG ឬ DXF (Ctrl+O)",
+  "tool.open-pdf": "បើក",
+  "tool.open-pdf.title": "បើកប្លង់ (PDF, DWG ឬ DXF) ឬម៉ូដែលអាគារ IFC (Ctrl+O)",
   "tool.open-project": "បើកការគណនាបរិមាណ",
   "tool.open-project.title": "បើកគម្រោង .takeoff.json",
   "tool.save-project": "រក្សាទុកការគណនាបរិមាណ",
@@ -335,7 +335,7 @@
   "stage.aria": "សន្លឹក",
   "stage.canvas": "សន្លឹកដែលបានបើក។ ជ្រើសរើសឧបករណ៍ បន្ទាប់មកចុចលើសន្លឹកដើម្បីវាស់។",
   "hint.h": "វាស់គំនូរ។ រាប់ការងារ។ កំណត់តម្លៃការងារ។",
-  "hint.1": "(ឬទម្លាក់នៅទីនេះ)។ ពួកវាបើកនៅលើកុំព្យូទ័រនេះ គ្មានអ្វីត្រូវបានផ្ទុកឡើងទេ។",
+  "hint.1": "(ឬទម្លាក់ឯកសារនៅទីនេះ)៖ ប្លង់ PDF, DWG ឬ DXF ឬម៉ូដែល IFC ដើម្បីរាប់វត្ថុរបស់វា។ ឯកសារទាំងនេះបើកនៅលើកុំព្យូទ័រនេះ; គ្មានការផ្ទុកឡើងទេ។",
   "hint.2a": "កំណត់មាត្រដ្ឋានឱ្យសន្លឹកនីមួយៗ៖ ជ្រើសរើស",
   "hint.2b": ", ឬ",
   "hint.2c": "លើវិមាត្រដែលអ្នកដឹង។",
@@ -1042,7 +1042,7 @@
   "d3.pick.count": "សញ្ញាសម្គាល់ការរាប់របស់ \"{item}\"។ Delete លុបវា; {mod}+C ចម្លងវា។",
   "d3.pick.linear": "សញ្ញាសម្គាល់បន្ទាត់របស់ \"{item}\"។ Delete លុបវា; {mod}+C ចម្លងវា។",
   "d3.pick.area": "សញ្ញាសម្គាល់តំបន់របស់ \"{item}\"។ Delete លុបវា; {mod}+C ចម្លងវា។",
-  "start.status": "បើកសំណុំប្លង់ដើម្បីចាប់ផ្ដើម៖ បើកប្លង់ ឬទម្លាក់វានៅលើទំព័រ។",
+  "start.status": "បើកឈុតប្លង់ដើម្បីចាប់ផ្តើម៖ បើក ឬទម្លាក់ឯកសារលើទំព័រ។",
   "open.busy": "កំពុងបើក {file}…",
   "open.project.done": "បានបើក {file}៖ {items}, {marks}។",
   "n.items": {
@@ -1627,7 +1627,7 @@
   "live.camera.follow": "Follow {name}",
   "live.follow.elsewhere": "{name} នៅ {where}",
   "input.cmd.file.new": "ការគណនាបរិមាណថ្មី",
-  "input.cmd.file.open-pdf": "បើក PDF…",
+  "input.cmd.file.open-pdf": "បើក",
   "input.cmd.file.open-project": "បើកការគណនាបរិមាណ…",
   "input.cmd.file.save": "រក្សាទុកការគណនាបរិមាណ",
   "input.cmd.file.close": "បិទការគណនាបរិមាណ",
@@ -1759,7 +1759,7 @@
   "ws.pb.noest": "មិនទាន់មានតម្លៃនៅឡើយ។",
   "ws.pb.showqty": "បង្ហាញតារាងបរិមាណ",
   "ws.opt.title": "ជ្រើសរើស",
-  "ws.opt.open": "បើក PDF ឬគំនូរដើម្បីចាប់ផ្តើម។",
+  "ws.opt.open": "បើកឯកសារ PDF, គំនូរ ឬម៉ូដែល IFC ដើម្បីចាប់ផ្តើម។",
   "ws.opt.busy": "កំពុងដំណើរការ…",
   "ws.opt.select": "ជ្រើសលក្ខខណ្ឌ បន្ទាប់មកឧបករណ៍; ចុចសញ្ញាសម្គាល់ដើម្បីជ្រើសវា។",
   "ws.opt.sel": {
@@ -1939,7 +1939,7 @@
   "ccdwg.open.too_short": {
     "other": "ខ្លីពេកមិនអាចជាឯកសារ DWG បាន ({n} បៃ)"
   },
-  "ccdwg.open.version": "កំណែ DWG {version} មិនគាំទ្រទេ (គាំទ្រតែ R13 ដល់ R2018៖ AC1012–AC1032)",
+  "ccdwg.open.version": "កំណែ DWG {version} មិនគាំទ្រទេ (មានតែ R10 និង R12, និង R13 ដល់ R2018: AC1006, AC1009, AC1012–AC1032)",
   "ccdwg.open.not_dwg": "មិនមែនជាឯកសារ DWG (វាចាប់ផ្តើមដោយ \"{start}\")",
   "ccdwg.open.r13_header": "ក្បាលឯកសារ R13–R15 ខូច ({n} ទីតាំងផ្នែក)",
   "ccdwg.open.r13_locators": "ឯកសារ R13–R15 ខូច៖ ទីតាំងផ្នែកចង្អុលទៅក្រៅឯកសារ",
@@ -3832,5 +3832,6 @@
   "tour.search.t": "Command search",
   "tour.search.s": "Type a few letters of what you want to do and run the command from the list, without hunting through menus.",
   "tour.help.t": "Help",
-  "tour.help.s": "ជំនួយពន្យល់អំពីអេក្រង់ដែលអ្នកកំពុងនៅ។ F1 បើកវាគ្រប់ពេល។"
+  "tour.help.s": "ជំនួយពន្យល់អំពីអេក្រង់ដែលអ្នកកំពុងនៅ។ F1 បើកវាគ្រប់ពេល។",
+  "mt.note.curve": "{n} ត្រូវបានគណនាពីខ្សែកោងពិតរបស់វា។"
 }

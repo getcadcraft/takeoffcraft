@@ -184,7 +184,7 @@
   "cmp.scale.keep": "Flytta dem ändå",
   "cmp.scale.cancel": "Avbryt",
   "cmp.same_sheet": "Välj ett annat blad: det är det som visas på skärmen.",
-  "flag.next.title": "Visa nästa markering som flaggats för granskning (ritningen ändrades under den)",
+  "flag.next.title": "Visa nästa markering att granska: en som flaggats för granskning, eller en som ännu inte tittats på",
   "flag.count": {
     "one": "1 att kontrollera",
     "other": "{n} att kontrollera"
@@ -269,8 +269,8 @@
   "tool.new-takeoff.title": "Starta en ny, tom mängdavtagning",
   "tool.close-takeoff": "Stäng",
   "tool.close-takeoff.title": "Stäng den öppna mängdavtagningen och dess ritningar",
-  "tool.open-pdf": "Öppna ritningar",
-  "tool.open-pdf.title": "Öppna en eller flera ritningsfiler: PDF, DWG eller DXF (Ctrl+O)",
+  "tool.open-pdf": "Öppna",
+  "tool.open-pdf.title": "Öppna ritningar (PDF, DWG eller DXF) eller en IFC-byggnadsmodell (Ctrl+O)",
   "tool.open-project": "Öppna avtagning",
   "tool.open-project.title": "Öppna ett .takeoff.json-projekt",
   "tool.save-project": "Spara avtagning",
@@ -346,7 +346,7 @@
   "stage.aria": "Blad",
   "stage.canvas": "Det öppna bladet. Välj ett verktyg och klicka sedan på bladet för att mäta.",
   "hint.h": "Mät ritningarna. Räkna arbetet. Prissätt jobbet.",
-  "hint.1": "(eller släpp dem här). De öppnas på den här datorn; ingenting laddas upp.",
+  "hint.1": "(eller släpp dem här): PDF-, DWG- eller DXF-ritningar, eller en IFC-modell för att räkna dess objekt. De öppnas på den här datorn; inget laddas upp.",
   "hint.2a": "Ge varje blad en skala: välj ett",
   "hint.2b": ", eller",
   "hint.2c": "på ett mått du känner till.",
@@ -1095,7 +1095,7 @@
   "d3.pick.count": "Räknemarkering för ”{item}”. Delete tar bort den; {mod}+C kopierar den.",
   "d3.pick.linear": "Linjär markering för ”{item}”. Delete tar bort den; {mod}+C kopierar den.",
   "d3.pick.area": "Ytmarkering för ”{item}”. Delete tar bort den; {mod}+C kopierar den.",
-  "start.status": "Öppna en ritningssats för att börja: Öppna ritningar, eller släpp dem på sidan.",
+  "start.status": "Öppna en ritningsuppsättning för att börja: Öppna, eller släpp dem på sidan.",
   "open.busy": "Öppnar {file}…",
   "open.project.done": "{file} öppnades: {items}, {marks}.",
   "n.items": {
@@ -1714,7 +1714,7 @@
   "live.camera.follow": "Follow {name}",
   "live.follow.elsewhere": "{name} är på {where}",
   "input.cmd.file.new": "Ny mängdavtagning",
-  "input.cmd.file.open-pdf": "Öppna PDF-filer…",
+  "input.cmd.file.open-pdf": "Öppna",
   "input.cmd.file.open-project": "Öppna en mängdavtagning…",
   "input.cmd.file.save": "Spara mängdavtagningen",
   "input.cmd.file.close": "Stäng mängdavtagningen",
@@ -1846,7 +1846,7 @@
   "ws.pb.noest": "Inget prissatt ännu.",
   "ws.pb.showqty": "Visa mängdtabellen",
   "ws.opt.title": "Markera",
-  "ws.opt.open": "Öppna en PDF eller en ritning för att börja.",
+  "ws.opt.open": "Öppna en PDF, en ritning eller en IFC-modell för att starta.",
   "ws.opt.busy": "Arbetar…",
   "ws.opt.select": "Välj ett villkor och sedan ett verktyg; klicka på en markering för att markera den.",
   "ws.opt.sel": {
@@ -2030,7 +2030,7 @@
     "one": "för kort för att vara en DWG-fil ({n} byte)",
     "other": "för kort för att vara en DWG-fil ({n} byte)"
   },
-  "ccdwg.open.version": "DWG-version {version} stöds inte (endast R13 till R2018: AC1012–AC1032)",
+  "ccdwg.open.version": "DWG-version {version} stöds inte (endast R10 och R12, samt R13 till R2018: AC1006, AC1009, AC1012–AC1032)",
   "ccdwg.open.not_dwg": "inte en DWG-fil (den börjar med \"{start}\")",
   "ccdwg.open.r13_header": "skadat R13–R15-filhuvud ({n} sektionslokaliserare)",
   "ccdwg.open.r13_locators": "skadad R13–R15-fil: sektionslokaliserarna pekar utanför filen",
@@ -4018,5 +4018,13 @@
   "tour.search.t": "Command search",
   "tour.search.s": "Type a few letters of what you want to do and run the command from the list, without hunting through menus.",
   "tour.help.t": "Help",
-  "tour.help.s": "Hjälp förklarar skärmen du är på. F1 öppnar den när som helst."
+  "tour.help.s": "Hjälp förklarar skärmen du är på. F1 öppnar den när som helst.",
+  "mt.note.curve": "{n} beräknas utifrån deras verkliga kurvor.",
+  "issues.kind.change": "Ändringsorder",
+  "issues.status.change.open": "Föreslagen",
+  "issues.status.change.approved": "Godkänd",
+  "issues.status.change.closed": "Avslagen",
+  "issues.r.change": "Ändra i Projektetapper",
+  "issues.r.filter": "Visa",
+  "issues.r.filter.all": "Alla poster"
 }

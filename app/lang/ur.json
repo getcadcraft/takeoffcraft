@@ -184,7 +184,7 @@
   "cmp.scale.keep": "پھر بھی منتقل کریں",
   "cmp.scale.cancel": "منسوخ کریں",
   "cmp.same_sheet": "کوئی اور شیٹ چنیں: یہ وہی ہے جو اسکرین پر ہے۔",
-  "flag.next.title": "جائزے کے لیے نشان زد اگلا نشان دکھائیں (ڈرائنگ اس کے نیچے بدل گئی)",
+  "flag.next.title": "جائزے کے لیے اگلا نشان دکھائیں: جس پر جائزے کے لیے جھنڈی لگی ہو، یا جسے ابھی تک نہ دیکھا گیا ہو",
   "flag.count": {
     "one": "1 جانچنا باقی",
     "other": "{n} جانچنا باقی"
@@ -269,8 +269,8 @@
   "tool.new-takeoff.title": "ایک نیا، خالی ٹیک آف شروع کریں",
   "tool.close-takeoff": "بند کریں",
   "tool.close-takeoff.title": "کھلی مقدار نکالنا (ٹیک آف) اور اس کے نقشے بند کریں",
-  "tool.open-pdf": "پلان کھولیں",
-  "tool.open-pdf.title": "ایک یا زیادہ پلان فائلیں کھولیں: PDF، DWG یا DXF (Ctrl+O)",
+  "tool.open-pdf": "کھولیں",
+  "tool.open-pdf.title": "پلان فائلیں (PDF، DWG یا DXF) یا IFC عمارتی ماڈل کھولیں (Ctrl+O)",
   "tool.open-project": "ٹیک آف کھولیں",
   "tool.open-project.title": "ایک .takeoff.json پروجیکٹ کھولیں",
   "tool.save-project": "ٹیک آف محفوظ کریں",
@@ -346,7 +346,7 @@
   "stage.aria": "شیٹ",
   "stage.canvas": "کھلی شیٹ۔ ایک ٹول منتخب کریں، پھر پیمائش کے لیے شیٹ پر کلک کریں۔",
   "hint.h": "ڈرائنگ کی پیمائش کریں۔ کام کی گنتی کریں۔ کام کی قیمت لگائیں۔",
-  "hint.1": "(یا انہیں یہاں ڈراپ کریں)۔ یہ آپ کے اس کمپیوٹر پر کھلتی ہیں؛ کچھ اپ لوڈ نہیں ہوتا۔",
+  "hint.1": "(یا انہیں یہاں چھوڑیں): PDF، DWG یا DXF پلان، یا IFC ماڈل تاکہ اس کی اشیاء گنی جا سکیں۔ یہ اسی کمپیوٹر پر کھلتے ہیں؛ کچھ بھی اپ لوڈ نہیں ہوتا۔",
   "hint.2a": "ہر شیٹ کو اسکیل دیں: ایک",
   "hint.2b": "، یا",
   "hint.2c": "کسی معلوم ڈائمینشن پر۔",
@@ -1095,7 +1095,7 @@
   "d3.pick.count": "\"{item}\" کا گنتی کا نشان۔ Delete سے یہ ہٹ جاتا ہے؛ {mod}+C سے اس کی نقل بنتی ہے۔",
   "d3.pick.linear": "\"{item}\" کا لکیری نشان۔ Delete سے یہ ہٹ جاتا ہے؛ {mod}+C سے اس کی نقل بنتی ہے۔",
   "d3.pick.area": "\"{item}\" کا رقبے کا نشان۔ Delete سے یہ ہٹ جاتا ہے؛ {mod}+C سے اس کی نقل بنتی ہے۔",
-  "start.status": "شروع کرنے کے لیے پلان سیٹ کھولیں: پلان کھولیں، یا انہیں صفحے پر چھوڑ دیں۔",
+  "start.status": "شروع کرنے کے لیے پلان سیٹ کھولیں: کھولیں، یا انہیں صفحے پر ڈال دیں۔",
   "open.busy": "{file} کھولی جا رہی ہے…",
   "open.project.done": "{file} کھولی گئی: {items}، {marks}۔",
   "n.items": {
@@ -1714,7 +1714,7 @@
   "live.camera.follow": "Follow {name}",
   "live.follow.elsewhere": "{name} {where} پر ہیں",
   "input.cmd.file.new": "نیا ٹیک آف",
-  "input.cmd.file.open-pdf": "PDFs کھولیں…",
+  "input.cmd.file.open-pdf": "کھولیں",
   "input.cmd.file.open-project": "ٹیک آف کھولیں…",
   "input.cmd.file.save": "ٹیک آف محفوظ کریں",
   "input.cmd.file.close": "مقدار نکالنا بند کریں",
@@ -1846,7 +1846,7 @@
   "ws.pb.noest": "ابھی کسی چیز کی قیمت نہیں لگی۔",
   "ws.pb.showqty": "مقداروں کا جدول دکھائیں",
   "ws.opt.title": "منتخب کریں",
-  "ws.opt.open": "شروع کرنے کے لیے PDF یا ڈرائنگ کھولیں۔",
+  "ws.opt.open": "شروع کرنے کے لیے PDF، ڈرائنگ یا IFC ماڈل کھولیں۔",
   "ws.opt.busy": "کام جاری ہے…",
   "ws.opt.select": "پہلے شرط، پھر ٹول منتخب کریں؛ نشان منتخب کرنے کے لیے اس پر کلک کریں۔",
   "ws.opt.sel": {
@@ -2030,7 +2030,7 @@
     "one": "DWG فائل کے لیے بہت چھوٹی ({n} بائٹ)",
     "other": "DWG فائل کے لیے بہت چھوٹی ({n} بائٹس)"
   },
-  "ccdwg.open.version": "DWG ورژن {version} سپورٹ نہیں ہوتا (صرف R13 تا R2018: AC1012–AC1032)",
+  "ccdwg.open.version": "DWG ورژن {version} سپورٹ نہیں ہے (صرف R10 اور R12، اور R13 تا R2018: AC1006، AC1009، AC1012–AC1032)",
   "ccdwg.open.not_dwg": "DWG فائل نہیں (یہ \"{start}\" سے شروع ہوتی ہے)",
   "ccdwg.open.r13_header": "خراب R13–R15 فائل ہیڈر ({n} سیکشن لوکیٹرز)",
   "ccdwg.open.r13_locators": "خراب R13–R15 فائل: سیکشن لوکیٹرز فائل سے باہر اشارہ کرتے ہیں",
@@ -4021,5 +4021,13 @@
   "tour.search.t": "Command search",
   "tour.search.s": "Type a few letters of what you want to do and run the command from the list, without hunting through menus.",
   "tour.help.t": "Help",
-  "tour.help.s": "مدد آپ کی موجودہ اسکرین کی وضاحت کرتی ہے۔ F1 کسی بھی وقت اسے کھولتا ہے۔"
+  "tour.help.s": "مدد آپ کی موجودہ اسکرین کی وضاحت کرتی ہے۔ F1 کسی بھی وقت اسے کھولتا ہے۔",
+  "mt.note.curve": "{n} عناصر کا حجم اور پلان رقبہ ان کے اصل منحنی خطوط سے نکالا گیا ہے۔",
+  "issues.kind.change": "تبدیلی کا آرڈر",
+  "issues.status.change.open": "تجویز کردہ",
+  "issues.status.change.approved": "منظور شدہ",
+  "issues.status.change.closed": "مسترد",
+  "issues.r.change": "پروجیکٹ کے مراحل میں تبدیل کریں",
+  "issues.r.filter": "دکھائیں",
+  "issues.r.filter.all": "تمام ریکارڈ"
 }

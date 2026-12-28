@@ -184,7 +184,7 @@
   "cmp.scale.keep": "Trotzdem verschieben",
   "cmp.scale.cancel": "Abbrechen",
   "cmp.same_sheet": "Wählen Sie ein anderes Blatt: Das ist das auf dem Bildschirm.",
-  "flag.next.title": "Die nächste zur Prüfung markierte Markierung zeigen (die Zeichnung hat sich darunter geändert)",
+  "flag.next.title": "Nächste Markierung anzeigen, die zur Prüfung gekennzeichnet ist, oder die nächste, die noch nicht angesehen wurde",
   "flag.count": {
     "one": "1 zu prüfen",
     "other": "{n} zu prüfen"
@@ -269,8 +269,8 @@
   "tool.new-takeoff.title": "Eine neue, leere Mengenermittlung beginnen",
   "tool.close-takeoff": "Schließen",
   "tool.close-takeoff.title": "Die offene Mengenermittlung und ihre Pläne schließen",
-  "tool.open-pdf": "PDFs öffnen",
-  "tool.open-pdf.title": "Ein oder mehrere PDFs öffnen (Ctrl+O)",
+  "tool.open-pdf": "Öffnen",
+  "tool.open-pdf.title": "Pläne (PDF, DWG oder DXF) oder ein IFC-Gebäudemodell öffnen (Ctrl+O)",
   "tool.open-project": "Ermittlung öffnen",
   "tool.open-project.title": "Ein .takeoff.json-Projekt öffnen",
   "tool.save-project": "Ermittlung speichern",
@@ -346,7 +346,7 @@
   "stage.aria": "Blatt",
   "stage.canvas": "Das geöffnete Blatt. Wählen Sie ein Werkzeug und klicken Sie dann zum Messen auf das Blatt.",
   "hint.h": "Zeichnungen ausmessen. Leistungen zählen. Auftrag kalkulieren.",
-  "hint.1": "(oder hier ablegen). Sie öffnen sich auf diesem Computer; nichts wird hochgeladen.",
+  "hint.1": "(oder hier ablegen): PDF-, DWG- oder DXF-Pläne oder ein IFC-Modell, um seine Objekte zu zählen. Sie werden auf diesem Computer geöffnet; nichts wird hochgeladen.",
   "hint.2a": "Geben Sie jedem Blatt einen Maßstab: Wählen Sie eine",
   "hint.2b": ", oder verwenden Sie",
   "hint.2c": "an einem Ihnen bekannten Maß.",
@@ -1095,7 +1095,7 @@
   "d3.pick.count": "Zählmarkierung von „{item}“. Delete entfernt sie; {mod}+C kopiert sie.",
   "d3.pick.linear": "Längenmarkierung von „{item}“. Delete entfernt sie; {mod}+C kopiert sie.",
   "d3.pick.area": "Flächenmarkierung von „{item}“. Delete entfernt sie; {mod}+C kopiert sie.",
-  "start.status": "Öffnen Sie einen Plansatz, um zu beginnen: „PDFs öffnen“ oder legen Sie sie auf der Seite ab.",
+  "start.status": "Zum Beginnen einen Satz Pläne öffnen: Öffnen wählen oder die Dateien auf die Seite ziehen.",
   "open.busy": "{file} wird geöffnet…",
   "open.project.done": "{file} geöffnet: {items}, {marks}.",
   "n.items": {
@@ -1714,7 +1714,7 @@
   "live.camera.follow": "Follow {name}",
   "live.follow.elsewhere": "{name} ist auf {where}",
   "input.cmd.file.new": "Neue Mengenermittlung",
-  "input.cmd.file.open-pdf": "PDFs öffnen…",
+  "input.cmd.file.open-pdf": "Öffnen",
   "input.cmd.file.open-project": "Eine Mengenermittlung öffnen…",
   "input.cmd.file.save": "Die Mengenermittlung speichern",
   "input.cmd.file.close": "Mengenermittlung schließen",
@@ -1846,7 +1846,7 @@
   "ws.pb.noest": "Noch nichts bepreist.",
   "ws.pb.showqty": "Mengentabelle anzeigen",
   "ws.opt.title": "Auswählen",
-  "ws.opt.open": "Zum Start ein PDF oder eine Zeichnung öffnen.",
+  "ws.opt.open": "Zum Beginnen eine PDF-Datei, eine Zeichnung oder ein IFC-Modell öffnen.",
   "ws.opt.busy": "Wird bearbeitet…",
   "ws.opt.select": "Eine Kondition wählen, dann ein Werkzeug; eine Markierung anklicken, um sie zu wählen.",
   "ws.opt.sel": {
@@ -2030,7 +2030,7 @@
     "one": "zu kurz für eine DWG-Datei ({n} Byte)",
     "other": "zu kurz für eine DWG-Datei ({n} Bytes)"
   },
-  "ccdwg.open.version": "DWG-Version {version} wird nicht unterstützt (nur R13 bis R2018: AC1012–AC1032)",
+  "ccdwg.open.version": "DWG-Version {version} wird nicht unterstützt (nur R10 und R12 sowie R13 bis R2018: AC1006, AC1009, AC1012–AC1032)",
   "ccdwg.open.not_dwg": "keine DWG-Datei (sie beginnt mit „{start}“)",
   "ccdwg.open.r13_header": "beschädigter Dateikopf R13–R15 ({n} Abschnittsverweise)",
   "ccdwg.open.r13_locators": "beschädigte Datei R13–R15: Abschnittsverweise zeigen aus der Datei hinaus",
@@ -4018,5 +4018,6 @@
   "tour.search.t": "Befehlssuche",
   "tour.search.s": "Ein paar Buchstaben des Gewünschten eingeben und den Befehl aus der Liste ausführen, ohne durch Menüs zu suchen.",
   "tour.help.t": "Hilfe",
-  "tour.help.s": "Die Hilfe erklärt den Bildschirm, auf dem Sie sich gerade befinden. F1 öffnet sie jederzeit."
+  "tour.help.s": "Die Hilfe erklärt den Bildschirm, auf dem Sie sich gerade befinden. F1 öffnet sie jederzeit.",
+  "mt.note.curve": "{n} werden aus ihren echten Kurven berechnet."
 }

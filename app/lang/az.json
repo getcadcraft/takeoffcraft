@@ -184,7 +184,7 @@
   "cmp.scale.keep": "Yenə də köçür",
   "cmp.scale.cancel": "Ləğv et",
   "cmp.same_sheet": "Başqa vərəq seçin: bu ekranda olan vərəqdir.",
-  "flag.next.title": "Yoxlanılması üçün işarələnmiş növbəti nişanı göstər (çertyoj onun altında dəyişib)",
+  "flag.next.title": "Növbəti işarəni göstər: nəzərdən keçirmək üçün qeyd olunmuş və ya hələ baxılmamış olan",
   "flag.count": {
     "one": "1 yoxlanılmalı",
     "other": "{n} yoxlanılmalı"
@@ -269,8 +269,8 @@
   "tool.new-takeoff.title": "Yeni, boş hesablama başlat",
   "tool.close-takeoff": "Bağla",
   "tool.close-takeoff.title": "Açıq həcmlərin hesablanmasını və onun planlarını bağla",
-  "tool.open-pdf": "Planları aç",
-  "tool.open-pdf.title": "Bir və ya bir neçə plan faylını aç: PDF, DWG və ya DXF (Ctrl+O)",
+  "tool.open-pdf": "Aç",
+  "tool.open-pdf.title": "Plan fayllarını (PDF, DWG və ya DXF) və ya IFC bina modelini aç (Ctrl+O)",
   "tool.open-project": "Hesablamanı aç",
   "tool.open-project.title": ".takeoff.json layihəsini aç",
   "tool.save-project": "Hesablamanı saxla",
@@ -346,7 +346,7 @@
   "stage.aria": "Vərəq",
   "stage.canvas": "Açıq vərəq. Alət seçin, sonra ölçmək üçün vərəqə klikləyin.",
   "hint.h": "Çertyojları ölçün. İşi sayın. Qiymətləndirin.",
-  "hint.1": "(və ya onları bura atın). Onlar bu kompüterdə açılır; heç nə yüklənmir.",
+  "hint.1": "(və ya bura sürükləyin): PDF, DWG və ya DXF planları, ya da obyektlərini saymaq üçün IFC modeli. Fayllar bu kompüterdə açılır; heç nə yüklənmir.",
   "hint.2a": "Hər vərəqə miqyas verin:",
   "hint.2b": ", və ya",
   "hint.2c": "tanıdığınız ölçüdə.",
@@ -1095,7 +1095,7 @@
   "d3.pick.count": "\"{item}\" say nişanı. Delete onu silir; {mod}+C kopyalayır.",
   "d3.pick.linear": "\"{item}\" xətt nişanı. Delete onu silir; {mod}+C kopyalayır.",
   "d3.pick.area": "\"{item}\" sahə nişanı. Delete onu silir; {mod}+C kopyalayır.",
-  "start.status": "Başlamaq üçün plan dəstini açın: Planları aç, ya da onları səhifəyə buraxın.",
+  "start.status": "Başlamaq üçün plan dəstini açın: Aç və ya faylları səhifəyə sürükləyin.",
   "open.busy": "{file} açılır…",
   "open.project.done": "{file} açıldı: {items}, {marks}.",
   "n.items": {
@@ -1714,7 +1714,7 @@
   "live.camera.follow": "Follow {name}",
   "live.follow.elsewhere": "{name} {where} üzərindədir",
   "input.cmd.file.new": "Yeni hesablama",
-  "input.cmd.file.open-pdf": "PDF-ləri açın…",
+  "input.cmd.file.open-pdf": "Aç",
   "input.cmd.file.open-project": "Hesablamanı açın…",
   "input.cmd.file.save": "Hesablamanı saxlayın",
   "input.cmd.file.close": "Həcmlərin hesablanmasını bağla",
@@ -1846,7 +1846,7 @@
   "ws.pb.noest": "Hələ qiymət verilməyib.",
   "ws.pb.showqty": "Miqdarlar cədvəlini göstər",
   "ws.opt.title": "Seç",
-  "ws.opt.open": "Başlamaq üçün PDF və ya çertyoj açın.",
+  "ws.opt.open": "Başlamaq üçün PDF, çertyoj və ya IFC modeli açın.",
   "ws.opt.busy": "İşlənir…",
   "ws.opt.select": "Şərt seçin, sonra alət; işarəni seçmək üçün ona klikləyin.",
   "ws.opt.sel": {
@@ -2033,7 +2033,7 @@
     "one": "DWG faylı üçün çox qısadır ({n} bayt)",
     "other": "DWG faylı üçün çox qısadır ({n} bayt)"
   },
-  "ccdwg.open.version": "DWG versiyası {version} dəstəklənmir (yalnız R13–R2018: AC1012–AC1032)",
+  "ccdwg.open.version": "DWG versiyası {version} dəstəklənmir (yalnız R10 və R12, və R13-dən R2018-ə qədər: AC1006, AC1009, AC1012–AC1032)",
   "ccdwg.open.not_dwg": "DWG faylı deyil (\"{start}\" ilə başlayır)",
   "ccdwg.open.r13_header": "R13–R15 faylının başlığı zədələnib ({n} bölmə göstəricisi)",
   "ccdwg.open.r13_locators": "Zədələnmiş R13–R15 faylı: bölmə göstəriciləri fayldan kənara işarə edir",
@@ -4024,5 +4024,6 @@
   "tour.search.t": "Command search",
   "tour.search.s": "Type a few letters of what you want to do and run the command from the list, without hunting through menus.",
   "tour.help.t": "Help",
-  "tour.help.s": "Kömək cari ekranı izah edir. F1 istənilən vaxt onu açır."
+  "tour.help.s": "Kömək cari ekranı izah edir. F1 istənilən vaxt onu açır.",
+  "mt.note.curve": "{n} həqiqi əyrilərindən hesablanıb."
 }

@@ -184,7 +184,7 @@
   "cmp.scale.keep": "Skuif hulle tog",
   "cmp.scale.cancel": "Kanselleer",
   "cmp.same_sheet": "Kies 'n ander blad: dit is die een op die skerm.",
-  "flag.next.title": "Wys die volgende merking wat vir hersiening gemerk is (die tekening het onder dit verander)",
+  "flag.next.title": "Wys die volgende merk om na te sien: een wat vir hersiening gemerk is, of een wat nog nie nagesien is nie",
   "flag.count": {
     "one": "1 om na te gaan",
     "other": "{n} om na te gaan"
@@ -269,8 +269,8 @@
   "tool.new-takeoff.title": "Begin 'n nuwe, leë hoeveelheidsopname",
   "tool.close-takeoff": "Maak toe",
   "tool.close-takeoff.title": "Maak die oop hoeveelheidsopname en sy planne toe",
-  "tool.open-pdf": "Maak planne oop",
-  "tool.open-pdf.title": "Maak een of meer planlêers oop: PDF, DWG of DXF (Ctrl+O)",
+  "tool.open-pdf": "Maak oop",
+  "tool.open-pdf.title": "Maak plan-lêers oop (PDF, DWG of DXF) of 'n IFC-geboumodel (Ctrl+O)",
   "tool.open-project": "Maak hoeveelheidsopname oop",
   "tool.open-project.title": "Maak 'n .takeoff.json-projek oop",
   "tool.save-project": "Stoor hoeveelheidsopname",
@@ -346,7 +346,7 @@
   "stage.aria": "Blad",
   "stage.canvas": "Die oop blad. Kies 'n gereedskap, klik dan op die blad om te meet.",
   "hint.h": "Meet die tekeninge. Tel die werk. Prys die projek.",
-  "hint.1": "(of sleep hulle hierheen). Hulle maak op hierdie rekenaar oop; niks word opgelaai nie.",
+  "hint.1": "(of sleep hulle hierheen): PDF-, DWG- of DXF-planne, of 'n IFC-model om sy voorwerpe te tel. Hulle open op hierdie rekenaar; niks word opgelaai nie.",
   "hint.2a": "Gee elke blad 'n skaal: kies 'n",
   "hint.2b": ", of",
   "hint.2c": "op 'n maat wat jy ken.",
@@ -1095,7 +1095,7 @@
   "d3.pick.count": "Telmerk van “{item}”. Delete verwyder dit; {mod}+C kopieer dit.",
   "d3.pick.linear": "Lineêre merk van “{item}”. Delete verwyder dit; {mod}+C kopieer dit.",
   "d3.pick.area": "Oppervlaktemerk van “{item}”. Delete verwyder dit; {mod}+C kopieer dit.",
-  "start.status": "Open ’n planstel om te begin: Maak planne oop, of sleep dit op die bladsy.",
+  "start.status": "Maak 'n planstel oop om te begin: Maak oop, of sleep hulle na die bladsy.",
   "open.busy": "Maak {file} oop…",
   "open.project.done": "{file} oopgemaak: {items}, {marks}.",
   "n.items": {
@@ -1714,7 +1714,7 @@
   "live.camera.follow": "Follow {name}",
   "live.follow.elsewhere": "{name} is op {where}",
   "input.cmd.file.new": "Nuwe hoeveelheidsopname",
-  "input.cmd.file.open-pdf": "Maak PDF’e oop…",
+  "input.cmd.file.open-pdf": "Maak oop",
   "input.cmd.file.open-project": "Maak ’n hoeveelheidsopname oop…",
   "input.cmd.file.save": "Stoor die hoeveelheidsopname",
   "input.cmd.file.close": "Maak die hoeveelheidsopname toe",
@@ -1846,7 +1846,7 @@
   "ws.pb.noest": "Nog niks geprys nie.",
   "ws.pb.showqty": "Wys die hoeveelhedetabel",
   "ws.opt.title": "Kies",
-  "ws.opt.open": "Maak 'n PDF of 'n tekening oop om te begin.",
+  "ws.opt.open": "Maak 'n PDF, 'n tekening of 'n IFC-model oop om te begin.",
   "ws.opt.busy": "Besig…",
   "ws.opt.select": "Kies 'n voorwaarde, dan 'n gereedskap; klik op 'n merk om dit te kies.",
   "ws.opt.sel": {
@@ -2030,7 +2030,7 @@
     "one": "te kort om 'n DWG-lêer te wees ({n} greep)",
     "other": "te kort om 'n DWG-lêer te wees ({n} grepe)"
   },
-  "ccdwg.open.version": "DWG-weergawe {version} word nie ondersteun nie (net R13 tot R2018: AC1012–AC1032)",
+  "ccdwg.open.version": "DWG-weergawe {version} word nie ondersteun nie (net R10 en R12, en R13 tot R2018: AC1006, AC1009, AC1012–AC1032)",
   "ccdwg.open.not_dwg": "nie 'n DWG-lêer nie (dit begin met “{start}”)",
   "ccdwg.open.r13_header": "beskadigde R13–R15-lêerkop ({n} afdeling-aanwysers)",
   "ccdwg.open.r13_locators": "beskadigde R13–R15-lêer: afdeling-aanwysers wys buite die lêer",
@@ -4018,5 +4018,6 @@
   "tour.search.t": "Command search",
   "tour.search.s": "Type a few letters of what you want to do and run the command from the list, without hunting through menus.",
   "tour.help.t": "Help",
-  "tour.help.s": "Hulp verduidelik die skerm waarop jy is. F1 maak dit enige tyd oop."
+  "tour.help.s": "Hulp verduidelik die skerm waarop jy is. F1 maak dit enige tyd oop.",
+  "mt.note.curve": "{n} is uitgewerk uit hul ware krommes."
 }

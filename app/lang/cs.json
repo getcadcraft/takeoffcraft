@@ -188,7 +188,7 @@
   "cmp.scale.keep": "Přesto přesunout",
   "cmp.scale.cancel": "Zrušit",
   "cmp.same_sheet": "Vyberte jiný list: tento je na obrazovce.",
-  "flag.next.title": "Zobrazit další značku označenou ke kontrole (výkres se pod ní změnil)",
+  "flag.next.title": "Zobrazit další značku ke kontrole: označenou k revizi, nebo zatím nezkontrolovanou",
   "flag.count": {
     "one": "1 ke kontrole",
     "few": "{n} ke kontrole",
@@ -280,8 +280,8 @@
   "tool.new-takeoff.title": "Založit nový prázdný výkaz",
   "tool.close-takeoff": "Zavřít",
   "tool.close-takeoff.title": "Zavřít otevřený výkaz výměr a jeho plány",
-  "tool.open-pdf": "Otevřít plány",
-  "tool.open-pdf.title": "Otevřít jeden nebo více souborů plánů: PDF, DWG nebo DXF (Ctrl+O)",
+  "tool.open-pdf": "Otevřít",
+  "tool.open-pdf.title": "Otevřít soubory výkresů (PDF, DWG nebo DXF) nebo model budovy IFC (Ctrl+O)",
   "tool.open-project": "Otevřít výkaz",
   "tool.open-project.title": "Otevřít projektový soubor .takeoff.json",
   "tool.save-project": "Uložit výkaz",
@@ -357,7 +357,7 @@
   "stage.aria": "List",
   "stage.canvas": "Otevřený list. Vyberte nástroj a potom klikněte na list pro měření.",
   "hint.h": "Měřte výkresy. Počítejte práce. Oceňte zakázku.",
-  "hint.1": "(nebo je sem přetáhněte). Otevřou se na tomto počítači; nic se nenahrává.",
+  "hint.1": "(nebo je sem přetáhněte): výkresy PDF, DWG nebo DXF nebo model IFC pro spočítání jeho objektů. Otevírají se v tomto počítači; nic se nenahrává.",
   "hint.2a": "Každému listu nastavte měřítko: vyberte",
   "hint.2b": ", nebo",
   "hint.2c": "na rozměru, který znáte.",
@@ -1148,7 +1148,7 @@
   "d3.pick.count": "Značka počtu položky \"{item}\". Delete ji odstraní; {mod}+C ji zkopíruje.",
   "d3.pick.linear": "Délková značka položky \"{item}\". Delete ji odstraní; {mod}+C ji zkopíruje.",
   "d3.pick.area": "Plošná značka položky \"{item}\". Delete ji odstraní; {mod}+C ji zkopíruje.",
-  "start.status": "Pro začátek otevřete sadu výkresů: Otevřít plány, nebo je přetáhněte na stránku.",
+  "start.status": "Pro začátek otevřete sadu výkresů: klepněte na Otevřít nebo je přetáhněte na stránku.",
   "open.busy": "Otevírám {file}…",
   "open.project.done": "Otevřen soubor {file}: {items}, {marks}.",
   "n.items": {
@@ -1801,7 +1801,7 @@
   "live.camera.follow": "Follow {name}",
   "live.follow.elsewhere": "{name} je na {where}",
   "input.cmd.file.new": "Nový výkaz",
-  "input.cmd.file.open-pdf": "Otevřít PDF…",
+  "input.cmd.file.open-pdf": "Otevřít",
   "input.cmd.file.open-project": "Otevřít výkaz…",
   "input.cmd.file.save": "Uložit výkaz",
   "input.cmd.file.close": "Zavřít výkaz výměr",
@@ -1933,7 +1933,7 @@
   "ws.pb.noest": "Zatím nic neoceněno.",
   "ws.pb.showqty": "Zobrazit tabulku množství",
   "ws.opt.title": "Vybrat",
-  "ws.opt.open": "Začněte otevřením PDF nebo výkresu.",
+  "ws.opt.open": "Pro začátek otevřete PDF, výkres nebo model IFC.",
   "ws.opt.busy": "Pracuje se…",
   "ws.opt.select": "Vyberte podmínku a poté nástroj; kliknutím na značku ji vyberete.",
   "ws.opt.sel": {
@@ -2121,7 +2121,7 @@
     "few": "příliš krátký na soubor DWG ({n} bajty)",
     "other": "příliš krátký na soubor DWG ({n} bajtů)"
   },
-  "ccdwg.open.version": "Verze DWG {version} není podporována (pouze R13 až R2018: AC1012–AC1032)",
+  "ccdwg.open.version": "Verze DWG {version} není podporována (podporovány jsou jen R10 a R12 a R13 až R2018: AC1006, AC1009, AC1012–AC1032)",
   "ccdwg.open.not_dwg": "není to soubor DWG (začíná „{start}“)",
   "ccdwg.open.r13_header": "poškozená hlavička souboru R13–R15 (lokátorů sekcí: {n})",
   "ccdwg.open.r13_locators": "poškozený soubor R13–R15: lokátory sekcí ukazují mimo soubor",
@@ -4204,5 +4204,6 @@
   "tour.search.t": "Command search",
   "tour.search.s": "Type a few letters of what you want to do and run the command from the list, without hunting through menus.",
   "tour.help.t": "Help",
-  "tour.help.s": "Nápověda vysvětluje obrazovku, na které jste. Klávesa F1 ji otevře kdykoli."
+  "tour.help.s": "Nápověda vysvětluje obrazovku, na které jste. Klávesa F1 ji otevře kdykoli.",
+  "mt.note.curve": "Vypočteno z jejich skutečných kružnic, ne z plochých stran, kterými jsou nakresleny: {n}."
 }

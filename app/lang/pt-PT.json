@@ -184,7 +184,7 @@
   "cmp.scale.keep": "Movê-las mesmo assim",
   "cmp.scale.cancel": "Cancelar",
   "cmp.same_sheet": "Escolha outra folha: essa é a que está no ecrã.",
-  "flag.next.title": "Mostrar a marcação seguinte assinalada para revisão (o desenho mudou por baixo dela)",
+  "flag.next.title": "Mostrar a marca seguinte a verificar: uma assinalada para revisão ou uma ainda não analisada",
   "flag.count": {
     "one": "1 a verificar",
     "other": "{n} a verificar"
@@ -269,8 +269,8 @@
   "tool.new-takeoff.title": "Iniciar uma medição nova e vazia",
   "tool.close-takeoff": "Fechar",
   "tool.close-takeoff.title": "Fechar a medição aberta e as suas plantas",
-  "tool.open-pdf": "Abrir plantas",
-  "tool.open-pdf.title": "Abrir um ou mais ficheiros de plantas: PDF, DWG ou DXF (Ctrl+O)",
+  "tool.open-pdf": "Abrir",
+  "tool.open-pdf.title": "Abrir ficheiros de plantas (PDF, DWG ou DXF) ou um modelo de edifício IFC (Ctrl+O)",
   "tool.open-project": "Abrir medição",
   "tool.open-project.title": "Abrir um projeto .takeoff.json",
   "tool.save-project": "Guardar medição",
@@ -346,7 +346,7 @@
   "stage.aria": "Folha",
   "stage.canvas": "A folha aberta. Escolha uma ferramenta e clique na folha para medir.",
   "hint.h": "Meça os desenhos. Conte o trabalho. Orçamente a obra.",
-  "hint.1": "(ou largue-os aqui). Abrem-se neste computador; nada é carregado.",
+  "hint.1": "(ou arraste-os para aqui): plantas PDF, DWG ou DXF, ou um modelo IFC para contar os seus objetos. Abrem-se neste computador; nada é enviado.",
   "hint.2a": "Atribua uma escala a cada folha: escolha uma",
   "hint.2b": ", ou",
   "hint.2c": "numa cota que conheça.",
@@ -1095,7 +1095,7 @@
   "d3.pick.count": "Marcação de contagem de \"{item}\". Delete remove-a; {mod}+C copia-a.",
   "d3.pick.linear": "Marcação linear de \"{item}\". Delete remove-a; {mod}+C copia-a.",
   "d3.pick.area": "Marcação de área de \"{item}\". Delete remove-a; {mod}+C copia-a.",
-  "start.status": "Abra um conjunto de plantas para começar: Abrir plantas, ou largue-as na página.",
+  "start.status": "Abra um conjunto de plantas para começar: Abrir, ou arraste-as para a página.",
   "open.busy": "A abrir {file}…",
   "open.project.done": "{file} aberto: {items}, {marks}.",
   "n.items": {
@@ -1714,7 +1714,7 @@
   "live.camera.follow": "Follow {name}",
   "live.follow.elsewhere": "{name} está em {where}",
   "input.cmd.file.new": "Nova medição",
-  "input.cmd.file.open-pdf": "Abrir PDF…",
+  "input.cmd.file.open-pdf": "Abrir",
   "input.cmd.file.open-project": "Abrir uma medição…",
   "input.cmd.file.save": "Guardar a medição",
   "input.cmd.file.close": "Fechar a medição",
@@ -1846,7 +1846,7 @@
   "ws.pb.noest": "Ainda nada com preço.",
   "ws.pb.showqty": "Mostrar a tabela de quantidades",
   "ws.opt.title": "Selecionar",
-  "ws.opt.open": "Abra um PDF ou um desenho para começar.",
+  "ws.opt.open": "Abra um PDF, um desenho ou um modelo IFC para começar.",
   "ws.opt.busy": "A trabalhar…",
   "ws.opt.select": "Escolha uma condição e depois uma ferramenta; clique numa marca para a selecionar.",
   "ws.opt.sel": {
@@ -2030,7 +2030,7 @@
     "one": "demasiado curto para ser um ficheiro DWG ({n} byte)",
     "other": "demasiado curto para ser um ficheiro DWG ({n} bytes)"
   },
-  "ccdwg.open.version": "A versão {version} do DWG não é suportada (apenas R13 a R2018: AC1012–AC1032)",
+  "ccdwg.open.version": "A versão DWG {version} não é suportada (só R10 e R12, e R13 a R2018: AC1006, AC1009, AC1012–AC1032)",
   "ccdwg.open.not_dwg": "não é um ficheiro DWG (começa por \"{start}\")",
   "ccdwg.open.r13_header": "cabeçalho de ficheiro R13–R15 danificado ({n} localizadores de secção)",
   "ccdwg.open.r13_locators": "ficheiro R13–R15 danificado: os localizadores de secção apontam para fora do ficheiro",
@@ -4018,5 +4018,13 @@
   "tour.search.t": "Command search",
   "tour.search.s": "Type a few letters of what you want to do and run the command from the list, without hunting through menus.",
   "tour.help.t": "Help",
-  "tour.help.s": "A Ajuda explica o ecrã em que está. F1 abre-a a qualquer momento."
+  "tour.help.s": "A Ajuda explica o ecrã em que está. F1 abre-a a qualquer momento.",
+  "mt.note.curve": "{n} são calculados a partir das suas curvas verdadeiras.",
+  "issues.kind.change": "Ordem de alteração",
+  "issues.status.change.open": "Proposta",
+  "issues.status.change.approved": "Aprovada",
+  "issues.status.change.closed": "Rejeitada",
+  "issues.r.change": "Altere-a em Fases do projeto",
+  "issues.r.filter": "Mostrar",
+  "issues.r.filter.all": "Todos os registos"
 }

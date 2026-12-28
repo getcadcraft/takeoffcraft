@@ -184,7 +184,7 @@
   "cmp.scale.keep": "Mou-les igualment",
   "cmp.scale.cancel": "Cancel·la",
   "cmp.same_sheet": "Trieu un altre full: aquest és el que hi ha a la pantalla.",
-  "flag.next.title": "Mostra la següent marca marcada per revisar (el plànol ha canviat sota)",
+  "flag.next.title": "Mostra la següent marca per revisar: una marcada per revisar o una que encara no s'ha mirat",
   "flag.count": {
     "one": "1 per revisar",
     "other": "{n} per revisar"
@@ -269,8 +269,8 @@
   "tool.new-takeoff.title": "Comença un amidament nou i buit",
   "tool.close-takeoff": "Tanca",
   "tool.close-takeoff.title": "Tanca l'amidament obert i els seus plànols",
-  "tool.open-pdf": "Obre plànols",
-  "tool.open-pdf.title": "Obre un o més fitxers de plànol: PDF, DWG o DXF (Ctrl+O)",
+  "tool.open-pdf": "Obre",
+  "tool.open-pdf.title": "Obre fitxers de plànol (PDF, DWG o DXF) o un model d'edifici IFC (Ctrl+O)",
   "tool.open-project": "Obre amidament",
   "tool.open-project.title": "Obre un projecte .takeoff.json",
   "tool.save-project": "Desa l'amidament",
@@ -346,7 +346,7 @@
   "stage.aria": "Full",
   "stage.canvas": "El full obert. Trieu una eina i, després, feu clic al full per mesurar.",
   "hint.h": "Mesureu els plànols. Compteu la feina. Calculeu el preu de l'obra.",
-  "hint.1": "(o arrossegueu-los aquí). S'obren en aquest ordinador; no es puja res.",
+  "hint.1": "(o arrossega'ls aquí): plànols en PDF, DWG o DXF, o un model IFC per comptar-ne els objectes. S'obren en aquest ordinador; no es puja res.",
   "hint.2a": "Doneu una escala a cada full: trieu una",
   "hint.2b": ", o",
   "hint.2c": "sobre una cota que conegueu.",
@@ -1095,7 +1095,7 @@
   "d3.pick.count": "Marca de recompte de \"{item}\". Delete l'elimina; {mod}+C la copia.",
   "d3.pick.linear": "Marca lineal de \"{item}\". Delete l'elimina; {mod}+C la copia.",
   "d3.pick.area": "Marca d'àrea de \"{item}\". Delete l'elimina; {mod}+C la copia.",
-  "start.status": "Obriu els plànols per començar: Obriu els plànols o deixeu-los a la pàgina.",
+  "start.status": "Obre un conjunt de plànols per començar: Obre, o arrossega'ls a la pàgina.",
   "open.busy": "S'està obrint {file}…",
   "open.project.done": "S'ha obert {file}: {items}, {marks}.",
   "n.items": {
@@ -1714,7 +1714,7 @@
   "live.camera.follow": "Follow {name}",
   "live.follow.elsewhere": "{name} és a {where}",
   "input.cmd.file.new": "Amidament nou",
-  "input.cmd.file.open-pdf": "Obre PDF…",
+  "input.cmd.file.open-pdf": "Obre",
   "input.cmd.file.open-project": "Obre un amidament…",
   "input.cmd.file.save": "Desa l'amidament",
   "input.cmd.file.close": "Tanca l'amidament",
@@ -1846,7 +1846,7 @@
   "ws.pb.noest": "Encara no hi ha res valorat.",
   "ws.pb.showqty": "Mostra la taula de quantitats",
   "ws.opt.title": "Selecciona",
-  "ws.opt.open": "Obriu un PDF o un dibuix per començar.",
+  "ws.opt.open": "Obre un PDF, un dibuix o un model IFC per començar.",
   "ws.opt.busy": "Treballant…",
   "ws.opt.select": "Trieu una condició i després una eina; feu clic a una marca per seleccionar-la.",
   "ws.opt.sel": {
@@ -2030,7 +2030,7 @@
     "one": "massa curt per ser un fitxer DWG ({n} byte)",
     "other": "massa curt per ser un fitxer DWG ({n} bytes)"
   },
-  "ccdwg.open.version": "La versió DWG {version} no és compatible (només de R13 a R2018: AC1012–AC1032)",
+  "ccdwg.open.version": "La versió DWG {version} no és compatible (només R10 i R12, i de R13 a R2018: AC1006, AC1009, AC1012–AC1032)",
   "ccdwg.open.not_dwg": "no és un fitxer DWG (comença per \"{start}\")",
   "ccdwg.open.r13_header": "capçalera del fitxer R13–R15 malmesa ({n} localitzadors de seccions)",
   "ccdwg.open.r13_locators": "fitxer R13–R15 malmès: els localitzadors de seccions apunten fora del fitxer",
@@ -4018,5 +4018,6 @@
   "tour.search.t": "Command search",
   "tour.search.s": "Type a few letters of what you want to do and run the command from the list, without hunting through menus.",
   "tour.help.t": "Help",
-  "tour.help.s": "L'ajuda explica la pantalla en què us trobeu. F1 l'obre en qualsevol moment."
+  "tour.help.s": "L'ajuda explica la pantalla en què us trobeu. F1 l'obre en qualsevol moment.",
+  "mt.note.curve": "{n} es calculen a partir de les seves corbes reals."
 }

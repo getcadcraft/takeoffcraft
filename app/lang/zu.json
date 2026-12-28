@@ -184,7 +184,7 @@
   "cmp.scale.keep": "Hambisa noma kunjalo",
   "cmp.scale.cancel": "Khansela",
   "cmp.same_sheet": "Khetha elinye ishidi: leli yilo elisesikrinini.",
-  "flag.next.title": "Bonisa imaka elandelayo ehlolwayo (umdwebo ushintshile ngaphansi kwayo)",
+  "flag.next.title": "Bonisa uphawu olulandelayo ukuze uluhlole: olumakwe ukuze lubuyekezwe, noma olungakabhekwa",
   "flag.count": {
     "one": "1 okufanele kuhlolwe",
     "other": "{n} okufanele kuhlolwe"
@@ -269,8 +269,8 @@
   "tool.new-takeoff.title": "Qala ukubala amanani okusha, okungenalutho",
   "tool.close-takeoff": "Vala",
   "tool.close-takeoff.title": "Vala ukubala amanani okuvuliwe namapulani awo",
-  "tool.open-pdf": "Vula amapulani",
-  "tool.open-pdf.title": "Vula amafayela amapulani amodwa noma amaningi: PDF, DWG noma DXF (Ctrl+O)",
+  "tool.open-pdf": "Vula",
+  "tool.open-pdf.title": "Vula amafayela amapulani (PDF, DWG noma DXF) noma imodeli yesakhiwo ye-IFC (Ctrl+O)",
   "tool.open-project": "Vula ukubala amanani",
   "tool.open-project.title": "Vula iphrojekthi ye-.takeoff.json",
   "tool.save-project": "Londoloza ukubala amanani",
@@ -346,7 +346,7 @@
   "stage.aria": "Ishidi",
   "stage.canvas": "Ishidi elivulekile. Khetha ithuluzi, bese uchofoza eshidini ukuze ulinganise.",
   "hint.h": "Linganisa imidwebo. Bala umsebenzi. Nquma intengo yomsebenzi.",
-  "hint.1": "(noma wehlise lapha). Ivulela kule kompyutha; akukho okulayishwa.",
+  "hint.1": "(noma uwalethe lapha): amapulani e-PDF, DWG noma DXF, noma imodeli ye-IFC ukubala izinto zayo. Avulelwa kulolu khompyutha; akukho lutho olulayelwa.",
   "hint.2a": "Nika ishidi ngalinye isikali; khetha",
   "hint.2b": ", noma",
   "hint.2c": "kusilinganiso osaziyo.",
@@ -1095,7 +1095,7 @@
   "d3.pick.count": "Uphawu lokubala: \"{item}\". Delete iyalisusa; {mod}+C ikopisha.",
   "d3.pick.linear": "Uphawu lomugqa: \"{item}\". Delete iyalisusa; {mod}+C ikopisha.",
   "d3.pick.area": "Uphawu lendawo: \"{item}\". Delete iyalisusa; {mod}+C ikopisha.",
-  "start.status": "Vula isethi yamapulani ukuze uqale: Vula amapulani, noma wawalahle ekhasini.",
+  "start.status": "Vula isethi yamapulani ukuze uqale: Vula, noma uwalahle phezu kwekhasi",
   "open.busy": "Kuvulwa {file}…",
   "open.project.done": "Kuvuliwe {file}: {items}, {marks}.",
   "n.items": {
@@ -1714,7 +1714,7 @@
   "live.camera.follow": "Follow {name}",
   "live.follow.elsewhere": "{name} usendaweni ethi {where}",
   "input.cmd.file.new": "Ukubalwa okusha",
-  "input.cmd.file.open-pdf": "Vula ama-PDF…",
+  "input.cmd.file.open-pdf": "Vula",
   "input.cmd.file.open-project": "Vula ukubalwa…",
   "input.cmd.file.save": "Londoloza ukubalwa",
   "input.cmd.file.close": "Vala ukubala amanani",
@@ -1846,7 +1846,7 @@
   "ws.pb.noest": "Akukabhenywa lutho.",
   "ws.pb.showqty": "Bonisa ithebhula lamanani",
   "ws.opt.title": "Khetha",
-  "ws.opt.open": "Vula i-PDF noma umdwebo ukuze uqale.",
+  "ws.opt.open": "Vula i-PDF, umdwebo noma imodeli ye-IFC ukuze uqale.",
   "ws.opt.busy": "Kuyasebenza…",
   "ws.opt.select": "Khetha isimo, bese ithuluzi; chofoza uphawu ukuze ulikhethe.",
   "ws.opt.sel": {
@@ -2030,7 +2030,7 @@
     "one": "mfushane kakhulu ukuba ibe ifayela le-DWG ({n} ibhayithi)",
     "other": "mfushane kakhulu ukuba ibe ifayela le-DWG ({n} amabhayithi)"
   },
-  "ccdwg.open.version": "Inguqulo ye-DWG {version} ayisekelwa (kuphela i-R13 kuya ku-R2018: AC1012–AC1032)",
+  "ccdwg.open.version": "Inguqulo ye-DWG {version} ayisekelwa (kuphela R10 no-R12, kanye no-R13 kuya ku-R2018: AC1006, AC1009, AC1012–AC1032)",
   "ccdwg.open.not_dwg": "akuyona ifayela le-DWG (liqala ngo-\"{start}\")",
   "ccdwg.open.r13_header": "ikhanda lefayela le-R13–R15 elonakele ({n} izikhombisi zezigaba)",
   "ccdwg.open.r13_locators": "ifayela le-R13–R15 elonakele: izikhombisi zezigaba zikhomba ngaphandle kwefayela",
@@ -4018,5 +4018,13 @@
   "tour.search.t": "Command search",
   "tour.search.s": "Type a few letters of what you want to do and run the command from the list, without hunting through menus.",
   "tour.help.t": "Help",
-  "tour.help.s": "Usizo luchaza isikrini osikhona. F1 iyasivula noma nini."
+  "tour.help.s": "Usizo luchaza isikrini osikhona. F1 iyasivula noma nini.",
+  "mt.note.curve": "{n} zibalwe kusuka kumagophe azo angempela.",
+  "issues.kind.change": "Isicelo sokushintsha",
+  "issues.status.change.open": "Iphakanyisiwe",
+  "issues.status.change.approved": "Ivunyelwe",
+  "issues.status.change.closed": "Yenqatshiwe",
+  "issues.r.change": "Shintsha ezigabeni zephrojekthi",
+  "issues.r.filter": "Bonisa",
+  "issues.r.filter.all": "Wonke amarekhodi"
 }

@@ -25,11 +25,12 @@
         "noble-hashes": "2.4.0",
         "pdf-lib": "1.17.1",
         "pdfjs": "6.3.289",
-        "three": "0.186.1"
+        "three": "0.186.1",
+        "typescript": "5.9.3"
     },
     "origin": "https://getcadcraft.com",
     "packed": {
-        "at": "2026-12-21T21:13:21Z",
-        "build": "0.16"
+        "at": "2026-12-28T04:42:52Z",
+        "build": "0.17"
     }
 }

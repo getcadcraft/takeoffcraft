@@ -184,7 +184,7 @@
   "cmp.scale.keep": "Zihamishe hata hivyo",
   "cmp.scale.cancel": "Ghairi",
   "cmp.same_sheet": "Chagua karatasi nyingine: hiyo ndiyo iliyo kwenye skrini.",
-  "flag.next.title": "Onyesha alama inayofuata iliyowekwa alama ya kukaguliwa (mchoro ulibadilika chini yake)",
+  "flag.next.title": "Onyesha alama inayofuata ya kukagua: moja iliyowekewa alama ya kukaguliwa, au moja ambayo bado haijaangaliwa",
   "flag.count": {
     "one": "Alama 1 ya kukagua",
     "other": "Alama {n} za kukagua"
@@ -269,8 +269,8 @@
   "tool.new-takeoff.title": "Anza ukadiriaji mpya, tupu",
   "tool.close-takeoff": "Funga",
   "tool.close-takeoff.title": "Funga ukadiriaji wa kiasi uliofunguliwa na mipango yake",
-  "tool.open-pdf": "Fungua mipango",
-  "tool.open-pdf.title": "Fungua faili moja au zaidi za mipango: PDF, DWG au DXF (Ctrl+O)",
+  "tool.open-pdf": "Fungua",
+  "tool.open-pdf.title": "Fungua faili za mipango (PDF, DWG au DXF) au modeli ya jengo ya IFC (Ctrl+O)",
   "tool.open-project": "Fungua ukadiriaji",
   "tool.open-project.title": "Fungua mradi wa .takeoff.json",
   "tool.save-project": "Hifadhi ukadiriaji",
@@ -346,7 +346,7 @@
   "stage.aria": "Karatasi",
   "stage.canvas": "Karatasi iliyofunguliwa. Chagua zana, kisha bofya kwenye karatasi ili kupima.",
   "hint.h": "Pima michoro. Hesabu kazi. Bei kazi.",
-  "hint.1": "(au dondosha hapa). Zinafunguliwa kwenye kompyuta hii; hakuna kinachopakiwa.",
+  "hint.1": "(au buruta na udondoshe hapa): mipango ya PDF, DWG au DXF, au modeli ya IFC ya kuhesabu vitu vyake. Zinafunguka kwenye kompyuta hii; hakuna kinachopakiwa.",
   "hint.2a": "Weka skeli kwa kila karatasi: chagua",
   "hint.2b": ", au",
   "hint.2c": "kwenye kipimo unachokijua.",
@@ -1095,7 +1095,7 @@
   "d3.pick.count": "Alama ya hesabu ya \"{item}\". Delete huiondoa; {mod}+C hunakili.",
   "d3.pick.linear": "Alama ya mstari ya \"{item}\". Delete huiondoa; {mod}+C hunakili.",
   "d3.pick.area": "Alama ya eneo ya \"{item}\". Delete huiondoa; {mod}+C hunakili.",
-  "start.status": "Fungua seti ya michoro ili kuanza: Fungua michoro, au iache kwenye ukurasa.",
+  "start.status": "Fungua seti ya mipango ili kuanza: Fungua, au iangushe kwenye ukurasa.",
   "open.busy": "Inafungua {file}…",
   "open.project.done": "Imefunguliwa {file}: {items}, {marks}.",
   "n.items": {
@@ -1714,7 +1714,7 @@
   "live.camera.follow": "Follow {name}",
   "live.follow.elsewhere": "{name} yuko kwenye {where}",
   "input.cmd.file.new": "Ukadiriaji mpya wa kiasi",
-  "input.cmd.file.open-pdf": "Fungua PDF…",
+  "input.cmd.file.open-pdf": "Fungua",
   "input.cmd.file.open-project": "Fungua ukadiriaji wa kiasi…",
   "input.cmd.file.save": "Hifadhi ukadiriaji wa kiasi",
   "input.cmd.file.close": "Funga ukadiriaji wa kiasi",
@@ -1846,7 +1846,7 @@
   "ws.pb.noest": "Hakuna kilichowekwa bei bado.",
   "ws.pb.showqty": "Onyesha jedwali la kiasi",
   "ws.opt.title": "Chagua",
-  "ws.opt.open": "Fungua PDF au mchoro ili kuanza.",
+  "ws.opt.open": "Fungua PDF, mchoro au modeli ya IFC ili kuanza.",
   "ws.opt.busy": "Inafanya kazi…",
   "ws.opt.select": "Chagua sharti, kisha zana; bofya alama ili kuichagua.",
   "ws.opt.sel": {
@@ -2030,7 +2030,7 @@
     "one": "fupi mno kuwa faili ya DWG ({n} baiti)",
     "other": "fupi mno kuwa faili ya DWG ({n} baiti)"
   },
-  "ccdwg.open.version": "Toleo la DWG {version} halitumiki (R13 hadi R2018 pekee: AC1012–AC1032)",
+  "ccdwg.open.version": "Toleo la DWG {version} halitumiki (R10 na R12 pekee, na R13 hadi R2018: AC1006, AC1009, AC1012–AC1032)",
   "ccdwg.open.not_dwg": "si faili ya DWG (inaanza na \"{start}\")",
   "ccdwg.open.r13_header": "kichwa cha faili ya R13–R15 kimeharibika ({n} vielekezi vya sehemu)",
   "ccdwg.open.r13_locators": "faili ya R13–R15 imeharibika: vielekezi vya sehemu vinaelekeza nje ya faili",
@@ -4018,5 +4018,13 @@
   "tour.search.t": "Command search",
   "tour.search.s": "Type a few letters of what you want to do and run the command from the list, without hunting through menus.",
   "tour.help.t": "Help",
-  "tour.help.s": "Msaada unaeleza skrini uliyopo. F1 inaufungua wakati wowote."
+  "tour.help.s": "Msaada unaeleza skrini uliyopo. F1 inaufungua wakati wowote.",
+  "mt.note.curve": "{n} zimehesabiwa kutoka mikunjo yao halisi.",
+  "issues.kind.change": "Agizo la mabadiliko",
+  "issues.status.change.open": "Imependekezwa",
+  "issues.status.change.approved": "Imeidhinishwa",
+  "issues.status.change.closed": "Imekataliwa",
+  "issues.r.change": "Badilisha kwenye Hatua za mradi",
+  "issues.r.filter": "Onyesha",
+  "issues.r.filter.all": "Rekodi zote"
 }

@@ -102,7 +102,7 @@ const fill = (text, o) => String(text).replace(/\{(\w+)\}/g, (_, k) => (o[k] !==
 const lineName = (r, W) => (r.kind === 'component' ? fill(W.part, { owner: r.owner, name: r.name }) : r.name);
 const num2 = (v) => (v === null || v === undefined ? '' : roundTo(v, 2));
 const revText = (r, W) => [r.name, r.date].filter(Boolean).join(', ');
-const csvCell = (v) => { const x = v === null || v === undefined ? '' : String(v); return /[",\n\r]/.test(x) || (/^[=+\-@\t]/.test(x) && !/^[+-]?\d+(\.\d+)?$/.test(x)) ? '"' + x.replace(/"/g, '""') + '"' : x; };
+const csvCell = (v) => { let x = v === null || v === undefined ? '' : String(v); if (/^[=+\-@\t\r]/.test(x) && !/^-?\d+([.,]\d+)?([eE][+-]?\d+)?$/.test(x)) x = "'" + x; return /[",\r\n]/.test(x) ? '"' + x.replace(/"/g, '""') + '"' : x; };
 const dollarsNum = (c) => (c === null || c === undefined ? '' : (c / 100).toFixed(2));
 
 function table(d, info) {

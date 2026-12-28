@@ -184,7 +184,7 @@
   "cmp.scale.keep": "Færa þær samt",
   "cmp.scale.cancel": "Hætta við",
   "cmp.same_sheet": "Veldu annað blað: það er það sem er á skjánum.",
-  "flag.next.title": "Sýna næstu merkingu sem merkt er til yfirferðar (teikningin breyttist undir henni)",
+  "flag.next.title": "Sýna næsta merki til yfirferðar: merki sem er merkt til yfirferðar, eða merki sem ekki hefur verið skoðað enn",
   "flag.count": {
     "one": "1 til yfirferðar",
     "other": "{n} til yfirferðar"
@@ -269,8 +269,8 @@
   "tool.new-takeoff.title": "Byrja nýja, tóma magntöku",
   "tool.close-takeoff": "Loka",
   "tool.close-takeoff.title": "Loka opinni magntöku og teikningum hennar",
-  "tool.open-pdf": "Opna teikningar",
-  "tool.open-pdf.title": "Opna eina eða fleiri teikningaskrár: PDF, DWG eða DXF (Ctrl+O)",
+  "tool.open-pdf": "Opna",
+  "tool.open-pdf.title": "Opna teikningar (PDF, DWG eða DXF) eða IFC byggingarlíkan (Ctrl+O)",
   "tool.open-project": "Opna magntöku",
   "tool.open-project.title": "Opna .takeoff.json verkefni",
   "tool.save-project": "Vista magntöku",
@@ -346,7 +346,7 @@
   "stage.aria": "Blað",
   "stage.canvas": "Opna blaðið. Veldu verkfæri og smelltu síðan á blaðið til að mæla.",
   "hint.h": "Mældu teikningarnar. Teldu verkið. Verðmettu verkið.",
-  "hint.1": "(eða slepptu þeim hér). Þær opnast á þessari tölvu; ekkert er sent upp.",
+  "hint.1": "(eða slepptu þeim hér): PDF, DWG eða DXF teikningar, eða IFC líkan til að telja hluti þess. Þær opnast á þessari tölvu; ekkert er sent upp.",
   "hint.2a": "Gefðu hverju blaði mælikvarða: veldu",
   "hint.2b": ", eða",
   "hint.2c": "á málsetningu sem þú þekkir.",
@@ -1095,7 +1095,7 @@
   "d3.pick.count": "Talningarmerki fyrir „{item}“. Delete eyðir því; {mod}+C afritar það.",
   "d3.pick.linear": "Línumerki fyrir „{item}“. Delete eyðir því; {mod}+C afritar það.",
   "d3.pick.area": "Flatarmálsmerki fyrir „{item}“. Delete eyðir því; {mod}+C afritar það.",
-  "start.status": "Opnaðu teikningasett til að byrja: Opna teikningar, eða slepptu þeim á síðuna.",
+  "start.status": "Opnaðu teikningasett til að byrja: Opna, eða slepptu þeim á síðunni.",
   "open.busy": "Opna {file}…",
   "open.project.done": "Opnað: {file}. {items}, {marks}.",
   "n.items": {
@@ -1714,7 +1714,7 @@
   "live.camera.follow": "Follow {name}",
   "live.follow.elsewhere": "{name} er á {where}",
   "input.cmd.file.new": "Ný magntaka",
-  "input.cmd.file.open-pdf": "Opna PDF…",
+  "input.cmd.file.open-pdf": "Opna",
   "input.cmd.file.open-project": "Opna magntöku…",
   "input.cmd.file.save": "Vista magntökuna",
   "input.cmd.file.close": "Loka magntöku",
@@ -1846,7 +1846,7 @@
   "ws.pb.noest": "Ekkert verðlagt enn.",
   "ws.pb.showqty": "Sýna magntöflu",
   "ws.opt.title": "Velja",
-  "ws.opt.open": "Opnaðu PDF eða teikningu til að byrja.",
+  "ws.opt.open": "Opnaðu PDF, teikningu eða IFC líkan til að byrja.",
   "ws.opt.busy": "Vinn…",
   "ws.opt.select": "Veldu skilyrði, síðan verkfæri; smelltu á merkingu til að velja hana.",
   "ws.opt.sel": {
@@ -2030,7 +2030,7 @@
     "one": "of stutt til að vera DWG-skrá ({n} bæti)",
     "other": "of stutt til að vera DWG-skrá ({n} bæti)"
   },
-  "ccdwg.open.version": "DWG-útgáfa {version} er ekki studd (aðeins R13 til R2018: AC1012–AC1032)",
+  "ccdwg.open.version": "DWG-útgáfa {version} er ekki studd (aðeins R10 og R12, og R13 til R2018: AC1006, AC1009, AC1012–AC1032)",
   "ccdwg.open.not_dwg": "ekki DWG-skrá (hún byrjar á „{start}“)",
   "ccdwg.open.r13_header": "skemmdur haus R13–R15-skráar ({n} kaflavísar)",
   "ccdwg.open.r13_locators": "skemmd R13–R15-skrá: kaflavísar vísa út fyrir skrána",
@@ -4018,5 +4018,6 @@
   "tour.search.t": "Command search",
   "tour.search.s": "Type a few letters of what you want to do and run the command from the list, without hunting through menus.",
   "tour.help.t": "Help",
-  "tour.help.s": "Hjálpin útskýrir skjáinn sem þú ert á. F1 opnar hana hvenær sem er."
+  "tour.help.s": "Hjálpin útskýrir skjáinn sem þú ert á. F1 opnar hana hvenær sem er.",
+  "mt.note.curve": "{n} eru reiknaðir út frá réttum bogum þeirra."
 }

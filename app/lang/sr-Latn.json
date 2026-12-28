@@ -188,7 +188,7 @@
   "cmp.scale.keep": "Ipak premesti",
   "cmp.scale.cancel": "Otkaži",
   "cmp.same_sheet": "Izaberi drugi list: to je onaj na ekranu.",
-  "flag.next.title": "Prikaži sledeću oznaku označenu za proveru (crtež se promenio ispod nje)",
+  "flag.next.title": "Prikaži sledeću oznaku za proveru: onu označenu za pregled ili onu koju još nisu pogledali",
   "flag.count": {
     "one": "1 za proveru",
     "few": "{n} za proveru",
@@ -280,8 +280,8 @@
   "tool.new-takeoff.title": "Počni nov, prazan predmer",
   "tool.close-takeoff": "Zatvori",
   "tool.close-takeoff.title": "Zatvori otvoreni predmer i njegove planove",
-  "tool.open-pdf": "Otvori planove",
-  "tool.open-pdf.title": "Otvori jednu ili više datoteka planova: PDF, DWG ili DXF (Ctrl+O)",
+  "tool.open-pdf": "Otvori",
+  "tool.open-pdf.title": "Otvori planove (PDF, DWG ili DXF) ili IFC model zgrade (Ctrl+O)",
   "tool.open-project": "Otvori predmer",
   "tool.open-project.title": "Otvori projekat .takeoff.json",
   "tool.save-project": "Sačuvaj predmer",
@@ -357,7 +357,7 @@
   "stage.aria": "List",
   "stage.canvas": "Otvoreni list. Izaberi alatku, pa klikni na list da izmeriš.",
   "hint.h": "Izmeri nacrte. Prebroj posao. Izračunaj cenu.",
-  "hint.1": "(ili ih prevuci ovde). Otvaraju se na ovom računaru; ništa se ne otprema.",
+  "hint.1": "(ili ih prevuci ovde): PDF, DWG ili DXF planovi, ili IFC model za brojanje objekata. Otvaraju se na ovom računaru; ništa se ne otprema.",
   "hint.2a": "Dodeli svakom listu razmeru: izaberi",
   "hint.2b": ", ili",
   "hint.2c": "na poznatoj koti.",
@@ -1148,7 +1148,7 @@
   "d3.pick.count": "Oznaka brojanja za „{item}“. Izbriši je uklanja; {mod}+C je kopira.",
   "d3.pick.linear": "Linearna oznaka za „{item}“. Izbriši je uklanja; {mod}+C je kopira.",
   "d3.pick.area": "Oznaka površine za „{item}“. Izbriši je uklanja; {mod}+C je kopira.",
-  "start.status": "Za početak otvori set planova: Otvori planove ili ih prevuci na stranicu.",
+  "start.status": "Otvori skup planova da počneš: Otvori ili ih prevuci na stranicu.",
   "open.busy": "Otvaram {file}…",
   "open.project.done": "Otvoreno je {file}: {items}, {marks}.",
   "n.items": {
@@ -1801,7 +1801,7 @@
   "live.camera.follow": "Follow {name}",
   "live.follow.elsewhere": "{name} je na: {where}",
   "input.cmd.file.new": "Novi predmer",
-  "input.cmd.file.open-pdf": "Otvori PDF-ove…",
+  "input.cmd.file.open-pdf": "Otvori",
   "input.cmd.file.open-project": "Otvori predmer…",
   "input.cmd.file.save": "Sačuvaj predmer",
   "input.cmd.file.close": "Zatvori predmer",
@@ -1933,7 +1933,7 @@
   "ws.pb.noest": "Još ništa nije cenovano.",
   "ws.pb.showqty": "Prikaži tabelu količina",
   "ws.opt.title": "Izaberi",
-  "ws.opt.open": "Otvorite PDF ili crtež da počnete.",
+  "ws.opt.open": "Otvori PDF, crtež ili IFC model da počneš.",
   "ws.opt.busy": "Radi se…",
   "ws.opt.select": "Izaberite uslov, pa alat; kliknite oznaku da je izaberete.",
   "ws.opt.sel": {
@@ -2121,7 +2121,7 @@
     "few": "previše kratko za DWG datoteku ({n} bajta)",
     "other": "previše kratko za DWG datoteku ({n} bajtova)"
   },
-  "ccdwg.open.version": "Verzija DWG {version} nije podržana (podržano je samo R13 do R2018: AC1012–AC1032)",
+  "ccdwg.open.version": "DWG verzija {version} nije podržana (podržane su samo R10 i R12, i R13 do R2018: AC1006, AC1009, AC1012–AC1032)",
   "ccdwg.open.not_dwg": "nije DWG datoteka (počinje sa „{start}“)",
   "ccdwg.open.r13_header": "oštećeno zaglavlje R13–R15 datoteke (lokatori sekcija: {n})",
   "ccdwg.open.r13_locators": "oštećena R13–R15 datoteka: lokatori sekcija pokazuju van datoteke",
@@ -4204,5 +4204,6 @@
   "tour.search.t": "Command search",
   "tour.search.s": "Type a few letters of what you want to do and run the command from the list, without hunting through menus.",
   "tour.help.t": "Help",
-  "tour.help.s": "Pomoć objašnjava ekran na kome se nalazite. F1 je otvara u bilo kom trenutku."
+  "tour.help.s": "Pomoć objašnjava ekran na kome se nalazite. F1 je otvara u bilo kom trenutku.",
+  "mt.note.curve": "Izračunato iz stvarnih krugova, a ne iz ravnih strana kojima su nacrtani: {n}."
 }

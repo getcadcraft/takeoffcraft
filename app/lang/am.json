@@ -184,7 +184,7 @@
   "cmp.scale.keep": "ቢሆንም አዛውራቸው",
   "cmp.scale.cancel": "ይቅር",
   "cmp.same_sheet": "ሌላ ሉህ ይምረጡ፦ ይህ በማያ ገጹ ላይ ያለው ነው።",
-  "flag.next.title": "ለግምገማ የተጠቆመውን ቀጣዩን ምልክት አሳይ (ሥዕሉ ከሥሩ ተለውጧል)",
+  "flag.next.title": "ለግምገማ የተሰየመውን ወይም ገና ያልታየውን ቀጣዩን ምልክት አሳይ",
   "flag.count": {
     "one": "1 ለማረጋገጥ",
     "other": "{n} ለማረጋገጥ"
@@ -269,8 +269,8 @@
   "tool.new-takeoff.title": "አዲስ ባዶ የብዛት ልኬት ጀምር",
   "tool.close-takeoff": "ዝጋ",
   "tool.close-takeoff.title": "የተከፈተውን የብዛት ልኬትና ዕቅዶቹን ዝጋ",
-  "tool.open-pdf": "ዕቅዶች ክፈት",
-  "tool.open-pdf.title": "አንድ ወይም ብዙ የዕቅድ ፋይሎች ክፈት: PDF፣ DWG ወይም DXF (Ctrl+O)",
+  "tool.open-pdf": "ክፈት",
+  "tool.open-pdf.title": "የዕቅድ ፋይሎችን (PDF, DWG ወይም DXF) ወይም የIFC ሕንፃ ሞዴል ክፈት (Ctrl+O)",
   "tool.open-project": "የብዛት ልኬት ክፈት",
   "tool.open-project.title": "የ.takeoff.json ፕሮጀክት ክፈት",
   "tool.save-project": "የብዛት ልኬት አስቀምጥ",
@@ -346,7 +346,7 @@
   "stage.aria": "ሉህ",
   "stage.canvas": "የተከፈተው ሉህ። መሳሪያ ይምረጡ፣ ከዚያም ለመለካት ሉሁ ላይ ጠቅ ያድርጉ።",
   "hint.h": "ንድፎችን ይለኩ። ስራውን ይቁጠሩ። ዋጋ ይስጡ።",
-  "hint.1": "(ወይም እዚህ ይጣሉ)። በዚህ ኮምፒውተር ላይ ይከፈታሉ፤ ምንም ወደ ላይ አይጫንም።",
+  "hint.1": "(ወይም እዚህ ጣላቸው): PDF፣ DWG ወይም DXF ዕቅዶች፣ ወይም ዕቃዎቹን ለመቁጠር የIFC ሞዴል። በዚህ ኮምፒውተር ላይ ይከፈታሉ፤ ምንም አይሰቀልም።",
   "hint.2a": "ለእያንዳንዱ ሉህ ስኬል ይስጡ: ከ",
   "hint.2b": "፣ ወይም",
   "hint.2c": "በሚያውቁት ልኬት ላይ።",
@@ -1095,7 +1095,7 @@
   "d3.pick.count": "የ\"{item}\" የብዛት ምልክት። Delete ያስወግደዋል፤ {mod}+C ይገለብጠዋል።",
   "d3.pick.linear": "የ\"{item}\" መስመራዊ ምልክት። Delete ያስወግደዋል፤ {mod}+C ይገለብጠዋል።",
   "d3.pick.area": "የ\"{item}\" የስፋት ምልክት። Delete ያስወግደዋል፤ {mod}+C ይገለብጠዋል።",
-  "start.status": "ለመጀመር የዕቅድ ስብስብ ይክፈቱ: ዕቅዶችን ክፈት፣ ወይም በገጹ ላይ ይጣሉ።",
+  "start.status": "ለመጀመር የዕቅድ ስብስብ ክፈት፦ ክፈት ን ይጫኑ ወይም ገጹ ላይ ጣሉ።",
   "open.busy": "{file} በመክፈት ላይ…",
   "open.project.done": "{file} ተከፍቷል: {items}, {marks}።",
   "n.items": {
@@ -1714,7 +1714,7 @@
   "live.camera.follow": "Follow {name}",
   "live.follow.elsewhere": "{name} አሁን {where} ላይ ነው።",
   "input.cmd.file.new": "አዲስ መውሰጃ",
-  "input.cmd.file.open-pdf": "PDFዎችን ክፈት…",
+  "input.cmd.file.open-pdf": "ክፈት",
   "input.cmd.file.open-project": "መውሰጃ ክፈት…",
   "input.cmd.file.save": "መውሰጃውን አስቀምጥ",
   "input.cmd.file.close": "የብዛት ልኬቱን ዝጋ",
@@ -1846,7 +1846,7 @@
   "ws.pb.noest": "ገና ምንም ዋጋ አልተሰጠም።",
   "ws.pb.showqty": "የብዛቶችን ሰንጠረዥ አሳይ",
   "ws.opt.title": "ምረጥ",
-  "ws.opt.open": "ለመጀመር PDF ወይም ንድፍ ይክፈቱ።",
+  "ws.opt.open": "ለመጀመር PDF፣ ንድፍ ወይም IFC ሞዴል ይክፈቱ።",
   "ws.opt.busy": "በመሥራት ላይ…",
   "ws.opt.select": "ሁኔታ ይምረጡ፣ ከዚያም መሳሪያ፤ ለመምረጥ ምልክት ላይ ጠቅ ያድርጉ።",
   "ws.opt.sel": {
@@ -2030,7 +2030,7 @@
     "one": "ለDWG ፋይል በጣም አጭር ({n} ባይት)",
     "other": "ለDWG ፋይል በጣም አጭር ({n} ባይቶች)"
   },
-  "ccdwg.open.version": "የDWG ስሪት {version} አይደገፍም (R13 እስከ R2018 ብቻ፦ AC1012–AC1032)",
+  "ccdwg.open.version": "የDWG ስሪት {version} አይደገፍም (R10 እና R12፣ እና R13 እስከ R2018 ብቻ፦ AC1006፣ AC1009፣ AC1012–AC1032)",
   "ccdwg.open.not_dwg": "የDWG ፋይል አይደለም (በ\"{start}\" ይጀምራል)",
   "ccdwg.open.r13_header": "የተበላሸ የR13–R15 ፋይል ራስጌ ({n} የክፍል ጠቋሚዎች)",
   "ccdwg.open.r13_locators": "የተበላሸ የR13–R15 ፋይል: የክፍል ጠቋሚዎች ከፋይሉ ውጭ ይጠቁማሉ",
@@ -4021,5 +4021,6 @@
   "tour.search.t": "Command search",
   "tour.search.s": "Type a few letters of what you want to do and run the command from the list, without hunting through menus.",
   "tour.help.t": "Help",
-  "tour.help.s": "እገዛ ባሉበት ማያ ያብራራል። F1 በማንኛውም ጊዜ ይከፍተዋል።"
+  "tour.help.s": "እገዛ ባሉበት ማያ ያብራራል። F1 በማንኛውም ጊዜ ይከፍተዋል።",
+  "mt.note.curve": "{n} መጠናቸው የተሰላው ከእውነተኛ ኩርባዎቻቸው ነው።"
 }

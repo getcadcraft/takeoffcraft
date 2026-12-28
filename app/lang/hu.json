@@ -184,7 +184,7 @@
   "cmp.scale.keep": "Áthelyezés mégis",
   "cmp.scale.cancel": "Mégse",
   "cmp.same_sheet": "Válasszon másik lapot: ez van a képernyőn.",
-  "flag.next.title": "A következő felülvizsgálatra megjelölt jelölés megjelenítése (a rajz megváltozott alatta)",
+  "flag.next.title": "Következő ellenőrzendő jelölés megjelenítése: egy ellenőrzésre megjelölt vagy még meg nem vizsgált",
   "flag.count": {
     "one": "1 ellenőrzendő",
     "other": "{n} ellenőrzendő"
@@ -269,8 +269,8 @@
   "tool.new-takeoff.title": "Új, üres mennyiségkimutatás indítása",
   "tool.close-takeoff": "Bezárás",
   "tool.close-takeoff.title": "A megnyitott mennyiségkimutatás és terveinek bezárása",
-  "tool.open-pdf": "Tervek megnyitása",
-  "tool.open-pdf.title": "Egy vagy több tervfájl megnyitása: PDF, DWG vagy DXF (Ctrl+O)",
+  "tool.open-pdf": "Megnyitás",
+  "tool.open-pdf.title": "Alaprajzfájlok (PDF, DWG vagy DXF) vagy IFC épületmodell megnyitása (Ctrl+O)",
   "tool.open-project": "Mennyiségkimutatás megnyitása",
   "tool.open-project.title": "Egy .takeoff.json projekt megnyitása",
   "tool.save-project": "Mennyiségkimutatás mentése",
@@ -346,7 +346,7 @@
   "stage.aria": "Lap",
   "stage.canvas": "A megnyitott lap. Válasszon eszközt, majd kattintson a lapra a méréshez.",
   "hint.h": "Mérje fel a rajzokat. Számolja meg a munkát. Árazza be a munkát.",
-  "hint.1": "(vagy húzza ide őket). Ezen a számítógépen nyílnak meg; semmi sem kerül feltöltésre.",
+  "hint.1": "(vagy húzza ide): PDF, DWG vagy DXF alaprajzok, illetve IFC modell az objektumok számlálásához. A fájlok ezen a számítógépen nyílnak meg; semmi nem töltődik fel.",
   "hint.2a": "Adjon méretarányt minden laphoz: válasszon egy",
   "hint.2b": ", vagy",
   "hint.2c": "egy ismert méreten.",
@@ -1095,7 +1095,7 @@
   "d3.pick.count": "A(z) „{item}” darabszámjelölése. A Delete törli; a {mod}+C másolja.",
   "d3.pick.linear": "A(z) „{item}” vonalas jelölése. A Delete törli; a {mod}+C másolja.",
   "d3.pick.area": "A(z) „{item}” területjelölése. A Delete törli; a {mod}+C másolja.",
-  "start.status": "A kezdéshez nyisson meg egy tervkészletet: Tervek megnyitása, vagy húzza őket az oldalra.",
+  "start.status": "Kezdéshez nyisson meg egy alaprajzkészletet: használja a Megnyitás gombot, vagy húzza a fájlokat az oldalra.",
   "open.busy": "A(z) {file} megnyitása…",
   "open.project.done": "Megnyitva: {file}, {items}, {marks}.",
   "n.items": {
@@ -1714,7 +1714,7 @@
   "live.camera.follow": "Follow {name}",
   "live.follow.elsewhere": "{name} itt van: {where}",
   "input.cmd.file.new": "Új mennyiségkimutatás",
-  "input.cmd.file.open-pdf": "PDF-ek megnyitása…",
+  "input.cmd.file.open-pdf": "Megnyitás",
   "input.cmd.file.open-project": "Mennyiségkimutatás megnyitása…",
   "input.cmd.file.save": "A mennyiségkimutatás mentése",
   "input.cmd.file.close": "A mennyiségkimutatás bezárása",
@@ -1846,7 +1846,7 @@
   "ws.pb.noest": "Még nincs semmi beárazva.",
   "ws.pb.showqty": "A mennyiségek táblázatának megjelenítése",
   "ws.opt.title": "Kijelölés",
-  "ws.opt.open": "A kezdéshez nyisson meg egy PDF-et vagy rajzot.",
+  "ws.opt.open": "A kezdéshez nyisson meg egy PDF-et, rajzot vagy IFC modellt.",
   "ws.opt.busy": "Folyamatban…",
   "ws.opt.select": "Válasszon feltételt, majd eszközt; egy jelölésre kattintva kijelöli.",
   "ws.opt.sel": {
@@ -2030,7 +2030,7 @@
     "one": "túl rövid ahhoz, hogy DWG fájl legyen ({n} bájt)",
     "other": "túl rövid ahhoz, hogy DWG fájl legyen ({n} bájt)"
   },
-  "ccdwg.open.version": "A(z) {version} DWG verzió nem támogatott (csak az R13-tól az R2018-ig: AC1012–AC1032)",
+  "ccdwg.open.version": "A(z) {version} DWG-verzió nem támogatott (csak R10, R12 és R13–R2018: AC1006, AC1009, AC1012–AC1032)",
   "ccdwg.open.not_dwg": "nem DWG fájl (így kezdődik: „{start}”)",
   "ccdwg.open.r13_header": "sérült R13–R15 fájlfejléc ({n} szakaszlokátor)",
   "ccdwg.open.r13_locators": "sérült R13–R15 fájl: a szakaszlokátorok a fájlon kívülre mutatnak",
@@ -4021,5 +4021,6 @@
   "tour.search.t": "Command search",
   "tour.search.s": "Type a few letters of what you want to do and run the command from the list, without hunting through menus.",
   "tour.help.t": "Help",
-  "tour.help.s": "A Súgó elmagyarázza az aktuális képernyőt. Az F1 bármikor megnyitja."
+  "tour.help.s": "A Súgó elmagyarázza az aktuális képernyőt. Az F1 bármikor megnyitja.",
+  "mt.note.curve": "{n} elem térfogata vagy alaprajzi területe valódi köríveikből lett kiszámítva, nem a rajzolt egyenes oldalakból."
 }

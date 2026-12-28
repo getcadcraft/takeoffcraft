@@ -60,6 +60,8 @@ Where the model's author stated a quantity in the file, that number is used. Oth
 
 :::note
 A wall's length measured from its shape runs end to end, so two walls that overlap at a corner both include the corner. A volume needs a closed shape: an element whose shape is not closed is counted and gives no volume. A curved or cornered wall element is measured as half of all its upright faces, and its note says so.
+
+A circle or hollow circle section (a round column, a pipe) and a round hole in a section give their volume and plan area from the true circle, not from the flat sides they are drawn with; the note on the quantity says so. An element with curved parts and an opening or another cut in it (and a sphere) gives its true volume too; its plan area is that of the drawn shape. A quantity the file states still comes first.
 :::
 
 ## When a newer model arrives

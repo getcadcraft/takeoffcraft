@@ -184,7 +184,7 @@
   "cmp.scale.keep": "Si kastaba ha loo wareejiyo",
   "cmp.scale.cancel": "Jooji",
   "cmp.same_sheet": "Xaashi kale dooro: taas ayaa shaashadda ku jirta.",
-  "flag.next.title": "Muuji calaamadda xiga ee loo baahan yahay in la eego (naqshaddu hoostiisa way isbeddeshay)",
+  "flag.next.title": "Muuji calaamadka xiga ee la hubiyo: mid loo calaamadiyay eegis, ama mid aan weli la eegin",
   "flag.count": {
     "one": "1 la hubiyo",
     "other": "{n} la hubiyo"
@@ -269,8 +269,8 @@
   "tool.new-takeoff.title": "Bilow xisaab cusub oo madhan",
   "tool.close-takeoff": "Xir",
   "tool.close-takeoff.title": "Xir xisaabinta qadarka furan iyo qorshayaasheeda",
-  "tool.open-pdf": "Fur qorshayaasha",
-  "tool.open-pdf.title": "Fur hal ama dhowr fayl qorshe: PDF, DWG ama DXF (Ctrl+O)",
+  "tool.open-pdf": "Fur",
+  "tool.open-pdf.title": "Fur faylalka qorshaha (PDF, DWG ama DXF) ama moodeelka dhismaha IFC (Ctrl+O)",
   "tool.open-project": "Fur xisaabinta",
   "tool.open-project.title": "Fur mashruuc .takeoff.json ah",
   "tool.save-project": "Kaydi xisaabinta",
@@ -346,7 +346,7 @@
   "stage.aria": "Xaashi",
   "stage.canvas": "Xaashiga furan. Dooro qalab, kadibna riix xaashiga si aad u cabbirto.",
   "hint.h": "Cabbir naqshadaha. Tiri shuqulka. Qiyaas qiimaha shaqada.",
-  "hint.1": "(ama halkan ku rid). Waxay ku furmaan kombiyuutarkan; wax lagu soo rarayo ma jiro.",
+  "hint.1": "(ama ku rid halkan): qorshayaasha PDF, DWG ama DXF, ama moodeel IFC si loo tiriyo walxaha. Waxay ku furmaan kombiyuutarkan; wax lagu soo rarayo ma jiro.",
   "hint.2a": "Xaashi kasta u samee miisaan. Dooro",
   "hint.2b": ", ama",
   "hint.2c": "ku qiyaas cabbir aad ogtahay.",
@@ -1095,7 +1095,7 @@
   "d3.pick.count": "Calaamadda tirada ee \"{item}\". Delete way tirtirtaa; {mod}+C way koobiyeysaa.",
   "d3.pick.linear": "Calaamadda khadka ee \"{item}\". Delete way tirtirtaa; {mod}+C way koobiyeysaa.",
   "d3.pick.area": "Calaamadda aagga ee \"{item}\". Delete way tirtirtaa; {mod}+C way koobiyeysaa.",
-  "start.status": "Bilow adigoo furaya qorshayaasha: Fur qorshayaasha, ama ku dhig bogga.",
+  "start.status": "Fur qorshe-urur si aad u bilaabato: Fur, ama ku rid bogga.",
   "open.busy": "{file} ayaa la furayaa…",
   "open.project.done": "{file} waa la furay: {items}, {marks}.",
   "n.items": {
@@ -1714,7 +1714,7 @@
   "live.camera.follow": "Follow {name}",
   "live.follow.elsewhere": "{name} wuxuu ku jiraa {where}",
   "input.cmd.file.new": "Xisaabin cusub",
-  "input.cmd.file.open-pdf": "Fur PDF-yada…",
+  "input.cmd.file.open-pdf": "Fur",
   "input.cmd.file.open-project": "Fur xisaabin…",
   "input.cmd.file.save": "Kaydi xisaabinta",
   "input.cmd.file.close": "Xir xisaabinta qadarka",
@@ -1846,7 +1846,7 @@
   "ws.pb.noest": "Weli wax qiime lagama bixin.",
   "ws.pb.showqty": "Tus miiska tirooyinka",
   "ws.opt.title": "Dooro",
-  "ws.opt.open": "Fur PDF ama naqshad si aad u bilowdo.",
+  "ws.opt.open": "Fur PDF, naqshad ama moodeel IFC si aad u bilaabato.",
   "ws.opt.busy": "Waa shaqaynaya…",
   "ws.opt.select": "Dooro xaalad, ka dibna qalab; guji calaamad si aad u doorato.",
   "ws.opt.sel": {
@@ -2030,7 +2030,7 @@
     "one": "gaaban yahay in ay tahay fayl DWG ({n} byte)",
     "other": "gaaban yahay in ay tahay fayl DWG ({n} byte)"
   },
-  "ccdwg.open.version": "Nooca DWG {version} lama taageero (kaliya R13 ilaa R2018: AC1012–AC1032)",
+  "ccdwg.open.version": "Nooca DWG {version} lama taageero (keliya R10 iyo R12, iyo R13 ilaa R2018: AC1006, AC1009, AC1012–AC1032)",
   "ccdwg.open.not_dwg": "ma aha fayl DWG (wuxuu ku bilaabmaa \"{start}\")",
   "ccdwg.open.r13_header": "madax fayl R13–R15 oo dhaawacan ({n} tilmaamaha qaybta)",
   "ccdwg.open.r13_locators": "fayl R13–R15 oo dhaawacan: tilmaamaha qaybaha waxay ka tagayaan faylka",
@@ -4021,5 +4021,13 @@
   "tour.search.t": "Command search",
   "tour.search.s": "Type a few letters of what you want to do and run the command from the list, without hunting through menus.",
   "tour.help.t": "Help",
-  "tour.help.s": "Caawintu waxay sharaxdaa shaashadda aad ku jirto. F1 ayaa furta waqti kasta."
+  "tour.help.s": "Caawintu waxay sharaxdaa shaashadda aad ku jirto. F1 ayaa furta waqti kasta.",
+  "mt.note.curve": "{n} waxaa lagu xisaabiyay jajabyadooda dhabta ah.",
+  "issues.kind.change": "Amarka beddelka",
+  "issues.status.change.open": "La soo jeediyay",
+  "issues.status.change.approved": "La ansixiyay",
+  "issues.status.change.closed": "La diiday",
+  "issues.r.change": "Ka beddel Marxaladaha mashruuca",
+  "issues.r.filter": "Muuji",
+  "issues.r.filter.all": "Dhammaan diiwaanada"
 }

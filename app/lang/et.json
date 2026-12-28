@@ -184,7 +184,7 @@
   "cmp.scale.keep": "Teisalda siiski",
   "cmp.scale.cancel": "Loobu",
   "cmp.same_sheet": "Vali teine leht: see on juba ekraanil.",
-  "flag.next.title": "Näita järgmist ülevaatamiseks märgitud märki (joonis muutus selle all)",
+  "flag.next.title": "Näita järgmist märgistust kontrollimiseks: ülevaatamiseks märgitud või veel vaatamata",
   "flag.count": {
     "one": "1 kontrollida",
     "other": "{n} kontrollida"
@@ -269,8 +269,8 @@
   "tool.new-takeoff.title": "Alusta uut, tühja koguste arvestust",
   "tool.close-takeoff": "Sulge",
   "tool.close-takeoff.title": "Sulge avatud koguste arvestus ja selle joonised",
-  "tool.open-pdf": "Ava plaanid",
-  "tool.open-pdf.title": "Ava üks või mitu plaanifaili: PDF, DWG või DXF (Ctrl+O)",
+  "tool.open-pdf": "Ava",
+  "tool.open-pdf.title": "Ava plaanifailid (PDF, DWG või DXF) või IFC-hoonemudel (Ctrl+O)",
   "tool.open-project": "Ava koguste arvestus",
   "tool.open-project.title": "Ava .takeoff.json-projekt",
   "tool.save-project": "Salvesta koguste arvestus",
@@ -346,7 +346,7 @@
   "stage.aria": "Leht",
   "stage.canvas": "Avatud leht. Vali tööriist ja seejärel klõpsa lehel mõõtmiseks.",
   "hint.h": "Mõõda joonised. Loenda töö. Hinnasta töö.",
-  "hint.1": "(või lohista need siia). Need avanevad sellel arvutil; midagi ei laadita üles.",
+  "hint.1": "(või lohista need siia): PDF-, DWG- või DXF-plaanid või IFC-mudel objektide loendamiseks. Need avatakse selles arvutis; midagi ei laadita üles.",
   "hint.2a": "Määra igale lehele mõõtkava: vali",
   "hint.2b": ", või",
   "hint.2c": "mõne teadaoleva mõõdu järgi.",
@@ -1095,7 +1095,7 @@
   "d3.pick.count": "Loendusmärgis elemendile „{item}“. Kustuta eemaldab selle; {mod}+C kopeerib selle.",
   "d3.pick.linear": "Joonemärgis elemendile „{item}“. Kustuta eemaldab selle; {mod}+C kopeerib selle.",
   "d3.pick.area": "Pindalamärgis elemendile „{item}“. Kustuta eemaldab selle; {mod}+C kopeerib selle.",
-  "start.status": "Alustamiseks ava plaanikomplekt: vali Ava plaanid või lohista need lehele.",
+  "start.status": "Alustamiseks ava plaanikomplekt: Ava või lohista failid lehele.",
   "open.busy": "Avan: {file}…",
   "open.project.done": "Avatud: {file} ({items}, {marks}).",
   "n.items": {
@@ -1714,7 +1714,7 @@
   "live.camera.follow": "Follow {name}",
   "live.follow.elsewhere": "{name}: {where}",
   "input.cmd.file.new": "Uus koguste arvestus",
-  "input.cmd.file.open-pdf": "Ava PDF-id…",
+  "input.cmd.file.open-pdf": "Ava",
   "input.cmd.file.open-project": "Ava koguste arvestus…",
   "input.cmd.file.save": "Salvesta koguste arvestus",
   "input.cmd.file.close": "Sulge koguste arvestus",
@@ -1846,7 +1846,7 @@
   "ws.pb.noest": "Midagi pole veel hinnastatud.",
   "ws.pb.showqty": "Näita koguste tabelit",
   "ws.opt.title": "Vali",
-  "ws.opt.open": "Alustamiseks ava PDF või joonis.",
+  "ws.opt.open": "Alustamiseks ava PDF, joonis või IFC-mudel.",
   "ws.opt.busy": "Töötan…",
   "ws.opt.select": "Vali tingimus ja seejärel tööriist; märgise valimiseks klõpsa sellel.",
   "ws.opt.sel": {
@@ -2030,7 +2030,7 @@
     "one": "liiga lühike, et olla DWG-fail ({n} bait)",
     "other": "liiga lühike, et olla DWG-fail ({n} baiti)"
   },
-  "ccdwg.open.version": "DWG-versioon {version} ei ole toetatud (toetatud on ainult R13 kuni R2018: AC1012–AC1032)",
+  "ccdwg.open.version": "DWG versioon {version} ei ole toetatud (toetatud on ainult R10 ja R12 ning R13 kuni R2018: AC1006, AC1009, AC1012–AC1032)",
   "ccdwg.open.not_dwg": "see ei ole DWG-fail (algab „{start}“)",
   "ccdwg.open.r13_header": "katki R13–R15 faili päis ({n} sektsioonikohta)",
   "ccdwg.open.r13_locators": "katki R13–R15 fail: sektsioonide asukohad osutavad väljapoole faili",
@@ -4018,5 +4018,6 @@
   "tour.search.t": "Command search",
   "tour.search.s": "Type a few letters of what you want to do and run the command from the list, without hunting through menus.",
   "tour.help.t": "Help",
-  "tour.help.s": "Abi selgitab sinu praegust ekraani. F1 avab selle igal ajal."
+  "tour.help.s": "Abi selgitab sinu praegust ekraani. F1 avab selle igal ajal.",
+  "mt.note.curve": "{n} arvutati välja nende tegelike joonte järgi."
 }

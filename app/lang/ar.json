@@ -196,7 +196,7 @@
   "cmp.scale.keep": "انقلها على أي حال",
   "cmp.scale.cancel": "إلغاء",
   "cmp.same_sheet": "اختر ورقة أخرى: هذه هي المعروضة.",
-  "flag.next.title": "عرض العلامة المُعلَّمة للمراجعة التالية (تغيّر الرسم تحتها)",
+  "flag.next.title": "اعرض العلامة التالية للمراجعة: علامة مُعلَّمة للمراجعة، أو علامة لم تُفحص بعد",
   "flag.count": {
     "one": "علامة واحدة للتحقق",
     "two": "علامتان للتحقق",
@@ -305,8 +305,8 @@
   "tool.new-takeoff.title": "بدء حصر جديد فارغ",
   "tool.close-takeoff": "إغلاق",
   "tool.close-takeoff.title": "إغلاق حصر الكميات المفتوح ومخططاته",
-  "tool.open-pdf": "فتح المخططات",
-  "tool.open-pdf.title": "فتح ملف مخططات واحد أو أكثر: PDF أو DWG أو DXF (Ctrl+O)",
+  "tool.open-pdf": "فتح",
+  "tool.open-pdf.title": "فتح ملفات المخططات (PDF أو DWG أو DXF) أو نموذج مبنى IFC (Ctrl+O)",
   "tool.open-project": "فتح الحصر",
   "tool.open-project.title": "فتح ملف مشروع ‎.takeoff.json",
   "tool.save-project": "حفظ الحصر",
@@ -382,7 +382,7 @@
   "stage.aria": "الورقة",
   "stage.canvas": "الورقة المفتوحة. اختر أداة، ثم انقر على الورقة للقياس.",
   "hint.h": "قِس الرسومات. عدّ العمل. سعّر المشروع.",
-  "hint.1": "(أو أسقطها هنا). تُفتح على هذا الحاسوب؛ لا يُرفع شيء.",
+  "hint.1": "(أو أسقِطها هنا): مخططات PDF أو DWG أو DXF، أو نموذج IFC لعدّ عناصره. تُفتح على هذا الحاسوب؛ ولا يُرفع شيء.",
   "hint.2a": "أعطِ كل ورقة مقياسًا: اختر",
   "hint.2b": "، أو",
   "hint.2c": "على بُعد تعرفه.",
@@ -1260,7 +1260,7 @@
   "d3.pick.count": "علامة عدّ لـ \"{item}\". يحذفها Delete؛ و{mod}+C ينسخها.",
   "d3.pick.linear": "علامة خطية لـ \"{item}\". يحذفها Delete؛ و{mod}+C ينسخها.",
   "d3.pick.area": "علامة مساحة لـ \"{item}\". يحذفها Delete؛ و{mod}+C ينسخها.",
-  "start.status": "افتح مجموعة مخططات للبدء: «فتح المخططات»، أو أسقطها على الصفحة.",
+  "start.status": "افتح مجموعة مخططات للبدء: فتح، أو أسقِطها في الصفحة.",
   "open.busy": "جارٍ فتح {file}…",
   "open.project.done": "فُتح {file}: {items}، {marks}.",
   "n.items": {
@@ -1982,7 +1982,7 @@
   "live.camera.follow": "Follow {name}",
   "live.follow.elsewhere": "{name} في {where}",
   "input.cmd.file.new": "حصر جديد",
-  "input.cmd.file.open-pdf": "فتح ملفات PDF…",
+  "input.cmd.file.open-pdf": "فتح",
   "input.cmd.file.open-project": "فتح حصر…",
   "input.cmd.file.save": "حفظ الحصر",
   "input.cmd.file.close": "إغلاق حصر الكميات",
@@ -2114,7 +2114,7 @@
   "ws.pb.noest": "لا شيء مسعَّر بعد.",
   "ws.pb.showqty": "إظهار جدول الكميات",
   "ws.opt.title": "تحديد",
-  "ws.opt.open": "افتح ملف PDF أو رسمًا للبدء.",
+  "ws.opt.open": "افتح PDF أو رسمًا أو نموذج IFC للبدء.",
   "ws.opt.busy": "جارٍ العمل…",
   "ws.opt.select": "اختر بندًا ثم أداة؛ وانقر علامة لتحديدها.",
   "ws.opt.sel": {
@@ -2312,7 +2312,7 @@
     "many": "أقصر من أن يكون ملف DWG ({n} بايتًا)",
     "other": "أقصر من أن يكون ملف DWG ({n} بايت)"
   },
-  "ccdwg.open.version": "إصدار DWG {version} غير مدعوم (يُدعم R13 إلى R2018 فقط: AC1012–AC1032)",
+  "ccdwg.open.version": "إصدار DWG {version} غير مدعوم (فقط R10 وR12، وR13 إلى R2018: AC1006، AC1009، AC1012–AC1032)",
   "ccdwg.open.not_dwg": "ليس ملف DWG (يبدأ بـ \"{start}\")",
   "ccdwg.open.r13_header": "ترويسة ملف R13–R15 تالفة ({n} من محدِّدات الأقسام)",
   "ccdwg.open.r13_locators": "ملف R13–R15 تالف: محدِّدات الأقسام تشير إلى خارج الملف",
@@ -4680,5 +4680,6 @@
   "tour.search.t": "Command search",
   "tour.search.s": "Type a few letters of what you want to do and run the command from the list, without hunting through menus.",
   "tour.help.t": "Help",
-  "tour.help.s": "تشرح المساعدة الشاشة التي أنت عليها. يفتحها F1 في أي وقت."
+  "tour.help.s": "تشرح المساعدة الشاشة التي أنت عليها. يفتحها F1 في أي وقت.",
+  "mt.note.curve": "تم حساب {n} من خلال منحنياتها الحقيقية، لا من الأوجه المستوية التي تُرسم بها."
 }

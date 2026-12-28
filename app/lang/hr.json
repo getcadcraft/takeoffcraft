@@ -188,7 +188,7 @@
   "cmp.scale.keep": "Ipak prenesi",
   "cmp.scale.cancel": "Odustani",
   "cmp.same_sheet": "Odaberite drugi list: taj je onaj na zaslonu.",
-  "flag.next.title": "Prikaži sljedeću oznaku označenu za provjeru (crtež se ispod nje promijenio)",
+  "flag.next.title": "Prikaži sljedeću oznaku za provjeru: onu označenu za pregled ili onu koju još nitko nije pregledao",
   "flag.count": {
     "one": "1 za provjeru",
     "few": "{n} za provjeru",
@@ -280,8 +280,8 @@
   "tool.new-takeoff.title": "Započni novi, prazan predmjer",
   "tool.close-takeoff": "Zatvori",
   "tool.close-takeoff.title": "Zatvori otvoreni predmjer i njegove planove",
-  "tool.open-pdf": "Otvori nacrte",
-  "tool.open-pdf.title": "Otvorite jednu ili više datoteka nacrta: PDF, DWG ili DXF (Ctrl+O)",
+  "tool.open-pdf": "Otvori",
+  "tool.open-pdf.title": "Otvori planove (PDF, DWG ili DXF) ili IFC model zgrade (Ctrl+O)",
   "tool.open-project": "Otvori predmjer",
   "tool.open-project.title": "Otvorite projekt .takeoff.json",
   "tool.save-project": "Spremi predmjer",
@@ -357,7 +357,7 @@
   "stage.aria": "List",
   "stage.canvas": "Otvoreni list. Odaberite alat, zatim kliknite na list za mjerenje.",
   "hint.h": "Izmjerite crteže. Prebrojite radove. Izračunajte cijenu posla.",
-  "hint.1": "(ili ih ispustite ovdje). Otvaraju se na ovom računalu; ništa se ne učitava.",
+  "hint.1": "(ili ih ovdje ispustite): PDF, DWG ili DXF planovi ili IFC model za brojanje objekata. Otvaraju se na ovom računalu; ništa se ne učitava.",
   "hint.2a": "Zadajte svakom listu mjerilo: odaberite",
   "hint.2b": ", ili",
   "hint.2c": "na poznatoj dimenziji.",
@@ -1148,7 +1148,7 @@
   "d3.pick.count": "Oznaka broja stavke „{item}“. Delete je uklanja; {mod}+C je kopira.",
   "d3.pick.linear": "Linearna oznaka stavke „{item}“. Delete je uklanja; {mod}+C je kopira.",
   "d3.pick.area": "Oznaka površine stavke „{item}“. Delete je uklanja; {mod}+C je kopira.",
-  "start.status": "Otvorite komplet nacrta za početak: Otvori nacrte ili ih ispustite na stranicu.",
+  "start.status": "Za početak otvorite skup planova: Otvori ili ih ispustite na stranicu.",
   "open.busy": "Otvaranje: {file}…",
   "open.project.done": "Otvoreno: {file}: {items}, {marks}.",
   "n.items": {
@@ -1801,7 +1801,7 @@
   "live.camera.follow": "Follow {name}",
   "live.follow.elsewhere": "{name}: {where}",
   "input.cmd.file.new": "Novi predmjer",
-  "input.cmd.file.open-pdf": "Otvori PDF-ove…",
+  "input.cmd.file.open-pdf": "Otvori",
   "input.cmd.file.open-project": "Otvori predmjer…",
   "input.cmd.file.save": "Spremi predmjer",
   "input.cmd.file.close": "Zatvori predmjer",
@@ -1933,7 +1933,7 @@
   "ws.pb.noest": "Još ništa nije cijenjeno.",
   "ws.pb.showqty": "Prikaži tablicu količina",
   "ws.opt.title": "Odaberi",
-  "ws.opt.open": "Otvorite PDF ili crtež za početak.",
+  "ws.opt.open": "Za početak otvorite PDF, crtež ili IFC model.",
   "ws.opt.busy": "Radi se…",
   "ws.opt.select": "Odaberite uvjet, zatim alat; kliknite oznaku da je odaberete.",
   "ws.opt.sel": {
@@ -2121,7 +2121,7 @@
     "few": "prekratka da bude DWG datoteka ({n} bajta)",
     "other": "prekratka da bude DWG datoteka ({n} bajtova)"
   },
-  "ccdwg.open.version": "DWG verzija {version} nije podržana (samo R13 do R2018: AC1012–AC1032)",
+  "ccdwg.open.version": "Verzija DWG {version} nije podržana (podržane su samo R10 i R12 te R13 do R2018: AC1006, AC1009, AC1012–AC1032)",
   "ccdwg.open.not_dwg": "nije DWG datoteka (počinje s „{start}“)",
   "ccdwg.open.r13_header": "oštećeno zaglavlje datoteke R13–R15 (lokatora odjeljaka: {n})",
   "ccdwg.open.r13_locators": "oštećena datoteka R13–R15: lokatori odjeljaka upućuju izvan datoteke",
@@ -4208,5 +4208,6 @@
   "tour.search.t": "Command search",
   "tour.search.s": "Type a few letters of what you want to do and run the command from the list, without hunting through menus.",
   "tour.help.t": "Help",
-  "tour.help.s": "Pomoć objašnjava zaslon na kojem se nalazite. F1 je otvara u bilo kojem trenutku."
+  "tour.help.s": "Pomoć objašnjava zaslon na kojem se nalazite. F1 je otvara u bilo kojem trenutku.",
+  "mt.note.curve": "Obujam ili tlocrtna površina za {n} izračunati su iz stvarnih kružnica, a ne iz ravnih stranica kojima su nacrtani."
 }

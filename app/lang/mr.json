@@ -184,7 +184,7 @@
   "cmp.scale.keep": "तरीही हलवा",
   "cmp.scale.cancel": "रद्द करा",
   "cmp.same_sheet": "दुसरी शीट निवडा: ती स्क्रीनवर आहे तीच आहे.",
-  "flag.next.title": "पुढील खूण दाखवा जी पुनरावलोकनासाठी चिन्हांकित आहे (तिच्याखालील ड्रॉइंग बदलले आहे)",
+  "flag.next.title": "तपासण्यासाठी पुढील चिन्ह दाखवा: पुनरावलोकनासाठी ध्वजांकित केलेले, किंवा अद्याप न पाहिलेले",
   "flag.count": {
     "one": "1 तपासायची",
     "other": "{n} तपासायच्या"
@@ -269,8 +269,8 @@
   "tool.new-takeoff.title": "नवीन, रिकामे टेकऑफ सुरू करा",
   "tool.close-takeoff": "बंद करा",
   "tool.close-takeoff.title": "उघडलेला टेकऑफ आणि त्याचे प्लॅन बंद करा",
-  "tool.open-pdf": "प्लॅन उघडा",
-  "tool.open-pdf.title": "एक किंवा अधिक प्लॅन फाइल उघडा: PDF, DWG किंवा DXF (Ctrl+O)",
+  "tool.open-pdf": "उघडा",
+  "tool.open-pdf.title": "आराखडा फाइल (PDF, DWG किंवा DXF) किंवा IFC इमारत मॉडेल उघडा (Ctrl+O)",
   "tool.open-project": "टेकऑफ उघडा",
   "tool.open-project.title": ".takeoff.json प्रोजेक्ट उघडा",
   "tool.save-project": "टेकऑफ जतन करा",
@@ -346,7 +346,7 @@
   "stage.aria": "शीट",
   "stage.canvas": "उघडलेली शीट. एखादे साधन निवडा, नंतर मोजण्यासाठी शीटवर क्लिक करा.",
   "hint.h": "रेखाचित्रे मोजा. काम मोजा. कामाची किंमत ठरवा.",
-  "hint.1": "(किंवा येथे टाका). ती या संगणकावर उघडतात; काहीही अपलोड होत नाही.",
+  "hint.1": "(किंवा येथे ड्रॉप करा): PDF, DWG किंवा DXF आराखडे, किंवा वस्तू मोजण्यासाठी IFC मॉडेल. ते या संगणकावर उघडतात; काहीही अपलोड केले जात नाही.",
   "hint.2a": "प्रत्येक शीटला स्केल द्या: एक",
   "hint.2b": ", किंवा",
   "hint.2c": "माहीत असलेल्या डायमेन्शनवर.",
@@ -1095,7 +1095,7 @@
   "d3.pick.count": "“{item}” चे संख्या चिन्ह. Delete ते काढते; {mod}+C ते कॉपी करते.",
   "d3.pick.linear": "“{item}” चे रेषीय चिन्ह. Delete ते काढते; {mod}+C ते कॉपी करते.",
   "d3.pick.area": "“{item}” चे एरिया चिन्ह. Delete ते काढते; {mod}+C ते कॉपी करते.",
-  "start.status": "सुरू करण्यासाठी प्लॅन संच उघडा: प्लॅन उघडा, किंवा पेजवर टाका.",
+  "start.status": "सुरू करण्यासाठी आराखडा संच उघडा: उघडा, किंवा पृष्ठावर ड्रॉप करा.",
   "open.busy": "{file} उघडत आहे…",
   "open.project.done": "{file} उघडली: {items}, {marks}.",
   "n.items": {
@@ -1714,7 +1714,7 @@
   "live.camera.follow": "Follow {name}",
   "live.follow.elsewhere": "{name} {where} वर आहे",
   "input.cmd.file.new": "नवीन टेकऑफ",
-  "input.cmd.file.open-pdf": "PDF उघडा…",
+  "input.cmd.file.open-pdf": "उघडा",
   "input.cmd.file.open-project": "टेकऑफ उघडा…",
   "input.cmd.file.save": "टेकऑफ जतन करा",
   "input.cmd.file.close": "टेकऑफ बंद करा",
@@ -1846,7 +1846,7 @@
   "ws.pb.noest": "अजून कोणतीही किंमत ठरवलेली नाही.",
   "ws.pb.showqty": "प्रमाणांचा तक्ता दाखवा",
   "ws.opt.title": "निवडा",
-  "ws.opt.open": "सुरू करण्यासाठी PDF किंवा ड्रॉइंग उघडा.",
+  "ws.opt.open": "सुरू करण्यासाठी PDF, ड्रॉइंग किंवा IFC मॉडेल उघडा.",
   "ws.opt.busy": "काम सुरू आहे…",
   "ws.opt.select": "अट निवडा, मग टूल; खूण निवडण्यासाठी तिच्यावर क्लिक करा.",
   "ws.opt.sel": {
@@ -2030,7 +2030,7 @@
     "one": "DWG फाइलसाठी खूप लहान ({n} बाइट)",
     "other": "DWG फाइलसाठी खूप लहान ({n} बाइट्स)"
   },
-  "ccdwg.open.version": "DWG आवृत्ती {version} समर्थित नाही (फक्त R13 ते R2018: AC1012–AC1032)",
+  "ccdwg.open.version": "DWG आवृत्ती {version} समर्थित नाही (फक्त R10 आणि R12, आणि R13 ते R2018: AC1006, AC1009, AC1012–AC1032)",
   "ccdwg.open.not_dwg": "DWG फाइल नाही (ती \"{start}\" ने सुरू होते)",
   "ccdwg.open.r13_header": "खराब R13–R15 फाइल हेडर ({n} विभाग निर्देशक)",
   "ccdwg.open.r13_locators": "खराब R13–R15 फाइल: विभाग निर्देशक फाइलच्या बाहेर निर्देश करतात",
@@ -4018,5 +4018,6 @@
   "tour.search.t": "Command search",
   "tour.search.s": "Type a few letters of what you want to do and run the command from the list, without hunting through menus.",
   "tour.help.t": "Help",
-  "tour.help.s": "मदत तुम्ही असलेल्या स्क्रीनचे स्पष्टीकरण देते. F1 कधीही ती उघडते."
+  "tour.help.s": "मदत तुम्ही असलेल्या स्क्रीनचे स्पष्टीकरण देते. F1 कधीही ती उघडते.",
+  "mt.note.curve": "{n} घटकांचे घनफळ किंवा आराखड्याचे क्षेत्रफळ त्यांच्या खऱ्या वर्तुळांवरून काढले आहे, सपाट बाजूंवरून नाही."
 }

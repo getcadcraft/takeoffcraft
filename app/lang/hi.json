@@ -184,7 +184,7 @@
   "cmp.scale.keep": "फिर भी ले जाएँ",
   "cmp.scale.cancel": "रद्द करें",
   "cmp.same_sheet": "कोई और शीट चुनें: वही स्क्रीन पर है.",
-  "flag.next.title": "समीक्षा के लिए चिह्नित अगला चिह्न दिखाएँ (उसके नीचे ड्रॉइंग बदल गई)",
+  "flag.next.title": "समीक्षा के लिए चिह्नित, या अभी तक न देखा गया अगला चिह्न दिखाएँ",
   "flag.count": {
     "one": "1 जाँचना है",
     "other": "{n} जाँचने हैं"
@@ -269,8 +269,8 @@
   "tool.new-takeoff.title": "एक नया, खाली टेकऑफ़ शुरू करें",
   "tool.close-takeoff": "बंद करें",
   "tool.close-takeoff.title": "खुला टेकऑफ़ और उसकी शीट बंद करें",
-  "tool.open-pdf": "प्लान खोलें",
-  "tool.open-pdf.title": "एक या अधिक प्लान फ़ाइलें खोलें: PDF, DWG या DXF (Ctrl+O)",
+  "tool.open-pdf": "खोलें",
+  "tool.open-pdf.title": "प्लान फ़ाइलें (PDF, DWG या DXF) या IFC बिल्डिंग मॉडल खोलें (Ctrl+O)",
   "tool.open-project": "टेकऑफ़ खोलें",
   "tool.open-project.title": ".takeoff.json प्रोजेक्ट खोलें",
   "tool.save-project": "टेकऑफ़ सहेजें",
@@ -346,7 +346,7 @@
   "stage.aria": "शीट",
   "stage.canvas": "खुली शीट. एक टूल चुनें, फिर मापने के लिए शीट पर क्लिक करें.",
   "hint.h": "ड्रॉइंग मापें. काम गिनें. कार्य का मूल्य तय करें.",
-  "hint.1": "(या उन्हें यहाँ छोड़ें). वे इसी कंप्यूटर पर खुलते हैं; कुछ भी अपलोड नहीं होता.",
+  "hint.1": "(या इन्हें यहाँ छोड़ें): PDF, DWG या DXF प्लान, या गिनती के लिए IFC मॉडल। ये इसी कंप्यूटर पर खुलते हैं; कुछ भी अपलोड नहीं होता।",
   "hint.2a": "हर शीट को स्केल दें: एक",
   "hint.2b": ", या",
   "hint.2c": "किसी ज्ञात डाइमेंशन पर.",
@@ -1095,7 +1095,7 @@
   "d3.pick.count": "“{item}” का गिनती चिह्न. Delete इसे हटाता है; {mod}+C इसे कॉपी करता है.",
   "d3.pick.linear": "“{item}” का रैखिक चिह्न. Delete इसे हटाता है; {mod}+C इसे कॉपी करता है.",
   "d3.pick.area": "“{item}” का क्षेत्र चिह्न. Delete इसे हटाता है; {mod}+C इसे कॉपी करता है.",
-  "start.status": "शुरू करने के लिए प्लान सेट खोलें: “प्लान खोलें”, या उन्हें पेज पर छोड़ें.",
+  "start.status": "शुरू करने के लिए प्लान सेट खोलें: खोलें दबाएँ, या उन्हें पेज पर छोड़ें।",
   "open.busy": "{file} खोली जा रही है…",
   "open.project.done": "{file} खोली गई: {items}, {marks}.",
   "n.items": {
@@ -1714,7 +1714,7 @@
   "live.camera.follow": "Follow {name}",
   "live.follow.elsewhere": "{name} {where} पर है",
   "input.cmd.file.new": "नया टेकऑफ़",
-  "input.cmd.file.open-pdf": "PDF खोलें…",
+  "input.cmd.file.open-pdf": "खोलें",
   "input.cmd.file.open-project": "टेकऑफ़ खोलें…",
   "input.cmd.file.save": "टेकऑफ़ सहेजें",
   "input.cmd.file.close": "टेकऑफ़ बंद करें",
@@ -1846,7 +1846,7 @@
   "ws.pb.noest": "अभी कुछ भी मूल्यांकित नहीं है.",
   "ws.pb.showqty": "मात्रा तालिका दिखाएँ",
   "ws.opt.title": "चुनें",
-  "ws.opt.open": "शुरू करने के लिए कोई PDF या ड्रॉइंग खोलें.",
+  "ws.opt.open": "शुरू करने के लिए एक PDF, ड्रॉइंग या IFC मॉडल खोलें।",
   "ws.opt.busy": "काम चल रहा है…",
   "ws.opt.select": "कोई कंडीशन चुनें, फिर कोई टूल; चिह्न चुनने के लिए उस पर क्लिक करें.",
   "ws.opt.sel": {
@@ -2030,7 +2030,7 @@
     "one": "DWG फ़ाइल होने के लिए बहुत छोटी ({n} बाइट)",
     "other": "DWG फ़ाइल होने के लिए बहुत छोटी ({n} बाइट)"
   },
-  "ccdwg.open.version": "DWG संस्करण {version} समर्थित नहीं है (केवल R13 से R2018: AC1012–AC1032)",
+  "ccdwg.open.version": "DWG संस्करण {version} समर्थित नहीं है (केवल R10 और R12, तथा R13 से R2018: AC1006, AC1009, AC1012–AC1032)",
   "ccdwg.open.not_dwg": "DWG फ़ाइल नहीं है (यह \"{start}\" से शुरू होती है)",
   "ccdwg.open.r13_header": "R13–R15 फ़ाइल का हेडर क्षतिग्रस्त है ({n} सेक्शन लोकेटर)",
   "ccdwg.open.r13_locators": "R13–R15 फ़ाइल क्षतिग्रस्त है: सेक्शन लोकेटर फ़ाइल के बाहर इशारा करते हैं",
@@ -4018,5 +4018,6 @@
   "tour.search.t": "Command search",
   "tour.search.s": "Type a few letters of what you want to do and run the command from the list, without hunting through menus.",
   "tour.help.t": "Help",
-  "tour.help.s": "सहायता आपकी वर्तमान स्क्रीन समझाती है. F1 इसे कभी भी खोलता है."
+  "tour.help.s": "सहायता आपकी वर्तमान स्क्रीन समझाती है. F1 इसे कभी भी खोलता है.",
+  "mt.note.curve": "{n} की मात्रा उनके असली वृत्तों से निकाली गई है।"
 }

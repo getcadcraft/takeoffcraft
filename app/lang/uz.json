@@ -184,7 +184,7 @@
   "cmp.scale.keep": "Baribir koʻchirish",
   "cmp.scale.cancel": "Bekor qilish",
   "cmp.same_sheet": "Boshqa varaqni tanlang: bu ekrandagi varaq.",
-  "flag.next.title": "Qayta koʻrib chiqish uchun belgilangan keyingi belgini koʻrsatish (chizma uning ostida oʻzgargan)",
+  "flag.next.title": "Tekshirish uchun belgilangan yoki hali koʻrilmagan keyingi belgini koʻrsatish",
   "flag.count": {
     "one": "1 ta tekshirish kerak",
     "other": "{n} ta tekshirish kerak"
@@ -269,8 +269,8 @@
   "tool.new-takeoff.title": "Yangi, boʻsh hajmlarni hisoblashni boshlash",
   "tool.close-takeoff": "Yopish",
   "tool.close-takeoff.title": "Ochiq hajmlarni hisoblash va uning rejalarini yopish",
-  "tool.open-pdf": "Rejalarni ochish",
-  "tool.open-pdf.title": "Bir yoki bir nechta reja faylini oching: PDF, DWG yoki DXF (Ctrl+O)",
+  "tool.open-pdf": "Ochish",
+  "tool.open-pdf.title": "Chizma fayllarini (PDF, DWG yoki DXF) yoki IFC bino modelini oching (Ctrl+O)",
   "tool.open-project": "Hajmlarni ochish",
   "tool.open-project.title": ".takeoff.json loyihasini oching",
   "tool.save-project": "Hajmlarni saqlash",
@@ -346,7 +346,7 @@
   "stage.aria": "Varaq",
   "stage.canvas": "Ochiq varaq. Asbobni tanlang, soʻng oʻlchash uchun varaqda bosing.",
   "hint.h": "Chizmalarni oʻlchang. Ishni hisoblang. Narxini belgilang.",
-  "hint.1": "(yoki ularni shu yerga tashlang). Ular shu kompyuterda ochiladi; hech narsa yuklanmaydi.",
+  "hint.1": "(yoki shu yerga tashlang): PDF, DWG yoki DXF rejalari yoki obyektlarini sanash uchun IFC modeli. Ular shu kompyuterda ochiladi; hech narsa yuklanmaydi.",
   "hint.2a": "Har bir varaqqa masshtab bering: avval",
   "hint.2b": ", yoki",
   "hint.2c": "ni maʼlum oʻlchamda bosing.",
@@ -1095,7 +1095,7 @@
   "d3.pick.count": "\"{item}\" sanash belgisi. Oʻchirish uni oʻchiradi; {mod}+C nusxalaydi.",
   "d3.pick.linear": "\"{item}\" chiziqli belgisi. Oʻchirish uni oʻchiradi; {mod}+C nusxalaydi.",
   "d3.pick.area": "\"{item}\" maydon belgisi. Oʻchirish uni oʻchiradi; {mod}+C nusxalaydi.",
-  "start.status": "Boshlash uchun chizmalar toʻplamini oching: Chizmalarni ochish yoki ularni sahifaga tashlang.",
+  "start.status": "Boshlash uchun chizmalar toʻplamini oching: Ochish yoki ularni sahifaga tashlang.",
   "open.busy": "{file} ochilmoqda…",
   "open.project.done": "{file} ochildi: {items}, {marks}.",
   "n.items": {
@@ -1714,7 +1714,7 @@
   "live.camera.follow": "Follow {name}",
   "live.follow.elsewhere": "{name}: {where}",
   "input.cmd.file.new": "Yangi hajm",
-  "input.cmd.file.open-pdf": "PDFlarni ochish…",
+  "input.cmd.file.open-pdf": "Ochish",
   "input.cmd.file.open-project": "Hajmni ochish…",
   "input.cmd.file.save": "Hajmni saqlash",
   "input.cmd.file.close": "Hajmlarni hisoblashni yopish",
@@ -1846,7 +1846,7 @@
   "ws.pb.noest": "Hali narxlanmagan.",
   "ws.pb.showqty": "Miqdorlar jadvalini koʻrsatish",
   "ws.opt.title": "Tanlash",
-  "ws.opt.open": "Boshlash uchun PDF yoki chizmani oching.",
+  "ws.opt.open": "Boshlash uchun PDF, chizma yoki IFC modelini oching.",
   "ws.opt.busy": "Ishlanmoqda…",
   "ws.opt.select": "Shartni, keyin asbobni tanlang; belgini tanlash uchun uni bosing.",
   "ws.opt.sel": {
@@ -2030,7 +2030,7 @@
     "one": "DWG fayli uchun juda qisqa ({n} bayt)",
     "other": "DWG fayli uchun juda qisqa ({n} bayt)"
   },
-  "ccdwg.open.version": "DWG versiyasi {version} qoʻllab-quvvatlanmaydi (faqat R13 dan R2018 gacha: AC1012–AC1032)",
+  "ccdwg.open.version": "DWG versiyasi {version} qoʻllab-quvvatlanmaydi (faqat R10 va R12, hamda R13 dan R2018 gacha: AC1006, AC1009, AC1012–AC1032)",
   "ccdwg.open.not_dwg": "DWG fayli emas (u \"{start}\" bilan boshlanadi)",
   "ccdwg.open.r13_header": "R13–R15 fayl sarlavhasi buzilgan ({n} ta boʻlim koʻrsatkichi)",
   "ccdwg.open.r13_locators": "Buzilgan R13–R15 fayli: boʻlim koʻrsatkichlari fayldan tashqariga ishora qiladi",
@@ -4018,5 +4018,13 @@
   "tour.search.t": "Command search",
   "tour.search.s": "Type a few letters of what you want to do and run the command from the list, without hunting through menus.",
   "tour.help.t": "Help",
-  "tour.help.s": "Yordam hozirgi ekranni tushuntiradi. F1 istalgan vaqtda uni ochadi."
+  "tour.help.s": "Yordam hozirgi ekranni tushuntiradi. F1 istalgan vaqtda uni ochadi.",
+  "mt.note.curve": "{n} ta element hajmi yoki tekis maydoni ularning haqiqiy aylanalaridan hisoblangan, chizilgan tekis tomonlaridan emas.",
+  "issues.kind.change": "Oʻzgartirish buyurtmasi",
+  "issues.status.change.open": "Taklif qilingan",
+  "issues.status.change.approved": "Tasdiqlangan",
+  "issues.status.change.closed": "Rad etilgan",
+  "issues.r.change": "Loyiha bosqichlari boʻlimida oʻzgartiring",
+  "issues.r.filter": "Koʻrsatish",
+  "issues.r.filter.all": "Barcha yozuvlar"
 }

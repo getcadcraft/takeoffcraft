@@ -180,7 +180,7 @@
   "cmp.scale.keep": "仍然移動",
   "cmp.scale.cancel": "取消",
   "cmp.same_sheet": "請選取另一張圖紙：此即螢幕上的圖紙。",
-  "flag.next.title": "顯示下一個標示待審查的標記（其下方圖面已變更）",
+  "flag.next.title": "顯示下一個要檢查的標記：已標記待檢視的，或尚未查看過的",
   "flag.count": {
     "other": "{n} 項待確認"
   },
@@ -258,8 +258,8 @@
   "tool.new-takeoff.title": "開始新的空白數量計算",
   "tool.close-takeoff": "關閉",
   "tool.close-takeoff.title": "關閉目前開啟的數量計算及其圖紙",
-  "tool.open-pdf": "開啟圖紙",
-  "tool.open-pdf.title": "開啟一或多份圖紙檔：PDF、DWG 或 DXF（Ctrl+O）",
+  "tool.open-pdf": "開啟",
+  "tool.open-pdf.title": "開啟平面圖檔案（PDF、DWG 或 DXF）或 IFC 建築模型（Ctrl+O）",
   "tool.open-project": "開啟數量計算",
   "tool.open-project.title": "開啟 .takeoff.json 專案",
   "tool.save-project": "儲存數量計算",
@@ -335,7 +335,7 @@
   "stage.aria": "圖紙",
   "stage.canvas": "已開啟的圖紙。請選擇工具，然後在圖紙上點按以量測。",
   "hint.h": "量測圖紙、計算工程量、估列價格。",
-  "hint.1": "（或將其拖放至此）。檔案於本機電腦開啟；不會上傳任何內容。",
+  "hint.1": "（或直接拖放到此處）：PDF、DWG 或 DXF 平面圖，或用來計算物件數量的 IFC 模型。檔案會在此電腦上開啟，不會上傳。",
   "hint.2a": "為每張圖紙設定比例：請選擇",
   "hint.2b": "，或",
   "hint.2c": "於你已知尺寸的標註上進行校正。",
@@ -1042,7 +1042,7 @@
   "d3.pick.count": "「{item}」的計數標記。Delete 刪除；{mod}+C 複製。",
   "d3.pick.linear": "「{item}」的線性標記。Delete 刪除；{mod}+C 複製。",
   "d3.pick.area": "「{item}」的面積標記。Delete 刪除；{mod}+C 複製。",
-  "start.status": "請開啟一套圖紙即可開始：點按「開啟圖紙」，或將其拖放至頁面上。",
+  "start.status": "開啟圖紙集以開始：點選「開啟」，或將檔案拖放到頁面上",
   "open.busy": "正在開啟 {file}…",
   "open.project.done": "已開啟 {file}：{items}，{marks}。",
   "n.items": {
@@ -1627,7 +1627,7 @@
   "live.camera.follow": "Follow {name}",
   "live.follow.elsewhere": "{name}位於{where}",
   "input.cmd.file.new": "新增數量計算",
-  "input.cmd.file.open-pdf": "開啟PDF…",
+  "input.cmd.file.open-pdf": "開啟",
   "input.cmd.file.open-project": "開啟數量計算…",
   "input.cmd.file.save": "儲存數量計算",
   "input.cmd.file.close": "關閉數量計算",
@@ -1759,7 +1759,7 @@
   "ws.pb.noest": "尚未計價。",
   "ws.pb.showqty": "顯示數量表",
   "ws.opt.title": "選取",
-  "ws.opt.open": "開啟 PDF 或圖形即可開始。",
+  "ws.opt.open": "開啟 PDF、圖形或 IFC 模型以開始。",
   "ws.opt.busy": "處理中…",
   "ws.opt.select": "先選取條件，再選取工具；按一下標記即可選取。",
   "ws.opt.sel": {
@@ -1939,7 +1939,7 @@
   "ccdwg.open.too_short": {
     "other": "太短，不是 DWG 檔案（{n} 位元組）"
   },
-  "ccdwg.open.version": "不支援 DWG 版本 {version}（僅支援 R13 至 R2018：AC1012–AC1032）",
+  "ccdwg.open.version": "不支援DWG版本{version}（僅支援R10、R12，以及R13至R2018：AC1006、AC1009、AC1012–AC1032）",
   "ccdwg.open.not_dwg": "不是 DWG 檔案（開頭為「{start}」）",
   "ccdwg.open.r13_header": "R13–R15 檔案標頭已損毀（{n} 個區段定位器）",
   "ccdwg.open.r13_locators": "R13–R15 檔案已損毀：區段定位器指向檔案之外",
@@ -3832,5 +3832,13 @@
   "tour.search.t": "指令搜尋",
   "tour.search.s": "輸入想執行的動作的幾個字母，然後從清單中選取指令執行，無需逐一翻找功能表。",
   "tour.help.t": "說明",
-  "tour.help.s": "說明會解釋目前的畫面。隨時按 F1 即可開啟。"
+  "tour.help.s": "說明會解釋目前的畫面。隨時按 F1 即可開啟。",
+  "mt.note.curve": "{n} 個物件的體積或平面面積是依其真實曲線計算。",
+  "issues.kind.change": "變更單",
+  "issues.status.change.open": "已提出",
+  "issues.status.change.approved": "已核准",
+  "issues.status.change.closed": "已駁回",
+  "issues.r.change": "於專案階段中變更",
+  "issues.r.filter": "顯示",
+  "issues.r.filter.all": "全部紀錄"
 }

@@ -180,7 +180,7 @@
   "cmp.scale.keep": "그래도 옮기기",
   "cmp.scale.cancel": "취소",
   "cmp.same_sheet": "다른 시트를 고르십시오: 화면에 있는 것이 바로 그 시트입니다.",
-  "flag.next.title": "검토 표시된 다음 표식 보기 (그 아래에서 도면이 바뀌었습니다)",
+  "flag.next.title": "다음 확인 표시 보기: 검토용으로 표시된 표시 또는 아직 살펴보지 않은 표시",
   "flag.count": {
     "other": "확인할 {n}개"
   },
@@ -258,8 +258,8 @@
   "tool.new-takeoff.title": "새 빈 물량 산출 시작",
   "tool.close-takeoff": "닫기",
   "tool.close-takeoff.title": "열린 물량 산출과 해당 도면을 닫습니다",
-  "tool.open-pdf": "도면 열기",
-  "tool.open-pdf.title": "도면 파일 하나 이상 열기: PDF, DWG 또는 DXF (Ctrl+O)",
+  "tool.open-pdf": "열기",
+  "tool.open-pdf.title": "도면 파일(PDF, DWG 또는 DXF) 또는 IFC 건물 모델 열기 (Ctrl+O)",
   "tool.open-project": "물량 산출 열기",
   "tool.open-project.title": ".takeoff.json 프로젝트 열기",
   "tool.save-project": "물량 산출 저장",
@@ -335,7 +335,7 @@
   "stage.aria": "시트",
   "stage.canvas": "열린 시트. 도구를 고른 다음 시트를 클릭해 측정하십시오.",
   "hint.h": "도면을 측정하십시오. 작업량을 세십시오. 공사비를 산정하십시오.",
-  "hint.1": "(또는 여기에 놓으십시오). 이 컴퓨터에서 열리며, 아무것도 업로드하지 않습니다.",
+  "hint.1": "(또는 여기에 끌어다 놓기): PDF, DWG 또는 DXF 도면, 또는 객체 수를 세기 위한 IFC 모델. 이 컴퓨터에서 열리며 아무것도 업로드되지 않습니다.",
   "hint.2a": "각 시트에 축척을 설정하십시오: 다음 중 하나를 고르십시오",
   "hint.2b": ", 또는",
   "hint.2c": "을 알고 있는 치수에서 사용하십시오.",
@@ -1041,7 +1041,7 @@
   "d3.pick.count": "\"{item}\"의 개수 표식. Delete로 삭제; {mod}+C로 복사합니다.",
   "d3.pick.linear": "\"{item}\"의 선형 표식. Delete로 삭제; {mod}+C로 복사합니다.",
   "d3.pick.area": "\"{item}\"의 면적 표식. Delete로 삭제; {mod}+C로 복사합니다.",
-  "start.status": "도면 세트를 여십시오: 도면 열기를 누르거나, 페이지에 놓으십시오.",
+  "start.status": "시작하려면 도면 세트를 여십시오: 열기를 누르거나 페이지에 끌어다 놓으십시오.",
   "open.busy": "{file} 여는 중…",
   "open.project.done": "열었습니다: {file} ({items}, {marks}).",
   "n.items": {
@@ -1626,7 +1626,7 @@
   "live.camera.follow": "Follow {name}",
   "live.follow.elsewhere": "{name} 위치: {where}",
   "input.cmd.file.new": "새 물량 산출",
-  "input.cmd.file.open-pdf": "PDF 열기…",
+  "input.cmd.file.open-pdf": "열기",
   "input.cmd.file.open-project": "물량 산출 열기…",
   "input.cmd.file.save": "물량 산출 저장",
   "input.cmd.file.close": "물량 산출 닫기",
@@ -1758,7 +1758,7 @@
   "ws.pb.noest": "아직 단가를 매긴 항목이 없습니다.",
   "ws.pb.showqty": "수량 표 표시",
   "ws.opt.title": "선택",
-  "ws.opt.open": "PDF나 도면을 열어 시작하십시오.",
+  "ws.opt.open": "시작하려면 PDF, 도면 또는 IFC 모델을 여십시오.",
   "ws.opt.busy": "작업 중…",
   "ws.opt.select": "조건을 고른 다음 도구를 선택하고, 마크를 클릭하여 선택하십시오.",
   "ws.opt.sel": {
@@ -1938,7 +1938,7 @@
   "ccdwg.open.too_short": {
     "other": "DWG 파일로 보기에는 너무 짧습니다({n} 바이트)"
   },
-  "ccdwg.open.version": "지원하지 않는 DWG 버전: {version}(R13부터 R2018까지만 지원: AC1012–AC1032)",
+  "ccdwg.open.version": "지원하지 않는 DWG 버전: {version} (R10, R12 및 R13~R2018만 지원: AC1006, AC1009, AC1012–AC1032)",
   "ccdwg.open.not_dwg": "DWG 파일이 아닙니다(시작 부분: \"{start}\")",
   "ccdwg.open.r13_header": "손상된 R13–R15 파일 헤더(섹션 로케이터 {n}개)",
   "ccdwg.open.r13_locators": "손상된 R13–R15 파일: 섹션 로케이터가 파일 밖을 가리킵니다",
@@ -3831,5 +3831,6 @@
   "tour.search.t": "Command search",
   "tour.search.s": "Type a few letters of what you want to do and run the command from the list, without hunting through menus.",
   "tour.help.t": "Help",
-  "tour.help.s": "도움말은 현재 화면을 설명합니다. F1 키를 누르면 언제든 열립니다."
+  "tour.help.s": "도움말은 현재 화면을 설명합니다. F1 키를 누르면 언제든 열립니다.",
+  "mt.note.curve": "{n}개는 실제 곡선에서 계산되었습니다."
 }

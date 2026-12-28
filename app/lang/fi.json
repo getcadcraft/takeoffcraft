@@ -184,7 +184,7 @@
   "cmp.scale.keep": "Siirrä silti",
   "cmp.scale.cancel": "Peruuta",
   "cmp.same_sheet": "Valitse toinen arkki: tämä on näytöllä oleva.",
-  "flag.next.title": "Näytä seuraava tarkistettavaksi merkitty merkintä (piirustus muuttui sen kohdalla)",
+  "flag.next.title": "Näytä seuraava tarkistettava merkintä: tarkistukseen merkitty tai vielä katsomaton merkintä",
   "flag.count": {
     "one": "1 tarkistettava",
     "other": "{n} tarkistettavaa"
@@ -269,8 +269,8 @@
   "tool.new-takeoff.title": "Aloita uusi, tyhjä määrälaskenta",
   "tool.close-takeoff": "Sulje",
   "tool.close-takeoff.title": "Sulje avoin määrälaskenta ja sen piirustukset",
-  "tool.open-pdf": "Avaa piirustukset",
-  "tool.open-pdf.title": "Avaa yksi tai useampi piirustustiedosto: PDF, DWG tai DXF (Ctrl+O)",
+  "tool.open-pdf": "Avaa",
+  "tool.open-pdf.title": "Avaa piirustustiedostot (PDF, DWG tai DXF) tai IFC-rakennusmalli (Ctrl+O)",
   "tool.open-project": "Avaa määrälaskenta",
   "tool.open-project.title": "Avaa .takeoff.json-projekti",
   "tool.save-project": "Tallenna määrälaskenta",
@@ -346,7 +346,7 @@
   "stage.aria": "Arkki",
   "stage.canvas": "Avoin arkki. Valitse työkalu ja napsauta arkkia mitataksesi.",
   "hint.h": "Mittaa piirustukset. Laske työ. Hinnoittele kohde.",
-  "hint.1": "(tai pudota ne tähän). Ne avautuvat tällä tietokoneella; mitään ei lähetetä.",
+  "hint.1": "(tai pudota ne tähän): PDF-, DWG- tai DXF-piirustuksia tai IFC-malli kohteiden laskemista varten. Ne avataan tällä tietokoneella; mitään ei lähetetä.",
   "hint.2a": "Anna jokaiselle arkille mittakaava: valitse",
   "hint.2b": ", tai",
   "hint.2c": "tunnetulla mitalla.",
@@ -1095,7 +1095,7 @@
   "d3.pick.count": "Nimikkeen ”{item}” lukumäärämerkintä. Delete poistaa sen; {mod}+C kopioi sen.",
   "d3.pick.linear": "Nimikkeen ”{item}” viivamerkintä. Delete poistaa sen; {mod}+C kopioi sen.",
   "d3.pick.area": "Nimikkeen ”{item}” pinta-alamerkintä. Delete poistaa sen; {mod}+C kopioi sen.",
-  "start.status": "Aloita avaamalla piirustussarja: Avaa piirustukset tai pudota ne sivulle.",
+  "start.status": "Aloita avaamalla piirustussarja: Avaa tai pudota tiedostot sivulle.",
   "open.busy": "Avataan {file}…",
   "open.project.done": "Avattu {file}: {items}, {marks}.",
   "n.items": {
@@ -1714,7 +1714,7 @@
   "live.camera.follow": "Follow {name}",
   "live.follow.elsewhere": "{name} on kohteessa {where}",
   "input.cmd.file.new": "Uusi määrälaskenta",
-  "input.cmd.file.open-pdf": "Avaa PDF-tiedostoja…",
+  "input.cmd.file.open-pdf": "Avaa",
   "input.cmd.file.open-project": "Avaa määrälaskenta…",
   "input.cmd.file.save": "Tallenna määrälaskenta",
   "input.cmd.file.close": "Sulje määrälaskenta",
@@ -1846,7 +1846,7 @@
   "ws.pb.noest": "Mitään ei ole vielä hinnoiteltu.",
   "ws.pb.showqty": "Näytä määrätaulukko",
   "ws.opt.title": "Valitse",
-  "ws.opt.open": "Aloita avaamalla PDF tai piirustus.",
+  "ws.opt.open": "Aloita avaamalla PDF, piirustus tai IFC-malli.",
   "ws.opt.busy": "Työstetään…",
   "ws.opt.select": "Valitse ehto ja sitten työkalu; napsauta merkintää valitaksesi sen.",
   "ws.opt.sel": {
@@ -2030,7 +2030,7 @@
     "one": "liian lyhyt ollakseen DWG-tiedosto ({n} tavu)",
     "other": "liian lyhyt ollakseen DWG-tiedosto ({n} tavua)"
   },
-  "ccdwg.open.version": "DWG-versiota {version} ei tueta (vain R13–R2018: AC1012–AC1032)",
+  "ccdwg.open.version": "DWG-versiota {version} ei tueta (tuetaan vain R10 ja R12 sekä R13–R2018: AC1006, AC1009, AC1012–AC1032)",
   "ccdwg.open.not_dwg": "ei ole DWG-tiedosto (se alkaa ”{start}”)",
   "ccdwg.open.r13_header": "vioittunut R13–R15-tiedoston otsikko ({n} osion paikanninta)",
   "ccdwg.open.r13_locators": "vioittunut R13–R15-tiedosto: osioiden paikantimet osoittavat tiedoston ulkopuolelle",
@@ -4018,5 +4018,6 @@
   "tour.search.t": "Command search",
   "tour.search.s": "Type a few letters of what you want to do and run the command from the list, without hunting through menus.",
   "tour.help.t": "Help",
-  "tour.help.s": "Ohje selittää näkymän, jolla olet. F1 avaa sen milloin tahansa."
+  "tour.help.s": "Ohje selittää näkymän, jolla olet. F1 avaa sen milloin tahansa.",
+  "mt.note.curve": "{n} on laskettu niiden todellisista kaarevista muodoista."
 }

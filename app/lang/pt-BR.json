@@ -184,7 +184,7 @@
   "cmp.scale.keep": "Mover mesmo assim",
   "cmp.scale.cancel": "Cancelar",
   "cmp.same_sheet": "Escolha outra folha: essa é a que está na tela.",
-  "flag.next.title": "Mostrar a próxima marcação sinalizada para revisão (o desenho mudou sob ela)",
+  "flag.next.title": "Mostrar a próxima marcação a verificar: uma marcada para revisão ou uma que ainda não foi vista",
   "flag.count": {
     "one": "1 para conferir",
     "other": "{n} para conferir"
@@ -269,8 +269,8 @@
   "tool.new-takeoff.title": "Iniciar um novo levantamento vazio",
   "tool.close-takeoff": "Fechar",
   "tool.close-takeoff.title": "Fechar o levantamento de quantitativos aberto e suas plantas",
-  "tool.open-pdf": "Abrir plantas",
-  "tool.open-pdf.title": "Abrir um ou mais arquivos de plantas: PDF, DWG ou DXF (Ctrl+O)",
+  "tool.open-pdf": "Abrir",
+  "tool.open-pdf.title": "Abrir plantas (PDF, DWG ou DXF) ou um modelo de edifício IFC (Ctrl+O)",
   "tool.open-project": "Abrir levantamento",
   "tool.open-project.title": "Abrir um projeto .takeoff.json",
   "tool.save-project": "Salvar levantamento",
@@ -346,7 +346,7 @@
   "stage.aria": "Folha",
   "stage.canvas": "A folha aberta. Escolha uma ferramenta e clique na folha para medir.",
   "hint.h": "Meça os desenhos. Conte o serviço. Precifique a obra.",
-  "hint.1": "(ou solte-os aqui). Eles abrem neste computador; nada é enviado.",
+  "hint.1": "(ou arraste-os aqui): plantas em PDF, DWG ou DXF, ou um modelo IFC para contar seus objetos. Eles são abertos neste computador; nada é enviado.",
   "hint.2a": "Dê uma escala a cada folha: escolha uma",
   "hint.2b": ", ou",
   "hint.2c": "em uma cota que você conhece.",
@@ -1095,7 +1095,7 @@
   "d3.pick.count": "Marcação de contagem de \"{item}\". Delete a remove; {mod}+C a copia.",
   "d3.pick.linear": "Marcação linear de \"{item}\". Delete a remove; {mod}+C a copia.",
   "d3.pick.area": "Marcação de área de \"{item}\". Delete a remove; {mod}+C a copia.",
-  "start.status": "Abra um conjunto de plantas para começar: Abrir plantas, ou solte-as na página.",
+  "start.status": "Abra um conjunto de plantas para começar: Abrir, ou solte-os na página.",
   "open.busy": "Abrindo {file}…",
   "open.project.done": "{file} aberto: {items}, {marks}.",
   "n.items": {
@@ -1714,7 +1714,7 @@
   "live.camera.follow": "Follow {name}",
   "live.follow.elsewhere": "{name} está em {where}",
   "input.cmd.file.new": "Novo levantamento",
-  "input.cmd.file.open-pdf": "Abrir PDFs…",
+  "input.cmd.file.open-pdf": "Abrir",
   "input.cmd.file.open-project": "Abrir um levantamento…",
   "input.cmd.file.save": "Salvar o levantamento",
   "input.cmd.file.close": "Fechar o levantamento de quantitativos",
@@ -1846,7 +1846,7 @@
   "ws.pb.noest": "Nada precificado ainda.",
   "ws.pb.showqty": "Mostrar a tabela de quantidades",
   "ws.opt.title": "Selecionar",
-  "ws.opt.open": "Abra um PDF ou um desenho para começar.",
+  "ws.opt.open": "Abra um PDF, um desenho ou um modelo IFC para começar.",
   "ws.opt.busy": "Trabalhando…",
   "ws.opt.select": "Escolha uma condição e depois uma ferramenta; clique em uma marca para selecioná-la.",
   "ws.opt.sel": {
@@ -2030,7 +2030,7 @@
     "one": "curto demais para ser um arquivo DWG ({n} byte)",
     "other": "curto demais para ser um arquivo DWG ({n} bytes)"
   },
-  "ccdwg.open.version": "A versão {version} do DWG não é suportada (apenas R13 a R2018: AC1012–AC1032)",
+  "ccdwg.open.version": "A versão DWG {version} não é compatível (somente R10 e R12, e R13 a R2018: AC1006, AC1009, AC1012–AC1032)",
   "ccdwg.open.not_dwg": "não é um arquivo DWG (começa com \"{start}\")",
   "ccdwg.open.r13_header": "cabeçalho de arquivo R13–R15 danificado ({n} localizadores de seção)",
   "ccdwg.open.r13_locators": "arquivo R13–R15 danificado: os localizadores de seção apontam para fora do arquivo",
@@ -4018,5 +4018,6 @@
   "tour.search.t": "Pesquisa de comandos",
   "tour.search.s": "Digite algumas letras do que você quer fazer e execute o comando da lista, sem procurar pelos menus.",
   "tour.help.t": "Ajuda",
-  "tour.help.s": "A Ajuda explica a tela em que você está. F1 abre a ajuda a qualquer momento."
+  "tour.help.s": "A Ajuda explica a tela em que você está. F1 abre a ajuda a qualquer momento.",
+  "mt.note.curve": "{n} são calculados a partir das suas curvas reais."
 }

@@ -180,7 +180,7 @@
   "cmp.scale.keep": "仍然移动",
   "cmp.scale.cancel": "取消",
   "cmp.same_sheet": "请选择另一张图纸：那是屏幕上的这一张。",
-  "flag.next.title": "显示下一个待复查的标记（其下方的图纸已变更）",
+  "flag.next.title": "显示下一个需检查的标记：标记为待审阅的，或尚未查看的",
   "flag.count": {
     "other": "{n}个待核对"
   },
@@ -258,8 +258,8 @@
   "tool.new-takeoff.title": "开始一个新的空白算量",
   "tool.close-takeoff": "关闭",
   "tool.close-takeoff.title": "关闭当前算量及其图纸",
-  "tool.open-pdf": "打开平面图",
-  "tool.open-pdf.title": "打开一个或多个平面图文件：PDF、DWG 或 DXF（Ctrl+O）",
+  "tool.open-pdf": "打开",
+  "tool.open-pdf.title": "打开图纸文件（PDF、DWG 或 DXF）或 IFC 建筑模型（Ctrl+O）",
   "tool.open-project": "打开算量",
   "tool.open-project.title": "打开 .takeoff.json项目文件",
   "tool.save-project": "保存算量",
@@ -335,7 +335,7 @@
   "stage.aria": "图纸",
   "stage.canvas": "当前打开的图纸。请选择工具，然后在图纸上点击进行测量。",
   "hint.h": "量图纸，数工程量，算造价。",
-  "hint.1": "（或将其拖放到此处）。它们在这台计算机上打开，不会上传任何内容。",
+  "hint.1": "（或直接拖放到此处）：PDF、DWG 或 DXF 图纸，或用于统计对象数量的 IFC 模型。文件在本机打开，不会上传。",
   "hint.2a": "为每张图纸设定比例：选择",
   "hint.2b": "，或在已知尺寸上使用",
   "hint.2c": "。",
@@ -1042,7 +1042,7 @@
   "d3.pick.count": "“{item}”的计数标记。按Delete删除；{mod}+C复制。",
   "d3.pick.linear": "“{item}”的线性标记。按Delete删除；{mod}+C复制。",
   "d3.pick.area": "“{item}”的面积标记。按Delete删除；{mod}+C复制。",
-  "start.status": "打开一套平面图开始：“打开平面图”，或将其拖到页面上。",
+  "start.status": "打开图纸集以开始：点击“打开”，或将文件拖放到页面上。",
   "open.busy": "正在打开{file}…",
   "open.project.done": "已打开{file}：{items}，{marks}。",
   "n.items": {
@@ -1627,7 +1627,7 @@
   "live.camera.follow": "Follow {name}",
   "live.follow.elsewhere": "{name}位于{where}",
   "input.cmd.file.new": "新建算量",
-  "input.cmd.file.open-pdf": "打开PDF…",
+  "input.cmd.file.open-pdf": "打开",
   "input.cmd.file.open-project": "打开算量…",
   "input.cmd.file.save": "保存算量",
   "input.cmd.file.close": "关闭算量",
@@ -1759,7 +1759,7 @@
   "ws.pb.noest": "尚未计价。",
   "ws.pb.showqty": "显示工程量表",
   "ws.opt.title": "选择",
-  "ws.opt.open": "打开 PDF 或图形即可开始。",
+  "ws.opt.open": "打开 PDF、图形或 IFC 模型以开始。",
   "ws.opt.busy": "正在处理……",
   "ws.opt.select": "先选取条件，再选取工具；单击标记可将其选中。",
   "ws.opt.sel": {
@@ -1939,7 +1939,7 @@
   "ccdwg.open.too_short": {
     "other": "太短，不是 DWG 文件（{n} 字节）"
   },
-  "ccdwg.open.version": "不支持 DWG 版本 {version}（仅支持 R13 至 R2018：AC1012–AC1032）",
+  "ccdwg.open.version": "不支持 DWG 版本 {version}（仅支持 R10、R12，以及 R13 至 R2018：AC1006、AC1009、AC1012–AC1032）",
   "ccdwg.open.not_dwg": "不是 DWG 文件（以“{start}”开头）",
   "ccdwg.open.r13_header": "R13–R15 文件头已损坏（{n} 个节定位器）",
   "ccdwg.open.r13_locators": "R13–R15 文件已损坏：节定位器指向文件之外",
@@ -3832,5 +3832,13 @@
   "tour.search.t": "命令搜索",
   "tour.search.s": "输入想要执行的操作的几个字母，然后从列表中运行命令，无需翻找菜单。",
   "tour.help.t": "帮助",
-  "tour.help.s": "帮助说明当前所在的界面。随时按F1即可打开。"
+  "tour.help.s": "帮助说明当前所在的界面。随时按F1即可打开。",
+  "mt.note.curve": "{n}个的体积或平面面积是根据其真实圆计算的，而非根据绘图所用的平直边。",
+  "issues.kind.change": "变更单",
+  "issues.status.change.open": "已提出",
+  "issues.status.change.approved": "已批准",
+  "issues.status.change.closed": "已拒绝",
+  "issues.r.change": "在项目阶段中更改",
+  "issues.r.filter": "显示",
+  "issues.r.filter.all": "全部记录"
 }

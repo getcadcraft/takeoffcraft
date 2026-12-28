@@ -184,7 +184,7 @@
   "cmp.scale.keep": "Ilipat pa rin",
   "cmp.scale.cancel": "Kanselahin",
   "cmp.same_sheet": "Pumili ng ibang sheet: iyon ang nasa screen.",
-  "flag.next.title": "Ipakita ang susunod na markang minarkahan para suriin (nagbago ang drawing sa ilalim nito)",
+  "flag.next.title": "Ipakita ang susunod na markang titingnan: isang minarkahan para suriin, o isang hindi pa nabubuksan",
   "flag.count": {
     "one": "1 ang susuriin",
     "other": "{n} ang susuriin"
@@ -269,8 +269,8 @@
   "tool.new-takeoff.title": "Magsimula ng bago at walang lamang takeoff",
   "tool.close-takeoff": "Isara",
   "tool.close-takeoff.title": "Isara ang bukas na takeoff at ang mga plano nito",
-  "tool.open-pdf": "Buksan ang plano",
-  "tool.open-pdf.title": "Magbukas ng isa o higit pang plano: PDF, DWG o DXF (Ctrl+O)",
+  "tool.open-pdf": "Buksan",
+  "tool.open-pdf.title": "Buksan ang plan file (PDF, DWG o DXF) o IFC building model (Ctrl+O)",
   "tool.open-project": "Buksan ang takeoff",
   "tool.open-project.title": "Magbukas ng .takeoff.json na project",
   "tool.save-project": "I-save ang takeoff",
@@ -346,7 +346,7 @@
   "stage.aria": "Sheet",
   "stage.canvas": "Ang nakabukas na sheet. Pumili ng tool, saka i-click ang sheet para sukatin.",
   "hint.h": "Sukatin ang mga drawing. Bilangin ang trabaho. Lagyan ng presyo ang job.",
-  "hint.1": "(o i-drop dito). Nabubuksan ang mga ito sa computer na ito; walang ina-upload.",
+  "hint.1": "(o i-drop dito): PDF, DWG o DXF na plano, o IFC model para mabilang ang mga object nito. Bubukas ang mga ito sa computer na ito; walang ina-upload.",
   "hint.2a": "Bigyan ng scale ang bawat sheet: pumili ng",
   "hint.2b": ", o",
   "hint.2c": "sa dimension na alam mo.",
@@ -1095,7 +1095,7 @@
   "d3.pick.count": "Count mark ng \"{item}\". Delete para alisin; {mod}+C para kopyahin.",
   "d3.pick.linear": "Linear mark ng \"{item}\". Delete para alisin; {mod}+C para kopyahin.",
   "d3.pick.area": "Area mark ng \"{item}\". Delete para alisin; {mod}+C para kopyahin.",
-  "start.status": "Magbukas ng set ng plano para magsimula: Buksan ang mga plano, o i-drop ang mga ito sa pahina.",
+  "start.status": "Magbukas ng plan set para magsimula: Buksan, o i-drop sila sa page.",
   "open.busy": "Binubuksan ang {file}…",
   "open.project.done": "Nabuksan ang {file}: {items}, {marks}.",
   "n.items": {
@@ -1714,7 +1714,7 @@
   "live.camera.follow": "Follow {name}",
   "live.follow.elsewhere": "Nasa {where} si {name}",
   "input.cmd.file.new": "Bagong takeoff",
-  "input.cmd.file.open-pdf": "Buksan ang mga PDF…",
+  "input.cmd.file.open-pdf": "Buksan",
   "input.cmd.file.open-project": "Buksan ang takeoff…",
   "input.cmd.file.save": "I-save ang takeoff",
   "input.cmd.file.close": "Isara ang takeoff",
@@ -1846,7 +1846,7 @@
   "ws.pb.noest": "Wala pang presyo.",
   "ws.pb.showqty": "Ipakita ang quantities table",
   "ws.opt.title": "Piliin",
-  "ws.opt.open": "Magbukas ng PDF o drawing para magsimula.",
+  "ws.opt.open": "Magbukas ng PDF, drawing o IFC model para magsimula.",
   "ws.opt.busy": "Ginagawa…",
   "ws.opt.select": "Pumili ng condition, saka tool; i-click ang mark para piliin ito.",
   "ws.opt.sel": {
@@ -2030,7 +2030,7 @@
     "one": "masyadong maikli para maging DWG file ({n} byte)",
     "other": "masyadong maikli para maging DWG file ({n} bytes)"
   },
-  "ccdwg.open.version": "Hindi suportado ang DWG version {version} (R13 hanggang R2018 lamang: AC1012–AC1032)",
+  "ccdwg.open.version": "Hindi suportado ang DWG version {version} (R10 at R12 lang, at R13 hanggang R2018: AC1006, AC1009, AC1012–AC1032)",
   "ccdwg.open.not_dwg": "hindi DWG file (nagsisimula sa \"{start}\")",
   "ccdwg.open.r13_header": "sira ang header ng R13–R15 file ({n} section locators)",
   "ccdwg.open.r13_locators": "sirang R13–R15 file: tumuturo sa labas ng file ang mga section locator",
@@ -4024,5 +4024,6 @@
   "tour.search.t": "Command search",
   "tour.search.s": "Type a few letters of what you want to do and run the command from the list, without hunting through menus.",
   "tour.help.t": "Help",
-  "tour.help.s": "Ipinaliliwanag ng Help ang screen na kinaroroonan mo. Mabubuksan ito ng F1 anumang oras."
+  "tour.help.s": "Ipinaliliwanag ng Help ang screen na kinaroroonan mo. Mabubuksan ito ng F1 anumang oras.",
+  "mt.note.curve": "Kinuwenta mula sa totoong curve ang {n}."
 }

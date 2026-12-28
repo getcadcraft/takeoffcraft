@@ -184,7 +184,7 @@
   "cmp.scale.keep": "Toch verplaatsen",
   "cmp.scale.cancel": "Annuleren",
   "cmp.same_sheet": "Kies een ander blad: dat is het blad op het scherm.",
-  "flag.next.title": "Toon de volgende markering die voor controle is gemarkeerd (de tekening is eronder gewijzigd)",
+  "flag.next.title": "Toon de volgende markering om te controleren: een die voor controle is gemarkeerd, of een die nog niet is bekeken",
   "flag.count": {
     "one": "1 te controleren",
     "other": "{n} te controleren"
@@ -269,8 +269,8 @@
   "tool.new-takeoff.title": "Een nieuwe, lege opmeting beginnen",
   "tool.close-takeoff": "Sluiten",
   "tool.close-takeoff.title": "Sluit de geopende opmeting en de bijbehorende bladen",
-  "tool.open-pdf": "Tekeningen openen",
-  "tool.open-pdf.title": "Een of meer tekeningbestanden openen: pdf, DWG of DXF (Ctrl+O)",
+  "tool.open-pdf": "Openen",
+  "tool.open-pdf.title": "Open plantekeningen (PDF, DWG of DXF) of een IFC-gebouwmodel (Ctrl+O)",
   "tool.open-project": "Opmeting openen",
   "tool.open-project.title": "Een .takeoff.json-project openen",
   "tool.save-project": "Opmeting opslaan",
@@ -346,7 +346,7 @@
   "stage.aria": "Blad",
   "stage.canvas": "Het geopende blad. Kies een gereedschap en klik op het blad om te meten.",
   "hint.h": "Meet de tekeningen. Tel het werk. Prijs de opdracht.",
-  "hint.1": "(of sleep ze hierheen). Ze worden op deze computer geopend; er wordt niets geüpload.",
+  "hint.1": "(of sleep ze hierheen): PDF-, DWG- of DXF-plantekeningen, of een IFC-model om de objecten te tellen. Ze worden op deze computer geopend; er wordt niets geüpload.",
   "hint.2a": "Geef elk blad een schaal: kies een",
   "hint.2b": ", of",
   "hint.2c": "op een maat die u kent.",
@@ -1095,7 +1095,7 @@
   "d3.pick.count": "Telmarkering van \"{item}\". Delete verwijdert hem; {mod}+C kopieert hem.",
   "d3.pick.linear": "Lineaire markering van \"{item}\". Delete verwijdert hem; {mod}+C kopieert hem.",
   "d3.pick.area": "Oppervlaktemarkering van \"{item}\". Delete verwijdert hem; {mod}+C kopieert hem.",
-  "start.status": "Open een tekenset om te beginnen: Tekeningen openen, of zet ze op de pagina.",
+  "start.status": "Open een set tekeningen om te beginnen: Openen, of sleep ze naar de pagina.",
   "open.busy": "{file} openen…",
   "open.project.done": "{file} geopend: {items}, {marks}.",
   "n.items": {
@@ -1714,7 +1714,7 @@
   "live.camera.follow": "Follow {name}",
   "live.follow.elsewhere": "{name} is op {where}",
   "input.cmd.file.new": "Nieuwe opmeting",
-  "input.cmd.file.open-pdf": "Pdf's openen…",
+  "input.cmd.file.open-pdf": "Openen",
   "input.cmd.file.open-project": "Een opmeting openen…",
   "input.cmd.file.save": "De opmeting opslaan",
   "input.cmd.file.close": "Opmeting sluiten",
@@ -1846,7 +1846,7 @@
   "ws.pb.noest": "Nog niets geprijsd.",
   "ws.pb.showqty": "De hoeveelhedentabel tonen",
   "ws.opt.title": "Selecteren",
-  "ws.opt.open": "Open een pdf of een tekening om te beginnen.",
+  "ws.opt.open": "Open een PDF, een tekening of een IFC-model om te beginnen.",
   "ws.opt.busy": "Bezig…",
   "ws.opt.select": "Kies een conditie en daarna een gereedschap; klik op een markering om die te selecteren.",
   "ws.opt.sel": {
@@ -2030,7 +2030,7 @@
     "one": "te kort om een DWG-bestand te zijn ({n} byte)",
     "other": "te kort om een DWG-bestand te zijn ({n} bytes)"
   },
-  "ccdwg.open.version": "DWG-versie {version} wordt niet ondersteund (alleen R13 tot R2018: AC1012–AC1032)",
+  "ccdwg.open.version": "DWG-versie {version} wordt niet ondersteund (alleen R10 en R12, en R13 tot R2018: AC1006, AC1009, AC1012–AC1032)",
   "ccdwg.open.not_dwg": "geen DWG-bestand (het begint met \"{start}\")",
   "ccdwg.open.r13_header": "beschadigde bestandskop van R13–R15 ({n} sectieaanwijzers)",
   "ccdwg.open.r13_locators": "beschadigd R13–R15-bestand: sectieaanwijzers wijzen buiten het bestand",
@@ -4018,5 +4018,6 @@
   "tour.search.t": "Command search",
   "tour.search.s": "Type a few letters of what you want to do and run the command from the list, without hunting through menus.",
   "tour.help.t": "Help",
-  "tour.help.s": "Help legt het scherm uit waarop u staat. F1 opent het op elk moment."
+  "tour.help.s": "Help legt het scherm uit waarop u staat. F1 opent het op elk moment.",
+  "mt.note.curve": "{n} zijn berekend op basis van hun werkelijke krommen."
 }

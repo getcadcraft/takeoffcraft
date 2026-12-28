@@ -188,7 +188,7 @@
   "cmp.scale.keep": "Ipak premjesti",
   "cmp.scale.cancel": "Otkaži",
   "cmp.same_sheet": "Odaberi drugi list: to je onaj što je na ekranu.",
-  "flag.next.title": "Prikaži sljedeću oznaku označenu za provjeru (crtež se promijenio ispod nje)",
+  "flag.next.title": "Prikaži sljedeću oznaku za provjeru: onu označenu za pregled ili onu koju još nisi pregledao",
   "flag.count": {
     "one": "1 za provjeru",
     "few": "{n} za provjeru",
@@ -280,8 +280,8 @@
   "tool.new-takeoff.title": "Počni novi, prazan predmjer",
   "tool.close-takeoff": "Zatvori",
   "tool.close-takeoff.title": "Zatvori otvoreni predmjer i njegove planove",
-  "tool.open-pdf": "Otvori planove",
-  "tool.open-pdf.title": "Otvori jednu ili više datoteka plana: PDF, DWG ili DXF (Ctrl+O)",
+  "tool.open-pdf": "Otvori",
+  "tool.open-pdf.title": "Otvori datoteke plana (PDF, DWG ili DXF) ili IFC model zgrade (Ctrl+O)",
   "tool.open-project": "Otvori predmjer",
   "tool.open-project.title": "Otvori .takeoff.json projekt",
   "tool.save-project": "Spasi predmjer",
@@ -357,7 +357,7 @@
   "stage.aria": "List",
   "stage.canvas": "Otvoreni list. Odaberi alat, pa klikni na list za mjerenje.",
   "hint.h": "Izmjeri crteže. Prebroj posao. Odredi cijenu.",
-  "hint.1": "(ili ih prevuci ovdje). Otvaraju se na ovom računaru; ništa se ne učitava.",
+  "hint.1": "(ili ih ovdje prevuci): PDF, DWG ili DXF planove ili IFC model za brojanje objekata. Otvaraju se na ovom računaru; ništa se ne šalje.",
   "hint.2a": "Dodijeli svakom listu razmjeru: odaberi",
   "hint.2b": ", ili",
   "hint.2c": "na kóti koju poznaješ.",
@@ -1148,7 +1148,7 @@
   "d3.pick.count": "Oznaka brojanja \"{item}\". Delete je uklanja; {mod}+C je kopira.",
   "d3.pick.linear": "Linearna oznaka \"{item}\". Delete je uklanja; {mod}+C je kopira.",
   "d3.pick.area": "Oznaka površine \"{item}\". Delete je uklanja; {mod}+C je kopira.",
-  "start.status": "Otvorite set planova da počnete: Otvori planove ili ih prevucite na stranicu.",
+  "start.status": "Otvori skup planova da počneš: Otvori ih ili ih prevuci na stranicu.",
   "open.busy": "Otvaram {file}…",
   "open.project.done": "Otvoreno: {file} — {items}, {marks}.",
   "n.items": {
@@ -1801,7 +1801,7 @@
   "live.camera.follow": "Follow {name}",
   "live.follow.elsewhere": "{name} je na: {where}",
   "input.cmd.file.new": "Novi predmjer",
-  "input.cmd.file.open-pdf": "Otvori PDF-ove…",
+  "input.cmd.file.open-pdf": "Otvori",
   "input.cmd.file.open-project": "Otvori predmjer…",
   "input.cmd.file.save": "Spasi predmjer",
   "input.cmd.file.close": "Zatvori predmjer",
@@ -1933,7 +1933,7 @@
   "ws.pb.noest": "Još nema cijena.",
   "ws.pb.showqty": "Prikaži tabelu količina",
   "ws.opt.title": "Odaberi",
-  "ws.opt.open": "Otvori PDF ili crtež da počneš.",
+  "ws.opt.open": "Otvori PDF, crtež ili IFC model da počneš.",
   "ws.opt.busy": "Radim…",
   "ws.opt.select": "Odaberi uvjet, pa alat; klikni oznaku da je odabereš.",
   "ws.opt.sel": {
@@ -2121,7 +2121,7 @@
     "few": "prekratka za DWG datoteku ({n} bajta)",
     "other": "prekratka za DWG datoteku ({n} bajtova)"
   },
-  "ccdwg.open.version": "DWG verzija {version} nije podržana (podržane su samo R13 do R2018: AC1012–AC1032)",
+  "ccdwg.open.version": "DWG verzija {version} nije podržana (samo R10 i R12, te R13 do R2018: AC1006, AC1009, AC1012–AC1032)",
   "ccdwg.open.not_dwg": "nije DWG datoteka (počinje sa \"{start}\")",
   "ccdwg.open.r13_header": "oštećeno zaglavlje R13–R15 datoteke ({n} lokatora sekcija)",
   "ccdwg.open.r13_locators": "oštećena R13–R15 datoteka: lokatori sekcija pokazuju van datoteke",
@@ -4208,5 +4208,6 @@
   "tour.search.t": "Command search",
   "tour.search.s": "Type a few letters of what you want to do and run the command from the list, without hunting through menus.",
   "tour.help.t": "Help",
-  "tour.help.s": "Pomoć objašnjava ekran na kojem se nalazite. F1 je otvara bilo kada."
+  "tour.help.s": "Pomoć objašnjava ekran na kojem se nalazite. F1 je otvara bilo kada.",
+  "mt.note.curve": "{n} su izračunate iz njihovih stvarnih krugova."
 }

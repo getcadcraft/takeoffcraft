@@ -184,7 +184,7 @@
   "cmp.scale.keep": "Flytt dem likevel",
   "cmp.scale.cancel": "Avbryt",
   "cmp.same_sheet": "Velg et annet ark: det er det som er på skjermen.",
-  "flag.next.title": "Vis neste markering som er flagget for kontroll (tegningen er endret under den)",
+  "flag.next.title": "Vis neste markering å sjekke: en som er flagget for gjennomgang, eller en som ikke er sett på ennå",
   "flag.count": {
     "one": "1 å kontrollere",
     "other": "{n} å kontrollere"
@@ -269,8 +269,8 @@
   "tool.new-takeoff.title": "Start et nytt, tomt mengdeuttak",
   "tool.close-takeoff": "Lukk",
   "tool.close-takeoff.title": "Lukk det åpne mengdeuttaket og planene",
-  "tool.open-pdf": "Åpne tegninger",
-  "tool.open-pdf.title": "Åpne én eller flere tegningsfiler: PDF, DWG eller DXF (Ctrl+O)",
+  "tool.open-pdf": "Åpne",
+  "tool.open-pdf.title": "Åpne plantegninger (PDF, DWG eller DXF) eller en IFC-bygningsmodell (Ctrl+O)",
   "tool.open-project": "Åpne mengdeuttak",
   "tool.open-project.title": "Åpne et .takeoff.json-prosjekt",
   "tool.save-project": "Lagre mengdeuttak",
@@ -346,7 +346,7 @@
   "stage.aria": "Ark",
   "stage.canvas": "Det åpne arket. Velg et verktøy, og klikk deretter på arket for å måle.",
   "hint.h": "Mål tegningene. Tell arbeidet. Pris jobben.",
-  "hint.1": "(eller slipp dem her). De åpnes på denne datamaskinen; ingenting lastes opp.",
+  "hint.1": "(eller slipp dem her): PDF-, DWG- eller DXF-plantegninger, eller en IFC-modell for å telle objektene. De åpnes på denne datamaskinen; ingenting lastes opp.",
   "hint.2a": "Gi hvert ark en målestokk: velg et",
   "hint.2b": ", eller",
   "hint.2c": "på et mål du kjenner.",
@@ -1095,7 +1095,7 @@
   "d3.pick.count": "Tellemarkering av «{item}». Delete fjerner den; {mod}+C kopierer den.",
   "d3.pick.linear": "Linjær markering av «{item}». Delete fjerner den; {mod}+C kopierer den.",
   "d3.pick.area": "Arealmarkering av «{item}». Delete fjerner den; {mod}+C kopierer den.",
-  "start.status": "Åpne et tegningssett for å begynne: Åpne tegninger, eller slipp dem på siden.",
+  "start.status": "Åpne et plansett for å begynne: Åpne, eller slipp filene på siden.",
   "open.busy": "Åpner {file}…",
   "open.project.done": "{file} er åpnet: {items}, {marks}.",
   "n.items": {
@@ -1714,7 +1714,7 @@
   "live.camera.follow": "Follow {name}",
   "live.follow.elsewhere": "{name} er på {where}",
   "input.cmd.file.new": "Nytt mengdeuttak",
-  "input.cmd.file.open-pdf": "Åpne PDF-er…",
+  "input.cmd.file.open-pdf": "Åpne",
   "input.cmd.file.open-project": "Åpne et mengdeuttak…",
   "input.cmd.file.save": "Lagre mengdeuttaket",
   "input.cmd.file.close": "Lukk mengdeuttaket",
@@ -1846,7 +1846,7 @@
   "ws.pb.noest": "Ingenting priset ennå.",
   "ws.pb.showqty": "Vis mengdetabellen",
   "ws.opt.title": "Velg",
-  "ws.opt.open": "Åpne en PDF eller en tegning for å starte.",
+  "ws.opt.open": "Åpne en PDF, en tegning eller en IFC-modell for å starte.",
   "ws.opt.busy": "Arbeider…",
   "ws.opt.select": "Velg en betingelse, deretter et verktøy; klikk en markering for å velge den.",
   "ws.opt.sel": {
@@ -2030,7 +2030,7 @@
     "one": "for kort til å være en DWG-fil ({n} byte)",
     "other": "for kort til å være en DWG-fil ({n} byte)"
   },
-  "ccdwg.open.version": "DWG-versjon {version} støttes ikke (bare R13 til R2018: AC1012–AC1032)",
+  "ccdwg.open.version": "DWG-versjon {version} støttes ikke (bare R10 og R12, og R13 til R2018: AC1006, AC1009, AC1012–AC1032)",
   "ccdwg.open.not_dwg": "ikke en DWG-fil (den starter med «{start}»)",
   "ccdwg.open.r13_header": "skadet R13–R15-filoverskrift ({n} seksjonslokalisatorer)",
   "ccdwg.open.r13_locators": "skadet R13–R15-fil: seksjonslokalisatorene peker utenfor filen",
@@ -4018,5 +4018,6 @@
   "tour.search.t": "Command search",
   "tour.search.s": "Type a few letters of what you want to do and run the command from the list, without hunting through menus.",
   "tour.help.t": "Help",
-  "tour.help.s": "Hjelp forklarer skjermbildet som er åpent. F1 åpner den når som helst."
+  "tour.help.s": "Hjelp forklarer skjermbildet som er åpent. F1 åpner den når som helst.",
+  "mt.note.curve": "{n} er beregnet ut fra deres sanne kurver."
 }

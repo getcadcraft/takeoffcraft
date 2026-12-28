@@ -13,13 +13,15 @@
  *               size: { w, h } in m for a door or window (the file's own width and height) or null,
  *               capped (bool: the mesh is only the box, the budget was spent), bbox: [x0, y0, z0, x1, y1, z1] in the drawing's metres (Y up), mesh: { v (Float32Array, x y z nx ny nz per vertex), i (Uint32Array) } or null }
  * (0.11 MT.3/MT.4: the mesh is kept so the model can be drawn and an element clicked; past `meshBudget` triangles an element keeps only its box.)
- *   each q.<kind> = { v (SI: m, m², m³), from: 'file' | 'shape', exact (bool) } or null when the element has no such number.
+ *   each q.<kind> = { v (SI: m, m², m³), from: 'file' | 'shape', exact (bool), curve (true: from the true circle, not the facets) } or null
+ *   when the element has no such number.
  *
  * Where a number comes from: the file's own quantity set first (IfcElementQuantity: Net before Gross), as the model's author stated it; else the
  * element's shape, measured by measure.js. `box` marks an element whose shape is only a placeholder box (the lab's .rvt reader writes
  * BodySource = a bounding box when it could not decode the shape): it is counted, and its lengths, areas and volumes are left out, never guessed.
  */
 import { Measure } from './measure.js';
+import { exactRound } from '../curves/ifc.js';
 import { groupOf } from './rows.js';
 
 const BOX_SOURCES = new Set(['partition_element_record_bbox', 'partition_family_instance_turned_box']);
@@ -115,6 +117,18 @@ export function materialsOf(f, assoc, byType, id, lengthScale) {
   return out;
 }
 
+/** A curved element's areas (m²) as its true curves give them (cc-ifc trueFigures), or null. */
+function fineAreas(api, mid, geo, id) {
+  try {
+    return geo.trueFigures?.(id, (pieces) => {
+      const one = new Measure();
+      for (const p of pieces) one.add(p.pos, 3, p.idx, api.toYupMetres(mid, p.matrix));
+      const m = one.done();
+      return { plan: m?.plan || 0, side: m?.side || 0, slope: m?.slope || 0 };
+    });
+  } catch (e) { return null; }
+}
+
 export async function readModel(WebIFC, bytes, { onProgress = () => {}, manifold = undefined, transfer = false, openAsync = null, keepMesh = true, meshBudget = MESH_BUDGET } = {}) {
   const api = new WebIFC.IfcAPI();
   await api.Init(manifold === undefined ? undefined : { manifold });
@@ -190,6 +204,8 @@ export async function readModel(WebIFC, bytes, { onProgress = () => {}, manifold
     };
     let mf = null, massoc = null, mtype = null;
     try { mf = api.file(mid); massoc = mf.inverse('IFCRELASSOCIATESMATERIAL', 'RelatedObjects'); mtype = mf.inverse('IFCRELDEFINESBYTYPE', 'RelatedObjects'); } catch (e) { mf = null; }
+    let geo = null;
+    try { geo = api.geometry(mid); } catch (e) { /* the mesh's numbers then */ }
     for (const [id, meas] of measures) {
       const m = meas.done();
       if (!m) continue;
@@ -236,6 +252,12 @@ export async function readModel(WebIFC, bytes, { onProgress = () => {}, manifold
       put('plan', m.plan);
       put('slope', m.slope);
       put('volume', m.volume);
+      // a circle, a tube or a round hole: the profile says what it really measures (the mesh has flat sides); a stated quantity still wins
+      const round = !box && geo ? exactRound(geo, id) : null;
+      for (const k of ['plan', 'volume']) if (round?.[k] > 0 && q[k]?.from !== 'file') q[k] = { v: round[k], from: 'shape', exact: true, curve: true };
+      // wall faces and floor areas with round parts or round openings: the same measure on the shape drawn finer and finer
+      const fine = !box && geo ? fineAreas(api, mid, geo, id) : null;
+      for (const k of ['plan', 'side', 'slope']) if (fine?.[k] > 0 && q[k] && q[k].from !== 'file' && !(k === 'plan' && round?.plan > 0)) q[k] = { ...q[k], v: fine[k], curve: true };
       let mats = { materials: [], layers: [] };
       try { mats = materialsOf(mf, massoc, mtype, id, scale.length); } catch (e) { /* no materials */ }
       let size = null;

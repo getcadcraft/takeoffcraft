@@ -184,7 +184,7 @@
   "cmp.scale.keep": "Zhvendosi gjithsesi",
   "cmp.scale.cancel": "Anulo",
   "cmp.same_sheet": "Zgjidh një fletë tjetër: ajo është ajo që shfaqet në ekran.",
-  "flag.next.title": "Shfaq shenjën e radhës të shënuar për rishikim (vizatimi ndryshoi nën të)",
+  "flag.next.title": "Shfaq shenjën e radhës për ta kontrolluar: një e shënuar për rishikim, ose një që s'është parë ende",
   "flag.count": {
     "one": "1 për t'u kontrolluar",
     "other": "{n} për t'u kontrolluar"
@@ -269,8 +269,8 @@
   "tool.new-takeoff.title": "Fillo një llogaritje të re, bosh",
   "tool.close-takeoff": "Mbyll",
   "tool.close-takeoff.title": "Mbyll llogaritjen e hapur të sasive dhe planimetritë e saj",
-  "tool.open-pdf": "Hap planimetritë",
-  "tool.open-pdf.title": "Hap një ose më shumë skedarë planimetrish: PDF, DWG ose DXF (Ctrl+O)",
+  "tool.open-pdf": "Hap",
+  "tool.open-pdf.title": "Hap skedarë planimetrish (PDF, DWG ose DXF) ose një model ndërtese IFC (Ctrl+O)",
   "tool.open-project": "Hap llogaritjen",
   "tool.open-project.title": "Hap një projekt .takeoff.json",
   "tool.save-project": "Ruaj llogaritjen",
@@ -346,7 +346,7 @@
   "stage.aria": "Fletë",
   "stage.canvas": "Fleta e hapur. Zgjidh një mjet, pastaj kliko mbi fletë për të matur.",
   "hint.h": "Mat vizatimet. Llogarit punën. Vlerëso koston e punës.",
-  "hint.1": "(ose hidhi këtu). Hapen në këtë kompjuter; asgjë nuk ngarkohet.",
+  "hint.1": "(ose lëshoji këtu): planimetri PDF, DWG ose DXF, ose një model IFC për të numëruar objektet e tij. Hapen në këtë kompjuter; asgjë nuk ngarkohet.",
   "hint.2a": "Cakto një shkallë për çdo fletë: zgjidh një",
   "hint.2b": ", ose",
   "hint.2c": "mbi një përmasë që njeh.",
@@ -1095,7 +1095,7 @@
   "d3.pick.count": "Shenjë numërimi e \"{item}\". Delete e heq; {mod}+C e kopjon.",
   "d3.pick.linear": "Shenjë vije e \"{item}\". Delete e heq; {mod}+C e kopjon.",
   "d3.pick.area": "Shenjë sipërfaqeje e \"{item}\". Delete e heq; {mod}+C e kopjon.",
-  "start.status": "Hap një grup planesh për të filluar: Hap planet, ose lësho ato në faqe.",
+  "start.status": "Hap një grup planimetrish për të filluar: Hap, ose lësho ato në faqe.",
   "open.busy": "Po hapet {file}…",
   "open.project.done": "U hap {file}: {items}, {marks}.",
   "n.items": {
@@ -1714,7 +1714,7 @@
   "live.camera.follow": "Follow {name}",
   "live.follow.elsewhere": "{name} është në {where}",
   "input.cmd.file.new": "Llogaritje e re",
-  "input.cmd.file.open-pdf": "Hap PDF-et…",
+  "input.cmd.file.open-pdf": "Hap",
   "input.cmd.file.open-project": "Hap një llogaritje…",
   "input.cmd.file.save": "Ruaj llogaritjen",
   "input.cmd.file.close": "Mbyll llogaritjen",
@@ -1846,7 +1846,7 @@
   "ws.pb.noest": "Ende asgjë nuk është çmuar.",
   "ws.pb.showqty": "Shfaq tabelën e sasive",
   "ws.opt.title": "Përzgjidh",
-  "ws.opt.open": "Hap një PDF ose një vizatim për të filluar.",
+  "ws.opt.open": "Hap një PDF, një vizatim ose një model IFC për të filluar.",
   "ws.opt.busy": "Po punohet…",
   "ws.opt.select": "Zgjidh një kusht, pastaj një mjet; kliko një shenjë për ta përzgjedhur.",
   "ws.opt.sel": {
@@ -2030,7 +2030,7 @@
     "one": "shumë i shkurtër për të qenë skedar DWG ({n} bajt)",
     "other": "shumë i shkurtër për të qenë skedar DWG ({n} bajte)"
   },
-  "ccdwg.open.version": "Versioni DWG {version} nuk mbështetet (vetëm R13 deri R2018: AC1012–AC1032)",
+  "ccdwg.open.version": "Versioni DWG {version} nuk mbështetet (vetëm R10 dhe R12, dhe R13 deri R2018: AC1006, AC1009, AC1012–AC1032)",
   "ccdwg.open.not_dwg": "s'është skedar DWG (fillon me \"{start}\")",
   "ccdwg.open.r13_header": "kokë skedari R13–R15 e dëmtuar ({n} tregues seksionesh)",
   "ccdwg.open.r13_locators": "skedar R13–R15 i dëmtuar: treguesit e seksioneve shpien jashtë skedarit",
@@ -4018,5 +4018,13 @@
   "tour.search.t": "Command search",
   "tour.search.s": "Type a few letters of what you want to do and run the command from the list, without hunting through menus.",
   "tour.help.t": "Help",
-  "tour.help.s": "Ndihma shpjegon ekranin ku jeni. F1 e hap në çdo kohë."
+  "tour.help.s": "Ndihma shpjegon ekranin ku jeni. F1 e hap në çdo kohë.",
+  "mt.note.curve": "{n} llogariten nga kurbat e tyre reale.",
+  "issues.kind.change": "Urdhër ndryshimi",
+  "issues.status.change.open": "Propozuar",
+  "issues.status.change.approved": "Miratuar",
+  "issues.status.change.closed": "Refuzuar",
+  "issues.r.change": "Ndrysho në Fazat e projektit",
+  "issues.r.filter": "Shfaq",
+  "issues.r.filter.all": "Të gjitha regjistrimet"
 }

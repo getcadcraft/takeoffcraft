@@ -180,7 +180,7 @@
   "cmp.scale.keep": "それでも移動する",
   "cmp.scale.cancel": "キャンセル",
   "cmp.same_sheet": "別のシートを選んでください。画面に表示されているシートです。",
-  "flag.next.title": "図面が変わったため確認が必要なマークを次に表示",
+  "flag.next.title": "確認用のフラグが付いたマーク、または未確認のマークのうち次のものを表示します",
   "flag.count": {
     "other": "{n}件を確認"
   },
@@ -258,8 +258,8 @@
   "tool.new-takeoff.title": "新しい空の拾い出しを開始",
   "tool.close-takeoff": "閉じる",
   "tool.close-takeoff.title": "開いている拾い出しとそのプランを閉じます。",
-  "tool.open-pdf": "図面を開く",
-  "tool.open-pdf.title": "1つ以上の図面ファイル（PDF、DWG、DXF）を開く（Ctrl+O）",
+  "tool.open-pdf": "開く",
+  "tool.open-pdf.title": "平面ファイル(PDF、DWG、DXF)またはIFC建物モデルを開きます(Ctrl+O)",
   "tool.open-project": "拾い出しを開く",
   "tool.open-project.title": ".takeoff.jsonプロジェクトを開く",
   "tool.save-project": "拾い出しを保存",
@@ -335,7 +335,7 @@
   "stage.aria": "シート",
   "stage.canvas": "開いているシート。ツールを選び、シート上をクリックして計測します。",
   "hint.h": "図面を計測する。作業を数える。工事を見積もる。",
-  "hint.1": "（またはここにドロップ）。このコンピューターで開きます。何もアップロードされません。",
+  "hint.1": "(またはここにドロップ): PDF、DWG、DXFの平面図、またはオブジェクト数を集計するIFCモデル。このコンピューターで開かれ、何もアップロードされません。",
   "hint.2a": "各シートの縮尺は、",
   "hint.2b": "から選ぶか、",
   "hint.2c": "でわかっている寸法を指定します。",
@@ -1042,7 +1042,7 @@
   "d3.pick.count": "「{item}」の数量マーク。Delete で削除、{mod}+C でコピーします。",
   "d3.pick.linear": "「{item}」の長さマーク。Delete で削除、{mod}+C でコピーします。",
   "d3.pick.area": "「{item}」の面積マーク。Delete で削除、{mod}+C でコピーします。",
-  "start.status": "図面セットを開いて始めてください: 「図面を開く」を使うか、ページにドロップします。",
+  "start.status": "平面図セットを開いて開始してください: 「開く」、またはページにドロップします。",
   "open.busy": "{file}を開いています…",
   "open.project.done": "{file}を開きました: {items}、{marks}。",
   "n.items": {
@@ -1627,7 +1627,7 @@
   "live.camera.follow": "Follow {name}",
   "live.follow.elsewhere": "{name}は{where}にいます",
   "input.cmd.file.new": "新規拾い出し",
-  "input.cmd.file.open-pdf": "PDFを開く…",
+  "input.cmd.file.open-pdf": "開く",
   "input.cmd.file.open-project": "拾い出しを開く…",
   "input.cmd.file.save": "拾い出しを保存",
   "input.cmd.file.close": "拾い出しを閉じる",
@@ -1759,7 +1759,7 @@
   "ws.pb.noest": "単価を設定した項目はまだありません。",
   "ws.pb.showqty": "数量表を表示",
   "ws.opt.title": "選択",
-  "ws.opt.open": "PDFまたは図面を開いて開始します。",
+  "ws.opt.open": "開始するにはPDF、図面、またはIFCモデルを開いてください。",
   "ws.opt.busy": "処理中…",
   "ws.opt.select": "条件を選び、次にツールを選びます。マークをクリックすると選択します。",
   "ws.opt.sel": {
@@ -1939,7 +1939,7 @@
   "ccdwg.open.too_short": {
     "other": "DWGファイルとしては短すぎます({n}バイト)"
   },
-  "ccdwg.open.version": "DWGバージョン{version}はサポートされていません(R13からR2018のみ: AC1012–AC1032)",
+  "ccdwg.open.version": "DWG バージョン {version} はサポートされていません（対応は R10 と R12、および R13 から R2018 まで: AC1006、AC1009、AC1012–AC1032）",
   "ccdwg.open.not_dwg": "DWGファイルではありません(先頭が「{start}」です)",
   "ccdwg.open.r13_header": "R13–R15ファイルのヘッダーが破損しています(セクションロケーター{n}個)",
   "ccdwg.open.r13_locators": "R13–R15ファイルが破損しています: セクションロケーターがファイルの外を指しています",
@@ -3832,5 +3832,6 @@
   "tour.search.t": "Command search",
   "tour.search.s": "Type a few letters of what you want to do and run the command from the list, without hunting through menus.",
   "tour.help.t": "Help",
-  "tour.help.s": "ヘルプでは、今表示している画面を説明します。F1キーでいつでも開けます。"
+  "tour.help.s": "ヘルプでは、今表示している画面を説明します。F1キーでいつでも開けます。",
+  "mt.note.curve": "{n}個は真の曲線から算出しています。"
 }

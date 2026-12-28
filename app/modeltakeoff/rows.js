@@ -91,7 +91,7 @@ export function groupRows(model, { by = 'type' } = {}) {
         const kinds = KINDS_OF[group] || [];
         r = { id: 'mt:' + (slug(head.replace(/^Ifc/, ''), 14) || 'x') + ':' + (slug([type, level, size ? mmOf(size.w) + 'x' + mmOf(size.h) : ''].filter(Boolean).join(' '), 30) || 'all') + ':' + fnv(ident, 0x811c9dc5) + fnv(ident, 0x9e3779b9).slice(0, 4),
           ids: [], group, other: group === 'other' ? e.cls : '', cls: [], type, storey: level, size, layer: 0, count: 0, boxes: 0, open: 0, kinds,
-          q: Object.fromEntries(kinds.map((k) => [k, { sum: 0, counted: 0, file: 0, shape: 0, rough: 0, layered: 0 }])) };
+          q: Object.fromEntries(kinds.map((k) => [k, { sum: 0, counted: 0, file: 0, shape: 0, rough: 0, layered: 0, curve: 0 }])) };
         rows.set(ident, r);
       }
       if (!r.cls.includes(e.cls)) r.cls.push(e.cls);
@@ -107,6 +107,7 @@ export function groupRows(model, { by = 'type' } = {}) {
         a.sum += v.v; a.counted++; a[v.from]++;
         if (v.layer) a.layered++;
         if (!v.exact) a.rough++;
+        if (v.curve) a.curve++;
       }
     }
   }
@@ -157,6 +158,7 @@ export function quantityItems(rows, { t, units = 'imperial', pick = null } = {})
       if (a.file && a.shape) parts.push(t('mt.note.mixed', { file: a.file, shape: a.shape }));
       else parts.push(t(a.file ? 'mt.note.file' : 'mt.note.shape'));
       if (a.rough) parts.push(t('mt.note.rough', { n: a.rough }));
+      if (a.curve) parts.push(t('mt.note.curve', { n: a.curve }));
       if (a.layered) parts.push(t('mt.note.layer', { n: a.layered }));
       if (k === 'volume' && r.open) parts.push(t('mt.note.open', { n: r.open }));
       if (r.boxes) parts.push(t('mt.note.boxes', { n: r.boxes }));

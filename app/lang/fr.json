@@ -184,7 +184,7 @@
   "cmp.scale.keep": "Les transférer quand même",
   "cmp.scale.cancel": "Annuler",
   "cmp.same_sheet": "Choisissez une autre feuille : c'est celle qui est à l'écran.",
-  "flag.next.title": "Afficher le prochain repère signalé à vérifier (le dessin a changé sous lui)",
+  "flag.next.title": "Afficher le prochain repère à vérifier : celui signalé pour révision, ou celui pas encore examiné",
   "flag.count": {
     "one": "1 à vérifier",
     "other": "{n} à vérifier"
@@ -269,8 +269,8 @@
   "tool.new-takeoff.title": "Commencer un nouveau métré vide",
   "tool.close-takeoff": "Fermer",
   "tool.close-takeoff.title": "Fermer le métré ouvert et ses plans",
-  "tool.open-pdf": "Ouvrir des PDF",
-  "tool.open-pdf.title": "Ouvrir un ou plusieurs PDF (Ctrl+O)",
+  "tool.open-pdf": "Ouvrir",
+  "tool.open-pdf.title": "Ouvrir des plans (PDF, DWG ou DXF) ou un modèle de bâtiment IFC (Ctrl+O)",
   "tool.open-project": "Ouvrir un métré",
   "tool.open-project.title": "Ouvrir un projet .takeoff.json",
   "tool.save-project": "Enregistrer le métré",
@@ -346,7 +346,7 @@
   "stage.aria": "Feuille",
   "stage.canvas": "La feuille ouverte. Choisissez un outil, puis cliquez sur la feuille pour mesurer.",
   "hint.h": "Mesurez les plans. Comptez le travail. Chiffrez le chantier.",
-  "hint.1": "(ou déposez-les ici). Ils s'ouvrent sur cet ordinateur ; rien n'est envoyé.",
+  "hint.1": "(ou déposez-les ici) : plans PDF, DWG ou DXF, ou modèle IFC pour compter ses objets. Ils s'ouvrent sur cet ordinateur ; rien n'est téléversé.",
   "hint.2a": "Donnez une échelle à chaque feuille : choisissez un",
   "hint.2b": ", ou",
   "hint.2c": "sur une cote connue.",
@@ -1095,7 +1095,7 @@
   "d3.pick.count": "Repère de comptage de « {item} ». Suppr le retire ; {mod}+C le copie.",
   "d3.pick.linear": "Repère linéaire de « {item} ». Suppr le retire ; {mod}+C le copie.",
   "d3.pick.area": "Repère de surface de « {item} ». Suppr le retire ; {mod}+C le copie.",
-  "start.status": "Ouvrez un jeu de plans pour commencer : Ouvrir des PDF, ou déposez-les sur la page.",
+  "start.status": "Ouvrez un jeu de plans pour commencer : cliquez sur Ouvrir, ou déposez-les sur la page.",
   "open.busy": "Ouverture de {file}…",
   "open.project.done": "{file} ouvert : {items}, {marks}.",
   "n.items": {
@@ -1714,7 +1714,7 @@
   "live.camera.follow": "Follow {name}",
   "live.follow.elsewhere": "{name} est sur {where}",
   "input.cmd.file.new": "Nouveau métré",
-  "input.cmd.file.open-pdf": "Ouvrir des PDF…",
+  "input.cmd.file.open-pdf": "Ouvrir",
   "input.cmd.file.open-project": "Ouvrir un métré…",
   "input.cmd.file.save": "Enregistrer le métré",
   "input.cmd.file.close": "Fermer le métré",
@@ -1846,7 +1846,7 @@
   "ws.pb.noest": "Rien de chiffré pour l'instant.",
   "ws.pb.showqty": "Afficher le tableau des quantités",
   "ws.opt.title": "Sélectionner",
-  "ws.opt.open": "Ouvrez un PDF ou un dessin pour commencer.",
+  "ws.opt.open": "Ouvrez un PDF, un dessin ou un modèle IFC pour commencer.",
   "ws.opt.busy": "En cours…",
   "ws.opt.select": "Choisissez une condition, puis un outil ; cliquez sur un repère pour le sélectionner.",
   "ws.opt.sel": {
@@ -2030,7 +2030,7 @@
     "one": "trop court pour être un fichier DWG ({n} octet)",
     "other": "trop court pour être un fichier DWG ({n} octets)"
   },
-  "ccdwg.open.version": "La version DWG {version} n'est pas prise en charge (seulement R13 à R2018 : AC1012–AC1032)",
+  "ccdwg.open.version": "La version DWG {version} n'est pas prise en charge (seules R10, R12 et R13 à R2018 le sont : AC1006, AC1009, AC1012–AC1032)",
   "ccdwg.open.not_dwg": "ce n'est pas un fichier DWG (il commence par « {start} »)",
   "ccdwg.open.r13_header": "en-tête de fichier R13–R15 endommagé ({n} localisateurs de section)",
   "ccdwg.open.r13_locators": "fichier R13–R15 endommagé : des localisateurs de section pointent hors du fichier",
@@ -4018,5 +4018,6 @@
   "tour.search.t": "Recherche de commande",
   "tour.search.s": "Saisissez quelques lettres de ce que vous voulez faire et lancez la commande dans la liste, sans chercher dans les menus.",
   "tour.help.t": "Aide",
-  "tour.help.s": "L'aide explique l'écran sur lequel vous vous trouvez. F1 l'ouvre à tout moment."
+  "tour.help.s": "L'aide explique l'écran sur lequel vous vous trouvez. F1 l'ouvre à tout moment.",
+  "mt.note.curve": "{n} sont calculés à partir de leurs vraies courbes."
 }

@@ -188,7 +188,7 @@
   "cmp.scale.keep": "העברה בכל זאת",
   "cmp.scale.cancel": "ביטול",
   "cmp.same_sheet": "בחרו גיליון אחר: זה הגיליון שעל המסך.",
-  "flag.next.title": "הצגת הסימון הבא שסומן לבדיקה (השרטוט השתנה מתחתיו)",
+  "flag.next.title": "הצגת הסימון הבא לבדיקה: סימון שסומן לבדיקה, או סימון שטרם נבדק",
   "flag.count": {
     "one": "לבדיקה: אחד",
     "two": "לבדיקה: שניים",
@@ -279,8 +279,8 @@
   "tool.new-takeoff.title": "התחלת הוצאת כמויות חדשה וריקה",
   "tool.close-takeoff": "סגירה",
   "tool.close-takeoff.title": "סגירת כתב הכמויות הפתוח ושרטוטיו",
-  "tool.open-pdf": "פתיחת תוכניות",
-  "tool.open-pdf.title": "פתיחת קובץ תוכנית אחד או יותר: PDF, DWG או DXF (Ctrl+O)",
+  "tool.open-pdf": "פתיחה",
+  "tool.open-pdf.title": "פתיחת תוכניות (PDF, DWG או DXF) או מודל בניין IFC (Ctrl+O)",
   "tool.open-project": "פתיחת הוצאה",
   "tool.open-project.title": "פתיחת פרויקט .takeoff.json",
   "tool.save-project": "שמירת הוצאה",
@@ -356,7 +356,7 @@
   "stage.aria": "גיליון",
   "stage.canvas": "הגיליון הפתוח. בחרו כלי, ואז לחצו על הגיליון כדי למדוד.",
   "hint.h": "מדדו את השרטוטים. ספרו את העבודה. תמחרו את העבודה.",
-  "hint.1": "(או גררו לכאן). הם נפתחים על המחשב הזה; שום דבר לא מועלה.",
+  "hint.1": "(או גררו אותן לכאן): תוכניות PDF, DWG או DXF, או מודל IFC לספירת האובייקטים שבו. הקבצים נפתחים במחשב הזה; דבר אינו מועלה.",
   "hint.2a": "תנו לכל גיליון קנה מידה: בחרו",
   "hint.2b": ", או",
   "hint.2c": "על מידה שידועה לכם.",
@@ -1147,7 +1147,7 @@
   "d3.pick.count": "סימון ספירה של \"{item}\". להסרה: Delete; להעתקה: {mod}+C‏.",
   "d3.pick.linear": "סימון אורך של \"{item}\". להסרה: Delete; להעתקה: {mod}+C‏.",
   "d3.pick.area": "סימון שטח של \"{item}\". להסרה: Delete; להעתקה: {mod}+C‏.",
-  "start.status": "פתחו סט תוכניות כדי להתחיל: פתיחת תוכניות, או גררו אותן אל הדף.",
+  "start.status": "פתחו סט תוכניות כדי להתחיל: פתיחה, או גררו אותן לדף.",
   "open.busy": "פותח את {file}…",
   "open.project.done": "נפתח {file}: {items}, {marks}.",
   "n.items": {
@@ -1800,7 +1800,7 @@
   "live.camera.follow": "Follow {name}",
   "live.follow.elsewhere": "{name} נמצא ב-{where}",
   "input.cmd.file.new": "הוצאת כמויות חדשה",
-  "input.cmd.file.open-pdf": "פתיחת PDF…",
+  "input.cmd.file.open-pdf": "פתיחה",
   "input.cmd.file.open-project": "פתיחת הוצאת כמויות…",
   "input.cmd.file.save": "שמירת הוצאת הכמויות",
   "input.cmd.file.close": "סגירת כתב הכמויות",
@@ -1932,7 +1932,7 @@
   "ws.pb.noest": "עדיין לא תומחר דבר.",
   "ws.pb.showqty": "הצגת טבלת הכמויות",
   "ws.opt.title": "בחירה",
-  "ws.opt.open": "לתחילת העבודה, פתחו PDF או שרטוט.",
+  "ws.opt.open": "פתחו PDF, שרטוט או מודל IFC כדי להתחיל.",
   "ws.opt.busy": "מעבד…",
   "ws.opt.select": "בחרו תנאי ואחר כך כלי; לחצו על סימון כדי לבחור בו.",
   "ws.opt.sel": {
@@ -2120,7 +2120,7 @@
     "two": "קצר מדי לקובץ DWG ({n} בייטים)",
     "other": "קצר מדי לקובץ DWG ({n} בייטים)"
   },
-  "ccdwg.open.version": "גרסת DWG {version} אינה נתמכת (רק R13 עד R2018: AC1012–AC1032)",
+  "ccdwg.open.version": "גרסת DWG {version} אינה נתמכת (נתמכות רק R10 ו-R12, וכן R13 עד R2018: AC1006, AC1009, AC1012–AC1032)",
   "ccdwg.open.not_dwg": "לא קובץ DWG (הוא מתחיל ב-\"{start}\")",
   "ccdwg.open.r13_header": "כותרת קובץ R13–R15 פגומה ({n} מאתרי מקטעים)",
   "ccdwg.open.r13_locators": "קובץ R13–R15 פגום: מאתרי המקטעים מצביעים מחוץ לקובץ",
@@ -4203,5 +4203,6 @@
   "tour.search.t": "Command search",
   "tour.search.s": "Type a few letters of what you want to do and run the command from the list, without hunting through menus.",
   "tour.help.t": "Help",
-  "tour.help.s": "העזרה מסבירה את המסך שבו אתם נמצאים. F1 פותח אותה בכל עת."
+  "tour.help.s": "העזרה מסבירה את המסך שבו אתם נמצאים. F1 פותח אותה בכל עת.",
+  "mt.note.curve": "{n} חושבו לפי העקומים האמיתיים שלהם."
 }

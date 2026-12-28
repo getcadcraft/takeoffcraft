@@ -184,7 +184,7 @@
   "cmp.scale.keep": "له دې سره یې ولېږدوئ",
   "cmp.scale.cancel": "لغوه کول",
   "cmp.same_sheet": "بله پاڼه وټاکئ: دا هماغه ده چې پرده کې ده.",
-  "flag.next.title": "د بیاکتنې لپاره ساتل شوې راتلونکې نښه وښایئ (نقشه لاندې بدله شوې)",
+  "flag.next.title": "بله نښه ښکاره کول، چې د کتنې لپاره نښه شوې وي، یا تر اوسه نه وي کتل شوې: یوه",
   "flag.count": {
     "one": "1 د کتلو لپاره",
     "other": "{n} د کتلو لپاره"
@@ -269,8 +269,8 @@
   "tool.new-takeoff.title": "نوی، تش مقدار محاسبه پیلول",
   "tool.close-takeoff": "بندول",
   "tool.close-takeoff.title": "پرانیستل شوې د مقدار محاسبه او د هغې پلانونه بندول",
-  "tool.open-pdf": "نقشې پرانیستل",
-  "tool.open-pdf.title": "یو یا ډیر د نقشې فایلونه پرانیزئ: PDF، DWG یا DXF (Ctrl+O)",
+  "tool.open-pdf": "پرانیستل",
+  "tool.open-pdf.title": "PDF، DWG یا DXF پلانونه، یا د IFC ودانۍ ماډل پرانیستل (Ctrl+O)",
   "tool.open-project": "مقدار محاسبه پرانیستل",
   "tool.open-project.title": ".takeoff.json پروژه پرانیزئ",
   "tool.save-project": "مقدار محاسبه خوندي کول",
@@ -346,7 +346,7 @@
   "stage.aria": "پاڼه",
   "stage.canvas": "پرانیستل شوې پاڼه. یو وسیله وټاکئ، بیا د اندازه کولو لپاره پاڼې ته کلیک وکړئ.",
   "hint.h": "نقشې اندازه کړئ. کار وشمېرئ. دندې ته بیه ورکړئ.",
-  "hint.1": "(یا دلته یې واچوئ). دا په همدې کمپیوټر پرانیستل کېږي؛ هیڅ شی نه پورته کېږي.",
+  "hint.1": "(یا یې دلته راوغورزئ): PDF، DWG یا DXF پلانونه، یا د IFC ماډل د هغه د شیانو د شمیرلو لپاره. دا په همدې کمپیوټر کې پرانستل کېږي؛ هیڅ نه پورته کېږي.",
   "hint.2a": "هر پاڼې ته پیمانه ورکړئ: یو",
   "hint.2b": "، یا",
   "hint.2c": "په یو پېژندل شوي اندازه باندې.",
@@ -1095,7 +1095,7 @@
   "d3.pick.count": "د \"{item}\" شمېرنیزه نښه. Delete یې ړنګوي؛ {mod}+C یې کاپي کوي.",
   "d3.pick.linear": "د \"{item}\" کرښیزه نښه. Delete یې ړنګوي؛ {mod}+C یې کاپي کوي.",
   "d3.pick.area": "د \"{item}\" ساحوی نښه. Delete یې ړنګوي؛ {mod}+C یې کاپي کوي.",
-  "start.status": "د پیل لپاره پلانونه پرانیزئ، یا یې پاڼې ته راوغورزوئ.",
+  "start.status": "د پیلولو لپاره یوه د پلانونو ټولګه پرانیستئ: پرانیستل، یا یې پاڼې ته راوغورزئ.",
   "open.busy": "{file} پرانیستل کېږي…",
   "open.project.done": "{file} پرانیستل شو: {items}، {marks}.",
   "n.items": {
@@ -1714,7 +1714,7 @@
   "live.camera.follow": "Follow {name}",
   "live.follow.elsewhere": "{name} په {where} کې دی",
   "input.cmd.file.new": "نوې محاسبه",
-  "input.cmd.file.open-pdf": "PDF پرانیستل…",
+  "input.cmd.file.open-pdf": "پرانیستل",
   "input.cmd.file.open-project": "محاسبه پرانیستل…",
   "input.cmd.file.save": "محاسبه خوندي کول",
   "input.cmd.file.close": "د مقدار محاسبه بندول",
@@ -1846,7 +1846,7 @@
   "ws.pb.noest": "تراوسه هیڅ نرخ نه دی ټاکل شوی.",
   "ws.pb.showqty": "د مقدارونو جدول ښودل",
   "ws.opt.title": "ټاکل",
-  "ws.opt.open": "د پیل لپاره PDF یا نقشه پرانیزئ.",
+  "ws.opt.open": "د پیلولو لپاره PDF، نقشه یا IFC ماډل پرانیستئ.",
   "ws.opt.busy": "کار روان دی…",
   "ws.opt.select": "یو شرط وټاکئ، بیا یوه وسیله؛ د نښې د ټاکلو لپاره یې کلیک وکړئ.",
   "ws.opt.sel": {
@@ -2030,7 +2030,7 @@
     "one": "د DWG فایل لپاره ډېر لنډ ({n} بایټ)",
     "other": "د DWG فایل لپاره ډېر لنډ ({n} بایټ)"
   },
-  "ccdwg.open.version": "DWG نسخه {version} ملاتړ نه لري (یوازې R13 تر R2018 پورې: AC1012–AC1032)",
+  "ccdwg.open.version": "د DWG نسخه {version} ملاتړ نه لري (یوازې R10 او R12، او R13 تر R2018 پورې: AC1006, AC1009, AC1012–AC1032)",
   "ccdwg.open.not_dwg": "DWG فایل نه دی (له \"{start}\" پیل کېږي)",
   "ccdwg.open.r13_header": "زیانمنه د R13–R15 فایل سرلیک ({n} د برخو ځایونه)",
   "ccdwg.open.r13_locators": "زیانمن د R13–R15 فایل: د برخو ځایونه له فایل څخه بهر ټکي کوي",
@@ -4021,5 +4021,6 @@
   "tour.search.t": "Command search",
   "tour.search.s": "Type a few letters of what you want to do and run the command from the list, without hunting through menus.",
   "tour.help.t": "Help",
-  "tour.help.s": "مرسته هغه پرده تشریحوي چې پرې یاست. F1 یې هر وخت پرانیزي."
+  "tour.help.s": "مرسته هغه پرده تشریحوي چې پرې یاست. F1 یې هر وخت پرانیزي.",
+  "mt.note.curve": "{n} د دوی له ریښتیني منحنیو څخه حساب شوي دي."
 }

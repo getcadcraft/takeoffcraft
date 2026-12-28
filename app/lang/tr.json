@@ -184,7 +184,7 @@
   "cmp.scale.keep": "Yine de taşı",
   "cmp.scale.cancel": "İptal",
   "cmp.same_sheet": "Başka bir sayfa seçin: ekrandaki bu sayfa.",
-  "flag.next.title": "Gözden geçirilmek üzere işaretlenen sonraki işareti göster (altındaki çizim değişti)",
+  "flag.next.title": "Kontrol edilecek sonraki işareti göster: gözden geçirilmek üzere işaretlenmiş ya da henüz bakılmamış olan",
   "flag.count": {
     "one": "1 denetlenecek",
     "other": "{n} denetlenecek"
@@ -269,8 +269,8 @@
   "tool.new-takeoff.title": "Yeni, boş bir metraj başlat",
   "tool.close-takeoff": "Kapat",
   "tool.close-takeoff.title": "Açık metrajı ve onun planlarını kapatın",
-  "tool.open-pdf": "Planları aç",
-  "tool.open-pdf.title": "Bir ya da daha fazla plan dosyası aç: PDF, DWG veya DXF (Ctrl+O)",
+  "tool.open-pdf": "Aç",
+  "tool.open-pdf.title": "Plan dosyalarını (PDF, DWG veya DXF) ya da bir IFC yapı modelini aç (Ctrl+O)",
   "tool.open-project": "Metraj aç",
   "tool.open-project.title": ".takeoff.json projesi aç",
   "tool.save-project": "Metrajı kaydet",
@@ -346,7 +346,7 @@
   "stage.aria": "Sayfa",
   "stage.canvas": "Açık sayfa. Bir araç seçin, sonra ölçmek için sayfaya tıklayın.",
   "hint.h": "Çizimleri ölçün. İşi sayın. İşi fiyatlandırın.",
-  "hint.1": "(ya da buraya bırakın). Bu bilgisayarda açılırlar; hiçbir şey yüklenmez.",
+  "hint.1": "(ya da buraya bırakın): PDF, DWG veya DXF planlar ya da nesnelerini saymak için bir IFC modeli. Bunlar bu bilgisayarda açılır; hiçbir şey yüklenmez.",
   "hint.2a": "Her sayfaya bir ölçek verin: bir",
   "hint.2b": ", ya da",
   "hint.2c": "bildiğiniz bir boyutta.",
@@ -1095,7 +1095,7 @@
   "d3.pick.count": "\"{item}\" sayım işareti. Delete siler; {mod}+C kopyalar.",
   "d3.pick.linear": "\"{item}\" doğrusal işareti. Delete siler; {mod}+C kopyalar.",
   "d3.pick.area": "\"{item}\" alan işareti. Delete siler; {mod}+C kopyalar.",
-  "start.status": "Başlamak için bir plan takımı açın: Planları aç, ya da sayfaya bırakın.",
+  "start.status": "Başlamak için bir plan takımı açın: Aç düğmesini kullanın ya da dosyaları sayfaya sürükleyip bırakın.",
   "open.busy": "{file} açılıyor…",
   "open.project.done": "{file} açıldı: {items}, {marks}.",
   "n.items": {
@@ -1714,7 +1714,7 @@
   "live.camera.follow": "Follow {name}",
   "live.follow.elsewhere": "{name} şu anda {where} üzerinde",
   "input.cmd.file.new": "Yeni metraj",
-  "input.cmd.file.open-pdf": "PDF'leri aç…",
+  "input.cmd.file.open-pdf": "Aç",
   "input.cmd.file.open-project": "Metraj aç…",
   "input.cmd.file.save": "Metrajı kaydet",
   "input.cmd.file.close": "Metrajı kapat",
@@ -1846,7 +1846,7 @@
   "ws.pb.noest": "Henüz fiyatlandırılmış bir şey yok.",
   "ws.pb.showqty": "Miktar tablosunu göster",
   "ws.opt.title": "Seç",
-  "ws.opt.open": "Başlamak için bir PDF ya da çizim açın.",
+  "ws.opt.open": "Başlamak için bir PDF, çizim veya IFC modeli açın.",
   "ws.opt.busy": "Çalışıyor…",
   "ws.opt.select": "Bir koşul, sonra bir araç seçin; seçmek için bir işarete tıklayın.",
   "ws.opt.sel": {
@@ -2030,7 +2030,7 @@
     "one": "DWG dosyası olamayacak kadar kısa ({n} bayt)",
     "other": "DWG dosyası olamayacak kadar kısa ({n} bayt)"
   },
-  "ccdwg.open.version": "DWG sürümü {version} desteklenmiyor (yalnızca R13 ile R2018 arası: AC1012–AC1032)",
+  "ccdwg.open.version": "DWG sürümü {version} desteklenmiyor (yalnızca R10 ve R12 ile R13–R2018: AC1006, AC1009, AC1012–AC1032)",
   "ccdwg.open.not_dwg": "DWG dosyası değil (\"{start}\" ile başlıyor)",
   "ccdwg.open.r13_header": "hasarlı R13–R15 dosya üstbilgisi ({n} bölüm konumlayıcı)",
   "ccdwg.open.r13_locators": "hasarlı R13–R15 dosyası: bölüm konumlayıcıları dosyanın dışını gösteriyor",
@@ -4018,5 +4018,13 @@
   "tour.search.t": "Command search",
   "tour.search.s": "Type a few letters of what you want to do and run the command from the list, without hunting through menus.",
   "tour.help.t": "Help",
-  "tour.help.s": "Yardım, bulunduğunuz ekranı açıklar. F1 her zaman açar."
+  "tour.help.s": "Yardım, bulunduğunuz ekranı açıklar. F1 her zaman açar.",
+  "mt.note.curve": "{n} öğenin hacmi veya plan alanı, çizildikleri düz kenarlardan değil, gerçek eğrilerinden hesaplandı.",
+  "issues.kind.change": "Değişiklik emri",
+  "issues.status.change.open": "Önerildi",
+  "issues.status.change.approved": "Onaylandı",
+  "issues.status.change.closed": "Reddedildi",
+  "issues.r.change": "Proje aşamalarında değiştirin",
+  "issues.r.filter": "Göster",
+  "issues.r.filter.all": "Tüm kayıtlar"
 }

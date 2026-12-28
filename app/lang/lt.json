@@ -192,7 +192,7 @@
   "cmp.scale.keep": "Perkelti vis tiek",
   "cmp.scale.cancel": "Atšaukti",
   "cmp.same_sheet": "Pasirinkite kitą lapą: šis jau rodomas ekrane.",
-  "flag.next.title": "Rodyti kitą žymę, pažymėtą peržiūrai (brėžinys po ja pasikeitė)",
+  "flag.next.title": "Rodyti kitą žymą tikrinimui: pažymėtą peržiūrai arba dar neperžiūrėtą",
   "flag.count": {
     "one": "Tikrinti: 1",
     "few": "Tikrinti: {n}",
@@ -291,8 +291,8 @@
   "tool.new-takeoff.title": "Pradėti naują, tuščią kiekių skaičiavimą",
   "tool.close-takeoff": "Uždaryti",
   "tool.close-takeoff.title": "Uždaryti atidarytą kiekių skaičiavimą ir jo planus",
-  "tool.open-pdf": "Atidaryti planus",
-  "tool.open-pdf.title": "Atidaryti vieną ar kelis brėžinių failus: PDF, DWG arba DXF (Ctrl+O)",
+  "tool.open-pdf": "Atidaryti",
+  "tool.open-pdf.title": "Atidaryti plano failus (PDF, DWG arba DXF) ar IFC pastato modelį (Ctrl+O)",
   "tool.open-project": "Atidaryti kiekius",
   "tool.open-project.title": "Atidaryti .takeoff.json projektą",
   "tool.save-project": "Įrašyti kiekius",
@@ -368,7 +368,7 @@
   "stage.aria": "Lapas",
   "stage.canvas": "Atidarytas lapas. Pasirinkite įrankį, tada spustelėkite lape, kad išmatuotumėte.",
   "hint.h": "Išmatuokite brėžinius. Suskaičiuokite darbus. Įvertinkite darbą.",
-  "hint.1": "(arba įmeskite juos čia). Jie atidaromi šiame kompiuteryje; niekas neįkeliama.",
+  "hint.1": "(arba įmeskite juos čia): PDF, DWG arba DXF planai ar IFC modelis objektams suskaičiuoti. Jie atidaromi šiame kompiuteryje; niekas neįkeliama.",
   "hint.2a": "Kiekvienam lapui nustatykite mastelį: pasirinkite",
   "hint.2b": ", arba",
   "hint.2c": "pagal žinomą matmenį.",
@@ -1201,7 +1201,7 @@
   "d3.pick.count": "Kiekio žymė „{item}“. Delete pašalina ją; {mod}+C kopijuoja ją.",
   "d3.pick.linear": "Tiesinė žymė „{item}“. Delete pašalina ją; {mod}+C kopijuoja ją.",
   "d3.pick.area": "Plotinė žymė „{item}“. Delete pašalina ją; {mod}+C kopijuoja ją.",
-  "start.status": "Norėdami pradėti, atidarykite planų rinkinį: Atidaryti planus arba įmeskite juos į puslapį.",
+  "start.status": "Atidarykite planų rinkinį, kad pradėtumėte: Atidaryti arba nuvilkite juos į puslapį.",
   "open.busy": "Atidaromas {file}…",
   "open.project.done": "Atidarytas {file}: {items}, {marks}.",
   "n.items": {
@@ -1888,7 +1888,7 @@
   "live.camera.follow": "Follow {name}",
   "live.follow.elsewhere": "{name} yra: {where}",
   "input.cmd.file.new": "Naujas kiekių skaičiavimas",
-  "input.cmd.file.open-pdf": "Atidaryti PDF…",
+  "input.cmd.file.open-pdf": "Atidaryti",
   "input.cmd.file.open-project": "Atidaryti kiekių skaičiavimą…",
   "input.cmd.file.save": "Įrašyti kiekių skaičiavimą",
   "input.cmd.file.close": "Uždaryti kiekių skaičiavimą",
@@ -2020,7 +2020,7 @@
   "ws.pb.noest": "Dar nieko neįkainota.",
   "ws.pb.showqty": "Rodyti kiekių lentelę",
   "ws.opt.title": "Pasirinkti",
-  "ws.opt.open": "Norėdami pradėti, atidarykite PDF arba brėžinį.",
+  "ws.opt.open": "Atidarykite PDF, brėžinį ar IFC modelį, kad pradėtumėte.",
   "ws.opt.busy": "Vykdoma…",
   "ws.opt.select": "Pasirinkite sąlygą, tada įrankį; spustelėkite žymą, kad ją pasirinktumėte.",
   "ws.opt.sel": {
@@ -2212,7 +2212,7 @@
     "many": "per trumpas, kad būtų DWG failas ({n} baitų)",
     "other": "per trumpas, kad būtų DWG failas ({n} baitų)"
   },
-  "ccdwg.open.version": "DWG versija {version} nepalaikoma (tik nuo R13 iki R2018: AC1012–AC1032)",
+  "ccdwg.open.version": "DWG versija {version} nepalaikoma (palaikomos tik R10 ir R12 bei R13–R2018: AC1006, AC1009, AC1012–AC1032)",
   "ccdwg.open.not_dwg": "ne DWG failas (jis prasideda „{start}“)",
   "ccdwg.open.r13_header": "pažeista R13–R15 failo antraštė (skyrių rodyklių: {n})",
   "ccdwg.open.r13_locators": "pažeistas R13–R15 failas: skyrių rodyklės rodo už failo ribų",
@@ -4390,5 +4390,6 @@
   "tour.search.t": "Command search",
   "tour.search.s": "Type a few letters of what you want to do and run the command from the list, without hunting through menus.",
   "tour.help.t": "Help",
-  "tour.help.s": "Žinynas paaiškina jūsų dabartinį ekraną. F1 jį atidaro bet kada."
+  "tour.help.s": "Žinynas paaiškina jūsų dabartinį ekraną. F1 jį atidaro bet kada.",
+  "mt.note.curve": "{n} apskaičiuoti pagal tikrąsias kreives."
 }

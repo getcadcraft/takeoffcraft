@@ -184,7 +184,7 @@
   "cmp.scale.keep": "Flyt dem alligevel",
   "cmp.scale.cancel": "Annuller",
   "cmp.same_sheet": "Vælg et andet ark: det er det, der er på skærmen.",
-  "flag.next.title": "Vis den næste markering, der er markeret til gennemsyn (tegningen er ændret under den)",
+  "flag.next.title": "Vis næste markering, der skal kontrolleres: én markeret til gennemgang eller én, der endnu ikke er set på",
   "flag.count": {
     "one": "1 skal kontrolleres",
     "other": "{n} skal kontrolleres"
@@ -269,8 +269,8 @@
   "tool.new-takeoff.title": "Start et nyt, tomt mængdeudtræk",
   "tool.close-takeoff": "Luk",
   "tool.close-takeoff.title": "Luk det åbne mængdeudtræk og dets planer",
-  "tool.open-pdf": "Åbn tegninger",
-  "tool.open-pdf.title": "Åbn en eller flere tegningsfiler: PDF, DWG eller DXF (Ctrl+O)",
+  "tool.open-pdf": "Åbn",
+  "tool.open-pdf.title": "Åbn planfiler (PDF, DWG eller DXF) eller en IFC-bygningsmodel (Ctrl+O)",
   "tool.open-project": "Åbn mængdeudtræk",
   "tool.open-project.title": "Åbn et .takeoff.json-projekt",
   "tool.save-project": "Gem mængdeudtræk",
@@ -346,7 +346,7 @@
   "stage.aria": "Ark",
   "stage.canvas": "Det åbne ark. Vælg et værktøj, og klik derefter på arket for at måle.",
   "hint.h": "Mål tegningerne. Tæl arbejdet. Pris opgaven.",
-  "hint.1": "(eller slip dem her). De åbnes på denne computer; intet uploades.",
+  "hint.1": "(eller slip dem her): PDF-, DWG- eller DXF-planer eller en IFC-model for at tælle dens objekter. De åbnes på denne computer; intet uploades.",
   "hint.2a": "Giv hvert ark en målestok: vælg en",
   "hint.2b": ", eller",
   "hint.2c": "på et mål, du kender.",
@@ -1095,7 +1095,7 @@
   "d3.pick.count": "Antalsmarkering af »{item}«. Delete fjerner den; {mod}+C kopierer den.",
   "d3.pick.linear": "Lineær markering af »{item}«. Delete fjerner den; {mod}+C kopierer den.",
   "d3.pick.area": "Arealmarkering af »{item}«. Delete fjerner den; {mod}+C kopierer den.",
-  "start.status": "Åbn et tegningssæt for at begynde: Åbn tegninger, eller slip dem på siden.",
+  "start.status": "Åbn et plansæt for at begynde: vælg Åbn, eller slip dem på siden.",
   "open.busy": "Åbner {file}…",
   "open.project.done": "{file} er åbnet: {items}, {marks}.",
   "n.items": {
@@ -1714,7 +1714,7 @@
   "live.camera.follow": "Follow {name}",
   "live.follow.elsewhere": "{name} er på {where}",
   "input.cmd.file.new": "Nyt mængdeudtræk",
-  "input.cmd.file.open-pdf": "Åbn PDF'er…",
+  "input.cmd.file.open-pdf": "Åbn",
   "input.cmd.file.open-project": "Åbn et mængdeudtræk…",
   "input.cmd.file.save": "Gem mængdeudtrækket",
   "input.cmd.file.close": "Luk mængdeudtrækket",
@@ -1846,7 +1846,7 @@
   "ws.pb.noest": "Intet prissat endnu.",
   "ws.pb.showqty": "Vis mængdetabellen",
   "ws.opt.title": "Vælg",
-  "ws.opt.open": "Åbn en PDF eller en tegning for at starte.",
+  "ws.opt.open": "Åbn en PDF, en tegning eller en IFC-model for at starte.",
   "ws.opt.busy": "Arbejder…",
   "ws.opt.select": "Vælg en betingelse og derefter et værktøj; klik på en markering for at vælge den.",
   "ws.opt.sel": {
@@ -2030,7 +2030,7 @@
     "one": "for kort til at være en DWG-fil ({n} byte)",
     "other": "for kort til at være en DWG-fil ({n} bytes)"
   },
-  "ccdwg.open.version": "DWG-version {version} understøttes ikke (kun R13 til R2018: AC1012–AC1032)",
+  "ccdwg.open.version": "DWG-version {version} understøttes ikke (kun R10 og R12 samt R13 til R2018: AC1006, AC1009, AC1012–AC1032)",
   "ccdwg.open.not_dwg": "ikke en DWG-fil (den starter med »{start}«)",
   "ccdwg.open.r13_header": "beskadiget R13–R15-filheader ({n} sektionsmarkører)",
   "ccdwg.open.r13_locators": "beskadiget R13–R15-fil: sektionsmarkører peger uden for filen",
@@ -4018,5 +4018,6 @@
   "tour.search.t": "Command search",
   "tour.search.s": "Type a few letters of what you want to do and run the command from the list, without hunting through menus.",
   "tour.help.t": "Help",
-  "tour.help.s": "Hjælp forklarer den skærm du er på. F1 åbner den til enhver tid."
+  "tour.help.s": "Hjælp forklarer den skærm du er på. F1 åbner den til enhver tid.",
+  "mt.note.curve": "{n} er beregnet ud fra deres sande kurver."
 }

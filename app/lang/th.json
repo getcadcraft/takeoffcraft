@@ -180,7 +180,7 @@
   "cmp.scale.keep": "ย้ายต่อไป",
   "cmp.scale.cancel": "ยกเลิก",
   "cmp.same_sheet": "เลือกแผ่นอื่น เพราะแผ่นนั้นคือแผ่นที่อยู่บนหน้าจอ",
-  "flag.next.title": "แสดงมาร์กถัดไปที่ถูกทำเครื่องหมายให้ตรวจ (แบบเปลี่ยนไปใต้มาร์กนั้น)",
+  "flag.next.title": "แสดงเครื่องหมายถัดไปที่ต้องตรวจ: อันที่ทำเครื่องหมายไว้เพื่อตรวจทาน หรืออันที่ยังไม่ได้ดู",
   "flag.count": {
     "other": "{n} ที่ต้องตรวจ"
   },
@@ -258,8 +258,8 @@
   "tool.new-takeoff.title": "เริ่ม takeoff ใหม่ที่ว่างเปล่า",
   "tool.close-takeoff": "ปิด",
   "tool.close-takeoff.title": "ปิดการคำนวณปริมาณที่เปิดอยู่และแบบของมัน",
-  "tool.open-pdf": "เปิดแบบ",
-  "tool.open-pdf.title": "เปิดไฟล์แบบหนึ่งไฟล์หรือมากกว่า: PDF, DWG หรือ DXF (Ctrl+O)",
+  "tool.open-pdf": "เปิด",
+  "tool.open-pdf.title": "เปิดไฟล์แบบ (PDF, DWG หรือ DXF) หรือโมเดลอาคาร IFC (Ctrl+O)",
   "tool.open-project": "เปิด takeoff",
   "tool.open-project.title": "เปิดโปรเจกต์ .takeoff.json",
   "tool.save-project": "บันทึก takeoff",
@@ -335,7 +335,7 @@
   "stage.aria": "แผ่น",
   "stage.canvas": "แผ่นที่เปิดอยู่ เลือกเครื่องมือ แล้วคลิกบนแผ่นเพื่อวัด",
   "hint.h": "วัดแบบ นับงาน ตีราคางาน",
-  "hint.1": "(หรือลากมาวางที่นี่) ไฟล์จะเปิดบนเครื่องนี้ ไม่มีการอัปโหลดอะไร",
+  "hint.1": "(หรือวางที่นี่): แบบ PDF, DWG หรือ DXF หรือโมเดล IFC เพื่อนับวัตถุ ไฟล์จะเปิดบนคอมพิวเตอร์เครื่องนี้ ไม่มีการอัปโหลดใด ๆ",
   "hint.2a": "ตั้งมาตราส่วนให้แต่ละแผ่น เลือก",
   "hint.2b": "หรือ",
   "hint.2c": "บนขนาดที่คุณรู้ค่า",
@@ -1042,7 +1042,7 @@
   "d3.pick.count": "มาร์กนับของ \"{item}\" Delete ลบ {mod}+C คัดลอก",
   "d3.pick.linear": "มาร์กเส้นของ \"{item}\" Delete ลบ {mod}+C คัดลอก",
   "d3.pick.area": "มาร์กพื้นที่ของ \"{item}\" Delete ลบ {mod}+C คัดลอก",
-  "start.status": "เปิดชุดแบบเพื่อเริ่ม: เปิดแบบ หรือวางไฟล์ลงในหน้า",
+  "start.status": "เปิดชุดแบบเพื่อเริ่ม: เปิด หรือวางลงในหน้านี้",
   "open.busy": "กำลังเปิด {file}…",
   "open.project.done": "เปิด {file} แล้ว: {items}, {marks}",
   "n.items": {
@@ -1627,7 +1627,7 @@
   "live.camera.follow": "Follow {name}",
   "live.follow.elsewhere": "{name} อยู่ที่ {where}",
   "input.cmd.file.new": "takeoff ใหม่",
-  "input.cmd.file.open-pdf": "เปิด PDF…",
+  "input.cmd.file.open-pdf": "เปิด",
   "input.cmd.file.open-project": "เปิด takeoff…",
   "input.cmd.file.save": "บันทึก takeoff",
   "input.cmd.file.close": "ปิดการคำนวณปริมาณ",
@@ -1759,7 +1759,7 @@
   "ws.pb.noest": "ยังไม่ได้ตีราคา",
   "ws.pb.showqty": "แสดงตารางปริมาณ",
   "ws.opt.title": "เลือก",
-  "ws.opt.open": "เปิด PDF หรือแบบเพื่อเริ่มต้น",
+  "ws.opt.open": "เปิด PDF, แบบ หรือโมเดล IFC เพื่อเริ่ม",
   "ws.opt.busy": "กำลังทำงาน…",
   "ws.opt.select": "เลือกเงื่อนไข แล้วเลือกเครื่องมือ คลิกเครื่องหมายเพื่อเลือก",
   "ws.opt.sel": {
@@ -1939,7 +1939,7 @@
   "ccdwg.open.too_short": {
     "other": "สั้นเกินกว่าจะเป็นไฟล์ DWG ({n} ไบต์)"
   },
-  "ccdwg.open.version": "ไม่รองรับ DWG เวอร์ชัน {version} (รองรับเฉพาะ R13 ถึง R2018: AC1012–AC1032)",
+  "ccdwg.open.version": "ไม่รองรับ DWG เวอร์ชัน {version} (รองรับเฉพาะ R10 และ R12 และ R13 ถึง R2018: AC1006, AC1009, AC1012–AC1032)",
   "ccdwg.open.not_dwg": "ไม่ใช่ไฟล์ DWG (ขึ้นต้นด้วย \"{start}\")",
   "ccdwg.open.r13_header": "ส่วนหัวไฟล์ R13–R15 เสียหาย (ตัวระบุตำแหน่งส่วน {n} รายการ)",
   "ccdwg.open.r13_locators": "ไฟล์ R13–R15 เสียหาย: ตัวระบุตำแหน่งส่วนชี้ไปนอกไฟล์",
@@ -3832,5 +3832,13 @@
   "tour.search.t": "Command search",
   "tour.search.s": "Type a few letters of what you want to do and run the command from the list, without hunting through menus.",
   "tour.help.t": "Help",
-  "tour.help.s": "ช่วยเหลืออธิบายหน้าจอที่คุณอยู่ กด F1 เพื่อเปิดได้ทุกเมื่อ"
+  "tour.help.s": "ช่วยเหลืออธิบายหน้าจอที่คุณอยู่ กด F1 เพื่อเปิดได้ทุกเมื่อ",
+  "mt.note.curve": "{n} คำนวณจากเส้นโค้งจริงของมัน",
+  "issues.kind.change": "คำสั่งเปลี่ยนแปลง",
+  "issues.status.change.open": "เสนอแล้ว",
+  "issues.status.change.approved": "อนุมัติแล้ว",
+  "issues.status.change.closed": "ปฏิเสธแล้ว",
+  "issues.r.change": "เปลี่ยนแปลงในขั้นตอนโครงการ",
+  "issues.r.filter": "แสดง",
+  "issues.r.filter.all": "ทุกระเบียน"
 }
