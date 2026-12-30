@@ -227,7 +227,7 @@ export class Takeoff {
     const s = this.undoStack.pop();
     if (!s) return null;
     this.redoStack.push({ label: s.label, before: clone(this.state) });
-    this.state = s.before;
+    this.state = { ...s.before, files: this.state.files };   // the list of plans is not part of a step (addFile): it stays as it is
     this.version++;
     this.emit('change');
     return s.label;
@@ -236,7 +236,7 @@ export class Takeoff {
     const s = this.redoStack.pop();
     if (!s) return null;
     this.undoStack.push({ label: s.label, before: clone(this.state) });
-    this.state = s.before;
+    this.state = { ...s.before, files: this.state.files };
     this.version++;
     this.emit('change');
     return s.label;
