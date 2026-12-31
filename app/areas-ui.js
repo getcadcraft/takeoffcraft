@@ -6,7 +6,7 @@
  */
 import { el, ask, icon } from './ui-util.js';
 import { t } from './i18n.js';
-import { areaEstimates, TYPE_LABELS, alternates } from './model.js';
+import { areaEstimates, areaLines, TYPE_LABELS, alternates } from './model.js';
 import * as U from './units.js';
 
 export function mountAreas(ctx) {
@@ -158,15 +158,21 @@ export function mountAreas(ctx) {
     renderMarkProps(); view.overlayOnly();
   }
 
-  /** Quantities by bid area: each area's items (its own totals and costs) and a subtotal row. */
+  /** Quantities by bid area: each area's items with their parts (its own totals and costs) and a subtotal row: the rows above it, added up. */
   function buildAreaTable() {
     const head = [t('qty.area.col'), t('qty.col.item'), t('qty.col.qty'), t('qty.col.unit'), t('qty.col.total')];
     const items = new Map(model.state.items.map((i) => [i.id, i]));
     const body = [];
     for (const { area, est: e } of areaEstimates(model.state)) {
       const name = area ? (area.alt ? t('qty.alt.row', { name: area.name, kind: t('alt.' + area.alt).toLowerCase() }) : area.name) : t('area.none');
-      for (const r of e.rows) {
-        if ((r.kind !== 'item' && r.kind !== 'condition') || !r.marks) continue;      // a second condition (T8) on its own row
+      for (const r of areaLines(e)) {                         // a second condition (T8) and a part are on their own rows
+        if (r.kind === 'component') {
+          body.push(el('tr', { className: 'is-comp', dataset: { qtyComp: r.itemId + ':' + r.compId, qtyArea: area?.id || '' } },
+            el('td', { className: 'tl' }, name), el('td', { className: 'tl' }, r.name),
+            r.error ? el('td', { className: 'is-err', colSpan: 2 }, t('x.note.error', { error: r.error })) : [el('td', {}, U.fixed(r.qty, 2)), el('td', { className: 'tl' }, r.unit)],
+            el('td', {}, r.error ? '' : U.formatCents(r.total))));
+          continue;
+        }
         const it = items.get(r.itemId);
         const tr = el('tr', { className: 'is-item' + (app.hl === r.itemId ? ' is-hl' : ''), dataset: { qtyRow: r.itemId, qtyArea: area?.id || '' } },
           el('td', { className: 'tl' }, name), el('td', { className: 'tl' }, el('span', { className: 'tc-chip', style: { background: it.color } }), r.cond ? t('qty.cond.name', { item: r.name, type: TYPE_LABELS[r.cond].toLowerCase() }) : r.name),

@@ -220,6 +220,8 @@ tr.is-alt td { font-style: italic; }
 .tc-table tbody tr.is-item:hover td { background: var(--sheet); }
 .tc-table tbody tr.is-hl td { background: color-mix(in srgb, var(--layer) 12%, var(--sheet-2)); }
 .tc-table tbody tr.is-comp td:first-child { padding-left: 1.6rem; color: var(--ink-2); }
+.tc-table tbody tr.is-comp[data-qty-area] td:first-child { padding-left: .5rem; }   /* By area: the area comes first, the part's name second */
+.tc-table tbody tr.is-comp[data-qty-area] td:nth-child(2) { padding-left: 1.6rem; color: var(--ink-2); }
 .tc-table tfoot td { font-weight: 700; border-top: var(--pen-2) solid var(--ink); border-bottom: 0; }
 .tc-table .is-err { color: var(--layer-red); white-space: normal; text-align: left; }
 .tc-table .tc-chip { display: inline-block; vertical-align: -.1rem; margin-right: .4rem; }

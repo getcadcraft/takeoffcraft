@@ -34,7 +34,7 @@ Choose **Manage bid areas…** in the list. Type over a name to rename it, use t
 
 ## Read the quantities by area
 
-In the {{ui:Quantities}} table, choose {{ui:By area}} (it shows once the takeoff has a bid area). Each area lists the items it holds, with their quantity, unit and total, then a subtotal row. Marks in no bid area come last, as **No bid area**. Click an item row to highlight the item and make that area the current one.
+In the {{ui:Quantities}} table, choose {{ui:By area}} (it shows once the takeoff has a bid area). Each area lists the items it holds, with their quantity, unit and total, and under each item the parts of its assembly. The subtotal row is the rows above it added up. A typed quantity is listed in the bid area chosen in its editor. Marks in no bid area come last, as **No bid area**, with the typed quantities that have no bid area and the counts that came from a file. Click an item row to highlight the item and make that area the current one.
 
 Assemblies are worked out for each area from that area's own totals. A formula that rounds up, such as `ceil(L / 4)`, can then give a little more in the areas together than for the whole job, as it would on a bid priced area by area.
 
