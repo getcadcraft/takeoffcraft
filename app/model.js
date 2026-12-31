@@ -1152,6 +1152,7 @@ export function quantities(state, { area, exclude } = {}) {
 /**
  * Back-outs (T14): the marks of back-out items, by sheet, and what they take out of an area mark.
  *   const bo = backouts(state); bo.cut(mark, ftPerUnit) → square feet (0 when none applies)
+ *                               bo.over(mark) → [{ m, a }]: the back-out marks that cover part of it, a in square PDF units
  * A back-out applies to the area marks, on its sheet, of the items its item deducts from (`backoutOf`). Its outline
  * must be convex (rectangles, circles, any shape without an inward corner): one that is not deducts nothing and is
  * listed in `bad` (the app says so). Back-outs are not deducted from each other; overlapping back-outs would both count.
@@ -1167,21 +1168,23 @@ export function backouts(state) {
     if (!l) bySheet.set(m.sheet, (l = []));
     l.push({ m, of: new Set(it.backoutOf), box: bounds(m.pts) });
   }
+  const over = (m) => {
+    const list = bySheet.get(m.sheet), out = [];
+    if (!list || m.kind !== 'area') return out;
+    const ob = bounds(m.pts);
+    for (const b of list) {
+      if (!b.of.has(m.item) || b.m.id === m.id) continue;
+      if (b.box.minX >= ob.maxX || b.box.maxX <= ob.minX || b.box.minY >= ob.maxY || b.box.maxY <= ob.minY) continue;
+      const a = overlapArea(m.pts, m.holes || [], b.m.pts);
+      if (a > 0) out.push({ m: b.m, a });
+    }
+    return out;
+  };
   return {
     bad,
     any: bySheet.size > 0,
-    cut(m, ftPerUnit) {
-      const list = bySheet.get(m.sheet);
-      if (!list || m.kind !== 'area' || !(ftPerUnit > 0)) return 0;
-      const ob = bounds(m.pts);
-      let a = 0;
-      for (const b of list) {
-        if (!b.of.has(m.item) || b.m.id === m.id) continue;
-        if (b.box.minX >= ob.maxX || b.box.maxX <= ob.minX || b.box.minY >= ob.maxY || b.box.maxY <= ob.minY) continue;
-        a += overlapArea(m.pts, m.holes || [], b.m.pts);
-      }
-      return a * ftPerUnit * ftPerUnit;
-    },
+    over,
+    cut: (m, ftPerUnit) => (ftPerUnit > 0 ? over(m).reduce((n, b) => n + b.a, 0) * ftPerUnit * ftPerUnit : 0),
   };
 }
 

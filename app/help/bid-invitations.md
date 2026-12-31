@@ -23,7 +23,7 @@ Sending is **not open to everyone yet.** While the feature is being tested it wo
 1. Choose {{ui:Send for bids…}} under the package.
 2. Fill in the title, project and an optional message, and the **due time** in your own time zone.
 3. Leave **Keep prices sealed** ticked to hide every price until the **opening time** (not before the due time), or untick it to see prices as they arrive.
-4. Leave the sheets box ticked to send a PDF of the sheets that hold the package's marks, with the marks drawn in. Prices of yours are never in what is sent: only item names, CSI numbers, quantities, units and sheet names.
+4. Leave the sheets box ticked to send a PDF of the sheets that hold the package's marks, with the marks drawn in. Prices of yours are never in what is sent: only item names, CSI numbers, quantities, units and sheet names. [Back-outs](topic:measure-areas#back-outs-columns-shafts-and-openings-taken-out-of-several-items) that take area out of the package's items come off the quantities on the sheets too. When their own item is not in the package, they are drawn as dashed outlines and the legend says so, without naming that item.
 5. Type the people to invite, one per line, as `Name <name@company.com>` or just the address, or tick people from your subcontractor records. Up to 60 at a time, 100 per package.
 6. Choose {{ui:Send invitations}}. Each person gets one plain email with your name and email address, the due time and the link; replies go to you.
 

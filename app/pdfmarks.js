@@ -33,9 +33,11 @@ const hexRgb = (PDFLib, hex) => {
  * @param state      Takeoff state
  * @param opts.legend  draw the per-page legend (default true)
  * @param opts.marker  count marker size, a key of countmarker.js MARKER_SIZES (default medium: the screen's 6 px dot)
+ * @param opts.only    a Set of item ids: the copy is about these items (a bid package). Marks of other items in `state` are the back-outs
+ *                     that take area out of theirs: a dashed outline, explained in the legend, their item not listed
  * @returns { bytes, pages: number of pages marked, marks: number of marks drawn }
  */
-export async function pdfWithMarks(PDFLib, bytes, fileHash, state, { legend = true, marker } = {}) {
+export async function pdfWithMarks(PDFLib, bytes, fileHash, state, { legend = true, marker, only } = {}) {
   const { PDFDocument, StandardFonts, PDFOperator, PDFOperatorNames: Ops, pushGraphicsState, popGraphicsState, moveTo, lineTo,
     closePath, stroke, setLineWidth, setStrokingColor, setFillingColor, setGraphicsState, setLineCap, setLineJoin, appendBezierCurve, fill, degrees, rgb, setDashPattern } = PDFLib;
   const doc = await PDFDocument.load(bytes, { ignoreEncryption: true, updateMetadata: false });
@@ -51,7 +53,9 @@ export async function pdfWithMarks(PDFLib, bytes, fileHash, state, { legend = tr
 
   for (let p = 0; p < pages.length; p++) {
     const key = fileHash + ':' + p;
-    const marks = state.marks.filter((m) => m.sheet === key && items.has(m.item));
+    const here = state.marks.filter((m) => m.sheet === key && items.has(m.item));
+    const marks = only ? here.filter((m) => only.has(m.item)) : here;
+    const outs = only ? here.filter((m) => !only.has(m.item)) : [];
     const notes = (state.notes || []).filter((n) => n.sheet === key);
     if (!marks.length && !notes.length) continue;
     const page = pages[p];
@@ -99,10 +103,14 @@ export async function pdfWithMarks(PDFLib, bytes, fileHash, state, { legend = tr
       }
       drawn++;
     }
+    if (outs.length) {
+      ops.push(setStrokingColor(rgb(...INK)), setDashPattern([w * 3, w * 3], 0));
+      for (const m of outs) { path(m.pts, true); ops.push(stroke()); }
+    }
     ops.push(popGraphicsState());
     page.pushOperators(...ops);
     if (notes.length) drawNotes(PDFLib, doc, page, notes, w, font, bold);
-    if (legend && marks.length) drawLegend(PDFLib, page, box, font, bold, marks, items, q, key, { rgb, degrees });
+    if (legend && marks.length) drawLegend(PDFLib, page, box, font, bold, marks, items, q, key, { rgb, degrees }, outs.length > 0);
     marked++;
   }
   doc.setProducer('TakeoffCraft (pdf-lib)');
@@ -172,7 +180,10 @@ export function cloudPath(x0, y0, x1, y1, d, op) {
   }
 }
 
-function drawLegend(PDFLib, page, box, font, bold, marks, items, q, key, { rgb, degrees }) {
+/** The legend's ink, and the outline of back-outs that are not an item of this copy. */
+const INK = [0.1, 0.12, 0.17];
+
+function drawLegend(PDFLib, page, box, font, bold, marks, items, q, key, { rgb, degrees }, outs) {
   const rot = ((page.getRotation().angle % 360) + 360) % 360;
   const x0 = box.x, y0 = box.y, x1 = box.x + box.width, y1 = box.y + box.height;
   // visual (vx, vy from the visual bottom-left, y up) → user space
@@ -194,6 +205,7 @@ function drawLegend(PDFLib, page, box, font, bold, marks, items, q, key, { rgb, 
       ...(it.conds || []).filter((c) => tq.conds?.[c.kind]).map((c) => fixed(condQty(c, tq.conds[c.kind]), c.kind === 'count' ? 0 : 2) + ' ' + UNITS[c.unit].label)].join(' + ') : t('pdf.legend.noscale');
     lines.push({ color: it.color, text: winAnsi(it.name.length > 60 ? it.name.slice(0, 59) + '…' : it.name) + '  ' + winAnsi(qty) });
   }
+  if (outs) lines.push({ text: winAnsi(t('pdf.legend.backouts')) });
   const title = winAnsi(t('pdf.legend.title'));
   const pad = fs * 0.8, lh = fs * 1.45, sw = fs * 0.9;
   const width = Math.min(Math.max(bold.widthOfTextAtSize(title, fs), ...lines.map((l) => sw + fs * 0.5 + font.widthOfTextAtSize(l.text, fs))) + pad * 2, (rot % 180 ? box.height : box.width) * 0.6);
@@ -209,7 +221,7 @@ function drawLegend(PDFLib, page, box, font, bold, marks, items, q, key, { rgb, 
   text(title, m + pad, bold);
   for (const l of lines) {
     vy -= lh;
-    rect(m + pad, vy - fs * 0.05, sw, sw * 0.8, { color: hexRgb(PDFLib, l.color) });
+    rect(m + pad, vy - fs * 0.05, sw, sw * 0.8, l.color ? { color: hexRgb(PDFLib, l.color) } : { borderColor: rgb(...INK), borderWidth: fs * 0.12, borderDashArray: [fs * 0.2, fs * 0.15] });
     text(l.text, m + pad + sw + fs * 0.5, font);
   }
 }
