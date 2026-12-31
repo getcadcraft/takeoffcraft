@@ -14,11 +14,15 @@ Open it with {{ui:Library}} at the top of the {{ui:Items}} panel.
 
 - {{ui:Import CSV…}} reads a spreadsheet saved as CSV (see the columns below). Items whose name and type are already in the library are replaced; the rest are added. Rows it cannot read are skipped, and it says which and why.
 - {{ui:Add this takeoff's items}} copies every item of the open takeoff into the library, with its rates and assembly (not its marks).
-- The estimate CSV TakeoffCraft exports ([Export the estimate](topic:export-estimate)) imports as it is: last job's prices seed the next one.
+- The estimate CSV TakeoffCraft exports ([Export the estimate](topic:export-estimate)) imports as it is: last job's prices seed the next one. Each item brings its height or depth, waste, rates and assembly. An item with a second kind of mark ({{ui:Also measure}}) comes in as one item per kind; its assembly stays with the item's own type.
 
 - {{ui:Trade packs…}} adds free assemblies for a trade, such as drywall, electrical or concrete, without prices. See [Trade packs](topic:trade-packs).
 
 {{ui:Export CSV}} saves the library as a CSV, to keep a copy, to edit it in a spreadsheet or to give it to a colleague. {{ui:Clear}} empties it (click twice).
+
+:::note
+Formulas, heights and depths are read from the estimate CSV's Notes column, so keep that column if you edit the file. An older estimate CSV has no heights or depths: the import then says how many items need one and names the first. Type it in after you add the item, or its assembly comes out wrong.
+:::
 
 :::note
 The library lives in this browser's storage. Another browser, another computer or a private window has its own (or none). Export it to move it.

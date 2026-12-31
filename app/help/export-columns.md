@@ -23,13 +23,15 @@ One row per item, followed by a row per component of its assembly (indented). Th
 | I Material | Extended material | Formula `ROUND(F*G,2)` |
 | J Labor | Extended labor | Formula `ROUND(F*H,2)` |
 | K Total | Material + labor | Formula `I+J` |
-| L Notes | Formula used, formula error, marks on sheets with no scale, wall area, perimeter | Text |
+| L Notes | Formula used, formula error, marks on sheets with no scale, height or depth, wall area, perimeter | Text |
 
 Job total row: `SUM` of columns I, J and K over every row above, and "Incomplete: see the notes above" in Notes when something was left out.
 
 A row with a formula error has no quantity or amounts; its note gives the error. The header row is frozen.
 
 In the CSV, the same columns hold plain values, Waste % is a number of percent (10 for 10%), and money is in dollars with two decimals. Text that a spreadsheet might take for a formula (starting with `=`, `+`, `-` or `@`) gets a leading `'` so it stays text.
+
+The [price library](topic:price-library) imports this CSV. It reads formulas, heights and depths from Notes.
 
 ## By sheet (XLSX only)
 
