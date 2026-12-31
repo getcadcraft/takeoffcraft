@@ -7,7 +7,7 @@
 import { t } from './i18n.js';
 import { el, ask, safeName, icon } from './ui-util.js';
 import * as U from './units.js';
-import { bidSummary, proposalPdf } from './bid.js';
+import { bidSummary, proposalPdf, markupPct4, pctLabel } from './bid.js';
 import { alternates, baseEstimate } from './model.js';
 import { createBidsUi } from './bids-ui.js';
 import { divisionTitle, signoffNote } from './export.js';
@@ -24,9 +24,21 @@ export function mountDialogs(ctx) {
     if (!model.state.items.length) { status(t('bid.empty')); return; }
     const b = model.bid();
     const pctIn = (k) => {
-      const n = el('input', { type: 'text', className: 'tc-input pct', id: 'tc-bid-' + k, inputmode: 'decimal', value: U.percentInput(b[k]), dataset: { bid: k } });
-      n.addEventListener('change', () => { const r = U.parsePercent(n.value); if (!r.ok) { n.classList.add('is-invalid'); say(r.error); return; } n.classList.remove('is-invalid'); model.setBid({ [k]: r.bp }); draw(); });
-      n.addEventListener('keydown', (e) => { if (e.key === 'Enter') { e.preventDefault(); n.dispatchEvent(new Event('change')); } });   // Enter: take it, don't make the PDF
+      const n = el('input', { type: 'text', className: 'tc-input pct', id: 'tc-bid-' + k, inputmode: 'decimal', value: U.percentInput(markupPct4(b, k) / 100), dataset: { bid: k } });
+      let taken = null;                                         // what Enter took: leaving the box after it is not another change, and the message stays
+      n.addEventListener('change', () => {
+        if (n.value === taken) return;
+        const r = U.parsePercent4(n.value);
+        if (!r.ok) { taken = null; n.classList.add('is-invalid'); say(r.error); return; }
+        n.classList.remove('is-invalid');
+        const kept = U.percentInput(r.pct4 / 100);
+        if (r.rounded) n.value = kept;                          // the box never shows another percent than the one worked with
+        taken = n.value;
+        say(r.rounded ? t('bid.pct.rounded', { pct: kept }) : '');
+        model.setBid({ [k]: Math.round(r.pct4 / 100), pct4: { [k]: r.pct4 } });
+        draw();
+      });
+      n.addEventListener('keydown', (e) => { if (e.key === 'Enter') { e.preventDefault(); taken = null; n.dispatchEvent(new Event('change')); } });   // Enter: take it, don't make the PDF
       return n;
     };
     const textIn = (k, area = false, rows = 3) => {
@@ -42,7 +54,7 @@ export function mountDialogs(ctx) {
     const draw = () => {
       const sum = bidSummary(ctx.est, model.bid(), alternates(model.state));
       table.replaceChildren(el('tbody', {}, ...sum.lines.map((l) => el('tr', { className: l.sub ? 'is-sub' : '', dataset: { bidLine: l.key } },
-        el('td', {}, l.pct ? t('bid.l.pct', { label: l.label, pct: U.percentInput(l.pct) + ' %' }) : l.label), el('td', {}, U.formatCents(l.cents)))),
+        el('td', {}, l.pct ? pctLabel(l) : l.label), el('td', {}, U.formatCents(l.cents)))),
       ...sum.alts.map((a) => el('tr', { className: 'is-alt' }, el('td', {}, t('bid.pdf.alt', { name: a.name, kind: t('alt.' + a.alt).toLowerCase() })), el('td', {}, (a.withMarkup >= 0 ? '+' : '−') + U.formatCents(Math.abs(a.withMarkup)))))));
     };
     draw();

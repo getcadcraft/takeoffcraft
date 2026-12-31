@@ -13,7 +13,7 @@ import { estimate, baseEstimate, alternates, quantities, sheetBreakdown, measure
 import { UNITS, formatFtIn, describeScale, roundTo, formatPitch, formatCents } from './units.js';
 import { estimateLayout } from './estimate-layout.js';   // 0.10 BK.149: the office standard's grouping, subtotals and heading case (nothing set = the export as it always was)
 import { t } from './i18n.js';
-import { bidSummary, bidUsed, normalBid } from './bid.js';
+import { bidSummary, bidUsed, normalBid, pctLabel } from './bid.js';
 import { originText } from './fixedqty.js';
 import { leveling } from './level.js';
 
@@ -53,6 +53,9 @@ export const csvLine = (cells) => cells.map(csvCell).join(',');
 const q4 = (v) => (Number.isFinite(v) ? roundTo(v, 4) : null);
 const dollars = (cents) => roundTo(cents / 100, 2);
 const rate = (r4) => r4 / 10000;
+const fraction = (bp) => Math.round(bp * 100) / 1e6;   // a markup's basis points → the workbook's percent value
+/** A markup's name in the workbook. Its percent cells show two decimals, so a finer percent is in the name too. */
+const sheetLine = (l) => (l.pct && !Number.isInteger(l.pct) ? pctLabel(l) : l.label);
 
 /**
  * Add-on columns after Notes (0.5 AO.6, the add-on API's export.column): [{ name, value(row, item) }] — row = an estimate row
@@ -104,7 +107,7 @@ export function estimateCsv(state, est = baseEstimate(state), columns = []) {
   if (bidUsed(state.bid)) {                                 // T19: the bid summary (markups on the base bid)
     const b = bidSummary(est, state.bid, alts);
     lines.push('', csvLine([t('bid.h')]));
-    for (const l of b.lines) lines.push(csvLine([l.label, l.pct ? (l.pct / 100) + '%' : null, null, null, null, null, null, null, null, null, dollars(l.cents), null]));
+    for (const l of b.lines) lines.push(csvLine([l.label, l.pct ? Math.round(l.pct * 100) / 10000 + '%' : null, null, null, null, null, null, null, null, null, dollars(l.cents), null]));
     for (const a of b.alts) lines.push(csvLine([t('bid.pdf.alt', { name: a.name, kind: t('alt.' + a.alt).toLowerCase() }), null, null, null, null, null, null, null, null, null, dollars(a.withMarkup), t('bid.alt.note')]));
   }
   { const sl = signoffLines(state, est); if (sl.length) lines.push('', ...sl.map((l) => csvLine([l]))); }   // 0.10 BK.62: after an empty line, like the other parts (a price-library import stops there)
@@ -215,7 +218,7 @@ function markupRows(est, bid, totalRow, firstRow) {
   let r = firstRow;
   const push = (cells, key) => { rows.push(cells); if (key) at[key] = r; r++; };
   push([{ v: t('bid.h'), s: 'bold' }]);
-  const pctRow = (key, baseF, baseV) => push([L(key).label, null, null, null, { v: L(key).pct / 10000, s: 'pct' }, null, null, null,
+  const pctRow = (key, baseF, baseV) => push([sheetLine(L(key)), null, null, null, { v: fraction(L(key).pct), s: 'pct' }, null, null, null,
     { v: dollars(baseV), f: baseF, s: 'money' }, null, { v: dollars(L(key).cents), f: 'ROUND(I' + r + '*E' + r + ',2)', s: 'money' }, t('bid.x.base')], key);
   const I = 'I' + totalRow, J = 'J' + totalRow;
   if (L('burden')) pctRow('burden', J, est.labTotal);
@@ -392,7 +395,7 @@ function bidSheet(c, out) {
   if (bidUsed(state.bid)) {                                 // T19: the bid summary
     const b = bidSummary(est, state.bid, alts);
     const rowsB = [[{ v: t('bid.h'), s: 'head' }, { v: t('bid.col.pct'), s: 'head' }, { v: t('bid.col.amount'), s: 'head' }]];
-    for (const l of b.lines) rowsB.push([l.sub ? { v: l.label, s: 'bold' } : l.label, l.pct ? { v: l.pct / 10000, s: 'pct' } : null, { v: dollars(l.cents), s: l.sub ? 'boldMoney' : 'money' }]);
+    for (const l of b.lines) rowsB.push([l.sub ? { v: l.label, s: 'bold' } : sheetLine(l), l.pct ? { v: fraction(l.pct), s: 'pct' } : null, { v: dollars(l.cents), s: l.sub ? 'boldMoney' : 'money' }]);
     if (b.alts.length) { rowsB.push([]); for (const a of b.alts) rowsB.push([t('bid.pdf.alt', { name: a.name, kind: t('alt.' + a.alt).toLowerCase() }), null, { v: dollars(a.withMarkup), s: 'money' }]); }
     out.push({ name: t('bid.sheet'), rows: rowsB, cols: [40, 10, 16], freeze: 1 });
   }
