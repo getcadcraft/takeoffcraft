@@ -47,7 +47,7 @@ For a layer, the area is the wall's own face (or the floor's or roof's plan or s
 | Category | Quantities |
 |---|---|
 | Walls | count, length, wall area (one face, openings taken out), volume |
-| Floors, slabs, ceilings and other coverings | count, plan area, volume |
+| Floors, slabs, ceilings and other coverings | count, plan area, volume; sloped surface when they lie on a slope and the file states their area |
 | Roofs | count, plan area, roof surface, volume |
 | Footings | count, plan area, volume |
 | Columns, beams and members | count, length along the member, volume |
@@ -57,6 +57,8 @@ For a layer, the area is the wall's own face (or the floor's or roof's plan or s
 | Doors, windows and everything else | count |
 
 Where the model's author stated a quantity in the file, that number is used. Otherwise the number is measured from the element's shape. Each quantity keeps a note that says which, and how many elements gave a number.
+
+A plan area is the area seen from above. An IFC file states a roof's, slab's or ramp's NetArea and GrossArea along its slope, so on a slope that number is the roof surface (the sloped surface of a slab, covering or ramp), not the plan area. The plan area is then the ProjectedArea the file states. If the file states none, it is worked out from the stated surface and the pitch of the element's shape, and its note says so. A roof of 100 SF in plan at 30 degrees has a surface of 115.47 SF. The same element lying flat has one area for both.
 
 :::note
 A wall's length measured from its shape runs end to end, so two walls that overlap at a corner both include the corner. A volume needs a closed shape: an element whose shape is not closed is counted and gives no volume. A curved or cornered wall element is measured as half of all its upright faces, and its note says so.

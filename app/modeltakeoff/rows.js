@@ -10,7 +10,8 @@
  *     row = { id, ids: [element ids], group ('wall'), cls: [..IFC classes in it], type, storey, size ({ w, h } m or null), layer (thickness m or 0),
  *             count, boxes, open, kinds: ['length', 'side', 'volume'],
  *             q: { <kind>: { sum (SI), counted, file, shape, rough } } }
- *       layered = how many of those came from a layer's thickness (not the element's own volume);
+ *       layered = how many of those came from a layer's thickness (not the element's own volume); pitch = how many plan areas came from the
+ *       stated surface and the pitch of the shape; a floor row has 'slope' among its kinds only when the file states an area along a slope;
  *       counted = elements that gave a number; file / shape = how many of those the file stated / the shape gave; rough = how many were measured
  *       as "half the upright faces" (curved or cornered: see measure.js). A box (read.js) is counted in `count` and `boxes` and gives no number.
  *   quantityItems(rows, { t, units: 'imperial' | 'metric', pick: Set<row id> | null }) → [{ key, name, unit, qty, note }]   (fixedqty.js items)
@@ -29,7 +30,7 @@ export const MAX_ITEMS = 500;                // fixedqty.js QTY_MAX_ITEMS: one q
 export const GROUPS = [
   ['wall', /^Ifc(Wall|CurtainWall)/, ['length', 'side', 'volume']],
   ['roof', /^IfcRoof/, ['plan', 'slope', 'volume']],
-  ['floor', /^Ifc(Slab|Covering|Plate|Ramp)/, ['plan', 'volume']],
+  ['floor', /^Ifc(Slab|Covering|Plate|Ramp)/, ['plan', 'slope', 'volume']],
   ['footing', /^Ifc(Footing|Pile)/, ['plan', 'volume']],
   ['column', /^IfcColumn/, ['length', 'volume']],
   ['beam', /^Ifc(Beam|Member)/, ['length', 'volume']],
@@ -58,7 +59,7 @@ const slug = (s, max) => String(s).normalize('NFKD').toLowerCase().replace(/[^a-
 export const BY = ['class', 'type', 'level', 'material', 'layer', 'size'];
 
 /** The groups whose elements are built of layers, and the face a layer's volume is that face times its thickness (the first one the element has). */
-const LAYERED = { wall: ['side'], floor: ['plan'], roof: ['slope', 'plan'] };
+const LAYERED = { wall: ['side'], floor: ['slope', 'plan'], roof: ['slope', 'plan'] };
 
 /** "Gypsum board, 12.5 mm" (the layer's thickness is part of what is priced). */
 function layerName(l) {
@@ -91,7 +92,7 @@ export function groupRows(model, { by = 'type' } = {}) {
         const kinds = KINDS_OF[group] || [];
         r = { id: 'mt:' + (slug(head.replace(/^Ifc/, ''), 14) || 'x') + ':' + (slug([type, level, size ? mmOf(size.w) + 'x' + mmOf(size.h) : ''].filter(Boolean).join(' '), 30) || 'all') + ':' + fnv(ident, 0x811c9dc5) + fnv(ident, 0x9e3779b9).slice(0, 4),
           ids: [], group, other: group === 'other' ? e.cls : '', cls: [], type, storey: level, size, layer: 0, count: 0, boxes: 0, open: 0, kinds,
-          q: Object.fromEntries(kinds.map((k) => [k, { sum: 0, counted: 0, file: 0, shape: 0, rough: 0, layered: 0, curve: 0 }])) };
+          q: Object.fromEntries(kinds.map((k) => [k, { sum: 0, counted: 0, file: 0, shape: 0, rough: 0, layered: 0, curve: 0, pitch: 0 }])) };
         rows.set(ident, r);
       }
       if (!r.cls.includes(e.cls)) r.cls.push(e.cls);
@@ -108,9 +109,11 @@ export function groupRows(model, { by = 'type' } = {}) {
         if (v.layer) a.layered++;
         if (!v.exact) a.rough++;
         if (v.curve) a.curve++;
+        if (v.pitch) a.pitch++;
       }
     }
   }
+  for (const r of rows.values()) if (r.group === 'floor' && !r.q.slope.file) r.kinds = r.kinds.filter((k) => k !== 'slope');
   const order = [...GROUPS.map((g) => g[0]), 'other'];
   return [...rows.values()].sort((a, b) => order.indexOf(a.group) - order.indexOf(b.group) || a.other.localeCompare(b.other)
     || a.type.localeCompare(b.type, undefined, { numeric: true }) || a.storey.localeCompare(b.storey, undefined, { numeric: true })
@@ -159,10 +162,11 @@ export function quantityItems(rows, { t, units = 'imperial', pick = null } = {})
       else parts.push(t(a.file ? 'mt.note.file' : 'mt.note.shape'));
       if (a.rough) parts.push(t('mt.note.rough', { n: a.rough }));
       if (a.curve) parts.push(t('mt.note.curve', { n: a.curve }));
+      if (a.pitch) parts.push(t('mt.note.pitch', { n: a.pitch }));
       if (a.layered) parts.push(t('mt.note.layer', { n: a.layered }));
       if (k === 'volume' && r.open) parts.push(t('mt.note.open', { n: r.open }));
       if (r.boxes) parts.push(t('mt.note.boxes', { n: r.boxes }));
-      items.push({ key: r.id + ':' + k, name: label + ': ' + t('mt.kind.' + k), unit, qty: round(a.sum * f), note: parts.join(' ').slice(0, 400) });
+      items.push({ key: r.id + ':' + k, name: label + ': ' + t(k === 'slope' && r.group === 'floor' ? 'mt.kind.sloped' : 'mt.kind.' + k), unit, qty: round(a.sum * f), note: parts.join(' ').slice(0, 400) });
     }
   }
   return items;
