@@ -38,6 +38,12 @@ export function mountClipboard(mc) {
   }
   const itemList = (names) => names.map((n) => '"' + n + '"').join(', ');   // i18n-ignore: quotes around names
 
+  /** Added back-outs that take area out of nothing yet, in words for the status bar ('' when there are none). */
+  function backoutNote(ids) {
+    const idle = ids.map((id) => model.item(id)).filter((i) => i.backout && !i.backoutOf.length);
+    return idle.length ? ' ' + t('paste.backout', { n: idle.length, items: itemList(idle.map((i) => i.name)) }) : '';
+  }
+
   function copySelection(quiet = false) {
     endPaste();
     const ids = selIds();
@@ -65,7 +71,7 @@ export function mountClipboard(mc) {
     const r = wire && readClip(wire);
     if (!r?.ok) return;
     const out = pasteClip(model, r.clip, { label: t('undo.item.dup') });
-    if (out?.items?.length) { setActive(out.items[0]); status(t('item.dup.done', { item: model.item(out.items[0]).name })); }
+    if (out?.items?.length) { setActive(out.items[0]); status(t('item.dup.done', { item: model.item(out.items[0]).name }) + backoutNote(out.items), 9000); }
   }
   /** Can these marks go on the open sheet? Says why not. */
   function pasteRefused(clip, inPlace) {
@@ -81,7 +87,7 @@ export function mountClipboard(mc) {
     const out = pasteClip(model, clip, { label: t('undo.item.paste') });
     if (!out?.items?.length) return;
     setActive(out.items[0]);
-    status(t('paste.items', { n: out.items.length, items: itemList(out.items.map((id) => model.item(id).name)) }));
+    status(t('paste.items', { n: out.items.length, items: itemList(out.items.map((id) => model.item(id).name)) }) + backoutNote(out.items), 9000);
   }
   function startPaste(inPlace) {
     if (d3.on) close3d();            // a paste is put down on the flat sheet
@@ -127,7 +133,7 @@ export function mountClipboard(mc) {
     try { out = pasteClip(model, clip, { sheet: mc.cur.key, dx, dy, label, area: app.curArea }); } catch (err) { status(t('paste.failed', { reason: err.message }), 9000); return; }
     if (!out) { status(t('paste.nothing')); return; }
     setSelection(out.marks);
-    const added = out.items.length ? ' ' + t('paste.items', { n: out.items.length, items: itemList(out.items.map((id) => model.item(id).name)) }) : '';
+    const added = out.items.length ? ' ' + t('paste.items', { n: out.items.length, items: itemList(out.items.map((id) => model.item(id).name)) }) + backoutNote(out.items) : '';
     status(t('paste.done.' + kind, { n: out.marks.length }) + added + ' ' + t('undo.hint', { mod: modKey }), 9000);
     refresh();
   }

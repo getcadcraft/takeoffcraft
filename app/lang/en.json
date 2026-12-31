@@ -780,6 +780,7 @@
     "undo.item.dup": "Undo label.",
     "undo.item.paste": "Undo label.",
     "paste.items": "{items}: item names in quotes; {n} how many.",
+    "paste.backout": "Status bar, after paste.items or item.dup.done; {items}: item names in quotes; {n} how many. These items are back-outs (item.backout). One line: keep it short.",
     "undo.paste": "Undo label.",
     "undo.duplicate": "Undo label.",
     "undo.inplace": "Undo label.",
@@ -2313,6 +2314,10 @@
   "paste.items": {
     "one": "Added {items} with its assembly.",
     "other": "Added {items} with their assemblies."
+  },
+  "paste.backout": {
+    "one": "{items} takes area out of nothing yet: tick the items in its settings.",
+    "other": "{items} take area out of nothing yet: tick the items in their settings."
   },
   "paste.empty": "Nothing to paste: select marks and copy them first ({mod}+C).",
   "dup.none": "Select marks to duplicate first.",
