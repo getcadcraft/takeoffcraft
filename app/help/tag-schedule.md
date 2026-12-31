@@ -16,7 +16,7 @@ keywords: tags, tag schedule, building model, bimcraft, ifc, quantities, csv, sc
 
 Rows with the same tag are added together. Tags are the same when they differ only in capitals or in extra spaces. Any other difference, in any script, makes another tag: `W-1`, `W.1` and `W 1` are three quantities, and `+3.00` and `-3.00` are two. Rows with no tag are added together in one quantity named "—".
 
-A cell that is not a number is left out and counted in the summary. One schedule brings in at most 500 tags, those with the largest quantities, from its first 100,000 rows. If it holds more, the dialog and the status line say how many were left out. To bring those in too, split the schedule into files with different names.
+A cell that is not a number is left out and counted in the summary. One schedule brings in at most 500 tags, those with the largest quantities, from its first 100,000 rows. If it holds more, the dialog and the status line say how many were left out. To bring in every tag, split the schedule into files with different names and bring those in instead of the whole schedule.
 
 Bringing the same schedule again updates the quantities you already have instead of adding more; their names, rates and waste stay yours.
 
@@ -24,4 +24,4 @@ Bringing the same schedule again updates the quantities you already have instead
 
 A typed quantity is not measured on a sheet, so it has no marks. Nothing is sent anywhere; the file is read here.
 
-In a takeoff saved with an earlier version, one quantity can hold different tags added together: tags that differ only in punctuation or accents, long tags that differ only at the end, or any tags not written in Latin letters. Bring the schedule in again, with the same file name, to take them apart. The quantity goes on as the tag it is named after and keeps its rates and waste. The other tags come in as new quantities with no rates yet. If you had renamed the quantity, it goes on as the one of its tags with the largest quantity. The dialog names the quantities to check.
+In a takeoff saved with an earlier version, one quantity can hold different tags added together: tags that differ only in punctuation or accents, long tags that differ only at the end, or any tags not written in Latin letters. Bring the schedule in again, with the same file name, to take them apart. The quantity goes on as the tag it is named after and keeps its rates and waste. The other tags come in as new quantities with no rates yet. If no tag in the schedule has its name, because you renamed it or the tag is gone, it goes on as the one of its tags with the largest quantity: check its name and rates. The dialog names the quantities that may hold several tags. From then on, bring the schedule in with this version or a newer one, because an earlier version would add every tag a second time.

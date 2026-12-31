@@ -6,7 +6,7 @@
  */
 import { ask, safeName, el, bytes } from './ui-util.js';
 import { t } from './i18n.js';
-import { isQuantities, readQuantities, importQuantities } from './fixedqty.js';
+import { isQuantities, readQuantities, importQuantities, sharedText } from './fixedqty.js';
 import { matchFiles } from './pdfset.js';
 import { olderCopy } from './model.js';
 
@@ -65,7 +65,7 @@ export function mountProject(ctx) {
     try { o = importQuantities(model, r); } catch (err) { status(err.message, 12000); return false; }
     const msg = [t('qty.in.done', { file: name, app: r.app, added: o.added, updated: o.updated, same: o.same })];
     if (o.unitChanged.length) msg.push(t('qty.in.unit', { items: ctx.itemList(o.unitChanged) }));
-    if (o.shared.length) msg.push(t('qty.in.shared', { items: ctx.itemList(o.shared) }));
+    msg.push(...sharedText(o.shared, ctx.itemList));
     if (r.skipped) msg.push(t('qty.in.skipped', { n: r.skipped }));
     msg.push(...more);   // sentences the sender adds (tagqty-ui.js: what a limit left out)
     if (o.ids.length) ctx.setActive(o.ids[0], false);

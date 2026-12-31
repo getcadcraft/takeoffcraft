@@ -51,8 +51,12 @@ export function guess(sched) {
 }
 const slug = (s) => String(s).toLowerCase().normalize('NFKD').replace(/[̀-ͯ]/g, '').replace(/[^a-z0-9]+/g, '-').replace(/^-|-$/g, '').slice(0, 50) || 'none';
 const UNSEEN = /[\u00ad\u061c\u200b\u200e\u200f\u2060\ufeff]/g;   // soft hyphen, direction marks, zero-width spaces
-/** What two cells of the same tag have in common. A row with no tag is on a line of its own, "—". */
-const tagOf = (cell) => clean(String(cell ?? '').replace(UNSEEN, ''), Infinity).normalize('NFC').toLowerCase() || '—';
+/** What two cells of the same tag have in common. A row with no tag is on a line of its own, "—". A character nobody sees stays in the tag where the earlier key
+ *  read a break ("W<it>1" was w-1, "W1" was w1): a takeoff has an item for each, and one tag for both would leave the other item behind with its old quantity. */
+const tagOf = (cell) => {
+  const all = String(cell ?? ''), seen = all.replace(UNSEEN, '');
+  return clean(seen === all || slug(seen) === slug(all) ? seen : all, Infinity).normalize('NFC').toLowerCase() || '—';
+};
 /** FNV-1a, 64 bit, of the text's UTF-8 bytes. */
 const fnv = (s) => { let h = 0xcbf29ce484222325n; for (const b of new TextEncoder().encode(s)) h = BigInt.asUintN(64, (h ^ BigInt(b)) * 0x100000001b3n); return h.toString(36); };
 /** A tag's key: readable, and with a fingerprint when the readable part is not the whole tag. Takeoffs keep it: a change here would add every quantity again. */

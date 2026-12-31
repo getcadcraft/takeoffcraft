@@ -6,7 +6,7 @@
  */
 import { el } from './ui-util.js';
 import { readSchedule, guess, build, MAX_ROWS } from './tagqty.js';
-import { QTY_MAX_ITEMS, sharedBefore } from './fixedqty.js';
+import { QTY_MAX_ITEMS, sharedBefore, sharedText } from './fixedqty.js';
 import { UNITS_FOR } from './units.js';
 import { t } from './i18n.js';
 
@@ -34,7 +34,7 @@ export function mountTagQty(ctx) {
   /** What the limits leave out: rows past the first MAX_ROWS, and tags past QTY_MAX_ITEMS. */
   const leftOut = (b) => [...(sched.over ? [t('eg915.over.rows', { max: MAX_ROWS, n: sched.over })] : []), ...(b?.dropped ? [t('eg915.over.tags', { max: QTY_MAX_ITEMS, n: b.dropped, rows: b.droppedRows })] : [])];
   /** Items that held several tags in a takeoff saved before each had its own (the import says it too). */
-  const together = (b) => { const names = b?.ok ? sharedBefore(ctx.model.state, b.file) : []; return names.length ? [t('qty.in.shared', { items: ctx.itemList(names) })] : []; };
+  const together = (b) => (b?.ok ? sharedText(sharedBefore(ctx.model.state, b.file), ctx.itemList) : []);
   function addNow() {
     const b = preview();
     if (!b?.ok) { ctx.status(t('eg915.file.err', { file: name, why: t('eg915.err.' + (b?.error || 'none')) }), 12000); return null; }

@@ -68,9 +68,9 @@ export function findImported(state, app, project, key) {
 }
 
 /**
- * Items of the takeoff that still have an earlier key: which of the file's items goes on in each. → { of: Map file item → takeoff item, shared: [names] }
- * Of several items with that earlier key it is the one of the same name, else (renamed by the estimator) the first; the others are new. `shared` names
- * the takeoff items with more than one: they may hold a sum.
+ * Items of the takeoff that still have an earlier key: which of the file's items goes on in each. → { of: Map file item → takeoff item, shared: [{ name, as }] }
+ * Of several items with that earlier key it is the one of the same name, else (renamed by the estimator, or no longer in the file) the first; the others are
+ * new. `shared`: the takeoff items with more than one, which may hold a sum; `as`: the file item's name where it is not the item's own.
  */
 function earlier(state, file) {
   const of = new Map(), shared = [], byWas = new Map();
@@ -78,17 +78,21 @@ function earlier(state, file) {
   for (const [was, list] of byWas) {
     const it = findImported(state, file.app, file.project, was);
     if (!it) continue;
-    of.set(list.find((q) => q.name.toLowerCase() === it.name.toLowerCase()) || list[0], it);
-    if (list.length > 1) shared.push(it.name);
+    const own = list.find((q) => q.name.toLowerCase() === it.name.toLowerCase());
+    of.set(own || list[0], it);
+    if (list.length > 1) shared.push({ name: it.name, as: own ? null : list[0].name });
   }
   return { of, shared };
 }
-/** The names of the takeoff's items that may hold a sum of several of the file's items: said before they come in. */
+/** The takeoff's items that may hold a sum of several of the file's items: said before they come in. */
 export const sharedBefore = (state, file) => earlier(state, file).shared;
+/** The sentences about them (none → []); itemList(names) puts them in quotes. */
+export const sharedText = (shared, itemList) => (shared.length ? [t('qty.in.shared', { items: itemList(shared.map((s) => s.name)) }),
+  ...shared.filter((s) => s.as).map((s) => t('qty.in.shared.as', { item: itemList([s.name]), tag: itemList([s.as]) }))] : []);
 
 /**
  * Bring a read file's quantities into the takeoff — ONE undo step. New keys become typed quantities (no rates: the estimator
- * prices them); known keys update their quantity (and unit, said). → { added, updated, same, unitChanged: [names], shared: [names], ids }
+ * prices them); known keys update their quantity (and unit, said). → { added, updated, same, unitChanged: [names], shared (see earlier), ids }
  */
 export function importQuantities(model, file) {
   const out = { added: 0, updated: 0, same: 0, unitChanged: [], shared: [], ids: [] };

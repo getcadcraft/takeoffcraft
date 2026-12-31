@@ -137,6 +137,20 @@ const saved = (items) => { const t = new Takeoff(); importQuantities(t, readQuan
   const r = await app(t)(areas([['W-1', 10], ['W.1', 20]]));
   same(list(t), ['Exterior walls 20 m²', 'W-1 10 m²'], 'a renamed one is not left behind with the old sum');
   ok(r.shown.includes('Exterior walls: different tags may have been added together'), 'it names the item to look at', r.said);
+  ok([r.shown, r.said].every((s) => s.includes('Exterior walls goes on as the tag W.1: check its name and rates.')), 'and the tag whose quantity it now has', r.said);
+}
+{
+  // the tag it is named after has left the schedule: the item goes on as the largest that is left, and that is said
+  const t = saved([['tags:none', 'דלת', 6]]);
+  const r = await app(t)(areas([['חלון', 2], ['קיר', 3]]));
+  same(list(t), ['דלת 3 m²', 'חלון 2 m²'], 'the old sum of 6 does not stay: 2 + 3 = 5');
+  ok([r.shown, r.said].every((s) => s.includes('דלת goes on as the tag קיר')), 'the item that now has another tag is named', r.said);
+}
+{
+  // an invisible character between two letters or digits was a break in the earlier key: these two were items of their own, and stay so
+  const t = saved([['tags:w-1', 'W\u200b1', 20], ['tags:w1', 'W1', 10]]);
+  await app(t)(areas([['W1', 11], ['W\u200b1', 22]]));
+  same(t.state.items.map((i) => i.qty), [22, 11], 'neither is left behind with its old quantity: 22 + 11 = 33');
 }
 
 // ---- what a limit leaves out is said, before and after
@@ -150,6 +164,8 @@ const saved = (items) => { const t = new Takeoff(); importQuantities(t, readQuan
   ok(r.shown.includes('120 tags (rows: 220)') && r.said.includes('120 tags (rows: 220)') && r.said.includes('at most 500'), 'the dialog and the status line say 120 tags, 220 rows', r.said || r.shown.slice(0, 500));
   const all = await app(new Takeoff())('Tag\n' + rows.slice(0, 1000).join('\n') + '\n');
   ok(all.groups === 500 && !all.shown.includes('at most') && !all.said.includes('at most'), 'nothing is said when all 500 fit', all.said);
+  const one = await app(new Takeoff())('Tag\n' + rows.slice(0, 1002).join('\n') + '\n');
+  ok(one.said.includes('Left out: the tag with the smallest quantity (rows: 2).'), 'one tag of 2 rows too many', one.said);
 }
 {
   const t = new Takeoff();
