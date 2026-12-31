@@ -140,7 +140,8 @@ export function needsOf(est) {
   return out;
 }
 
-const words = (k) => new Set(k.split(' ').filter(Boolean));
+/** The words of a name, each with how often it is there. */
+const words = (k) => { const m = new Map(); for (const w of k.split(' ')) if (w) m.set(w, (m.get(w) || 0) + 1); return m; };
 /** A name or SKU as it is written, less its case, accents, kind of dash and spacing (keyOf also drops the marks, which are part of a SKU: "A-1" is not "type A 1-hour"). */
 const written = (s) => String(s ?? '').normalize('NFKD').toLowerCase().replace(/[\u0300-\u036f]/g, '').replace(/[\u2010-\u2015\u2212]/g, '-').replace(/\s+/g, ' ').trim();
 /** What a name in the takeoff or the Library, and a supplier row, are compared by (worked out once: a file can hold 20,000 rows). */
@@ -151,7 +152,8 @@ const offered = (row) => {
   const digits = sku.replace(/\D/g, '').length, not = oneWord ? !digits && sku === key : !digits || sku.includes(' ') || (digits < 5 && !sku.match(/\p{L}/u));
   return { row, key, parts: words(key), sku: not ? '' : sku, oneWord };
 };
-const allIn = (a, b) => { for (const x of a) if (!b.has(x)) return false; return true; };
+/** Is all of one name in the other, each word as often: "studs 3-5/8 in, 8 ft" has two 8s, so it is not in "studs 3-5/8 in, 9 ft". */
+const allIn = (a, b) => { for (const [w, n] of a) if (!(b.get(w) >= n)) return false; return true; };
 /** Is this SKU in the text, whole: "dws-114" is in "screw dws-114, coarse" and not in "screw dws-114-b" or "dws-1145". */
 function skuIn(text, sku) {
   for (let i = text.indexOf(sku); i >= 0; i = text.indexOf(sku, i + 1)) {

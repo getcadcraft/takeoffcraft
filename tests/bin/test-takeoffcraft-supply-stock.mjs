@@ -109,6 +109,16 @@ const other = (n, what = 'Other part') => Array.from({ length: n }, (_, i) => wh
   eq(d.row('Stud anchor bolt').exact, false, 'in the check, a part name inside the item\'s name is a similar name');
 }
 
+{ // one row for one height: the 8 of "3-5/8 in" is not the 8 of "8 ft", so the other heights are no similar names, for the price and in the check
+  const wall = (ft) => 'Gypsum partition, 1/2 in, one layer each side, steel studs 3-5/8 in at 16 in o.c., ' + ft + ' ft high', heights = [8, 9, 10, 12];
+  const d = desk(Object.fromEntries(heights.map((ft) => [wall(ft), { type: 'fixed', unit: 'LF', qty: 100 }])), heights.map((ft) => entry(wall(ft), 'LF', 0)));
+  const read = await d.add('walls.csv', ['Item,In stock,Unit,Price', '"' + wall(8) + '",60,LF,9.00']), s = d.price();
+  eq(d.shelf.lib.map((x) => x.mat), [90000, 0, 0, 0], 'only the 8 ft partition takes the 9.00');
+  ok(s.includes('went into 1 of 4 Library entries') && read.includes('1 match the takeoff'), 'and the status line says so', [read, s]);
+  eq(d.res().rows.map((r) => [r.name, r.exact, r.short]), [[wall(8), true, 40]], 'the check: the 8 ft one is short by 100 − 60 = 40');
+  eq(d.res().unmatched.map((n) => n.name), heights.slice(1).map(wall), 'the others have no supplier row: they are not compared with the stock of the 8 ft one');
+}
+
 // ---- 3. a SKU with a hyphen, dot or slash in it ----
 {
   const found = async (name, ...skus) => { const d = desk({ [name]: 25 }); await d.add('s.csv', ['Item,SKU,In stock', ...skus.map((k, i) => 'Zz' + i + ',' + k + ',' + (i + 1) * 10)]); const r = d.row(name); return r ? [r.row.sku, r.exact, r.short] : null; };
