@@ -5,8 +5,10 @@
  *
  *   snapshotOf(est, { label, when }) → { label, when, total, lines: [{ key, name, unit, qty, total, rated, kind, item }] }
  *       est = baseEstimate(state) (model.js): one line per estimate row that has a quantity (a formula error has none). Quantities are kept to 6 decimals, money in whole cents.
- *   diff(before, after, { hideUnchanged }) → { lines, shown, totals: { money, moneyBefore, moneyAfter, added, gone, changed, same, byUnit: [{ unit, diff }] }, before, after }
- *       a line is matched by its key (item id, kind, part) and, when the two takeoffs are different files, by its name and unit; a line only on one side is `new` or `gone`;
+ *   diff(before, after, { hideUnchanged, byName }) → { lines, shown, totals: { money, moneyBefore, moneyAfter, added, gone, changed, same, byUnit: [{ unit, diff }] }, before, after }
+ *       one takeoff before and after a revision: a line is matched by its key (item id, kind, part; a chosen bid by its package) while its unit is the same, and what is left by name and unit;
+ *       `byName` (two takeoff files, whose ids say nothing about each other): by name and unit only. Lines that share a name and unit are then added together: nothing says which is which.
+ *       A row's `items` are the ids of the items it stands for. A line only on one side is `new` or `gone`;
  *       `same` means the quantity and the money are both unchanged (to 6 decimals / the cent); money is null for a line with no rate on either side.
  *   cleanQchg(raw) → the record kept in the project file { at, before, old, now } | null (untrusted)
  *   changesCsv(d, info), changesRows(d, info) (worksheet rows for xlsx.js), changesPdf(PDFLib, d, info) → bytes
@@ -27,7 +29,7 @@ export function snapshotOf(est, { label = '', when = new Date().toISOString() } 
     if (r.error || !fin(r.qty)) continue;
     const has = (r.mat || 0) !== 0 || (r.lab || 0) !== 0 || !!r.crew;
     lines.push({
-      key: r.kind + ':' + (r.itemId || '') + ':' + (r.compId || r.cond || ''), name: r.name, unit: String(r.unit || ''), qty: q6(r.qty), total: Math.round(fin(r.total) ? r.total : 0), rated: has,
+      key: r.kind + ':' + (r.itemId || r.pkg || '') + ':' + (r.compId || r.cond || ''), name: r.name, unit: String(r.unit || ''), qty: q6(r.qty), total: Math.round(fin(r.total) ? r.total : 0), rated: has,
       kind: r.kind, item: r.itemId || '', ...(r.kind === 'component' ? { owner } : {}), ...(r.kind === 'condition' ? { cond: r.cond || '' } : {}),
     });
     if (lines.length >= MAX_LINES) break;
@@ -36,23 +38,34 @@ export function snapshotOf(est, { label = '', when = new Date().toISOString() } 
 }
 
 const norm = (s) => String(s).trim().toLowerCase().replace(/\s+/g, ' ');
-const nameKey = (l) => [l.kind, norm(l.name), norm(l.unit), l.cond || '', norm(l.owner || '')].join('|');
+/** Lines not matched yet, by name and unit; a part or a second condition also by the name and unit of its item. → Map(name → [line]) */
+function named(lines, used) {
+  const unitOf = new Map(lines.filter((l) => l.kind === 'item').map((l) => [l.item, l.unit]));
+  const out = new Map();
+  for (const l of lines) {
+    if (used.has(l)) continue;
+    const k = [l.kind, l.name, l.unit, l.cond || '', l.owner || '', l.kind === 'item' ? '' : unitOf.get(l.item) || ''].map(norm).join('\n');
+    (out.get(k) || out.set(k, []).get(k)).push(l);
+  }
+  return out;
+}
+/** Several lines as one: their quantities and money added. */
+const added = (list) => (list.length === 1 ? list[0] : { ...list[0], qty: q6(list.reduce((n, l) => n + l.qty, 0)), total: list.reduce((n, l) => n + l.total, 0), rated: list.some((l) => l.rated), items: [...new Set(list.map((l) => l.item).filter(Boolean))] });
 
-export function diff(before, after, { hideUnchanged = false } = {}) {
-  const byKey = new Map(before.lines.map((l) => [l.key, l]));
+export function diff(before, after, { hideUnchanged = false, byName = false } = {}) {
   const used = new Set();
   const out = [];
-  const pairs = [];
-  const unmatchedAfter = [];
-  for (const a of after.lines) { const b = byKey.get(a.key); if (b) { used.add(b); pairs.push([b, a]); } else unmatchedAfter.push(a); }
-  // two takeoffs that are different files: the same names in the same unit are the same item
-  const byName = new Map();
-  for (const b of before.lines) if (!used.has(b)) { const k = nameKey(b); (byName.get(k) || byName.set(k, []).get(k)).push(b); }
-  const loose = [];
-  for (const a of unmatchedAfter) {
-    const list = byName.get(nameKey(a));
-    const b = list?.shift();
-    if (b) { used.add(b); pairs.push([b, a]); } else loose.push(a);
+  const pairs = [];   // [before | null, after | null, place in the table]
+  if (!byName) {
+    const byKey = new Map(before.lines.map((l) => [l.key, l]));
+    after.lines.forEach((a, i) => { const b = byKey.get(a.key); if (b && !used.has(b) && norm(b.unit) === norm(a.unit)) { used.add(b).add(a); pairs.push([b, a, i]); } });
+  }
+  const was = named(before.lines, used), now = named(after.lines, used);
+  const place = new Map([...after.lines, ...before.lines].map((l, i) => [l, i]));   // the open takeoff's order, then what is gone
+  for (const k of new Set([...now.keys(), ...was.keys()])) {
+    const b = was.get(k), a = now.get(k);
+    if (byName || (a && b)) pairs.push([b ? added(b) : null, a ? added(a) : null, place.get((a || b)[0])]);
+    else for (const l of a || b) pairs.push([b ? l : null, a ? l : null, place.get(l)]);
   }
   const make = (b, a) => {
     const qb = b ? b.qty : null, qa = a ? a.qty : null, d = (qa || 0) - (qb || 0);
@@ -61,11 +74,9 @@ export function diff(before, after, { hideUnchanged = false } = {}) {
     const same = !!(a && b) && Math.abs(d) <= EPS && (money === null || money === 0);
     const status = !b ? 'new' : !a ? 'gone' : same ? 'same' : 'changed';
     const ref = a || b;
-    return { key: ref.key, name: ref.name, owner: ref.owner || '', kind: ref.kind, cond: ref.cond || '', item: ref.item, unit: ref.unit, before: qb, now: qa, diff: Math.abs(d) <= EPS ? 0 : d, pct: qb > 0 && Math.abs(d) > EPS ? (d / qb) * 100 : (qb > 0 ? 0 : null), money, status };
+    return { key: ref.key, name: ref.name, owner: ref.owner || '', kind: ref.kind, cond: ref.cond || '', item: ref.item, items: ref.items || (ref.item ? [ref.item] : []), unit: ref.unit, before: qb, now: qa, diff: Math.abs(d) <= EPS ? 0 : d, pct: qb > 0 && Math.abs(d) > EPS ? (d / qb) * 100 : (qb > 0 ? 0 : null), money, status };
   };
-  const order = new Map(after.lines.map((l, i) => [l, i]));
-  const rows = pairs.map(([b, a]) => ({ r: make(b, a), i: order.get(a) })).concat(loose.map((a) => ({ r: make(null, a), i: order.get(a) }))).sort((x, y) => x.i - y.i).map((x) => x.r);
-  for (const b of before.lines) if (!used.has(b)) rows.push(make(b, null));
+  const rows = pairs.sort((x, y) => x[2] - y[2]).map(([b, a]) => make(b, a));
   const totals = { money: 0, moneyBefore: before.total, moneyAfter: after.total, added: 0, gone: 0, changed: 0, same: 0, byUnit: [] };
   const units = new Map();
   for (const r of rows) {
