@@ -257,7 +257,11 @@ export class Takeoff {
 
   // ---- edits (each one undo step) ----
   addFile(f) {
-    if (this.state.files.some((x) => x.hash === f.hash)) return false;
+    const have = this.state.files.find((x) => x.hash === f.hash);
+    if (have) {
+      if (!have.size) Object.assign(have, { name: f.name, size: f.size, pages: f.pages });   // listed again by readProject, with a name that stands in: this is the plan itself
+      return false;
+    }
     // not an undo step: opening a PDF is not an edit of the takeoff
     this.state.files.push({ hash: f.hash, name: f.name, size: f.size, pages: f.pages });
     return true;
@@ -912,8 +916,38 @@ export function olderCopy(file) {
   return obj;
 }
 
-/** Validate + normalise a project file. → { ok, state, warnings } | { ok: false, error } */
+/** A sheet's key: its plan's hash and its page index. */
+const SHEET_RE = /^[0-9a-f]{64}:\d{1,6}$/;
+
+/** The plans (hashes) a project file's sheets and marks are on and its list of plans does not name. */
+function unlistedPlans(json) {
+  const listed = new Set((Array.isArray(json?.files) ? json.files : []).map((f) => f?.hash));
+  const keys = new Set([...Object.keys(json?.sheets && typeof json.sheets === 'object' ? json.sheets : {}), ...(Array.isArray(json?.marks) ? json.marks : []).map((m) => m?.sheet)]);
+  return [...new Set([...keys].filter((k) => typeof k === 'string' && SHEET_RE.test(k)).map((k) => k.split(':')[0]))].filter((h) => !listed.has(h));
+}
+
+/**
+ * Validate + normalise a project file. → { ok, state, warnings } | { ok: false, error }
+ * Up to 0.17, Undo could take a plan off the list while work went on on its sheets, so a file can hold that work and not name the
+ * plan. Such a plan is listed again when a scale, a floor level or a sound mark is on it: with a name that stands in, no size and
+ * the pages known of, until its PDF is opened (Takeoff.addFile).
+ */
 export function readProject(json) {
+  const lost = unlistedPlans(json);
+  if (!lost.length) return readFile(json);
+  const listing = (hashes) => readFile({ ...json, files: [...(Array.isArray(json.files) ? json.files : []), ...hashes.map((hash) => ({ hash }))] });
+  let r = listing(lost);
+  if (!r.ok) return r;
+  const pages = new Map(), used = [...Object.keys(r.state.sheets).filter((k) => r.state.sheets[k].scale || r.state.sheets[k].level !== undefined), ...r.state.marks.map((m) => m.sheet)];
+  for (const k of used) { const [h, i] = k.split(':'); pages.set(h, Math.max(pages.get(h) || 0, Number(i) + 1)); }
+  const back = new Set(lost.filter((h) => pages.has(h)));
+  if (back.size < lost.length) r = listing([...back]);   // nothing sound is on the others: they stay off the list
+  if (!back.size) return r;
+  r.state.files.forEach((f, i) => { if (back.has(f.hash)) { f.name = t('file.unlisted', { n: i + 1 }); f.pages = pages.get(f.hash); } });
+  r.warnings.unshift(t('file.warn.unlisted', { n: back.size, marks: t('n.marks', { n: r.state.marks.filter((m) => back.has(m.sheet.split(':')[0])).length }) }));
+  return r;
+}
+function readFile(json) {
   const fail = (e) => ({ ok: false, error: e });
   if (!json || typeof json !== 'object' || json.format !== FORMAT) return fail(t('file.err.format'));
   if (!(json.version >= 1)) return fail(t('file.err.version'));
@@ -931,7 +965,7 @@ export function readProject(json) {
     state.files.push({ hash: f.hash, name: str(f.name, 255) || 'drawing.pdf', size: int(f.size, 0, 1e13), pages: int(f.pages, 0, 1e6) });
   }
   const known = new Set(state.files.map((f) => f.hash));
-  const sheetOk = (k) => typeof k === 'string' && /^[0-9a-f]{64}:\d{1,6}$/.test(k) && known.has(k.split(':')[0]);
+  const sheetOk = (k) => typeof k === 'string' && SHEET_RE.test(k) && known.has(k.split(':')[0]);
   for (const [k, v] of Object.entries(json.sheets && typeof json.sheets === 'object' ? json.sheets : {})) {
     if (!sheetOk(k)) continue;
     const sc = v?.scale;

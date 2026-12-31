@@ -686,6 +686,8 @@
     "discard.discard": "Button.",
     "discard.save": "Button.",
     "missing.file": "A PDF the takeoff needs; {size} like 2.4 MB.",
+    "file.unlisted": "Stands in for a plan's file name (under Sheets, in exports) until its PDF is opened; {n} is its place in the takeoff's list of plans.",
+    "file.warn.unlisted": "Status bar, right after open.project.done; {n} plans, {marks} is n.marks. One line: keep it short.",
     "sheetbar.scale": "Sheet bar; {scale} like 1/4\" = 1'-0\".",
     "rescale.title": "Dialog title.",
     "rescale.ok": "Button.",
@@ -1971,6 +1973,11 @@
   "file.err.version": "This project file has no version.",
   "file.err.newer": "This project was saved by a newer TakeoffCraft. Open it there.",
   "file.warn.hash": "A file entry without a valid hash was skipped.",
+  "file.unlisted": "Plan {n} (its name was not in the file)",
+  "file.warn.unlisted": {
+    "one": "1 plan missing from the file's list was put back. Its scales and {marks} show when its PDF is open.",
+    "other": "{n} plans missing from the file's list were put back. Their scales and {marks} show when their PDFs are open."
+  },
   "file.warn.dropped": {
     "one": "1 mark was damaged and left out.",
     "other": "{n} marks were damaged and left out."
