@@ -215,6 +215,7 @@
     "qty.in.failed": "Status line.",
     "qty.in.done": "Status line after bringing quantities in.",
     "qty.in.unit": "Status line; {items} = quoted item names.",
+    "qty.in.shared": "Bringing a tag schedule in again: said in its dialog, and in the status line after; {items} = quoted item names.",
     "qty.in.skipped": "Status line.",
     "ifc43.none": "Status line; {file} = the IFC file, {schema} = its schema name: no roads, rails, bridges or other infrastructure elements found.",
     "ifc43.failed": "Status line; {file}, {error}: the IFC file could not be read.",
@@ -3312,6 +3313,7 @@
   "qty.in.failed": "Could not bring in {file}: {error}",
   "qty.in.done": "Quantities from {app} ({file}): {added} added, {updated} updated, {same} unchanged.",
   "qty.in.unit": "The unit changed for {items}: check the rates.",
+  "qty.in.shared": "{items}: different tags may have been added together here. Each tag gets its own item, and the new ones have no rates yet.",
   "qty.in.skipped": "{n} entries were left out (missing key, unit or quantity).",
   "ifc43.none": "{file} ({schema}) holds no IFC 4.3 infrastructure elements (roads, rails, bridges, courses, curbs, earthworks …), so nothing was brought in.",
   "ifc43.failed": "Could not read {file}: {error}",
@@ -4342,6 +4344,11 @@
   "eg915.unit": "Unit",
   "eg915.mult": "Multiply by",
   "eg915.summary": "{n} quantities will be added or updated; {skipped} cells were not numbers and were left out.",
+  "eg915.over.rows": "Only the first {max} rows are read. Rows left out: {n}.",
+  "eg915.over.tags": {
+    "one": "One schedule brings in at most {max} tags. Left out: the tag with the smallest quantity (rows: {rows}).",
+    "other": "One schedule brings in at most {max} tags. Left out: the {n} tags (rows: {rows}) with the smallest quantities."
+  },
   "eg915.more": "And {n} more.",
   "eg915.add": "Add the quantities",
   "eg915.file.bad": "{file} could not be read.",

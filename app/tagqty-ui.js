@@ -5,11 +5,12 @@
  * (tagqty.js → the same import as CivilCraft's cut and fill). Nothing is sent anywhere. Mounted by takeoffcraft.js: mountTagQty(ctx) → { open, drive }.
  */
 import { el } from './ui-util.js';
-import { readSchedule, guess, build } from './tagqty.js';
+import { readSchedule, guess, build, MAX_ROWS } from './tagqty.js';
+import { QTY_MAX_ITEMS, sharedBefore } from './fixedqty.js';
 import { UNITS_FOR } from './units.js';
 import { t } from './i18n.js';
 
-/** ctx: { root, model, status(text, ms), importFile(json, name) } */
+/** ctx: { root, model, status(text, ms), importFile(json, name, more: sentences for the status line), itemList(names) } */
 export function mountTagQty(ctx) {
   const { root } = ctx;
   const btn = root.querySelector('[data-act="tagqty"]');
@@ -30,10 +31,14 @@ export function mountTagQty(ctx) {
     render();
   }
   const preview = () => (sched && pick ? build(sched, { ...pick, project: name.replace(/\.[^.]+$/, ''), label }) : null);
+  /** What the limits leave out: rows past the first MAX_ROWS, and tags past QTY_MAX_ITEMS. */
+  const leftOut = (b) => [...(sched.over ? [t('eg915.over.rows', { max: MAX_ROWS, n: sched.over })] : []), ...(b?.dropped ? [t('eg915.over.tags', { max: QTY_MAX_ITEMS, n: b.dropped, rows: b.droppedRows })] : [])];
+  /** Items that held several tags in a takeoff saved before each had its own (the import says it too). */
+  const together = (b) => { const names = b?.ok ? sharedBefore(ctx.model.state, b.file) : []; return names.length ? [t('qty.in.shared', { items: ctx.itemList(names) })] : []; };
   function addNow() {
     const b = preview();
     if (!b?.ok) { ctx.status(t('eg915.file.err', { file: name, why: t('eg915.err.' + (b?.error || 'none')) }), 12000); return null; }
-    ctx.importFile(b.file, name);
+    ctx.importFile(b.file, name, leftOut(b));
     sched = null; pick = null;      // the next time starts with a file again
     dlg?.close();
     return b;
@@ -57,6 +62,7 @@ export function mountTagQty(ctx) {
           el('label', { className: 'tc-learn-field' }, t('eg915.qty'), colSel(pick.qtyCol, (v) => { pick.qtyCol = v; }, true)),
           el('label', { className: 'tc-learn-field' }, t('eg915.unit'), unit), el('label', { className: 'tc-learn-field' }, t('eg915.mult'), mult)),
         el('p', { className: 'tc-learn-note', role: 'note', dataset: { tagqtySummary: '' } }, b?.ok ? t('eg915.summary', { n: b.groups, skipped: b.skipped }) : t('eg915.err.' + (b?.error || 'none'))),
+        ...[...leftOut(b), ...together(b)].map((s) => el('p', { className: 'tc-learn-note', role: 'note', dataset: { tagqtyNote: '' } }, s)),
         b?.ok ? el('ul', { className: 'tc-learn-list' }, ...b.file.items.slice(0, 12).map((it) => el('li', { className: 'tc-learn-row', dataset: { tagqtyRow: it.key } }, el('div', { className: 'tc-learn-main' }, el('span', { className: 'tc-learn-name' }, it.name), el('span', { className: 'tc-learn-sub' }, it.qty + ' ' + it.unit + ' - ' + it.note))))) : null,
         b?.ok && b.groups > 12 ? el('p', { className: 'tc-learn-intro' }, t('eg915.more', { n: b.groups - 12 })) : null];
     dlg.replaceChildren(el('div', { className: 'tc-dialog-head dlg-head-cc' }, el('h2', { className: 'tc-h', id: 'tc-tagqty-h' }, t('eg915.h'))), el('div', { className: 'tc-learn-body dlg-body-cc' }, ...body),
