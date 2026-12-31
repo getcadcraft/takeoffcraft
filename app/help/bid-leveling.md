@@ -10,7 +10,7 @@ A general contractor sends each trade's scope to subcontractors and compares wha
 
 ## Packages
 
-There is one package for each CSI division your items use (the first two digits of an item's {{ui:CSI number}}, see [Create takeoff items](topic:create-items)). Items without a number make a package of their own. Each package shows its items, how many sheets their marks are on, and our own cost of it (material and labor before markups, from the base bid).
+There is one package for each CSI division your items use (the first two digits of an item's {{ui:CSI number}}, see [Create takeoff items](topic:create-items)). Items without a number make a package of their own. A package you have bids for stays listed after its last item is deleted or moved to another division (see [When a package has no items left](topic:bid-leveling#when-a-package-has-no-items-left)). Each package shows its items, how many sheets their marks are on, and our own cost of it (material and labor before markups, from the base bid).
 
 Choose {{ui:Scope CSV}} to download what to send a subcontractor: each item with its CSI number, quantity, unit and the sheets it is on. It has no prices. For material suppliers, the workbook's quote request has the parts list (see [Export the estimate](topic:export-estimate)).
 
@@ -39,6 +39,12 @@ Choose {{ui:Use}} on a bid and it becomes the price of the whole package in your
 In the bid summary the sub bids are one line inside the cost: overhead, profit and bond are added on top of them like any other cost; sales tax (on material only) and labor burden (on labor) are not. The workbook's Estimate sheet carries the chosen bid as its own row and the markups block adds it, with live formulas. The material list leaves out an awarded package's material, because the subcontractor supplies it.
 
 A package inside an alternate's bid area is not repriced: alternates and bid-area subtotals still use your own prices.
+
+### When a package has no items left
+
+Change the {{ui:CSI number}} of a package's last item, or delete that item, and the bid you chose for the package has nothing left to price. It is not taken out for you: it stays in the job total, and an item you moved is counted at your own cost as well. {{ui:Quantities}} says so next to the job total, with the bidder, the package and the amount, and the notes column of the workbook and the CSV says that the package has no items.
+
+To take the bid out of the total, open {{ui:Export}} › {{ui:Bid packages and leveling…}} and choose {{ui:In estimate}} on it. The bid itself is kept until you remove it with ×. To use it again, give an item a number in that division, then choose {{ui:Use}}.
 
 ## Bids that come back by email
 
