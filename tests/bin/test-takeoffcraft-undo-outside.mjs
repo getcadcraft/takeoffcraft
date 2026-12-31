@@ -84,6 +84,16 @@ function desk() {
   ok(again.model.state.name === 'Takeoff' && again.model.state.files.length === 2, 'nor does another plan', again.model.state.name);
 }
 {
+  // a handed-over takeoff opens read only (Help, Sign off the estimate): a plan opened on it leaves its name alone
+  const t = new Takeoff();
+  t.addItem({ name: 'Permit', type: 'fixed', qty: 1, mat: 5000000 });
+  t.signOff({ by: 'A. Estimator' });
+  const { model, open } = desk();
+  ok(model.load(JSON.parse(JSON.stringify(t.handoverJSON().json))).ok && model.readOnly, 'a handed-over takeoff opens read only');
+  await open('kitchen-plan-sheet.pdf');
+  ok(model.state.name === 'Takeoff', 'and a plan opened on it does not rename it', model.state.name);
+}
+{
   // Save as names the takeoff without a step (project-ui.js)
   const t = new Takeoff();
   t.addFile({ hash: A, name: 'kitchen-plan-sheet.pdf', size: 1, pages: 1 });
@@ -214,40 +224,56 @@ const rows = () => window.ccCalc.calcs.sheets().flatMap((s) => s.rows.map((r) =>
 {
   const { t, details, write } = shelled();
   typeRow('coats', '12*8');
-  window.ccReasons.reasons.set({ kind: 'item', id: 'i1' }, { decision: 'As drawn' });
-  details.set({ title: 'School kitchen' });
+  details.begin({ author: 'A. Estimator' });   // the shell writes the details of a new file itself, and so does each save
   write();
   t.undo();
   ok(t.state.marks.length === 1 && rows() === 'coats=12*8', 'Undo of a count keeps the calc sheet a person typed', { marks: t.state.marks.length, rows: rows() });
-  ok(window.ccReasons.reasons.count() === 1 && details.get().title === 'School kitchen', 'and the design reasons and drawing details', details.get().title);
+  ok(details.get().author === 'A. Estimator', 'and the drawing details the shell wrote', details.get().author);
   typeRow('doors', '3');
   write();
   t.redo();
   ok(t.state.marks.length === 2 && rows() === 'coats=12*8,doors=3', 'Redo keeps a row typed after the Undo', rows());
   const file = t.toJSON();
-  ok(file.calcs?.sheets[0].rows.length === 2 && !!file.reasons && file.docinfo?.title === 'School kitchen', 'and all of it is in the saved file');
+  ok(file.calcs?.sheets[0].rows.length === 2 && file.docinfo?.author === 'A. Estimator', 'and all of it is in the saved file');
 }
 {
-  // an edit made as a step (an assistant's, or Save in the design reasons panel) is still taken back by Undo
+  // an edit made as a step (an assistant's, or Save in the design reasons and drawing details panels) is still taken back by Undo
   const { t, details, write } = shelled();
   typeRow('coats', '2');
-  details.set({ title: 'School kitchen' });
+  window.ccDocInfo.step('Drawing details', () => details.sign('estimate', { by: 'A. Estimator' }));
   write();
   window.ccCalc.step('Calc row', () => { typeRow('doors', '3'); });
   write();
-  ok(rows() === 'coats=2,doors=3' && t.undoStack.length === 5, 'a calc row added in a step', { rows: rows(), steps: t.undoStack.length });
-  details.set({ author: 'A. Estimator' });
+  ok(rows() === 'coats=2,doors=3' && t.undoStack.length === 6, 'a calc row added in a step', { rows: rows(), steps: t.undoStack.length });
+  details.unsign('estimate');   // the panel takes a sign-off back without a step
   write();
   t.undo();
   ok(rows() === 'coats=2' && t.state.marks.length === 2, 'Undo takes that row back, and nothing else', rows());
-  ok(details.get().author === 'A. Estimator', 'what was typed in the drawing details since stays', details.get());
+  ok(!details.signoff('estimate').signed, 'a sign-off taken back since in the drawing details does not return', details.signoff('estimate'));
   t.redo();
   ok(rows() === 'coats=2,doors=3', 'Redo adds it again', rows());
   window.ccReasons.step('Design reasons', () => { window.ccReasons.reasons.set({ kind: 'item', id: 'i1' }, { decision: 'As drawn' }); });
   write();
   t.undo();
   ok(window.ccReasons.reasons.count() === 0 && rows() === 'coats=2,doors=3', 'a design reason written in a step goes back too', window.ccReasons.reasons.count());
-  ok(window.ccCalc.step('Nothing', () => false) === false && t.undoStack.length === 5 && rows() === 'coats=2,doors=3', 'a step that is called off leaves the steps before it as they were', t.undoStack.length);
+  ok(window.ccCalc.step('Nothing', () => false) === false && t.undoStack.length === 6 && rows() === 'coats=2,doors=3', 'a step that is called off leaves the steps before it as they were', t.undoStack.length);
+  window.ccDocInfo.step('Drawing details', () => details.set({ title: 'School kitchen' }));
+  write();
+  t.undo();
+  ok(details.get().title === '', 'and so do drawing details that were saved', details.get().title);
+  t.redo();
+  ok(details.get().title === 'School kitchen', 'and Redo brings them back', details.get().title);
+}
+{
+  // a design reason saved just before a count: the module writes it to the takeoff after the count was made
+  const { t, write } = shelled();
+  window.ccReasons.step('Design reasons', () => { window.ccReasons.reasons.set({ kind: 'item', id: 'i1' }, { decision: 'As drawn' }); });
+  t.addMark({ item: t.state.items[0].id, sheet: A + ':0', pts: [{ x: 90, y: 5 }] });
+  write();
+  t.undo();
+  ok(t.state.marks.length === 2 && window.ccReasons.reasons.count() === 1, 'Undo of the count keeps the reason', window.ccReasons.reasons.count());
+  t.undo();
+  ok(window.ccReasons.reasons.count() === 0, 'and the next Undo takes the reason back', window.ccReasons.reasons.count());
 }
 
 // ---- a live session: its Undo sends back only what the step changed ------------------------------------------------------

@@ -193,7 +193,7 @@ const clone = (v) => JSON.parse(JSON.stringify(v));
 /**
  * What is also written outside an undo step: opening a plan lists it and can name the takeoff, Save as names it, stepping through the
  * marks to check ticks them as seen, and the shell keeps its calc sheets, design reasons and drawing details here. Undo and Redo leave
- * these as they are now, except where the step itself wrote them (Accept all; an assistant's calc row).
+ * these as they are now, except where the step itself wrote them (Accept all; an assistant's calc row; Save in Design reasons or Drawing details).
  */
 const OUTSIDE = ['files', 'name', 'reviewed', 'calcs', 'reasons', 'docinfo'];
 /** The marks seen after a step back or forward: the ticks there are now, and a mark back at figures it was seen with before is seen. */
@@ -288,7 +288,7 @@ export class Takeoff {
   }
   /** A new takeoff takes the name of the first plan opened in it, also when it has items already. For a plan addFile has just listed; no undo step either. */
   nameAfterPlan(name) {
-    if (this.state.name === 'Takeoff' && this.state.files.length === 1) this.state.name = name;   // i18n-ignore: the default name a new takeoff carries in its file
+    if (this.state.name === 'Takeoff' && this.state.files.length === 1 && !this.state.handover) this.state.name = name;   // i18n-ignore: the default name a new takeoff carries in its file
   }
   /** A sheet's floor elevation in feet for stacking in 3D (T4); null takes it out of the stack. */
   setLevel(sheet, elevFt) {
