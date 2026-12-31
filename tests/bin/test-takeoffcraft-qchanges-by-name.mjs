@@ -70,7 +70,7 @@ async function compare(earlier, open) {
   await press(button('csv'));
   return {
     lines: rows.map((r) => r.kids.map((c) => c.textContent).join(' | ')),
-    net: all(dlg).find((n) => n.dataset.qcNetMoney !== undefined).textContent,
+    money: all(dlg).find((n) => n.dataset.qcNetMoney !== undefined).textContent,
     counts: all(dlg).find((n) => n.dataset.qcCounts !== undefined).textContent,
     csv: saved.csv.split('\r\n'),
     /** Click a line's name: → the items whose marks are asked for. */
@@ -93,7 +93,7 @@ async function compare(earlier, open) {
     'interior  wall a | LF | 120 | 120 | 0 | 0.0% | $0.00',
     'Carpet | SF | 800 | 800 | 0 | 0.0% | $0.00',
   ], 'only the exterior wall is new, the other two are unchanged');
-  ok(T.net === '+$270.00', 'the net is the new wall, 90 × $3.00', T.net);
+  ok(T.money === '+$270.00', 'the net is the new wall, 90 × $3.00', T.money);
   ok(T.counts === 'Items: 1 new, 0 gone, 0 changed, 2 unchanged', 'the counts', T.counts);
   ok(T.csv.includes('Exterior wall,New,LF,,90,90,,270.00') && T.csv.includes('Carpet,Unchanged,SF,800,800,0,0,0.00'), 'the saved CSV has the same lines', T.csv);
   same(await T.pick(0), [ext], 'a line selects its own item');
@@ -120,7 +120,7 @@ async function compare(earlier, open) {
     'Doors New | EA |  | 0 | 0 |  | ',
     'Carpet | SF | 160 | 200 | +40 | +25.0% | +$220.00',
   ], 'the carpets: 160 SF for $760.00 before, 200 SF for $980.00 now');
-  ok(T.net === '+$220.00', 'the net', T.net);
+  ok(T.money === '+$220.00', 'the net', T.money);
   same(await T.pick(1), [c1, c2, c3], 'the line stands for all three items');
   same(await T.pick(0), [door], 'and the line above for its one');
 
@@ -166,7 +166,7 @@ async function compare(earlier, open) {
     'Concrete Gone | SF | 800 |  | −800 | −100.0% | ',
     'Concrete: Ready-mix Gone | CY | 10 |  | −10 | −100.0% | −$1,500.00',
   ], 'a slab and a curb both called Concrete, each with its own concrete');
-  ok(T.net === '−$1,200.00', 'the net', T.net);
+  ok(T.money === '−$1,200.00', 'the net', T.money);
 }
 
 // ---- a revision of one takeoff goes by id: what "Move takeoff here" keeps and compares ----
