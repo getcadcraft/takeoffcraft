@@ -7,7 +7,7 @@
  * Mounted by takeoffcraft.js: mountTagQty(ctx) → { open, drive }.
  */
 import { el } from './ui-util.js';
-import { readSchedule, guess, build, MAX_ROWS } from './tagqty.js';
+import { readSchedule, guess, used, amounts, build, MAX_ROWS } from './tagqty.js';
 import { readQuantities, alsoIn, leftBehind, QTY_MAX_ITEMS, sharedBefore, sharedText } from './fixedqty.js';
 import { UNITS_FOR } from './units.js';
 import { t } from './i18n.js';
@@ -31,12 +31,22 @@ export function mountTagQty(ctx) {
     try { text = await file.text(); } catch { ctx.status(t('eg915.file.bad', { file: file.name }), 10000); return; }
     const s = readSchedule(text);
     if (!s.ok) { ctx.status(t('eg915.file.err', { file: file.name, why: t('eg915.err.' + s.error) }), 12000); return; }
-    sched = s; name = file.name; pick = guess(s); label = ''; as = null;
+    sched = s; name = file.name; pick = start(); label = ''; as = null;
     render();
+  }
+  const project = () => name.replace(/\.[^.]+$/, '');
+  /** What the dialog starts with: the columns and unit this schedule came in with before, under its own name or as an earlier one with some of its tags; else a guess. */
+  function start() {
+    const before = used(ctx.model.state, sched);
+    const again = before.find((u) => u.project === project()) || before.find((u) => {
+      const r = readQuantities(build(sched, { ...u.pick, project: project() }).file);
+      return r.ok && alsoIn(ctx.model.state, r).some((e) => e.project === u.project);
+    });
+    return again ? again.pick : guess(sched);
   }
   /** What would come in now: build()'s answer, and `earlier` = the schedules it may be again, `ask` = which one is still to be said, `gone` = what the chosen one has no number for now. */
   function preview() {
-    const b = sched && pick ? build(sched, { ...pick, project: name.replace(/\.[^.]+$/, ''), label }) : null;
+    const b = sched && pick ? build(sched, { ...pick, project: project(), label }) : null;
     let r = b?.ok ? readQuantities(b.file) : null;
     if (!r?.ok) return b;
     const earlier = alsoIn(ctx.model.state, r), again = earlier.find((e) => e.project === as?.project);
@@ -47,6 +57,8 @@ export function mountTagQty(ctx) {
   const goneText = (b, key) => (b?.gone?.length ? [t(key, { n: b.gone.length, items: ctx.itemList(b.gone.slice(0, 8)) + (b.gone.length > 8 ? ' ' + t('mt.more', { n: b.gone.length - 8 }) : '') })] : []);
   /** What the limits leave out: rows past the first MAX_ROWS, and tags past QTY_MAX_ITEMS. */
   const leftOut = (b) => [...(sched.over ? [t('eg915.over.rows', { max: MAX_ROWS, n: sched.over })] : []), ...(b?.dropped ? [t('eg915.over.tags', { max: QTY_MAX_ITEMS, n: b.dropped, rows: b.droppedRows })] : [])];
+  /** The rows are counted, and there are columns that may hold the quantities. */
+  const rowsText = (names) => (names.length ? [t('eg915.rows.note', { n: names.length, items: ctx.itemList(names) })] : []);
   /** Items that held several tags in a takeoff saved before each had its own (the import says it too). */
   const together = (b) => (b?.ok ? sharedText(sharedBefore(ctx.model.state, b.file), ctx.itemList) : []);
   function addNow() {
@@ -80,6 +92,7 @@ export function mountTagQty(ctx) {
           el('label', { className: 'tc-learn-field' }, t('eg915.qty'), colSel(pick.qtyCol, (v) => { pick.qtyCol = v; }, true)),
           el('label', { className: 'tc-learn-field' }, t('eg915.unit'), unit), el('label', { className: 'tc-learn-field' }, t('eg915.mult'), mult)),
         el('p', { className: 'tc-learn-note', role: 'note', dataset: { tagqtySummary: '' } }, b?.ok ? t('eg915.summary', { n: b.groups, skipped: b.skipped }) : t('eg915.err.' + (b?.error || 'none'))),
+        ...(pick.qtyCol === null ? rowsText(amounts(sched, pick)) : []).map((s) => el('p', { className: 'tc-learn-note', role: 'note', dataset: { tagqtyRows: '' } }, s)),
         which ? el('p', { className: 'tc-learn-note', role: 'note', dataset: { tagqtyAsk: '' } }, t('eg915.as.ask')) : null,
         which ? el('label', { className: 'tc-learn-field' }, t('eg915.as'), which) : null,
         ...(b?.ask ? [] : goneText(b, 'eg915.gone')).map((s) => el('p', { className: 'tc-learn-note', role: 'note', dataset: { tagqtyGone: '' } }, s)),

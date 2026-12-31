@@ -17,6 +17,8 @@
  * (type `count`, unit EA, whole-number qty kept as `given`, no marks needed; marks added later count on top), with its `note` kept on the item.
  * Sending again updates the count, the note and, for these items only, the name.
  *
+ * A tag schedule's file says which of its columns it was made from (`cols`, optional; model.js cleanOrigin): kept with the quantities, so the same schedule starts there again.
+ *
  * An app that changes how it makes its keys says an item's earlier key in `was` (optional), so a takeoff saved with that one is still
  * updated and nothing is added twice. Several items may share it: the tag schedule once put different tags in one quantity (tagqty.js).
  */
@@ -60,7 +62,7 @@ export function readQuantities(json) {
   }
   skipped += Math.max(0, list.length - QTY_MAX_ITEMS);
   if (!items.length) return { ok: false, error: t('qty.in.err.empty') };
-  return { ok: true, app, project, made, items, skipped };
+  return { ok: true, app, project, made, items, skipped, ...(json.cols ? { cols: json.cols } : {}) };
 }
 
 /** The typed quantity a file's item already became in this takeoff (same app, project and key), or null. */
@@ -103,7 +105,7 @@ export function importQuantities(model, file) {
     const was = earlier(s, file);
     out.shared = was.shared;
     for (const q of file.items) {
-      const origin = cleanOrigin({ app: file.app, project: file.project, key: q.key, at });
+      const origin = cleanOrigin({ app: file.app, project: file.project, key: q.key, at, cols: file.cols });
       const old = findImported(s, file.app, file.project, q.key) || was.of.get(q);
       if (old) {
         out.ids.push(old.id);

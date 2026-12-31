@@ -880,11 +880,15 @@ function fixedFields(f) {
   if (g) o.origin = g;
   return o;
 }
-/** Where an imported quantity came from: { app, project, key, at } (key: what the other app calls it, e.g. "earthwork:cut"). */
+/** Where an imported quantity came from: { app, project, key, at } (key: what the other app calls it, e.g. "earthwork:cut"), and for a tag schedule `cols`:
+ *  the columns, unit and multiplier it came in with, { name, qty (none: its rows were counted), rows (true: although a column was offered), unit, mult }. */
 export function cleanOrigin(g) {
   if (!g || typeof g !== 'object' || typeof g.key !== 'string' || !/^[a-z0-9][a-z0-9:._-]{0,79}$/i.test(g.key)) return null;
   const at = typeof g.at === 'string' && /^\d{4}-\d{2}-\d{2}T[\d:.]+Z$/.test(g.at) && g.at.length <= 40 ? g.at : null;
-  return { app: str(g.app, 40) || '?', project: str(g.project), key: g.key, ...(at ? { at } : {}) };
+  const c = g.cols, named = (v) => typeof v === 'string' && str(v, 80) !== '';
+  const cols = c && named(c.name) && (c.qty === undefined || named(c.qty)) && UNITS_FOR.fixed.includes(c.unit) && typeof c.mult === 'number' && c.mult > 0 && c.mult < 1e9
+    ? { name: str(c.name, 80), ...(c.qty !== undefined ? { qty: str(c.qty, 80) } : c.rows === true ? { rows: true } : {}), unit: c.unit, mult: c.mult } : null;
+  return { app: str(g.app, 40) || '?', project: str(g.project), key: g.key, ...(at ? { at } : {}), ...(cols ? { cols } : {}) };
 }
 function conds(list, type) {
   const out = [];
