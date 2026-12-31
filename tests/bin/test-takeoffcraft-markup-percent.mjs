@@ -122,6 +122,10 @@ const model = job();
   ok(!('pct4' in saved(m).bid), 'and nothing finer is saved', saved(m).bid);
   d.type('tax', '');
   ok(d.line('tax') === null && !('bid' in saved(m)), 'an empty box is no tax');
+  // somebody else in a live session changed the tax while the dialog is open: Enter in the box takes its percent again
+  d.type('tax', '8.875'); m.setBid({ tax: 500 }); d.type('tax', '8.875');
+  eq(cents(m), 'mat:10000000 lab:5000000 cost:15000000 tax:887500 total:15887500', 'Enter takes the percent in the box again after it was changed elsewhere');
+  d.type('tax', '');
   // less than half a hundredth of a percent is still a markup
   d.type('bond', '0.004');
   eq(d.line('bond'), 'Bond (0.004 %) $6.00', '0.004 % × $150,000.00 = $6.00');

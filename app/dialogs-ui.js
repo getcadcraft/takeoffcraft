@@ -25,7 +25,7 @@ export function mountDialogs(ctx) {
     const b = model.bid();
     const pctIn = (k) => {
       const n = el('input', { type: 'text', className: 'tc-input pct', id: 'tc-bid-' + k, inputmode: 'decimal', value: U.percentInput(markupPct4(b, k) / 100), dataset: { bid: k } });
-      let taken = null;                                         // Enter took it: leaving the box is not another change, and the message stays
+      let taken = null;                                         // what Enter took: leaving the box after it is not another change, and the message stays
       n.addEventListener('change', () => {
         if (n.value === taken) return;
         const r = U.parsePercent4(n.value);
@@ -38,7 +38,7 @@ export function mountDialogs(ctx) {
         model.setBid({ [k]: Math.round(r.pct4 / 100), pct4: { [k]: r.pct4 } });
         draw();
       });
-      n.addEventListener('keydown', (e) => { if (e.key === 'Enter') { e.preventDefault(); n.dispatchEvent(new Event('change')); } });   // Enter: take it, don't make the PDF
+      n.addEventListener('keydown', (e) => { if (e.key === 'Enter') { e.preventDefault(); taken = null; n.dispatchEvent(new Event('change')); } });   // Enter: take it, don't make the PDF
       return n;
     };
     const textIn = (k, area = false, rows = 3) => {
