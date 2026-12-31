@@ -91,4 +91,4 @@ A takeoff saved with {{ui:Hand over}} opens read only, with a bar that says who 
 
 Undo history starts fresh when you open a project. Saving does not clear it.
 
-{{ui:Undo}} and {{ui:Redo}} step through your edits of the takeoff. They do not change its name, its list of plans, which marks count as seen ({{ui:Accept all}} is an edit, so Undo takes that back), or what you typed in the **Calc sheets** panel.
+{{ui:Undo}} and {{ui:Redo}} step through your edits of the takeoff. They do not change its name, its list of plans, which marks count as seen ({{ui:Accept all}} is an edit, so Undo takes that back), or what you typed in the **Calc sheets** panel. A calc row an assistant adds is an edit as well: Undo puts the calc sheets back as they were before it.

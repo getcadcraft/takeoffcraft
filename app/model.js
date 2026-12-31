@@ -232,7 +232,8 @@ export class Takeoff {
     if (r === false) { this.state = before; return false; }
     // 0.10 BK.62: an edit that changes any figure of a signed-off estimate clears the sign-off (inside this undo step: undo brings both back)
     if (this.state.signoff && !signoffHolds(this.state)) { this.cleared = this.state.signoff; delete this.state.signoff; } else this.cleared = null;
-    this.undoStack.push({ label, before, own: OUTSIDE.filter((k, i) => this.state[k] !== was[i]) });   // own: what it wrote of OUTSIDE itself
+    // own: what it wrote of OUTSIDE itself. By content: an edit called off inside this one puts a copy of the state in place
+    this.undoStack.push({ label, before, own: OUTSIDE.filter((k, i) => this.state[k] !== was[i] && JSON.stringify(this.state[k]) !== JSON.stringify(before[k])) });
     if (this.undoStack.length > 300) this.undoStack.shift();
     this.redoStack = [];
     this.version++;

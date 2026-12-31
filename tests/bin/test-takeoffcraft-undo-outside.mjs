@@ -105,6 +105,17 @@ function desk() {
   t.redo();
   ok(t.state.name === 'School kitchen' && t.item(item).mat === 38500, 'and Redo', t.state.name);
 }
+{
+  // an edit made of others (an assistant's), one of them called off: the plan opened after it stays listed, and the name stays
+  const t = new Takeoff();
+  t.addFile({ hash: A, name: 'kitchen-plan-sheet.pdf', size: 1, pages: 1 });
+  const item = t.addItem({ name: 'Paint', type: 'area' });
+  t.change('Assistant', () => { t.updateItem(item, { mat: 38500 }); t.change('Nothing', () => false); });
+  t.addFile({ hash: 'b'.repeat(64), name: 'roof.pdf', size: 1, pages: 1 });
+  t.state.name = 'School kitchen';
+  while (t.undoStack.length > 1) t.undo();
+  ok(t.state.files.length === 2 && t.state.name === 'School kitchen' && t.item(item).mat === 0, 'an edit called off inside a step: Undo of the step keeps the plans and the name', { files: t.state.files.length, name: t.state.name, mat: t.item(item)?.mat });
+}
 
 // ---- the marks seen -------------------------------------------------------------------------------------------------
 /** A takeoff with `n` counted outlets on one sheet, each its own step. → { t, ids } */
