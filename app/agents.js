@@ -334,12 +334,12 @@ export function installAgents(app) {
       } });
     C.tool({ name: 'legend_count_add', group: 'edit',
       title: 'Add the counted symbols', description: 'Adds the finds of the finished legend count to the takeoff as one undo step: a count item per symbol (an existing item of the same name is reused) and a count mark where each was found. Marks already placed there by hand are not doubled.',
-      preview: async () => { need('results'); const p = D().plan(); return { items: p.length, marks: p.reduce((s, x) => s + x.marks, 0), plan: p }; },
+      preview: async () => { need('results'); const p = D().plan(); return { items: p.filter((x) => x.marks).length, marks: p.reduce((s, x) => s + x.marks, 0), plan: p }; },
       run: async () => {
         need('results');
         const r = D().accept('Assistant: count everything (legend)');
         if (!r) throw new ToolError('conflict', 'Nothing to add: no symbol was found, or the marks are already there.', { next: ['Call legend_count_result to see the counts.'] });
-        return { added: r.n, items: r.items, undo: 'Assistant: count everything (legend)' };
+        return { added: r.n, items: r.items, alreadyMarked: r.already, undo: 'Assistant: count everything (legend)' };
       } });
   }
   // ---- 0.8 EG.68 (takeoff_PART_2): price memory — the rates of the person's past jobs (prices-ui.js `drive`; kept in this browser, never in the file)

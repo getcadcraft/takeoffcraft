@@ -138,6 +138,7 @@
     "eg67.mixed": "Note: two symbols look alike; {a} and {b} are item names.",
     "eg67.sheetn": "A link to a sheet with its count; {title} is the sheet's name.",
     "eg67.go": "Tooltip of a sheet link.",
+    "eg67.already": "Note in the panel, and added to the status after adding: found spots that have a mark of the same item from before.",
     "eg67.add": "Button; {n} marks.",
     "eg67.done": "Status when a run finished.",
     "eg67.added": "Status after adding; {mod} is Ctrl or Cmd.",
@@ -4134,6 +4135,10 @@
   },
   "eg67.sheetn": "{title}: {n}",
   "eg67.go": "Go to {sheet}",
+  "eg67.already": {
+    "one": "{n} spot already has a count mark of its item. It is not added again.",
+    "other": "{n} spots already have a count mark of their item. They are not added again."
+  },
   "eg67.add": {
     "one": "Add {n} mark",
     "other": "Add {n} marks"
@@ -4143,7 +4148,7 @@
     "other": "Found {n} on {sheets}. Review them, then add."
   },
   "eg67.added": {
-    "one": "Added {n} mark to {items}. {mod}+Z takes it back.",
+    "one": "Added {n} mark to {items} item. {mod}+Z takes it back.",
     "other": "Added {n} marks to {items} items. {mod}+Z takes them all back."
   },
   "eg67.undo": "Count everything: {n} marks on {items} items",
