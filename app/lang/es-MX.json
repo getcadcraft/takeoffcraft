@@ -2251,6 +2251,7 @@
   "cad.count.more": "{n} más: busque para acotar la lista.",
   "cad.count.nomatch": "Ningún nombre de bloque coincide.",
   "cad.count.noblocks": "No hay bloques colocados aquí.",
+  "cad.count.legend.only": "Los únicos bloques aquí se toman como muestras de la leyenda: vea abajo.",
   "cad.count.layer": "En la capa",
   "cad.count.layer.all": "Cualquier capa",
   "cad.count.nested.on": "Contar también los bloques dentro de otros bloques",
@@ -2269,6 +2270,10 @@
   "cad.count.target.new": "Un nuevo concepto de conteo",
   "cad.count.newname": "Nombre del concepto nuevo",
   "cad.count.hidden": "{n} en capas ocultas ({layers}) no se cuentan. Contarlos también",
+  "cad.count.legend": {
+    "one": "1 bloque dentro del rectángulo alrededor de “{words}” ({list}) se toma como muestra de la leyenda y no se cuenta. Contarlo también",
+    "other": "{n} bloques dentro del rectángulo alrededor de “{words}” ({list}) se toman como muestras de la leyenda y no se cuentan. Contarlos también"
+  },
   "cad.count.xref": {
     "one": "1 dibujo vinculado (xref) no está abierto: lo que dibuja no se cuenta. Abra también su archivo.",
     "other": "{n} dibujos vinculados (xrefs) no están abiertos: lo que dibujan no se cuenta. Abra también sus archivos."
@@ -2313,6 +2318,7 @@
   "cad.layers.note": "Las capas que el archivo apagó o congeló empiezan ocultas. Lo oculto queda fuera de los conteos salvo que cuente también las capas ocultas.",
   "cad.layers.frozen": "congelada en el archivo",
   "cad.layers.off": "apagada en el archivo",
+  "cad.layers.noplot": "no se imprime",
   "cad.layers.here": "cambiada aquí",
   "cad.layers.n": {
     "one": "1 objeto",

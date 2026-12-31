@@ -17,6 +17,8 @@
  *   leveling(state, est, { title }) → [{ pkg, ours, bids: [{ bid, plugs: [{ itemId, name, cost }], plug, leveled, diff }], low }]
  *   packageCsv(pkg, sheetLabel) → CSV text (no prices): what to send a subcontractor
  *   cleanBid(raw, items) · cleanBids(list, items) · addBid(model, fields) · updateBid(model, id, patch) · removeBid(model, id)
+ * A package whose items were all deleted or given another CSI number is still listed (items: []) while it has bids, so they can be
+ * seen and a chosen one taken back.
  * est is model.baseEstimate(state, { awards: false }) (the base bid without the awards: add alternates left out, every item at our
  * own price), so a package's "ours" never moves when a bid is chosen.
  *
@@ -25,7 +27,8 @@
  * drops out, except the items the bid leaves out, which stay at our own cost (the leveling's plugs). One subcontract row per
  * award carries the bid's amount. Choosing another bid, or none, is one undo step.
  *
- *   applyAwards(state, est) → est with the awarded packages' rows at zero + a `kind: 'subcontract'` row each, `subTotal`
+ *   applyAwards(state, est) → est with the awarded packages' rows at zero + a `kind: 'subcontract'` row each (`noItems`: its
+ *                             package holds no item now), `subTotal`
  *   setAward(model, pkg, bidId | null) · cleanAwards(list, bids)
  */
 
@@ -142,6 +145,7 @@ export function bidPackages(state, est, { title = (k) => k } = {}) {
     for (const s of sheets.get(it.id) || []) p.sheets.add(s);
     by.set(k, p);
   }
+  for (const b of state.bids || []) if (!by.has(b.pkg)) by.set(b.pkg, { key: b.pkg, title: title(b.pkg), items: [], sheets: new Set(), cost: 0 });
   return [...by.values()].sort((a, b) => (a.key || '99').localeCompare(b.key || '99')).map((p) => ({ ...p, sheets: [...p.sheets] }));
 }
 
@@ -202,10 +206,11 @@ export function applyAwards(state, est) {
     const { work, ...rest } = r;                              // our rates stay (the table shows them); only the extensions drop out
     return { ...rest, matExt: 0, labExt: 0, total: 0, awarded: bidder, ownTotal: r.total };
   });
+  const held = new Set(state.items.map(pkgOf));
   let sub = 0;
   for (const [pkg, b] of [...byPkg].sort((x, y) => (x[0] || '99').localeCompare(y[0] || '99'))) {
     sub += b.amount;
-    rows.push({ kind: 'subcontract', itemId: null, pkg, bidId: b.id, bidder: b.bidder, name: b.bidder, unit: 'LS', qty: 1, qtyW: 1, waste: 0, mat: 0, lab: 0, matExt: 0, labExt: 0, subExt: b.amount, total: b.amount, type: 'sub', marks: 0 });
+    rows.push({ kind: 'subcontract', itemId: null, pkg, bidId: b.id, bidder: b.bidder, name: b.bidder, unit: 'LS', qty: 1, qtyW: 1, waste: 0, mat: 0, lab: 0, matExt: 0, labExt: 0, subExt: b.amount, total: b.amount, type: 'sub', marks: 0, ...(held.has(pkg) ? {} : { noItems: true }) });
   }
   let mat = 0, lab = 0, errors = 0, hours = 0, workerHours = 0;
   for (const r of rows) {

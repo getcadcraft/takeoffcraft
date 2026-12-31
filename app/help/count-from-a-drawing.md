@@ -3,7 +3,7 @@ title: Count from a drawing
 summary: Count blocks, objects on a layer, or text straight from a DWG or DXF: exact, with nested blocks, dynamic block variants and block arrays handled, in one undo step.
 section: tasks
 order: 71
-keywords: count from drawing, cad count, block count, count blocks, insert, block name, nested blocks, dynamic block, variant, minsert, array, layer, entity type, circles, text, attribute, tag, hidden layers, exact count, how to, doors, fixtures
+keywords: count from drawing, cad count, block count, count blocks, insert, block name, nested blocks, dynamic block, variant, minsert, array, layer, entity type, circles, text, attribute, tag, hidden layers, defpoints, legend, exact count, how to, doors, fixtures
 ---
 
 {{ui:CAD count}} on the sheet bar (the command **Count from the drawing** in the other menu styles) counts what a DWG or DXF says is there. Where {{ui:Auto count}} looks for a picture of a symbol and can miss one or find a false one, this counts the objects: every insert of a block named `DOOR-36` is one door. Open the drawing first: [Open a DWG or DXF drawing](topic:open-a-drawing).
@@ -28,7 +28,8 @@ It is one undo step: {{key:Mod+Z}} takes the marks (and a new item) away togethe
 
 ### What does not
 
-- **Hidden layers.** An object on a layer that is off or frozen in the file (or that you hid in {{ui:Layers}}) is left out, and the line says how many: "3 on hidden layers left out". Tick {{ui:Count them too}} to include them.
+- **Hidden layers.** An object on a layer that is off, frozen or set not to plot in the file (or that you hid in {{ui:Layers}}) is left out, and the line says how many: "3 on hidden layers left out". For a block, the layer it is placed on decides, also when its own lines are on a layer that shows. Tick {{ui:Count them too}} to include them.
+- **The drawing's legend.** Blocks inside the rectangle around the word LEGEND or KEY (or SYMBOLS, SYMBOL LEGEND and the like) are taken as samples of the symbols and left out. The window names them, and the word. If the legend has no closed rectangle of its own, the smallest one around the word can be a room or the sheet's border, and real blocks are left out: tick {{ui:Count them too}}. The legend's own samples are then counted as well, so delete their marks.
 - **Linked drawings that are not open** are not counted; the window says so.
 - **Objects stacked exactly on another of the same kind** are counted as two (they are two objects) and the window says so: it is usually a drafting slip worth a look.
 

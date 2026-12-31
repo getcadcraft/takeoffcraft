@@ -38,6 +38,8 @@ In the {{ui:Quantities}} table, choose {{ui:By area}} (it shows once the takeoff
 
 Assemblies are worked out for each area from that area's own totals. A formula that rounds up, such as `ceil(L / 4)`, can then give a little more in the areas together than for the whole job, as it would on a bid priced area by area.
 
+The parts of an item are priced only in the areas where the item has marks. This matters for a part with a fixed or minimum quantity, such as `1` or `max(1, ceil(N / 12))`: it is priced once in each area that holds the item, so an item in two areas has it twice. The fixed parts of an item you have not marked anywhere yet are under **No bid area**.
+
 ## Alternates: base bid plus adds and deducts
 
 A bid area can be an **alternate**: work the owner may add to the bid, or take out of it. In **Manage bid areas…**, each area has a list next to its name:
@@ -52,7 +54,7 @@ Take off an alternate's work into its bid area like any other area. Once the tak
 
 - The header of the {{ui:Quantities}} table says **Base bid** instead of Job total: the whole takeoff without the add alternates.
 - {{ui:By area}} ends with the base bid and one row per alternate: **+$300.00** for an add, **−$1,050.00** for a deduct.
-- An alternate prices only the items that have marks in it, with their assemblies, so an assembly part of another item does not creep in.
+- An alternate prices only the items that have marks in it, with their assemblies, so an assembly part of another item does not creep in. The base bid works the same way: an item that has marks only in add alternates is not in it, and neither are its parts.
 
 In the exports, the CSV ends with the base bid and the alternates, and the workbook gets an **Alternates** worksheet: the base bid, each alternate's items and its change, and the base bid with every add alternate taken.
 

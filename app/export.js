@@ -9,11 +9,11 @@
  */
 
 import { writeXlsx, ref } from './xlsx.js';
-import { estimate, baseEstimate, alternates, quantities, sheetBreakdown, measureMark, methodNote, TYPE_LABELS, areaEstimates, unitOf, signoffHolds } from './model.js';
+import { estimate, baseEstimate, alternates, quantities, sheetBreakdown, measureMark, backouts, methodNote, TYPE_LABELS, areaEstimates, unitOf, signoffHolds } from './model.js';
 import { UNITS, formatFtIn, describeScale, roundTo, formatPitch, formatCents } from './units.js';
 import { estimateLayout } from './estimate-layout.js';   // 0.10 BK.149: the office standard's grouping, subtotals and heading case (nothing set = the export as it always was)
 import { t } from './i18n.js';
-import { bidSummary, bidUsed, normalBid } from './bid.js';
+import { bidSummary, bidUsed, normalBid, pctLabel } from './bid.js';
 import { originText } from './fixedqty.js';
 import { leveling } from './level.js';
 
@@ -26,12 +26,13 @@ const rowNote = (r) => {
   if (r.formula !== undefined && !r.error) n.push(t('x.note.formula', { formula: r.formula }));
   if (r.unscaled) n.push(t('x.note.unscaled', { n: r.unscaled }));
   if (r.noRate) n.push(t('x.note.norate'));   // 0.10 BK.62: a quantity with no rate
+  if (r.height) n.push(t(r.type === 'linear' ? 'x.note.height' : 'x.note.depth', { value: r.height }));
   if (r.wallArea?.head > 0) n.push(t('x.note.wallhead', { value: roundTo(r.wallArea.head, 2), unit: r.wallArea.unit }));   // the wall above the opening head of deducted stretches, in the wall area
   if (r.wallArea?.junctions > 0) n.push(t('x.note.walljunc', { value: roundTo(r.wallArea.junctions, 2), unit: r.wallArea.unit }));   // 0.10 BK.42
   if (r.wallArea) n.push(r.wallArea.deductions > 0 ? t('x.note.wallnet', { value: roundTo(r.wallArea.value, 2), unit: r.wallArea.unit, gross: roundTo(r.wallArea.gross, 2), deductions: roundTo(r.wallArea.deductions, 2) }) : t('x.note.wall', { value: roundTo(r.wallArea.value, 2), unit: r.wallArea.unit }));
   if (r.perimeter) n.push(t('x.note.perimeter', { value: roundTo(r.perimeter.value, 2), unit: r.perimeter.unit }));
   if (r.backout) n.push(t('export.backout.note', { value: roundTo(r.backout.value, 2), unit: r.backout.unit }));
-  if (r.kind === 'subcontract') n.push(t('export.sub.note', { pkg: (r.pkg ? r.pkg + ' ' : '') + (r.pkg ? divisionTitle(r.pkg) : t('csi.div.none')) }));
+  if (r.kind === 'subcontract') n.push(t(r.noItems ? 'export.sub.note.empty' : 'export.sub.note', { pkg: (r.pkg ? r.pkg + ' ' : '') + (r.pkg ? divisionTitle(r.pkg) : t('csi.div.none')) }));
   if (r.awarded) n.push(t('export.awarded.note', { bidder: r.awarded, own: dollars(r.ownTotal) }));
   if (r.kind === 'condition') n.push(t('export.cond.note', { type: TYPE_LABELS[r.cond].toLowerCase() }));
   if (r.kind === 'item' && r.type === 'count' && r.given !== undefined) n.push(t('x.note.given', { n: r.given }) + (r.origin ? ' ' + originText(r.origin) : '') + (r.note ? ' ' + r.note : ''));    // 0.12 CL: a count from a file, not from marks
@@ -53,6 +54,9 @@ export const csvLine = (cells) => cells.map(csvCell).join(',');
 const q4 = (v) => (Number.isFinite(v) ? roundTo(v, 4) : null);
 const dollars = (cents) => roundTo(cents / 100, 2);
 const rate = (r4) => r4 / 10000;
+const fraction = (bp) => Math.round(bp * 100) / 1e6;   // a markup's basis points → the workbook's percent value
+/** A markup's name in the workbook. Its percent cells show two decimals, so a finer percent is in the name too. */
+const sheetLine = (l) => (l.pct && !Number.isInteger(l.pct) ? pctLabel(l) : l.label);
 
 /**
  * Add-on columns after Notes (0.5 AO.6, the add-on API's export.column): [{ name, value(row, item) }] — row = an estimate row
@@ -104,7 +108,7 @@ export function estimateCsv(state, est = baseEstimate(state), columns = []) {
   if (bidUsed(state.bid)) {                                 // T19: the bid summary (markups on the base bid)
     const b = bidSummary(est, state.bid, alts);
     lines.push('', csvLine([t('bid.h')]));
-    for (const l of b.lines) lines.push(csvLine([l.label, l.pct ? (l.pct / 100) + '%' : null, null, null, null, null, null, null, null, null, dollars(l.cents), null]));
+    for (const l of b.lines) lines.push(csvLine([l.label, l.pct ? Math.round(l.pct * 100) / 10000 + '%' : null, null, null, null, null, null, null, null, null, dollars(l.cents), null]));
     for (const a of b.alts) lines.push(csvLine([t('bid.pdf.alt', { name: a.name, kind: t('alt.' + a.alt).toLowerCase() }), null, null, null, null, null, null, null, null, null, dollars(a.withMarkup), t('bid.alt.note')]));
   }
   { const sl = signoffLines(state, est); if (sl.length) lines.push('', ...sl.map((l) => csvLine([l]))); }   // 0.10 BK.62: after an empty line, like the other parts (a price-library import stops there)
@@ -215,7 +219,7 @@ function markupRows(est, bid, totalRow, firstRow) {
   let r = firstRow;
   const push = (cells, key) => { rows.push(cells); if (key) at[key] = r; r++; };
   push([{ v: t('bid.h'), s: 'bold' }]);
-  const pctRow = (key, baseF, baseV) => push([L(key).label, null, null, null, { v: L(key).pct / 10000, s: 'pct' }, null, null, null,
+  const pctRow = (key, baseF, baseV) => push([sheetLine(L(key)), null, null, null, { v: fraction(L(key).pct), s: 'pct' }, null, null, null,
     { v: dollars(baseV), f: baseF, s: 'money' }, null, { v: dollars(L(key).cents), f: 'ROUND(I' + r + '*E' + r + ',2)', s: 'money' }, t('bid.x.base')], key);
   const I = 'I' + totalRow, J = 'J' + totalRow;
   if (L('burden')) pctRow('burden', J, est.labTotal);
@@ -303,7 +307,7 @@ function bySheetRows(state, sheetLabel) {
 
   return bySheet;
 }
-/** The Marks worksheet: one row per mark (count, linear with its segments, area with its holes). */
+/** The Marks worksheet: one row per mark (count, linear with its segments, area with its holes and less its back-outs, as quantities() counts it). */
 function marksSheetRows(state, sheetLabel) {
   const withAreas = state.areas?.length > 0;      // T12: a Bid area column when the takeoff has bid areas
   const areaName = new Map((state.areas || []).map((a) => [a.id, a.name]));
@@ -317,6 +321,7 @@ function marksSheetRows(state, sheetLabel) {
     return withAreas ? [...row, ...Array(Math.max(0, 6 - row.length)).fill(null), m.area ? areaName.get(m.area) : t('export.areas.none')] : row;
   };
   const items = new Map(state.items.map((i) => [i.id, i]));
+  const bo = backouts(state);
   for (const m of state.marks) {
     const it = items.get(m.item);
     const sc = state.sheets[m.sheet]?.scale;
@@ -334,8 +339,11 @@ function marksSheetRows(state, sheetLabel) {
         (ded.size ? '; ' + t('export.deduct.total', { cut: formatFtIn(r.deductFt), gross: formatFtIn(r.grossFt) }) : '')]));
     } else {
       const k = UNITS[unit].perSqFt;
-      const slopeNote = r.factor > 1 ? t('export.slope.area', { pitch: formatPitch(r.pitch), plan: roundTo(r.planSqft * k, 2) }) + '; ' : '';
-      markRow(addArea(m, [...row, { v: r.areaSqft * k, s: 'qty' }, UNITS[unit].label, slopeNote + (m.holes.length ? t('x.gross', { gross: roundTo(r.grossSqft * k, 2), cut: roundTo(r.cutSqft * k, 2) }) + '; ' : '') + t('x.perimeter', { len: formatFtIn(r.perimeterFt) })]));
+      const left = m.kind === it.type ? Math.max(0, r.areaSqft - bo.cut(m, sc.ftPerUnit) * r.factor) : r.areaSqft;   // back-outs (T14) off the item's own marks, on the slope; not off a second condition's (T8)
+      const out = r.areaSqft - left, took = roundTo(out * k, 2);   // took: 0 for a sliver too small to print, and then the detail does not mention it
+      const slopeNote = r.factor > 1 ? t('export.slope.area', { pitch: formatPitch(r.pitch), plan: roundTo((r.planSqft - out / r.factor) * k, 2) }) + '; ' : '';
+      markRow(addArea(m, [...row, { v: left * k, s: 'qty' }, UNITS[unit].label, slopeNote + (m.holes.length ? t('x.gross', { gross: roundTo(r.grossSqft * k, 2), cut: roundTo(r.cutSqft * k, 2) }) + '; ' : '') +
+        (took > 0 ? t('export.backout.note', { value: took, unit: UNITS[unit].label }) + '; ' : '') + t('x.perimeter', { len: formatFtIn(r.perimeterFt) })]));
     }
   }
 
@@ -388,7 +396,7 @@ function bidSheet(c, out) {
   if (bidUsed(state.bid)) {                                 // T19: the bid summary
     const b = bidSummary(est, state.bid, alts);
     const rowsB = [[{ v: t('bid.h'), s: 'head' }, { v: t('bid.col.pct'), s: 'head' }, { v: t('bid.col.amount'), s: 'head' }]];
-    for (const l of b.lines) rowsB.push([l.sub ? { v: l.label, s: 'bold' } : l.label, l.pct ? { v: l.pct / 10000, s: 'pct' } : null, { v: dollars(l.cents), s: l.sub ? 'boldMoney' : 'money' }]);
+    for (const l of b.lines) rowsB.push([l.sub ? { v: l.label, s: 'bold' } : sheetLine(l), l.pct ? { v: fraction(l.pct), s: 'pct' } : null, { v: dollars(l.cents), s: l.sub ? 'boldMoney' : 'money' }]);
     if (b.alts.length) { rowsB.push([]); for (const a of b.alts) rowsB.push([t('bid.pdf.alt', { name: a.name, kind: t('alt.' + a.alt).toLowerCase() }), null, { v: dollars(a.withMarkup), s: 'money' }]); }
     out.push({ name: t('bid.sheet'), rows: rowsB, cols: [40, 10, 16], freeze: 1 });
   }

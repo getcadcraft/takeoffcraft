@@ -3,7 +3,7 @@
  * qchanges-ui.js — Quantity changes (MW.354): the table of what each item measured before and after a revision, in the compare bar and in Export. The numbers and the files are
  * qchanges.js (bin/test-takeoffcraft-qchanges-1209.mjs); the record is kept in the project file (`qchg`) in the same undo step as the move.
  *
- *   mountQchanges({ root, model, app, status, host, busy, sheetLabel, selectMarks(itemId), projectTypes, cur(), PDFLib() }) → { begin(old), record(c) → qchg, show(), api }
+ *   mountQchanges({ root, model, app, status, host, busy, sheetLabel, selectMarks(itemIds), projectTypes, cur(), PDFLib() }) → { begin(old), record(c) → qchg, show(), api }
  *
  *   begin(old)   when a comparison starts: the quantities of every item are kept (app.cmp.qty0)
  *   record(c)    when the takeoff is moved: the record that goes in the file, with the names (and PDF dates) of the two revisions
@@ -55,7 +55,7 @@ export function mountQchanges({ root, model, app, status, host, busy, selectMark
     const r = readProject(json);
     if (!r.ok) { status(r.error, 10000); return null; }
     const before = snapshotOf(baseEstimate(r.state), { label: list[0].name, when: typeof json.savedAt === 'string' ? json.savedAt : '' });
-    return { before, from: { name: r.state.name + ' (' + list[0].name + ')', date: dateOf(json.savedAt) }, to: { name: model.state.name, date: '' } };
+    return { before, byName: true, from: { name: r.state.name + ' (' + list[0].name + ')', date: dateOf(json.savedAt) }, to: { name: model.state.name, date: '' } };   // another file: its item ids are its own
   }
 
   // ---- the dialog
@@ -65,7 +65,7 @@ export function mountQchanges({ root, model, app, status, host, busy, selectMark
     const lines = hide ? d.lines.filter((r) => r.status !== 'same') : d.lines;
     const head = el('tr', {}, ...['item', 'unit', 'before', 'now', 'diff', 'pct', 'money'].map((k, i) => el('th', { scope: 'col', className: i > 1 ? 'is-num' : '' }, t('qc.w.' + k))));
     const body = lines.map((r) => el('tr', { className: 'is-' + r.status, dataset: { qcRow: r.key, qcStatus: r.status } },
-      el('td', {}, r.item && r.status !== 'gone' ? el('button', { type: 'button', className: 'btn-link-cc', dataset: { key: 'row:' + r.item } }, label(r)) : label(r), r.status === 'new' || r.status === 'gone' ? el('span', { className: 'tc-qc-tag' }, ' ' + t('qc.w.st_' + r.status)) : null),
+      el('td', {}, r.items.length && r.status !== 'gone' ? el('button', { type: 'button', className: 'btn-link-cc', dataset: { key: 'row:' + JSON.stringify(r.items) } }, label(r)) : label(r), r.status === 'new' || r.status === 'gone' ? el('span', { className: 'tc-qc-tag' }, ' ' + t('qc.w.st_' + r.status)) : null),
       el('td', {}, r.unit),
       el('td', { className: 'is-num', dataset: { qcBefore: '' } }, q2(r.before)),
       el('td', { className: 'is-num', dataset: { qcNow: '' } }, q2(r.now)),
@@ -86,7 +86,7 @@ export function mountQchanges({ root, model, app, status, host, busy, selectMark
     return { title: model.state.name, from: src.from, to: src.to.name ? src.to : { name: model.state.name, date: '' }, worked: dateOf(now()), words: words(), currency: currencySymbol() };
   }
   async function save(kind, src, hide) {
-    const d = diff(src.before, snapshotOf(baseEstimate(model.state), { label: model.state.name, when: now() }), { hideUnchanged: hide });
+    const d = diff(src.before, snapshotOf(baseEstimate(model.state), { label: model.state.name, when: now() }), { hideUnchanged: hide, byName: src.byName });
     const info = infoOf(src, d), stem = safeName(t('qc.file', { name: model.state.name }));
     if (kind === 'csv') { host.download('﻿' + changesCsv(d, info), stem + '.csv', 'text/csv;charset=utf-8'); status(t('qc.saved', { file: stem + '.csv' })); }
     else if (kind === 'xlsx') { const bytes = await writeXlsx([{ name: t('qc.sheet'), rows: changesRows(d, info), cols: [44, 12, 8, 12, 12, 12, 10, 16], freeze: 0 }], { title: model.state.name }); host.download(bytes, stem + '.xlsx', 'application/vnd.openxmlformats-officedocument.spreadsheetml.sheet'); status(t('qc.saved', { file: stem + '.xlsx' })); }
@@ -110,7 +110,7 @@ export function mountQchanges({ root, model, app, status, host, busy, selectMark
       const after = snapshotOf(baseEstimate(model.state), { label: model.state.name, when: now() });
       if (!src) bodyBox.replaceChildren(el('p', { className: 'tc-ask-text' }, t('qc.none')));
       else {
-        const d = diff(src.before, after, {});
+        const d = diff(src.before, after, { byName: src.byName });
         const holder = el('div', { className: 'tc-qc-wrap', dataset: { qcWrap: '' } }, d.lines.length ? tableOf(d, hide) : el('p', { className: 'tc-note' }, t('qc.empty')));
         const chk = el('input', { type: 'checkbox', checked: hide, dataset: { qcHide: '' } });
         chk.addEventListener('change', () => { hide = chk.checked; holder.replaceChildren(tableOf(d, hide)); });
@@ -128,7 +128,7 @@ export function mountQchanges({ root, model, app, status, host, busy, selectMark
       if (k === 'cancel') { dlg.close(); return; }
       if (k === 'file') { const p = await pickFile(); if (p) { src = p; render(); } return; }
       if (k === 'csv' || k === 'xlsx' || k === 'pdf') { try { await save(k, src, hide); } catch (err) { console.error(err); status(err.message, 9000); } return; }
-      if (k.startsWith('row:')) { const n = await selectMarks(k.slice(4)); if (n) status(t('qc.marks', { n })); }
+      if (k.startsWith('row:')) { const n = await selectMarks(JSON.parse(k.slice(4))); if (n) status(t('qc.marks', { n })); }
     });
     dlg.addEventListener('keydown', (e) => { if (e.key === 'Escape') { e.preventDefault(); e.stopPropagation(); dlg.close(); } else if (e.target.matches('input, select')) e.stopPropagation(); });
     // drag by the title

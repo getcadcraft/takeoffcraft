@@ -33,7 +33,7 @@ With a [bid summary](topic:bid-summary), the Estimate worksheet also ends with i
 
 The Estimate worksheet keeps **live formulas**: quantity with waste, the rounded material and labor amounts, each row's total and the job total. Spreadsheet programs recalculate them, so you can change a rate or waste in the spreadsheet and the totals follow. The numbers TakeoffCraft computed are stored in the cells as well, and match to the cent.
 
-The notes column lists each component's formula, formula errors, marks on sheets with no scale, wall area and perimeter. When anything is left out, the job total row says "Incomplete: see the notes above".
+The notes column lists each component's formula, formula errors, marks on sheets with no scale, height or depth, wall area and perimeter. When anything is left out, the job total row says "Incomplete: see the notes above".
 
 The workbook has been checked in LibreOffice Calc, which recalculated it to the same totals. It has not been opened in Excel yet. Column by column details are in [Export columns](topic:export-columns).
 

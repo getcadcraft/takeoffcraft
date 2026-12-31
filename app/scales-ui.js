@@ -43,11 +43,11 @@ export function mountScales(ctx) {
     const rows = found.map(({ s, r, cur: sc }) => {
       const same = sc?.method === 'preset' && sc.preset === r.preset;
       const marks = r.preset && sc && !same ? model.marksOn(s.key).filter((m) => m.kind !== 'count').length : 0;
-      const cb = el('input', { type: 'checkbox', disabled: !r.preset || same, checked: !!r.preset && !sc, dataset: { detectFor: s.key } });
-      const what = !r.preset ? t(r.why === 'nts' ? 'scale.detect.nts' : 'scale.detect.none') : same ? t('scale.detect.same', { scale: r.label })
-        : t('scale.detect.found', { scale: r.label }) + (r.others.length ? ' ' + t('scale.detect.others', { list: r.others.map((k) => U.PRESETS.get(k).label).join(', ') }) : '') + (marks ? ' ' + t('scale.detect.remeasure', { n: marks }) : '');
+      const cb = el('input', { type: 'checkbox', disabled: !r.preset || same, checked: !!r.preset && !r.or && !sc, dataset: { detectFor: s.key } });
+      const what = !r.preset ? t(r.why === 'nts' ? 'scale.detect.nts' : 'scale.detect.none') : same && !r.or ? t('scale.detect.same', { scale: r.label })
+        : (r.or ? t('scale.detect.open', { scale: r.label, other: U.PRESETS.get(r.or).label }) : t('scale.detect.found', { scale: r.label })) + (r.others.length ? ' ' + t('scale.detect.others', { list: r.others.map((k) => U.PRESETS.get(k).label).join(', ') }) : '') + (marks ? ' ' + t('scale.detect.remeasure', { n: marks }) : '');
       return { s, r, cb, li: el('li', {}, el('label', { className: 'tc-detect-row' }, cb, el('span', { className: 'tc-detect-name' }, s.title),
-        el('span', { className: 'tc-detect-now' }, sc ? scaleText(sc, s.info.userUnit) : t('x.noscale')), el('span', { className: 'tc-detect-what' + (r.others.length ? ' is-warn' : '') }, what))) };
+        el('span', { className: 'tc-detect-now' }, sc ? scaleText(sc, s.info.userUnit) : t('x.noscale')), el('span', { className: 'tc-detect-what' + (r.or || r.others.length ? ' is-warn' : '') }, what))) };
     });
     const n = found.filter((f) => f.r.preset).length;
     const choice = await ask(root, {

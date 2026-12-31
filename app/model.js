@@ -36,7 +36,7 @@
  *   bids    [{ id, pkg, bidder, amount (cents), excl: [item ids], note }]   subcontractor bids by package, for leveling (0.6 LC.13, level.js)
  *   bidreqs [{ uuid, pkg, title, at, due, opens, n }]   packages sent to the website for bids (0.7 LC.13 B4, level.js)
  *   awards  [{ pkg, bid }]   the bid chosen for a package: in the base bid it is the package's price (0.7 LC.13 B3, level.js applyAwards)
- *   bid     { burden (labor burden, TK.4), tax, overhead, profit, bond (basis points), to, project, by, incl, excl, terms, items }   the bid summary and
+ *   bid     { burden (labor burden, TK.4), tax, overhead, profit, bond (basis points), pct4? (bid.js), to, project, by, incl, excl, terms, items }   the bid summary and
  *           proposal (T19, bid.js)
  *
  * Every edit goes through `change(label, fn)` — one undo step. Quantities are always computed
@@ -45,9 +45,9 @@
 
 import { cleanAddonData } from './addons.js';
 import { segmentLengths, areaWithHoles, isConvex, overlapArea, bounds } from './geom.js';
-import { normalBid, bidUsed } from './bid.js';
+import { normalBid, patchBid, bidUsed } from './bid.js';
 import { cleanBids, cleanAwards, applyAwards, cleanRequests } from './level.js';
-import { UNITS, UNITS_FOR, DEFAULT_UNIT, lengthUnitOf, areaUnitOf, ftTo, sqftTo, withWaste, extendCents, MAX_PITCH, slopeFactor, hipFactor, roundTo, currencySymbol } from './units.js';
+import { UNITS, UNITS_FOR, DEFAULT_UNIT, lengthText, lengthUnitOf, areaUnitOf, ftTo, sqftTo, withWaste, extendCents, MAX_PITCH, slopeFactor, hipFactor, roundTo, currencySymbol } from './units.js';
 import { parse, evaluate } from './formula.js';
 import { t } from './i18n.js';
 import { wallSide, deducts } from './quantities/rules.js';   // 0.10 BK.11 (bk-quantities-10): the one stated measuring rule, shared with BimCraft
@@ -281,7 +281,11 @@ export class Takeoff {
 
   // ---- edits (each one undo step) ----
   addFile(f) {
-    if (this.state.files.some((x) => x.hash === f.hash)) return false;
+    const have = this.state.files.find((x) => x.hash === f.hash);
+    if (have) {
+      if (!have.size) Object.assign(have, { name: f.name, size: f.size, pages: f.pages });   // listed again by readProject, with a name that stands in: this is the plan itself
+      return false;
+    }
     // not an undo step: opening a PDF is not an edit of the takeoff
     this.state.files.push({ hash: f.hash, name: f.name, size: f.size, pages: f.pages });
     return true;
@@ -618,7 +622,7 @@ export class Takeoff {
   bid() { return normalBid(this.state.bid); }
   setBid(patch, label = t('undo.bid')) {
     return this.change(label, (s) => {
-      const next = normalBid({ ...normalBid(s.bid), ...patch });
+      const next = patchBid(s.bid, patch);
       if (JSON.stringify(next) === JSON.stringify(normalBid(s.bid))) return false;
       s.bid = next;
     });
@@ -940,8 +944,38 @@ export function olderCopy(file) {
   return obj;
 }
 
-/** Validate + normalise a project file. → { ok, state, warnings } | { ok: false, error } */
+/** A sheet's key: its plan's hash and its page index. */
+const SHEET_RE = /^[0-9a-f]{64}:\d{1,6}$/;
+
+/** The plans (hashes) a project file's sheets and marks are on and its list of plans does not name. */
+function unlistedPlans(json) {
+  const listed = new Set((Array.isArray(json?.files) ? json.files : []).map((f) => f?.hash));
+  const keys = new Set([...Object.keys(json?.sheets && typeof json.sheets === 'object' ? json.sheets : {}), ...(Array.isArray(json?.marks) ? json.marks : []).map((m) => m?.sheet)]);
+  return [...new Set([...keys].filter((k) => typeof k === 'string' && SHEET_RE.test(k)).map((k) => k.split(':')[0]))].filter((h) => !listed.has(h));
+}
+
+/**
+ * Validate + normalise a project file. → { ok, state, warnings } | { ok: false, error }
+ * Up to 0.17, Undo could take a plan off the list while work went on on its sheets, so a file can hold that work and not name the
+ * plan. Such a plan is listed again when a scale, a floor level or a sound mark is on it: with a name that stands in, no size and
+ * the pages known of, until its PDF is opened (Takeoff.addFile).
+ */
 export function readProject(json) {
+  const lost = unlistedPlans(json);
+  if (!lost.length) return readFile(json);
+  const listing = (hashes) => readFile({ ...json, files: [...(Array.isArray(json.files) ? json.files : []), ...hashes.map((hash) => ({ hash }))] });
+  let r = listing(lost);
+  if (!r.ok) return r;
+  const pages = new Map(), used = [...Object.keys(r.state.sheets).filter((k) => r.state.sheets[k].scale || r.state.sheets[k].level !== undefined), ...r.state.marks.map((m) => m.sheet)];
+  for (const k of used) { const [h, i] = k.split(':'); pages.set(h, Math.max(pages.get(h) || 0, Number(i) + 1)); }
+  const back = new Set(lost.filter((h) => pages.has(h)));
+  if (back.size < lost.length) r = listing([...back]);   // nothing sound is on the others: they stay off the list
+  if (!back.size) return r;
+  r.state.files.forEach((f, i) => { if (back.has(f.hash)) { f.name = t('file.unlisted', { n: i + 1 }); f.pages = pages.get(f.hash); } });
+  r.warnings.unshift(t('file.warn.unlisted', { n: back.size, marks: t('n.marks', { n: r.state.marks.filter((m) => back.has(m.sheet.split(':')[0])).length }) }));
+  return r;
+}
+function readFile(json) {
   const fail = (e) => ({ ok: false, error: e });
   if (!json || typeof json !== 'object' || json.format !== FORMAT) return fail(t('file.err.format'));
   if (!(json.version >= 1)) return fail(t('file.err.version'));
@@ -959,7 +993,7 @@ export function readProject(json) {
     state.files.push({ hash: f.hash, name: str(f.name, 255) || 'drawing.pdf', size: int(f.size, 0, 1e13), pages: int(f.pages, 0, 1e6) });
   }
   const known = new Set(state.files.map((f) => f.hash));
-  const sheetOk = (k) => typeof k === 'string' && /^[0-9a-f]{64}:\d{1,6}$/.test(k) && known.has(k.split(':')[0]);
+  const sheetOk = (k) => typeof k === 'string' && SHEET_RE.test(k) && known.has(k.split(':')[0]);
   for (const [k, v] of Object.entries(json.sheets && typeof json.sheets === 'object' ? json.sheets : {})) {
     if (!sheetOk(k)) continue;
     const sc = v?.scale;
@@ -1244,8 +1278,9 @@ export function itemQty(it, t) {
  * The priced estimate: a row per item and per component, extended in cents.
  *   qty → qty × (1 + waste) → × material rate, × labor rate (each rounded to the cent) → total
  * A component whose formula fails gets `error` and no amounts; the estimate is then `incomplete`.
+ * `elsewhere` (itemsElsewhere): the items whose components come to 0 because `q` is a part of the job they are not in.
  */
-export function estimate(state, q = quantities(state)) {
+export function estimate(state, q = quantities(state), elsewhere = null) {
   const rows = [];
   let mat = 0, lab = 0, errors = 0, unscaled = 0, hours = 0, workerHours = 0;
   for (const it of state.items) {
@@ -1256,6 +1291,7 @@ export function estimate(state, q = quantities(state)) {
     if (row.work) { hours += row.work.hours; workerHours += row.work.workerHours; }
     row.unscaled = t.unscaled;
     row.marks = t.marks - Object.values(t.conds || {}).reduce((n, c) => n + c.marks, 0);
+    if (it.heightFt > 0 && (it.type === 'linear' || it.type === 'area')) row.height = lengthText(it.heightFt, lengthUnitOf(it.unit) === 'm');   // for the Notes: the price library reads it back
     if (t.backoutSqft > 0) row.backout = { value: sqftTo(t.backoutSqft, it.unit), unit: UNITS[it.unit].label };
     if (it.type === 'linear' && it.heightFt > 0) {
       const wa = wallArea(it, t), au = areaUnitOf(it.unit);
@@ -1279,7 +1315,7 @@ export function estimate(state, q = quantities(state)) {
       let cr;
       if (!p.ok) cr = { kind: 'component', itemId: it.id, compId: c.id, name: c.name, unit: c.unit, error: p.error, waste: c.waste, mat: c.mat, lab: c.lab };
       else {
-        try { cr = priced({ kind: 'component', itemId: it.id, compId: c.id, name: c.name, unit: c.unit, qty: evaluate(p.ast, vars), waste: c.waste, mat: c.mat, lab: c.lab }); }
+        try { const n = evaluate(p.ast, vars); cr = priced({ kind: 'component', itemId: it.id, compId: c.id, name: c.name, unit: c.unit, qty: elsewhere?.has(it.id) ? 0 : n, waste: c.waste, mat: c.mat, lab: c.lab }); }
         catch (err) { cr = { kind: 'component', itemId: it.id, compId: c.id, name: c.name, unit: c.unit, error: err.message, waste: c.waste, mat: c.mat, lab: c.lab }; }
       }
       cr.formula = c.formula;
@@ -1351,17 +1387,39 @@ export function signoffHolds(state) {
 
 
 /**
+ * The items that are not in a part of the job: one bid area (`area`; null: no bid area) or the base bid (`exclude`, the add
+ * alternates), the same choices as quantities(). A formula can give a quantity with nothing measured (`1`, `max(1, ceil(N / 12))`),
+ * so 0 marks alone do not make an item's components 0. An item is where its marks are; a typed quantity is in its bid area; a count
+ * from a file, and an item nothing is measured for yet, are in no bid area.
+ */
+function itemsElsewhere(state, { area, exclude }) {
+  const inPart = (a) => (area !== undefined ? a === area : !exclude.has(a));
+  const marked = new Set(), here = new Set();
+  for (const m of state.marks) { marked.add(m.item); if (inPart(m.area || null)) here.add(m.item); }
+  const out = new Set();
+  for (const it of state.items) {
+    const noMarks = it.type === 'fixed' || it.given > 0 || !marked.has(it.id);   // it counts somewhere without a mark there
+    const at = it.type === 'fixed' ? it.area || null : null;
+    if (!here.has(it.id) && !(noMarks && inPart(at))) out.add(it.id);
+  }
+  return out;
+}
+
+/**
  * The estimate of each bid area (T12): [{ area: {id, name} | null (marks in no bid area), est }], in the
- * bid areas' order, then "no bid area" — only areas that hold marks, and "no bid area" only when the takeoff has areas
- * or such marks. Assembly formulas run on each area's own totals. The rows of all areas add up to the job when no
- * formula rounds (ceil/round per area can make the parts differ from the whole, as on a real bid).
+ * bid areas' order, then "no bid area" — only areas that hold marks or something to price, and "no bid area" only when the
+ * takeoff has areas. Assembly formulas run on each area's own totals. The rows of all areas add up to the job when no
+ * formula rounds and no item with a fixed or minimum quantity is in more than one (as on a real bid).
  */
 export function areaEstimates(state) {
   const out = [];
+  if (!state.areas?.length) return out;
   const used = new Set(state.marks.map((m) => m.area || null));
   for (const it of state.items) if ((it.type === 'fixed' && it.qty > 0) || it.given > 0) used.add(it.area || null);   // typed quantities (TK.5+) too
-  for (const a of state.areas || []) if (used.has(a.id)) out.push({ area: a, est: estimate(state, quantities(state, { area: a.id })) });
-  if (used.has(null) && (state.areas || []).length) out.push({ area: null, est: estimate(state, quantities(state, { area: null })) });
+  for (const a of [...state.areas, null]) {
+    const part = { area: a ? a.id : null }, est = estimate(state, quantities(state, part), itemsElsewhere(state, part));
+    if (used.has(part.area) || est.rows.some((r) => r.kind === 'component' && r.qty)) out.push({ area: a, est });
+  }
   return out;
 }
 
@@ -1375,7 +1433,7 @@ export const addAlternates = (state) => new Set((state.areas || []).filter((a) =
  */
 export function baseEstimate(state, { awards = true } = {}) {
   const ex = addAlternates(state);
-  const est = estimate(state, ex.size ? quantities(state, { exclude: ex }) : quantities(state));
+  const est = ex.size ? estimate(state, quantities(state, { exclude: ex }), itemsElsewhere(state, { exclude: ex })) : estimate(state);
   const out = awards ? applyAwards(state, est) : est;
   if (awards) out.noRate = flagNoRate(out.rows);   // 0.10 BK.62: a package given to a subcontractor is not a missing rate
   return out;
@@ -1390,9 +1448,9 @@ export function alternates(state) {
   const out = [];
   for (const a of state.areas || []) {
     if (!a.alt) continue;
-    const est = estimate(state, quantities(state, { area: a.id }));
-    const live = new Set(est.rows.filter((r) => (r.kind === 'item' || r.kind === 'condition') && (r.marks > 0 || r.given > 0 || (r.type === 'fixed' && r.qty > 0))).map((r) => r.itemId));
-    const rows = est.rows.filter((r) => live.has(r.itemId));
+    const part = { area: a.id }, elsewhere = itemsElsewhere(state, part);
+    const est = estimate(state, quantities(state, part), elsewhere);
+    const rows = est.rows.filter((r) => !elsewhere.has(r.itemId));
     const total = rows.reduce((n, r) => n + (r.error ? 0 : r.total), 0);
     out.push({ area: a, alt: a.alt, est: { ...est, rows, total, matTotal: rows.reduce((n, r) => n + (r.error ? 0 : r.matExt), 0), labTotal: rows.reduce((n, r) => n + (r.error ? 0 : r.labExt), 0) }, amount: a.alt === 'add' ? total : -total });
   }

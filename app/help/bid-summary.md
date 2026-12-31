@@ -25,6 +25,8 @@ Type a percent in any of the five (leave the others at 0). They are worked out i
 | Bond | Bond % × everything above. |
 | **Bid** | The sum of the lines. |
 
+A percent can have up to four decimals: a sales tax of 8.875% is worked out as 8.875%. If you type more, the percent is rounded to four, the box shows the rounded percent, and a message says so.
+
 Each line is rounded to the cent. The workbook shows the same lines under the Estimate worksheet's total, with live formulas. The summary updates as you type: {{key:Enter}} takes a percent. Each alternate is shown with the same markups on its own cost, so the owner sees what taking it really changes.
 
 ## The proposal
@@ -40,4 +42,8 @@ Choose {{ui:Proposal PDF}}. The PDF (`<takeoff> - proposal.pdf`) has the date, t
 
 ## In the exports
 
-Once the takeoff has a bid summary, the CSV ends with it and the workbook gets a **Bid summary** sheet, with each line, its percent and its amount. See [Export the estimate](topic:export-estimate).
+Once the takeoff has a bid summary, the CSV ends with it and the workbook gets a **Bid summary** sheet, with each line, its percent and its amount. The workbook's percent cells hold the exact percent and show two decimals, so a percent with more is also written after the line's name. See [Export the estimate](topic:export-estimate).
+
+## In older versions
+
+TakeoffCraft 0.17 and earlier keep two decimals. A takeoff with a sales tax of 8.875% opens there with 8.88%, so its bid is a little different, and a takeoff saved there keeps 8.88%. Percents with up to two decimals are the same in every version.

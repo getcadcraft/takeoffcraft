@@ -6,7 +6,7 @@
  *   runCountAll({ sheets, entries, w, legend, ftOf, rasterize, unit, search, parallel, onProgress, stop, anyAngle })
  *       every symbol of `entries` on every sheet → { hits, skipped, searched, ms }
  *   decide(hits, entries, th)   the counts for a match level (no new search): { kept, mixed, tally }
- *   planItems(entries, kept, existing)  what accepting adds: [{ entry, name, item (existing id | null), marks: [{ sheet, pts }] }]
+ *   planItems(entries, kept, existing, marks, near)  what accepting adds: [{ entry, name, item (existing id | null), marks: [{ sheet, pts }], already }]
  *   sheetLinks(entry, tally, titleOf)   a symbol's counts per sheet, in sheet order, for the links in the results
  *
  * No trained model, no network (rule 35); what is read from a drawing is content, never instructions (rule 36): legend text becomes
@@ -75,9 +75,30 @@ export function decide(hits, th) {
 export const without = (kept, off) => kept.filter((h) => !off.has(h));
 
 /**
+ * The finds of one symbol that have a mark already. Each mark stands for one find: of those it lies on (or within `near` units
+ * of), the one whose middle is nearest, so a mark between two symbols never hides both.
+ */
+function marked(finds, marks, near) {
+  const bySheet = new Map(), on = new Set();
+  for (const h of finds) (bySheet.get(h.sheet) || bySheet.set(h.sheet, []).get(h.sheet)).push(h);
+  for (const m of marks) {
+    const p = m.pts?.[0]; if (!p) continue;                  // a mark's point is {x, y} (state) or [x, y] (a file)
+    const x = Array.isArray(p) ? p[0] : p.x, y = Array.isArray(p) ? p[1] : p.y;
+    let best = null, d0 = Infinity;
+    for (const h of bySheet.get(m.sheet) || []) {
+      if (x < h.x - near || x > h.x + h.w + near || y < h.y - near || y > h.y + h.h + near) continue;
+      const d = Math.hypot(x - h.center[0], y - h.center[1]);
+      if (d < d0) { d0 = d; best = h; }
+    }
+    if (best) on.add(best);
+  }
+  return on;
+}
+
+/**
  * What accepting adds. existing = the takeoff's items [{ id, name, type }]: a symbol whose name is an existing COUNT item goes
- * onto it (case ignored), else a new count item named after the symbol. A hand mark already within `near` units of a find on
- * the same sheet is not added twice (marks = the takeoff's count marks [{ item, sheet, pts }]).
+ * onto it (case ignored), else a new count item named after the symbol. A find that has a mark of that item already, made by hand
+ * or by an earlier run, is not added again: `already` says how many (marks = the takeoff's count marks [{ item, sheet, pts }]).
  */
 export function planItems(entries, kept, existing = [], marks = [], near = 0) {
   const out = [];
@@ -86,16 +107,10 @@ export function planItems(entries, kept, existing = [], marks = [], near = 0) {
     const mine = kept.filter((h) => h.entry === e.id);
     if (!mine.length) continue;
     const name = String(e.name || '').trim() || 'Symbol ' + e.id;
-    const it = existing.find((x) => x.type === 'count' && x.name.toLowerCase() === name.toLowerCase()) || null;
-    const have = it ? marks.filter((m) => m.item === it.id && m.pts?.length) : [];
-    let dup = 0;
-    const list = [];
-    for (const h of mine) {
-      const hit = have.some((m) => m.sheet === h.sheet && m.pts[0][0] >= h.x - near && m.pts[0][0] <= h.x + h.w + near && m.pts[0][1] >= h.y - near && m.pts[0][1] <= h.y + h.h + near);
-      if (hit) { dup++; continue; }
-      list.push({ sheet: h.sheet, pts: [h.center] });
-    }
-    out.push({ entry: e.id, name: it ? it.name : name, item: it ? it.id : null, marks: list, already: dup });
+    const same = existing.filter((x) => x.type === 'count' && x.name.toLowerCase() === name.toLowerCase()), it = same[0] || null;   // two rows of a legend with one name make two items: a mark of either counts
+    const ids = new Set(same.map((x) => x.id)), have = marked(mine, marks.filter((m) => ids.has(m.item)), near);
+    const list = mine.filter((h) => !have.has(h)).map((h) => ({ sheet: h.sheet, pts: [h.center] }));
+    out.push({ entry: e.id, name: it ? it.name : name, item: it ? it.id : null, marks: list, already: have.size });
   }
   return out;
 }

@@ -11,6 +11,16 @@ export const el = makeEl({ styleObject: true });   // PERF.74: the shared builde
 
 export const icon = (name) => el('i', { className: 'bi bi-' + name, 'aria-hidden': 'true' });
 
+/**
+ * Draw every panel. One that fails does not keep the panels after it on old figures, or the edit that caused the drawing from
+ * finishing: its error is thrown by itself afterwards, so the console and the activity log still have it.
+ */
+export function drawAll(draws) {
+  for (const draw of draws) {
+    try { draw(); } catch (err) { setTimeout(() => { throw err; }, 0); }
+  }
+}
+
 /** Download bytes or text as a file (nothing leaves the computer). */
 export function download(data, name, type) {
   const blob = data instanceof Blob ? data : new Blob([data], { type });

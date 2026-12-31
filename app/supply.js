@@ -11,8 +11,8 @@
  *   libraryPrices(lib, supply)           → { lib, updated, skipped }   supplier prices into the price Library (EG.51, takeoff_PART_3)
  *   readSupplyCsv(text)                  → { ok, rows, warnings } | { ok: false, error }     rows: { name, sku, unit, stock, inStock, lead, backorder, price, supplier, eta }
  *   emptySupply() / readSupply(json) / writeSupply(s)   the part kept in the project file (optional key `supply`, v 1)
- *   addSource(supply, { name, at, rows }, estRows)       a file's rows (the matching ones first) join the project's list
- *   needsOf(est)                         → [{ id, itemId, name, unit, need }]  what the estimate needs, with waste
+ *   addSource(supply, { name, at, rows }, est)           a file's rows join the project's list (the matching ones of every file first) → { supply, … what was left out }
+ *   needsOf(est)                         → [{ id, itemId, name, unit, need }]  what the estimate needs, with waste (typed quantities too, but no lump sum)
  *   check(est, supply)                   → { rows: [{ id, itemId, name, unit, need, row, exact, status, stock, short, lead, … }], critical, unmatched }
  *   problemsOf(res, supply, { t })       → problems for ccProblems (supply.short, supply.lead)
  */
@@ -130,28 +130,50 @@ export function readSupply(json) {
 }
 export const writeSupply = (s) => JSON.parse(JSON.stringify(s));
 
-/** What the estimate needs, in each row's unit, with waste: [{ id, itemId, name, unit, need }] (rows with an error or no quantity are left out). */
+/** What the estimate needs, in each row's unit, with waste: [{ id, itemId, name, unit, need }] (rows with an error or no quantity are left out, and a typed lump sum: "1 LS" is not a number of anything a supplier has in stock). */
 export function needsOf(est) {
   const out = [];
   for (const r of est.rows) {
-    if (r.error || !(r.qtyW > 0) || r.type === 'fixed') continue;
+    if (r.error || !(r.qtyW > 0) || (r.type === 'fixed' && r.unit === 'LS')) continue;
     out.push({ id: r.compId ? r.itemId + ':' + r.compId : r.cond ? r.itemId + '#' + r.cond : r.itemId, itemId: r.itemId, name: r.name, unit: String(r.unit || ''), need: r.qtyW });
   }
   return out;
 }
 
 const words = (k) => new Set(k.split(' ').filter(Boolean));
-/** Which supplier row is for this need: the same name, else the SKU in the name, else one name inside the other (a lower rank, `exact` false). */
-function matchRow(need, rows) {
-  const key = keyOf(need.name), ws = words(key);
+/** A name or SKU as it is written, less its case, accents, kind of dash and spacing (keyOf also drops the marks, which are part of a SKU: "A-1" is not "type A 1-hour"). */
+const written = (s) => String(s ?? '').normalize('NFKD').toLowerCase().replace(/[\u0300-\u036f]/g, '').replace(/[\u2010-\u2015\u2212]/g, '-').replace(/\s+/g, ' ').trim();
+/** What a name in the takeoff or the Library, and a supplier row, are compared by (worked out once: a file can hold 20,000 rows). */
+const wanted = (name) => { const key = keyOf(name); return { key, parts: words(key), text: written(name) }; };
+const offered = (row) => {
+  const key = keyOf(row.name), sku = written(row.sku).replace(/^[^\p{L}\p{N}]+|[^\p{L}\p{N}]+$/gu, ''), oneWord = sku === keyOf(sku) && !sku.includes(' ');
+  // Not looked for in a name: words ("Part" can be a column of names, and "Duplex outlet" is not the SKU of "Duplex outlet cover plate"), and what reads as a size there ("3/4", "1.5", "2-1").
+  const digits = sku.replace(/\D/g, '').length, not = oneWord ? !digits && sku === key : !digits || sku.includes(' ') || (digits < 5 && !sku.match(/\p{L}/u));
+  return { row, key, parts: words(key), sku: not ? '' : sku, oneWord };
+};
+const allIn = (a, b) => { for (const x of a) if (!b.has(x)) return false; return true; };
+/** Is this SKU in the text, whole: "dws-114" is in "screw dws-114, coarse" and not in "screw dws-114-b" or "dws-1145". */
+function skuIn(text, sku) {
+  for (let i = text.indexOf(sku); i >= 0; i = text.indexOf(sku, i + 1)) {
+    const before = text.slice(0, i).match(/[\p{L}\p{N}][-./_]?$/u), after = text.slice(i + sku.length).match(/^[-./_]?[\p{L}\p{N}]/u);
+    if (!before && !after) return true;
+  }
+  return false;
+}
+/** How well a row fits a name: 4 the same name · 3 a SKU with marks in it ("DWS-114"), whole, in the name · 2 a SKU of letters and digits that is a word of the name · 1 one name inside the other (a similar name, never `exact`) · 0 not at all. */
+const EXACT = 2;
+function rankOf(n, o) {
+  if (o.key && o.key === n.key) return 4;
+  if (o.sku && (o.oneWord ? n.parts.has(o.sku) : skuIn(n.text, o.sku))) return o.oneWord ? 2 : 3;
+  return o.key && n.key && (allIn(n.parts, o.parts) || allIn(o.parts, n.parts)) ? 1 : 0;
+}
+/** The best of these rows (`offered`) for a name; `better(a, b)` picks between two that fit as well. */
+function bestRow(name, rows, better) {
+  const n = wanted(name);
   let best = null;
-  for (const r of rows) {
-    const rk = keyOf(r.name);
-    let rank = 0;
-    if (rk && rk === key) rank = 3;
-    else if (r.sku && ws.has(keyOf(r.sku))) rank = 2;
-    else if (rk && key) { const rw = words(rk); if ([...ws].every((x) => rw.has(x)) || [...rw].every((x) => ws.has(x))) rank = 1; }
-    if (rank && (!best || rank > best.rank || (rank === best.rank && betterRow(r, best.row)))) best = { row: r, rank };
+  for (const o of rows) {
+    const rank = rankOf(n, o);
+    if (rank && (!best || rank > best.rank || (rank === best.rank && better(o.row, best.row)))) best = { row: o.row, rank };
   }
   return best;
 }
@@ -160,34 +182,42 @@ const unitKey = (u) => String(u || '').toLowerCase().replace(/[^a-z0-9²³]/g, '
 const SAME = [['ea', 'each', 'pc', 'pcs', 'piece', 'pieces', 'unit', 'units'], ['lf', 'ft', 'linearfeet', 'linearfoot'], ['sf', 'sqft', 'squarefeet'], ['sy', 'sqyd'], ['cy', 'cuyd']];
 const sameUnit = (a, b) => { const x = unitKey(a), y = unitKey(b); return !x || !y || x === y || SAME.some((g) => g.includes(x) && g.includes(y)); };
 
-/** A file's rows join the project's list (the same name from the same file replaces); the rows that match something in the estimate come first when there are too many. */
+/**
+ * A file's rows join the project's list (a file of the same name is replaced). When the files hold more than the project keeps, the rows that match
+ * something in the estimate stay first, whichever file they are in: the same name or SKU, then a similar name, then the rest; the earlier file goes
+ * first among equals. → { supply, kept, dropped, matched, left }: this file's rows kept, left out and matching, and what the person is told was left
+ * out: { here, earlier } rows that match nothing, of this file and of the earlier ones, { matching } rows of any file, { files } earlier files with no row left.
+ */
 export function addSource(supply, src, est) {
   const out = supply ? readSupply(JSON.parse(JSON.stringify(supply))) || emptySupply() : emptySupply();
-  const needs = est ? needsOf(est) : [];
-  const keys = needs.map((n) => keyOf(n.name)), ws = needs.map((n) => words(keyOf(n.name)));
-  const score = (r) => { const rk = keyOf(r.name); return keys.includes(rk) || ws.some((w) => r.sku && w.has(keyOf(r.sku))) ? 2 : ws.some((w) => { const rw = words(rk); return [...w].every((x) => rw.has(x)) || [...rw].every((x) => w.has(x)); }) ? 1 : 0; };
-  const rows = src.rows.map((r, i) => ({ r, s: score(r), i })).sort((a, b) => b.s - a.s || a.i - b.i);
-  const kept = rows.slice(0, LIMIT.rows).map((x) => cleanRow(x.r));
-  out.sources = out.sources.filter((s) => s.name !== src.name);
-  out.sources.push({ name: clean(src.name, 120), at: src.at || '', rows: kept });
-  while (out.sources.length > LIMIT.sources) out.sources.shift();
-  let n = 0;
-  for (const s of out.sources) { s.rows = s.rows.slice(0, Math.max(0, LIMIT.rows - n)); n += s.rows.length; }
-  return { supply: out, kept: kept.length, dropped: src.rows.length - kept.length, matched: rows.filter((x) => x.s > 0).length };
+  const needs = est ? needsOf(est).map((n) => wanted(n.name)) : [];
+  const score = (r) => { const o = offered(r); let s = 0; for (const n of needs) { const k = rankOf(n, o); if (k >= EXACT) return 2; if (k) s = 1; } return s; };
+  const old = out.sources.filter((s) => s.name !== src.name);
+  const files = old.splice(0, Math.max(0, old.length + 1 - LIMIT.sources)).map((s) => s.name);   // over the limit: the earliest go
+  const byScore = (a, b) => b.s - a.s;                     // (sorting is stable: equals stay in the order they came)
+  const fresh = src.rows.map((r) => ({ r, f: old.length, s: score(r) })).sort(byScore);
+  const all = [...old.flatMap((s, f) => s.rows.map((r) => ({ r, f, s: score(r) }))), ...fresh];
+  const kept = new Set(all.slice().sort(byScore).slice(0, LIMIT.rows)), cut = all.filter((x) => !kept.has(x));
+  out.sources = [...old, { name: clean(src.name, 120), at: src.at || '' }].map((s, f) => ({ ...s, rows: all.filter((x) => x.f === f && kept.has(x)).map((x) => cleanRow(x.r)) }));
+  files.push(...out.sources.slice(0, -1).filter((s) => !s.rows.length).map((s) => s.name));
+  out.sources = out.sources.filter((s) => s.rows.length);  // (a file with no row is not read back from the project either)
+  const dropped = cut.filter((x) => x.f === old.length).length;
+  return { supply: out, kept: fresh.length - dropped, dropped, matched: fresh.filter((x) => x.s).length,
+    left: { here: cut.filter((x) => !x.s && x.f === old.length).length, earlier: cut.filter((x) => !x.s && x.f < old.length).length, matching: cut.filter((x) => x.s).length, files } };
 }
 
 /** Each need against the supplier rows. status: ok · short (stock below the need) · late (lead time over the person's limit) · unknown (no stock figure) · unit (the supplier's unit is not the estimate's). */
 export function check(est, supply) {
-  const all = (supply?.sources || []).flatMap((s) => s.rows.map((r) => ({ ...r, source: s.name })));
+  const all = (supply?.sources || []).flatMap((s) => s.rows.map((r) => offered({ ...r, source: s.name })));
   const ignore = new Set(supply?.ignore || []);
   const limit = supply?.leadDays ?? 14;
   const rows = [], unmatched = [];
   for (const n of needsOf(est)) {
     if (ignore.has(n.id)) continue;
-    const m = all.length ? matchRow(n, all) : null;
+    const m = bestRow(n.name, all, betterRow);
     if (!m) { unmatched.push(n); continue; }
     const r = m.row;
-    const base = { ...n, row: r, exact: m.rank >= 2, stock: r.stock, lead: r.lead, backorder: r.backorder, supplier: r.supplier || r.source, price: r.price };
+    const base = { ...n, row: r, exact: m.rank >= EXACT, stock: r.stock, lead: r.lead, backorder: r.backorder, supplier: r.supplier || r.source, price: r.price };
     if (!sameUnit(n.unit, r.unit)) { rows.push({ ...base, status: 'unit' }); continue; }
     const short = r.stock !== null ? Math.max(0, n.need - r.stock) : r.inStock === false ? n.need : null;
     const status = short > 0 ? 'short' : (r.lead !== null && r.lead > limit) || r.backorder ? (r.inStock === true || (r.stock !== null && r.stock >= n.need) ? 'ok' : 'late') : short === null && r.stock === null && r.inStock === null ? 'unknown' : 'ok';
@@ -217,38 +247,24 @@ export function problemsOf(res, { t = (k) => k, fmt = (n) => String(Math.round(n
 }
 
 // ---- supplier prices into the price Library (library.js entries; EG.51, takeoff_PART_3) ----
-/** The supplier row a library entry is priced from: the best match of the entry's name (same name > SKU in the name > one name inside the other), among rows with a price; the cheaper wins a tie. */
-function priced(name, rows) {
-  const key = keyOf(name), ws = words(key);
-  let best = null;
-  for (const r of rows) {
-    if (r.price === null || r.price === undefined) continue;
-    const rk = keyOf(r.name);
-    let rank = 0;
-    if (rk && rk === key) rank = 3;
-    else if (r.sku && ws.has(keyOf(r.sku))) rank = 2;
-    else if (rk && key) { const rw = words(rk); if ([...ws].every((x) => rw.has(x)) || [...rw].every((x) => ws.has(x))) rank = 1; }
-    if (rank && (!best || rank > best.rank || (rank === best.rank && r.price < best.row.price))) best = { row: r, rank };
-  }
-  return best;
-}
 /**
  * Supplier prices into the price Library. For each library entry with a priced supplier row of the same name (and a unit that is the same, or not
- * said), the entry's material rate becomes the supplier's price; labour, waste, height and assembly stay. Components are not priced (a supplier lists
- * products, not formulas). The entry's note says where the price came from. Nothing is changed that the file did not name.
+ * said), or one whose SKU is in the entry's name, the entry's material rate becomes the supplier's price; labour, waste, height and assembly stay.
+ * Components are not priced (a supplier lists products, not formulas). The entry's note says where the price came from. Nothing is changed that the file did not name.
  * → { lib (a new list), updated: [{ name, from, to, supplier, file, exact }], skipped: [{ name, why: 'noprice' | 'unit' | 'similar' }] }
- * `only` = 'exact' leaves a similar-name match (rank 1) out. Rates are in the model's units (1/10000 of a dollar).
+ * `only` = 'exact' (what the Supply dialog asks for) leaves a similar-name match out. Only rows with a price are looked at, and the cheaper wins a tie.
+ * Rates are in the model's units (1/10000 of a dollar).
  */
 export function libraryPrices(lib, supply, { only = 'any', at = new Date().toISOString().slice(0, 10) } = {}) {
-  const all = (supply?.sources || []).flatMap((s) => s.rows.map((r) => ({ ...r, file: s.name })));
+  const all = (supply?.sources || []).flatMap((s) => s.rows.filter((r) => r.price !== null && r.price !== undefined).map((r) => offered({ ...r, file: s.name })));
   const updated = [], skipped = [];
   const out = (lib || []).map((e) => {
-    const m = priced(e.name, all);
+    const m = bestRow(e.name, all, (a, b) => a.price < b.price);
     if (!m) { skipped.push({ name: e.name, why: 'noprice' }); return e; }
+    if (only === 'exact' && m.rank < EXACT) { skipped.push({ name: e.name, why: 'similar' }); return e; }
     if (!sameUnit(e.unit, m.row.unit)) { skipped.push({ name: e.name, why: 'unit' }); return e; }
-    if (only === 'exact' && m.rank < 2) { skipped.push({ name: e.name, why: 'similar' }); return e; }
     if (m.row.price === e.mat) return e;
-    updated.push({ name: e.name, from: e.mat, to: m.row.price, supplier: m.row.supplier || m.row.file, file: m.row.file, exact: m.rank >= 2 });
+    updated.push({ name: e.name, from: e.mat, to: m.row.price, supplier: m.row.supplier || m.row.file, file: m.row.file, exact: m.rank >= EXACT });
     return { ...e, mat: m.row.price, note: clean('Material price from ' + (m.row.supplier || m.row.file) + ' (' + m.row.file + ', ' + at + ').', 1000) };   // i18n-ignore: a note kept with the entry
   });
   return { lib: out, updated, skipped };
