@@ -1355,7 +1355,7 @@ export function areaEstimates(state) {
   for (const it of state.items) if ((it.type === 'fixed' && it.qty > 0) || it.given > 0) used.add(it.area || null);   // typed quantities (TK.5+) too
   for (const a of [...state.areas, null]) {
     const part = { area: a ? a.id : null }, est = estimate(state, quantities(state, part), itemsElsewhere(state, part));
-    if (used.has(part.area) || est.rows.some((r) => r.kind === 'component' && r.qty > 0)) out.push({ area: a, est });
+    if (used.has(part.area) || est.rows.some((r) => r.kind === 'component' && r.qty)) out.push({ area: a, est });
   }
   return out;
 }

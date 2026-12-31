@@ -106,6 +106,8 @@ const cell = (c) => (c && typeof c === 'object' ? c.v : c);
   eq([M.baseEstimate(t.state).total, M.alternates(t.state)[0].amount], [15000, 20000], 'an alternate of another item leaves the permit in the base bid');
   t.removeComponent(permit, fee);
   eq(byArea(t), [['Level 1', 10000], ['More lights', 20000]], 'an item with nothing to price adds no empty area');
+  t.addComponent(permit, { name: 'Credit', unit: 'EA', formula: 'N - 2', mat: $(30) });   // with nothing marked -2, so -2 x $30 = -$60
+  eq([job(t), byArea(t)], [24000, [['Level 1', 10000], ['More lights', 20000], ['-', -6000]]], 'a part that takes money off is counted once too');
 }
 
 // Typed quantities sit in their own bid area; a count from a file is in none.
