@@ -1041,6 +1041,7 @@
     "scale.detect.text": "Dialog text.",
     "scale.detect.nothing": "Dialog text.",
     "scale.detect.found": "A sheet’s finding.",
+    "scale.detect.open": "A sheet’s finding when a number before the scale may or may not be part of it; {scale} with the number, like 1 1/2\" = 1'-0\", {other} without it, like 1/2\" = 1'-0\".",
     "scale.detect.same": "A sheet’s finding.",
     "scale.detect.others": "A warning after the finding.",
     "scale.detect.remeasure": "A note when the sheet has a different scale and marks.",
@@ -2988,6 +2989,7 @@
   },
   "scale.detect.nothing": "No sheet says its scale in its text (a scanned sheet has no text). Pick a preset or calibrate.",
   "scale.detect.found": "Says {scale}.",
+  "scale.detect.open": "Says {scale}, or {other} if the first number is a view or sheet number: check the drawing. The tick sets {scale}.",
   "scale.detect.same": "Says {scale}, already set.",
   "scale.detect.others": "Also says {list}: check it (details at another scale?).",
   "scale.detect.remeasure": {
