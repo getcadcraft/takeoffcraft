@@ -4067,6 +4067,10 @@
   "sx.su811.asm.add": "Add",
   "sx.su811.asm.done": "Added \"{name}\" with its assembly, as you last used it.",
   "sx.su811.asm.undo": "Add the assembly {name}",
+  "sx.su811.backout": {
+    "one": "\"{item}\" takes area out of nothing yet: tick the items in its settings.",
+    "other": "{n} back-outs take area out of nothing yet (first: \"{item}\"): tick the items in their settings."
+  },
   "sx.su811.rep.h2": "Repeat on every page",
   "sx.su811.rep.intro": "Marks that repeat on every page of a set (a title block count, a typical detail) go on every other page of the same size and scale in one step. The pattern is kept, so pages you open later can get it too.",
   "sx.su811.rep.empty": "No patterns yet. Select marks on a sheet, then repeat them on every page.",

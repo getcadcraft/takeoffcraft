@@ -94,10 +94,32 @@ export function repeatOnSheets(model, clip, keys, { wire = null, learn = null, l
 /** A learned pattern's clip, validated as clipboard.js validates any clip. → { ok, clip } | { ok: false, error } */
 export const patternClip = (rep) => readClip(clone(rep.clip));
 
+/**
+ * Put items of a set in the takeoff, inside a running change. `items` is the whole set, `add` those of its items to put in. An
+ * added back-out takes area out of the same items as before: the ones added with it, or the takeoff's own of that name and type.
+ * → the ids of the added items
+ */
+export function addSetItems(model, s, items, add) {
+  const ids = new Map();
+  for (const f of add) {
+    if (s.items.length >= LIMITS.items) throw new Error(t('err.items.many'));
+    const id = model.nextId('i');
+    s.items.push(normalItem({ ...clone(f), id, components: (f.components || []).map((c) => ({ ...clone(c), id: model.nextId('c') })) }));
+    ids.set(f, id);
+  }
+  const here = new Map();                                      // the set's id of an item → its id in the takeoff
+  for (const f of items) {
+    if (!f.id || f.type !== 'area' || f.backout || here.has(f.id)) continue;
+    const id = ids.get(f) || s.items.find((i) => i.type === 'area' && !i.backout && sameName(i.name, f.name))?.id;
+    if (id) here.set(f.id, id);
+  }
+  for (const [f, id] of ids) if (f.backout && f.outOf) s.items.find((i) => i.id === id).backoutOf = [...new Set(f.outOf.map((x) => here.get(x)).filter(Boolean))];
+  return [...ids.values()];
+}
 /** Add a condition set's items this takeoff does not have yet, ONE undo step. → { ids, have: [names] } */
 export function applySet(model, set, label = t('sx.su811.set.undo', { name: set.name })) {
   const plan = setPlan(set, model.state.items);
-  const ids = plan.add.length ? model.addItems(plan.add.map(clone), label) : [];
+  const ids = plan.add.length ? model.change(label, (s) => addSetItems(model, s, set.items, plan.add)) || [] : [];
   return { ids, have: plan.have };
 }
 

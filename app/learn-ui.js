@@ -10,11 +10,11 @@
  */
 
 import { el, icon, ask } from "./ui-util.js";
-import { readProject, kindsOf, TYPE_LABELS, normalItem, LIMITS } from "./model.js";
+import { readProject, kindsOf, TYPE_LABELS, LIMITS } from "./model.js";
 import { copyMarks, readClip } from "./clipboard.js";
 import * as G from "./geom.js";
-import { emptyLearn, learnedCount, unpackTemplate, learnSymbol, symbolUsed, searchScales, saveSet, rankAssemblies, forget, forgetAll, mergeLearn, setItem, setPlan, saveRepeat } from "./learn.js";
-import { repeatPlan, repeatOnSheets, patternClip, applySet, applyAssembly, changeLearn } from "./learn-apply.js";
+import { emptyLearn, learnedCount, unpackTemplate, learnSymbol, symbolUsed, searchScales, saveSet, rankAssemblies, forget, forgetAll, mergeLearn, setItems, setPlan, saveRepeat } from "./learn.js";
+import { repeatPlan, repeatOnSheets, patternClip, applySet, addSetItems, applyAssembly, changeLearn } from "./learn-apply.js";
 import { t } from "./i18n.js";
 
 const sameName = (a, b) => String(a).trim().toLowerCase() === String(b).trim().toLowerCase();
@@ -197,7 +197,8 @@ export function mountLearn(ctx) {
     const r = readProject(json);
     if (!r.ok) { ctx.status(r.error, 10000); await ctx.host.recent.refused(list[0]); return; }
     const other = r.state, ol = other.learn;
-    const plan = setPlan({ items: other.items.map(setItem) }, model.state.items);
+    const theirs = setItems(other.items);
+    const plan = setPlan({ items: theirs }, model.state.items);
     const cItems = el('input', { type: 'checkbox', checked: plan.add.length > 0, disabled: !plan.add.length });
     const cLearn = el('input', { type: 'checkbox', checked: learnedCount(ol) > 0, disabled: !learnedCount(ol) });
     const choice = await ask(root, {
@@ -211,33 +212,25 @@ export function mountLearn(ctx) {
     if (choice !== 'ok' || (!cItems.checked && !cLearn.checked)) return;
     const setName = t('sx.su811.last.setname', { job: other.name });
     const out = changeLearn(model, t('sx.su811.last.undo', { job: other.name }), (l) => {
-      let added = 0, merged = null;
+      let added = [], merged = null;
       if (cLearn.checked && ol) merged = mergeLearn(l, ol);
       if (other.items.length) saveSet(l, setName, other.items);                   // its conditions stay reusable as a set
-      if (cItems.checked) added = addItemsInStep(plan.add);
+      if (cItems.checked) added = addSetItems(model, model.state, theirs, plan.add.slice(0, Math.max(0, LIMITS.items - model.state.items.length)));
       return { added, merged };
     });
     if (!out) return;
     const m = out.merged || { symbols: 0, sets: 0, asm: 0, repeats: 0 };
-    ctx.status(t('sx.su811.last.done', { items: out.added, symbols: m.symbols, asm: m.asm, repeats: m.repeats, job: other.name }), 12000);
+    ctx.status(t('sx.su811.last.done', { items: out.added.length, symbols: m.symbols, asm: m.asm, repeats: m.repeats, job: other.name }) + backoutNote(out.added), 12000);
     offered.clear();
     const c = ctx.cur();
     if (c) sheetShown(c.key);
     renderDialog();
   }
-  /** Items pushed inside the running change (one undo step with the learn changes). */
-  function addItemsInStep(list) {
-    const s = model.state;
-    let n = 0;
-    for (const f of list) {
-      if (s.items.length >= LIMITS.items) break;
-      const id = model.nextId('i');
-      s.items.push({ ...normalize(f, id) });
-      n++;
-    }
-    return n;
+  /** Added back-outs that take area out of nothing yet, in words for the status bar ('' when there are none). */
+  function backoutNote(ids) {
+    const idle = ids.map((id) => model.item(id)).filter((i) => i?.backout && !i.backoutOf.length);
+    return idle.length ? ' ' + t('sx.su811.backout', { n: idle.length, item: idle[0].name }) : '';
   }
-  const normalize = (f, id) => normalItem({ ...JSON.parse(JSON.stringify(f)), id, components: (f.components || []).map((c) => ({ ...c, id: model.nextId('c') })) });
 
   // ---------------------------------------------------------------------------
   // The offer bar: on a page where something learned can be used
@@ -314,12 +307,12 @@ export function mountLearn(ctx) {
     const setRows = l.sets.map((s) => {
       const p = setPlan(s, model.state.items);
       return row(s.name, t('sx.su811.set.sub', { n: s.items.length, missing: p.add.length, day: day(s.at) }),
-        small(t('sx.su811.set.add', { n: p.add.length }), () => { const r = applySet(model, s); ctx.status(t('sx.su811.set.done', { n: r.ids.length, name: s.name }), 9000); if (r.ids[0]) ctx.setActive(r.ids[0]); }, { learnSetAdd: s.id }, !p.add.length),
+        small(t('sx.su811.set.add', { n: p.add.length }), () => { const r = applySet(model, s); ctx.status(t('sx.su811.set.done', { n: r.ids.length, name: s.name }) + backoutNote(r.ids), 9000); if (r.ids[0]) ctx.setActive(r.ids[0]); }, { learnSetAdd: s.id }, !p.add.length),
         del('sets', s.id, s.name));
     });
     const ranked = rankAssemblies(l, { q: asmQ, state: model.state });
     const asmRows = ranked.map((a) => row(a.name, t('sx.su811.asm.sub', { type: TYPE_LABELS[a.type] || a.type, uses: a.uses, parts: a.item.components.length }),
-      small(t('sx.su811.asm.add'), () => { const id = applyAssembly(model, a); if (id) { ctx.setActive(id); ctx.status(t('sx.su811.asm.done', { name: a.name }), 9000); } }, { learnAsmAdd: a.type + ':' + a.name }),
+      small(t('sx.su811.asm.add'), () => { const id = applyAssembly(model, a); if (id) { ctx.setActive(id); ctx.status(t('sx.su811.asm.done', { name: a.name }) + backoutNote([id]), 9000); } }, { learnAsmAdd: a.type + ':' + a.name }),
       del('asm', a.type + ':' + a.name.toLowerCase(), a.name)));
     const q = el('input', { className: 'tc-input', type: 'search', value: asmQ, placeholder: t('sx.su811.asm.q'), 'aria-label': t('sx.su811.asm.q') });
     q.addEventListener('input', () => { asmQ = q.value; const pos = q.selectionStart; renderDialog(); const nq = dlg.querySelector('[data-learn-sec="asm"] input'); nq?.focus(); try { nq?.setSelectionRange(pos, pos); } catch { /* fine */ } });

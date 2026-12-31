@@ -34,6 +34,8 @@ A set keeps a takeoff's conditions (items with their units, rates, waste and ass
 1. In {{ui:Learned}}, choose {{ui:Save this takeoff's conditions as a set…}} and give it a name. A set with the same name is replaced.
 2. In a takeoff that has the set, {{ui:Add}} puts in the conditions it does not have yet. Conditions with the same name and type are left alone. It is one undo step.
 
+A [back-out](topic:measure-areas#back-outs-columns-shafts-and-openings-taken-out-of-several-items) takes area out of the same items as before: the ones that come in with it, or the ones of that name this takeoff already has. A set saved by an older version does not say which. The message then tells you to tick them under **Takes area out of**.
+
 ## Same as last job
 
 Your last job's file holds what it learned. To start a new job from it:
@@ -46,7 +48,7 @@ Its conditions are also kept as a set named after that job. Its marks and quanti
 
 ## Assemblies you use most
 
-An item that has an assembly counts as used once per job when it has a quantity and you save the takeoff. A job is the set of plan files it is taken off, so saving the same takeoff again does not count twice. The list under {{ui:Assemblies you use most}} puts the ones you use most first. It leaves out the ones this takeoff already has. {{ui:Add}} puts one in as you last used it, with all its parts.
+An item that has an assembly counts as used once per job when it has a quantity and you save the takeoff. A job is the set of plan files it is taken off, so saving the same takeoff again does not count twice. The list under {{ui:Assemblies you use most}} puts the ones you use most first. It leaves out the ones this takeoff already has. {{ui:Add}} puts one in as you last used it, with all its parts. A back-out comes in with nothing ticked under **Takes area out of**; the message says so.
 
 ## Repeat on every page
 

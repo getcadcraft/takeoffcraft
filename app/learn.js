@@ -13,7 +13,8 @@
  *              symbol templates from automatic counts the person accepted: tpl = the boxed symbol as an ink raster
  *              (0 paper … 255 black, base64, w × h ≤ 160 px) at px pixels per page unit, ft = that sheet's feet per PDF
  *              unit (null: no scale), th = the match level the person accepted at, found = marks accepted, runs = searches accepted
- *     sets:    [{ id, name, at, items: [item fields without id] }]   condition sets saved by the person ("Same as last job")
+ *     sets:    [{ id, name, at, items: [item fields] }]   condition sets saved by the person ("Same as last job"). An item has no id,
+ *              but for one that a back-out of the set takes area out of: `outOf` of the back-out names it by that id (setItems)
  *     asm:     [{ name, type, uses, jobs: [job keys], last, item }]  assemblies (items with assembly parts) the person used, one use
  *              per job (job = the set of plan files, jobKey): ranked by uses, then by the last time
  *     repeats: [{ id, name, clip, uses, at }]                       patterns repeated on every page: clip = clipboard.js's copy of
@@ -173,10 +174,19 @@ export function setItem(it) {
   o.components = (it.components || []).map((c, i) => ({ id: 'c' + (i + 1), name: c.name, unit: c.unit, formula: c.formula, waste: c.waste, mat: c.mat, lab: c.lab }));
   return o;
 }
+/**
+ * Items as a set keeps them. A back-out is no use without the items it takes area out of, so it keeps their ids, and those items
+ * keep their own. The ids only mean something inside the set: learn-apply.js addSetItems turns them into the ids of the takeoff.
+ * So they are `outOf` here, not `backoutOf`: an older version in the same live session would take them for ids of the takeoff.
+ */
+export function setItems(items) {
+  const taken = new Set(items.flatMap((i) => (i.backout && i.backoutOf) || []));
+  return items.map((i) => ({ ...(taken.has(i.id) ? { id: i.id } : {}), ...setItem(i), ...(i.backout && i.backoutOf?.length ? { outOf: i.backoutOf.slice() } : {}) }));
+}
 /** Save these items as a named set (a set of the same name is replaced in place). Mutates. → the set's id | null */
 export function saveSet(learn, name, items, at = now()) {
   const n = str(name);
-  const list = items.filter((i) => i && i.type).slice(0, LEARN_LIMITS.setItems).map(setItem);
+  const list = setItems(items.filter((i) => i && i.type).slice(0, LEARN_LIMITS.setItems));
   if (!learn || !n || !list.length) return null;
   const old = learn.sets.find((s) => sameName(s.name, n));
   if (old) { old.items = list; old.at = at; old.name = n; return old.id; }
@@ -378,7 +388,7 @@ export function readLearn(raw, normalItem) {
   }
   for (const s of arr(raw.sets, LEARN_LIMITS.sets)) {
     if (!s || !idOk(s.id) || l.sets.some((x) => x.id === s.id) || !str(s.name)) { dropped++; continue; }
-    const items = arr(s.items, LEARN_LIMITS.setItems).filter((f) => f && typeof f === 'object' && typeof f.type === 'string').map(item).filter(Boolean).map(setItem);
+    const items = setItems(arr(s.items, LEARN_LIMITS.setItems).filter((f) => f && typeof f === 'object' && typeof f.type === 'string').map((f) => { const it = item({ ...f, backoutOf: f.outOf }); return it && idOk(f.id) ? { ...it, id: f.id } : it; }).filter(Boolean));
     if (!items.length) { dropped++; continue; }
     l.sets.push({ id: s.id, name: str(s.name), at: isoOk(s.at) ? s.at : '', items });
   }
