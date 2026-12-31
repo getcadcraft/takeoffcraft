@@ -29,6 +29,10 @@ The library lives in this browser's storage. Another browser, another computer o
 - Tick items (type in {{ui:Find in the library}} to narrow the list) and choose {{ui:Add to takeoff}}. They are added with their assemblies in one step that {{key:Mod+Z}} takes back. A name already in the takeoff gets a number, like `Carpet (2)`.
 - {{ui:Update prices}} gives the takeoff's items the library's waste and rates, for every item whose name and type match a library item, and the same for assembly components of the same name. Heights, units and formulas stay as they are. One {{key:Mod+Z}} puts all the old prices back.
 
+:::note
+**A rate the library does not have never replaces yours.** An item that says "set your rate" in the library changes nothing in the takeoff, so the rates and the waste you typed there stay. An item that came from a [trade pack](topic:trade-packs) gives only the rates above $0.00 it has in the library, never its waste. In every other item that has a rate, or a part with one, an empty rate is a price of $0.00 and goes into the takeoff, so give both the material and the labor rate in a price list you update from.
+:::
+
 ## The CSV columns
 
 The first row names the columns, in any order; other columns are ignored.
