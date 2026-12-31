@@ -118,12 +118,13 @@ export function mountDraft(ctx) {
     let pts = tool === 'linear' ? dedupeRun(d.pts, d.ded || new Set(), ded) : dedupe(d.pts);
     if (tool === 'area' || tool === 'cutout') while (pts.length > 3 && !pts.at(-2).b && G.dist(pts[0], pts.at(-1)) <= 2 / ctx.view.z) pts.pop();
     if (tool === 'linear') pts = pts.map((q, i) => (i === pts.length - 1 && q.b ? { x: q.x, y: q.y } : q));   // a run's last point starts nothing
+    // nothing in this run counts: it is not finished, and stays as drawn to be put right or thrown away
+    if (tool === 'linear' && ded.size && ded.size >= pts.length - 1) { status(t('deduct.all.draw'), 9000); return; }
     app.draft = null;
     closeTypeIn();
     ui.measure.textContent = '';
     if (tool === 'linear') {
       if (pts.length < 2) { status(t('run.err.points')); return; }
-      if (ded.size && ded.size >= pts.length - 1) { status(t('deduct.all'), 9000); ctx.view.overlayOnly(); return; }
       app.sel = model.addMark({ item: app.active, sheet: ST.cur.key, pts, kind: 'linear', ...(ded.size ? { deducts: [...ded] } : {}), ...ctx.inArea() });
     } else if (tool === 'area') {
       const why = G.outlineProblem(pts);
