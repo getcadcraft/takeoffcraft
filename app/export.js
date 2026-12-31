@@ -9,7 +9,7 @@
  */
 
 import { writeXlsx, ref } from './xlsx.js';
-import { estimate, baseEstimate, alternates, quantities, sheetBreakdown, measureMark, methodNote, TYPE_LABELS, areaEstimates, unitOf, signoffHolds } from './model.js';
+import { estimate, baseEstimate, alternates, quantities, sheetBreakdown, measureMark, backouts, methodNote, TYPE_LABELS, areaEstimates, unitOf, signoffHolds } from './model.js';
 import { UNITS, formatFtIn, describeScale, roundTo, formatPitch, formatCents } from './units.js';
 import { estimateLayout } from './estimate-layout.js';   // 0.10 BK.149: the office standard's grouping, subtotals and heading case (nothing set = the export as it always was)
 import { t } from './i18n.js';
@@ -303,7 +303,7 @@ function bySheetRows(state, sheetLabel) {
 
   return bySheet;
 }
-/** The Marks worksheet: one row per mark (count, linear with its segments, area with its holes). */
+/** The Marks worksheet: one row per mark (count, linear with its segments, area with its holes and less its back-outs, as quantities() counts it). */
 function marksSheetRows(state, sheetLabel) {
   const withAreas = state.areas?.length > 0;      // T12: a Bid area column when the takeoff has bid areas
   const areaName = new Map((state.areas || []).map((a) => [a.id, a.name]));
@@ -317,6 +317,7 @@ function marksSheetRows(state, sheetLabel) {
     return withAreas ? [...row, ...Array(Math.max(0, 6 - row.length)).fill(null), m.area ? areaName.get(m.area) : t('export.areas.none')] : row;
   };
   const items = new Map(state.items.map((i) => [i.id, i]));
+  const bo = backouts(state);
   for (const m of state.marks) {
     const it = items.get(m.item);
     const sc = state.sheets[m.sheet]?.scale;
@@ -334,8 +335,11 @@ function marksSheetRows(state, sheetLabel) {
         (ded.size ? '; ' + t('export.deduct.total', { cut: formatFtIn(r.deductFt), gross: formatFtIn(r.grossFt) }) : '')]));
     } else {
       const k = UNITS[unit].perSqFt;
-      const slopeNote = r.factor > 1 ? t('export.slope.area', { pitch: formatPitch(r.pitch), plan: roundTo(r.planSqft * k, 2) }) + '; ' : '';
-      markRow(addArea(m, [...row, { v: r.areaSqft * k, s: 'qty' }, UNITS[unit].label, slopeNote + (m.holes.length ? t('x.gross', { gross: roundTo(r.grossSqft * k, 2), cut: roundTo(r.cutSqft * k, 2) }) + '; ' : '') + t('x.perimeter', { len: formatFtIn(r.perimeterFt) })]));
+      const left = m.kind === it.type ? Math.max(0, r.areaSqft - bo.cut(m, sc.ftPerUnit) * r.factor) : r.areaSqft;   // back-outs (T14) off the item's own marks, on the slope; not off a second condition's (T8)
+      const out = r.areaSqft - left;
+      const slopeNote = r.factor > 1 ? t('export.slope.area', { pitch: formatPitch(r.pitch), plan: roundTo((r.planSqft - out / r.factor) * k, 2) }) + '; ' : '';
+      markRow(addArea(m, [...row, { v: left * k, s: 'qty' }, UNITS[unit].label, slopeNote + (m.holes.length ? t('x.gross', { gross: roundTo(r.grossSqft * k, 2), cut: roundTo(r.cutSqft * k, 2) }) + '; ' : '') +
+        (out > 0 ? t('export.backout.note', { value: roundTo(out * k, 2), unit: UNITS[unit].label }) + '; ' : '') + t('x.perimeter', { len: formatFtIn(r.perimeterFt) })]));
     }
   }
 

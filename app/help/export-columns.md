@@ -50,9 +50,9 @@ One row per mark.
 | Sheet | Sheet name |
 | Item | Item name |
 | Type | Linear, Area or Count |
-| Quantity | Length, net area, or 1 |
+| Quantity | Length, net area (what cut-outs and back-outs leave), or 1 |
 | Unit | LF or m; SF, SY or m²; EA |
-| Detail | Linear: the segment lengths, deducted ones marked "(deduct)", and "deducts (length) of (length) drawn". Area: gross and cut-out areas when there are cut-outs, and the perimeter. "Sheet has no scale" for unscaled marks. |
+| Detail | Linear: the segment lengths, deducted ones marked "(deduct)", and "deducts (length) of (length) drawn". Area: gross and cut-out areas when there are cut-outs, "Back-outs took out (area)" when back-outs cover part of it, and the perimeter. "Sheet has no scale" for unscaled marks. |
 | Bid area | Only when the takeoff has bid areas: the mark's area, or "No bid area" |
 
 ## By bid area (XLSX only, when the takeoff has bid areas)
