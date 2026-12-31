@@ -76,6 +76,13 @@ const listed = (t, item) => L.bidPackages(t.state, M.baseEstimate(t.state)).flat
   eq(listed(t, floor), 190, 'the package lists 192 - 2 = 190');
   eq(await sent(t, [floor]), [{ legend: ['Floor  190.00 SF', DASHED], dashed: 2 }], 'a back-out across the edge takes out the part inside');
 
+  // a floor drawn around a shaft in its corner, both turned by 31 degrees: they only touch (the overlap rounds to 7e-12 square PDF units, not 0)
+  const u = takeoff(), room = area(u, 'Room'), riser = area(u, 'Riser', { csi: '03 30 00', backout: true, backoutOf: [room] });
+  const turn = (pts, r = 31 * Math.PI / 180, cx = 12, cy = 25) => pts.map(([x, y]) => ({ x: (cx + (x - cx) * Math.cos(r) - (y - cy) * Math.sin(r)) * FT, y: (cy + (x - cx) * Math.sin(r) + (y - cy) * Math.cos(r)) * FT }));
+  draw(u, room, turn([[4, 20], [24, 20], [24, 30], [10, 30], [10, 26], [4, 26]]));
+  draw(u, riser, turn([[4, 26], [10, 26], [10, 30], [4, 30]]));
+  eq(await sent(u, [room]), [{ legend: ['Room  176.00 SF'], dashed: 0 }], '200 - 24 = 176: a shaft beside the floor is not drawn, at any angle');
+
   // other sheets
   draw(t, floor, box(4, 20, 10, 10), 1);
   draw(t, floor, box(4, 20, 10, 10), 2);

@@ -133,7 +133,7 @@ export async function packageSheetsPdf(PDFLib, { files, state, itemIds, pdfWithM
   const ids = new Set(itemIds), bo = backouts(state);
   const own = state.marks.filter((m) => ids.has(m.item));
   if (!own.length) return null;
-  const outs = new Set(own.flatMap((m) => bo.over(m)).map((b) => b.m.id));
+  const outs = new Set(own.flatMap((m) => bo.over(m)).filter((b) => b.a > 1e-6).map((b) => b.m.id));   // less is rounding: one that only touches
   const marks = state.marks.filter((m) => ids.has(m.item) || outs.has(m.id));   // an `outs` mark is on the sheet of the mark it cuts
   const out = await PDFLib.PDFDocument.create({ updateMetadata: false });
   out.setCreator('TakeoffCraft'); out.setProducer('TakeoffCraft (pdf-lib)');
