@@ -51,6 +51,8 @@ export function parseCsv(text) {
 }
 
 const key = (s) => String(s).toLowerCase().replace(/[^a-z0-9\u00c0-\uffff]+/g, '');
+/** The key of a unit: key() drops a superscript, so it is made a digit first (m² = m2, m³ = m3, and neither is m). */
+const unitKey = (s) => key(String(s).replace(/[²³㎡㎥]/g, (c) => c.normalize('NFKC')));
 /** Header names → field. English names, then the app's export headers (in the language it runs in). */
 function headerMap() {
   const m = new Map();
@@ -73,7 +75,7 @@ function headerMap() {
 
 /** "Linear", "LF", "area", "SF", "Count", "EA", the app's own type names … → 'linear' | 'area' | 'count' | 'component' | null */
 function readType(v) {
-  const k = key(v);
+  const k = unitKey(v);
   if (!k) return null;
   if (k === key(t('x.component')) || k === 'component' || k === 'part') return 'component';
   for (const ty of TYPES) if (k === key(t('type.' + ty)) || k === ty) return ty;
@@ -84,11 +86,13 @@ function readType(v) {
 }
 /** A unit as typed → a unit id of `type` (null when it is none of its units). */
 function readUnit(v, type) {
-  const k = key(v).replace('²', '2');
+  const k = unitKey(v);
   if (!k) return null;
-  for (const u of UNITS_FOR[type]) if (key(u).replace('²', '2') === k || key(UNITS[u].label).replace('²', '2') === k) return u;
-  return null;
+  for (const u of UNITS_FOR[type]) if (unitKey(u) === k || unitKey(UNITS[u].label) === k) return u;
+  return type === 'area' && k === 'm' ? 'm²' : null;   // a row that says Area and m is in square meters
 }
+/** The unit of a row whose own does not fit its type: the type's usual one, and a metric one when the row is in m² or m³. */
+const unitInstead = (v, type) => (['m2', 'm3'].includes(unitKey(v)) && { linear: 'm', area: 'm²' }[type]) || DEFAULT_UNIT[type];
 // a typed quantity (TK.5+) only when the Type column says so: a bare CY or LS row is not guessed into one
 const typeOfUnit = (v) => { for (const ty of TYPES) if (ty !== 'fixed' && readUnit(v, ty)) return ty; return null; };
 
@@ -127,8 +131,9 @@ export function readLibraryCsv(text) {
     if (!ty) ty = typeOfUnit(cell(r, 'unit'));
     if (!ty) { warnings.push(t('lib.warn.type', { line, type: tyRaw || '—' })); last = null; continue; }
     const unitRaw = cell(r, 'unit');
-    const unit = readUnit(unitRaw, ty);
-    if (unitRaw && !unit) warnings.push(t('lib.warn.unit', { line, unit: unitRaw, def: UNITS[DEFAULT_UNIT[ty]].label }));
+    const fits = readUnit(unitRaw || tyRaw, ty);                         // no Unit: the Type may name one (SY, m²)
+    const unit = fits || unitInstead(unitRaw, ty);
+    if (unitRaw && !fits) warnings.push(t('lib.warn.unit', { line, unit: unitRaw, def: UNITS[unit].label }));
     let heightFt = 0;
     const hRaw = cell(r, 'height');
     if (hRaw && ty !== 'count') {
@@ -136,7 +141,7 @@ export function readLibraryCsv(text) {
       if (h.ok) heightFt = h.ft; else warnings.push(t('lib.warn.height', { line, why: h.error }));
     }
     if (entries.length >= LIBRARY_MAX) { warnings.push(t('lib.warn.max', { n: LIBRARY_MAX })); break; }
-    last = { name: name.slice(0, LIMITS.name), type: ty, unit: unit || DEFAULT_UNIT[ty], heightFt, waste: waste.bp, mat: mat.rate4, lab: lab.rate4, components: [] };
+    last = { name: name.slice(0, LIMITS.name), type: ty, unit, heightFt, waste: waste.bp, mat: mat.rate4, lab: lab.rate4, components: [] };
     entries.push(last);
   }
   if (!entries.length) return { ok: false, error: warnings[0] || t('lib.err.none') };
