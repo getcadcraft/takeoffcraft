@@ -167,6 +167,7 @@ export async function cadCatalog(set, i, scope = 'sheet') {
   return {
     scope, blocks: top(c.blocks, 500).map((b) => ({ name: b.name, count: b.count, top: b.top, nested: b.nested, ...(b.dynamic ? { states: b.variants } : {}), layers: top(b.layers, 10) })),
     shapes: top(c.shapes, 500), layers: top(c.layers, 500).map((l) => ({ name: l.name, count: l.count, hidden: !!l.hidden })), texts: top(c.texts, 300), attributes: top(c.attributes, 300),
+    ...(c.legend.length ? { legendLeftOut: top(c.legend, 500).map((b) => ({ name: b.name, count: b.count })) } : {}),
   };
 }
 
@@ -178,7 +179,8 @@ export const CAD_QUERY_SCHEMA = {
   type: { type: 'string', maxLength: 40, description: 'Count shapes of this entity type, e.g. CIRCLE, POINT, LWPOLYLINE (cad_catalog lists layer × type).' },
   text: { type: 'string', minLength: 1, maxLength: 500, description: 'Count texts (TEXT, MTEXT, multileaders, block attribute values).' },
   mode: { type: 'string', enum: ['exact', 'contains', 'word'], default: 'exact', description: 'How text is matched: exact (the whole text equals the search, default), contains, or word.' }, attribute: { type: 'string', maxLength: 255, description: 'Texts: one attribute tag only.' },
-  hidden: { type: 'string', enum: ['skip', 'include'], default: 'skip', description: 'Objects on layers that are off or frozen: left out (and counted as skipped) unless include.' },
+  hidden: { type: 'string', enum: ['skip', 'include'], default: 'skip', description: 'Objects on layers that are off, frozen or do not plot: left out (and counted as skipped) unless include.' },
+  legend: { type: 'string', enum: ['skip', 'include'], default: 'skip', description: 'Blocks inside the rectangle around the word LEGEND or KEY: taken as legend samples and left out (legendSkipped; legendLeftOut in cad_catalog) unless include. That rectangle can be a room or the sheet border: check when the number looks low.' },
   scope: { type: 'string', enum: ['sheet', 'drawing'], default: 'sheet', description: 'sheet: what the sheet shows (a layout: through its viewports); drawing: every object once (marks go on the Model sheet or the object\'s own layout).' },
 };
 
@@ -186,7 +188,7 @@ export const CAD_QUERY_SCHEMA = {
 async function runCount(set, i, q) {
   const [C0, Cc] = await CAD();
   const ix = set.cad.index(), refs = refsFor(C0, set, i, q.scope);
-  if (q.block) return { kind: 'block', what: [].concat(q.block).join(', '), r: Cc.countBlocks(ix, refs, { names: [].concat(q.block), ...(q.state !== undefined ? { variant: q.state } : {}), nested: q.nested || 'all', layers: q.layer ? [q.layer] : null, hidden: q.hidden || 'skip' }) };
+  if (q.block) return { kind: 'block', what: [].concat(q.block).join(', '), r: Cc.countBlocks(ix, refs, { names: [].concat(q.block), ...(q.state !== undefined ? { variant: q.state } : {}), nested: q.nested || 'all', layers: q.layer ? [q.layer] : null, hidden: q.hidden || 'skip', legend: q.legend || 'skip' }) };
   if (q.text) return { kind: 'text', what: q.text, r: Cc.countTexts(ix, refs, { text: q.text, mode: q.mode || 'exact', attribute: q.attribute || null, layers: q.layer ? [q.layer] : null, hidden: q.hidden || 'skip' }) };
   if (q.layer || q.type) return { kind: 'shape', what: [q.layer, q.type].filter(Boolean).join(' '), r: Cc.countShapes(ix, refs, { layer: q.layer || null, type: q.type || null, hidden: q.hidden || 'skip' }) };
   throw new Error('Say what to count: block (names), text, or layer and/or type (shapes).');
@@ -207,7 +209,7 @@ export async function cadCountAdd(model, set, i, q, { item = null, name = '' } =
   const plan = Cm.planMarks({ set, sheetIndex: i, scope: q.scope || 'sheet', found: r.found, existing: it ? model.state.marks.filter((m) => m.item === it.id && m.kind === 'count') : [] });
   const label = 'Assistant: count ' + plan.list.length + ' ' + (name || what);
   const out = model.addCounted({ item: it ? it.id : null, create: it ? null : { name: name || what || 'Count', type: 'count' }, list: plan.list, label });
-  return { item: out.item, found: r.total, added: plan.list.length, alreadyCounted: plan.already, stacked: plan.stacked, unplaced: plan.unplaced || 0, hiddenSkipped: r.hiddenSkipped || 0, ...(plan.list.length ? { undo: label } : {}) };
+  return { item: out.item, found: r.total, added: plan.list.length, alreadyCounted: plan.already, stacked: plan.stacked, unplaced: plan.unplaced || 0, hiddenSkipped: r.hiddenSkipped || 0, legendSkipped: r.legendSkipped || 0, ...(plan.list.length ? { undo: label } : {}) };
 }
 
 /**
