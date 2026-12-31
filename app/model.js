@@ -1395,6 +1395,19 @@ export function areaEstimates(state) {
   return out;
 }
 
+/**
+ * The rows of one bid area's estimate that Quantities › By area lists: the items that are in the area (they have marks there, or a
+ * quantity: typed, or counted in a file), each with its parts under it, and an item nothing is marked for yet where its parts are
+ * priced. An item's own row and a second condition's stay out when they have neither marks nor a quantity, unless parts follow.
+ * Every row left out is 0, so the rows add up to the area's total.
+ */
+export function areaLines(est) {
+  const has = (r) => r.marks > 0 || !!r.qty;
+  const here = new Set(est.rows.filter(has).map((r) => r.itemId));
+  const withParts = new Set(est.rows.filter((r) => r.kind === 'component').map((r) => r.itemId));
+  return est.rows.filter((r) => here.has(r.itemId) && (r.kind === 'component' || has(r) || (r.kind === 'item' && withParts.has(r.itemId))));
+}
+
 /** The bid areas that are add alternates (T17): their marks are not in the base bid. */
 export const addAlternates = (state) => new Set((state.areas || []).filter((a) => a.alt === 'add').map((a) => a.id));
 

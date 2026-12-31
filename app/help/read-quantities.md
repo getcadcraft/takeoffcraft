@@ -35,7 +35,7 @@ Choose {{ui:By sheet}} to see each item's quantity on each sheet, with the numbe
 
 ## By area
 
-When the takeoff has bid areas, {{ui:By area}} lists each area's items and a subtotal. See [Bid areas](topic:bid-areas).
+When the takeoff has bid areas, {{ui:By area}} lists each area's items with their parts, and a subtotal. See [Bid areas](topic:bid-areas).
 
 ## The Incomplete warning
 
