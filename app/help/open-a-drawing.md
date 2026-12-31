@@ -37,7 +37,7 @@ A sheet starts with the scale the drawing gives:
 
 ## Layers
 
-{{ui:Layers}} on the sheet bar lists the drawing's layers with how many objects each has on this sheet. Layers the file turned off or froze start hidden. Untick a layer to hide it, or tick a hidden one to show it: the sheet draws again, and what is hidden is left out of counts and of the objects offered to {{ui:Measure drawing}}, unless you ask to count hidden layers too. {{ui:Show all}} shows every layer; {{ui:Back to the file's layers}} undoes your changes. Layer choices belong to this session, not to the takeoff file.
+{{ui:Layers}} on the sheet bar lists the drawing's layers with how many objects each has on this sheet. Layers the file turned off, froze or set not to plot start hidden, and so does Defpoints, which never plots. Untick a layer to hide it, or tick a hidden one to show it: the sheet draws again, and what is hidden is left out of counts and of the objects offered to {{ui:Measure drawing}}, unless you ask to count hidden layers too. {{ui:Show all}} shows every layer; {{ui:Back to the file's layers}} undoes your changes. Layer choices belong to this session, not to the takeoff file.
 
 ## Linked drawings (xrefs)
 

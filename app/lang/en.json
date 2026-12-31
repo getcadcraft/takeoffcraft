@@ -3694,6 +3694,7 @@
   "cad.count.more": "{n} more: search to narrow the list.",
   "cad.count.nomatch": "No block name matches.",
   "cad.count.noblocks": "No blocks are placed here.",
+  "cad.count.legend.only": "The only blocks here are taken as legend samples: see below.",
   "cad.count.layer": "On layer",
   "cad.count.layer.all": "Any layer",
   "cad.count.nested.on": "Count blocks inside other blocks too",
@@ -3712,6 +3713,10 @@
   "cad.count.target.new": "A new count item",
   "cad.count.newname": "Name of the new item",
   "cad.count.hidden": "{n} on hidden layers ({layers}) are not counted. Count them too",
+  "cad.count.legend": {
+    "one": "1 block inside the rectangle around “{words}” ({list}) is taken as a legend sample and not counted. Count it too",
+    "other": "{n} blocks inside the rectangle around “{words}” ({list}) are taken as legend samples and not counted. Count them too"
+  },
   "cad.count.xref": {
     "one": "1 linked drawing (xref) is not open: what it draws is not counted. Open its file too.",
     "other": "{n} linked drawings (xrefs) are not open: what they draw is not counted. Open their files too."
@@ -3753,9 +3758,10 @@
   "cad.layers.title": "This drawing's layers: show or hide them. A layer that is hidden is not counted unless you choose to.",
   "cad.layers.showall": "Show all",
   "cad.layers.reset": "Back to the file's layers",
-  "cad.layers.note": "Layers the file turned off or froze start hidden. What is hidden is left out of counts unless you count hidden layers too.",
+  "cad.layers.note": "Layers the file turned off, froze or set not to plot start hidden. What is hidden is left out of counts unless you count hidden layers too.",
   "cad.layers.frozen": "frozen in the file",
   "cad.layers.off": "off in the file",
+  "cad.layers.noplot": "does not plot",
   "cad.layers.here": "changed here",
   "cad.layers.n": {
     "one": "1 object",
