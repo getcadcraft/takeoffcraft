@@ -22,7 +22,7 @@
  * exposes a small API for tests and the console.
  */
 
-import { safeName } from './ui-util.js';
+import { drawAll, safeName } from './ui-util.js';
 import { PageView } from './viewer.js';
 import { createViewports } from './viewports-takeoffcraft.js';   // 0.12 FX.306
 import { Takeoff, sheetKey, quantities, baseEstimate } from './model.js';
@@ -590,7 +590,7 @@ function init(root) {
     if (app.active && !model.item(app.active)) app.active = null;
     for (const id of selMore) if (!model.mark(id)) selMore.delete(id);
     if (app.sel && !model.mark(app.sel)) setSelection([...selMore]);
-    renderAreas(); renderGroups(); renderNotes(); renderNoteProps(); renderFlags(); renderCmp(); renderItems(); renderItemProps(); renderMarkProps(); renderQty(); renderSheetBar(); renderSheets(); renderMissing();
+    drawAll([renderAreas, renderGroups, renderNotes, renderNoteProps, renderFlags, renderCmp, renderItems, renderItemProps, renderMarkProps, renderQty, renderSheetBar, renderSheets, renderMissing]);
     root.querySelector('[data-act="undo"]').disabled = !model.canUndo;
     root.querySelector('[data-act="redo"]').disabled = !model.canRedo;
     view.overlayOnly();
