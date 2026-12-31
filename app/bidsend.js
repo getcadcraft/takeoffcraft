@@ -18,6 +18,7 @@
  */
 
 import { t } from './i18n.js';
+import { backouts } from './model.js';
 
 export class BidsError extends Error {
   constructor(code, status = 0, extra = {}) { super(extra.message || code); this.code = code; this.status = status; Object.assign(this, extra); }
@@ -125,12 +126,15 @@ export function desktopTransport(cloud) {
 /**
  * The sheets that hold the package's marks, with those marks drawn in, as one PDF. input: { files: [{ hash, name, bytes, kind?, cad? }],
  * state (the takeoff), itemIds (the package's items), pdfWithMarks, cadSheetsPdf?, remapState? }. → { bytes, pages } | null when no mark of
- * the package is on any sheet. A drawing (DWG / DXF) is drawn as a PDF first (cadpdf.js), as Export › Marked PDF does.
+ * the package is on any sheet. A drawing (DWG / DXF) is drawn as a PDF first (cadpdf.js), as Export › Marked PDF does. Back-outs of an
+ * item outside the package that take area out of its marks go along, so the legend has the area left, as the package's list does.
  */
 export async function packageSheetsPdf(PDFLib, { files, state, itemIds, pdfWithMarks, cadSheetsPdf, remapState }) {
-  const ids = new Set(itemIds);
-  const marks = state.marks.filter((m) => ids.has(m.item));
-  if (!marks.length) return null;
+  const ids = new Set(itemIds), bo = backouts(state);
+  const own = state.marks.filter((m) => ids.has(m.item));
+  if (!own.length) return null;
+  const outs = new Set(own.flatMap((m) => bo.over(m)).map((b) => b.m.id));
+  const marks = state.marks.filter((m) => ids.has(m.item) || outs.has(m.id));   // an `outs` mark is on the sheet of the mark it cuts
   const out = await PDFLib.PDFDocument.create({ updateMetadata: false });
   out.setCreator('TakeoffCraft'); out.setProducer('TakeoffCraft (pdf-lib)');
   let pages = 0;
@@ -145,7 +149,7 @@ export async function packageSheetsPdf(PDFLib, { files, state, itemIds, pdfWithM
       const made = await cadSheetsPdf(PDFLib, f, used);
       src = made.bytes; st = remapState({ ...state, marks: mine, notes: [] }, f.hash, made.pages); pick = made.pages.map((_, j) => j);
     }
-    const marked = await pdfWithMarks(PDFLib, src, f.hash, st, { legend: true });
+    const marked = await pdfWithMarks(PDFLib, src, f.hash, st, { legend: true, only: ids });
     const doc = await PDFLib.PDFDocument.load(marked.bytes, { ignoreEncryption: true, updateMetadata: false });
     const copied = await out.copyPages(doc, pick.filter((i) => i >= 0 && i < doc.getPageCount()));
     for (const p of copied) { out.addPage(p); pages++; }
