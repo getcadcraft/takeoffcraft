@@ -36,8 +36,8 @@ The first row names the columns, in any order; other columns are ignored.
 | Column | What goes in it |
 |---|---|
 | Item (or Name) | The item's name. Required. |
-| Type | Linear, Area or Count (LF, SF and EA work too). Left empty, the unit decides. |
-| Unit | LF or m; SF, SY or m²; EA. Empty: the type's usual unit. |
+| Type | Linear, Area or Count (a unit works too: LF, SF, m², EA). Left empty, the unit decides. |
+| Unit | LF or m; SF, SY or m² (`m2` works too); EA. Empty: the unit given as the type, or else the type's usual unit. |
 | Waste % | `10` or `10%`. |
 | Material per unit, Labor per unit | Rates like `2.10` or `$1,250`. |
 | Height (or Depth) | `9'-0"`, `9`, or `2.7` for metric units. |
