@@ -4,7 +4,8 @@
  *
  *   scalesInText(text)       → [{ preset, or, label, index, scaleWord }]   every scale notation, in order
  *   sheetScale(text)         → { preset, or, label, n, others: [preset], nts, why }   what to apply to a sheet, or why not
- *   pageText(content)        → a page's texts as one string: "\t" before a text that goes on right after the last, "\n" before one that stands apart
+ *   pageText(content)        → a page's texts as one string: "\t" before a text that goes on right after the last; "\v" before one further along
+ *                              its line and "\n" before one elsewhere: those stand apart
  *
  * It reads the notations drawings use — 1/4" = 1'-0", 1/8"=1', 3/16" = 1'-0", 1 1/2" = 1'-0", 1" = 20', 1:100 — and keeps
  * only those that are one of TakeoffCraft's preset scales. A sheet says "1/4" = 1'-0"" once in its title block and again
@@ -22,7 +23,7 @@ const IN = String.raw`(?:"|''|″|”|\s?in\.?|\s?inch(?:es)?)`;
 const FT = String.raw`(?:'|′|’|\s?ft\.?|\s?feet|\s?foot)`;
 const WHOLE = String.raw`(?:(\d+)(\s*-\s*|\s+)(?=\d+\s*\/))?`;            // the 1 of 1-1/2 and 1 1/2, and what stands after it
 const NUM = String.raw`\d+(?:\s*\/\s*\d+|\.\d+)?`;                       // 1/4 · 0.25 · 3
-const SP = String.raw`[^\S\n]*`;                                          // spaces, not on to a text that stands apart
+const SP = String.raw`[^\S\n\v]*`;                                        // spaces, not on to a text that stands apart
 const IMPERIAL = new RegExp(String.raw`${WHOLE}(${NUM})\s*${IN}\s*=\s*(\d+(?:\.\d+)?)\s*${FT}(?:${SP}-?${SP}(\d+(?:\.\d+)?)\s*${IN})?`, 'gi');
 const METRIC = /(?<![\d.:/])1\s*:\s*(\d{1,5})(?![\d:/]|\.\d)/g;
 const NTS = /\bN\.?\s?T\.?\s?S\.?(?![a-z])|\bNOT\s+TO\s+SCALE\b/i;
@@ -39,18 +40,21 @@ for (const p of PRESETS.values()) {
   if (!byRatio.has(k)) byRatio.set(k, p);
 }
 
+const APART = /[\n\v]/;                                                 // between two texts that stand apart
 const afterScale = (before) => /\bscale\b\s*[:=]?\s*$/i.test(before);
 /**
- * Is a whole number part of the fraction after it? `before` = the text up to the number, `gap` = what stands between the two.
+ * Is a whole number part of the fraction after it? `before` = the text up to the number, `gap` = what stands between the two,
+ * `rest` = the scale from the fraction on.
  * 'yes' when they are written as one number: 1-1/2, or 1 1/2 at the start of a text or after the word SCALE.
  * 'no' when the number is in a text that stands apart.
- * 'open' for the rest: DETAIL 1 1/2, A1 1/2, 1 - 1/2, two texts right after each other, "SCALE: 1" above 1/2.
+ * 'open' for the rest: DETAIL 1 1/2, A1 1/2, 1 - 1/2, two texts right after each other, "SCALE: 1" above 1/2, and a number
+ * well before a scale that has wide gaps of its own (letter-spaced: 1   1 / 2 "   =   1 ' - 0 ").
  */
-function partOfScale(before, gap) {
-  if (gap.includes('\n')) return afterScale(before) ? 'open' : 'no';
+function partOfScale(before, gap, rest) {
+  if (APART.test(gap)) return afterScale(before) || (gap.includes('\v') && (APART.test(rest) || /\d\s+\/|\/\s+\d/.test(rest))) ? 'open' : 'no';
   if (gap === '-') return /[\p{L}\p{N}#./-]$/u.test(before) ? 'open' : 'yes';
   if (!/^[^\S\t]$/.test(gap)) return 'open';
-  return afterScale(before) || !/[\p{L}\p{N}#][^\t\n]*$/u.test(before) ? 'yes' : 'open';
+  return afterScale(before) || !/[\p{L}\p{N}#][^\t\n\v]*$/u.test(before) ? 'yes' : 'open';
 }
 
 export function scalesInText(text) {
@@ -62,14 +66,14 @@ export function scalesInText(text) {
     const real = +feet * 12 + (inch ? +inch : 0);
     // 1" = 1'-0" is architectural (12); 1" = 10' and up engineering — both are imperial presets by ratio
     const presetOf = (paper) => (paper > 0 && real > 0 && byRatio.get('i' + Math.round(real / paper * 1000) / 1000)) || null;
-    const part = whole ? partOfScale(before(m.index), gap) : 'no';
+    const part = whole ? partOfScale(before(m.index), gap, m[0].slice(whole.length + gap.length)) : 'no';
     const [p, or] = [part !== 'no' && presetOf(+whole + inches(num)), part !== 'yes' && presetOf(inches(num))].filter(Boolean);
     if (!p) continue;
     out.push({ preset: p.key, or: or ? or.key : null, label: p.label, index: m.index, scaleWord: afterScale(before(m.index)) });
   }
   for (const m of s.matchAll(METRIC)) {
     const p = byRatio.get('m' + +m[1]), scaleWord = afterScale(before(m.index));
-    if (!p || (m[0].includes('\n') && !scaleWord)) continue;        // "NOTE 1:" above "50 mm" is not 1:50
+    if (!p || (APART.test(m[0]) && !scaleWord)) continue;        // "NOTE 1:" above "50 mm" is not 1:50
     out.push({ preset: p.key, or: null, label: p.label, index: m.index, scaleWord });
   }
   return out.sort((a, b) => a.index - b.index);
@@ -92,16 +96,20 @@ export function sheetScale(text) {
   return { preset, or, label: PRESETS.get(preset).label, n: found.filter((f) => f.preset === preset).length, others, nts, why: or ? 'open' : others.length ? 'several' : 'one' };
 }
 
-/** Does text `b` go on right after text `a`, on the same line? (One number can be drawn as two texts: another font, a small raised fraction.) */
-function goesOn(a, b) {
-  if (!a.transform || !b.transform) return true;
+/**
+ * What stands between text `a` and the next, `b`: "\t" when `b` goes on right after `a` (one number can be drawn as two texts: another
+ * font, a small raised fraction), "\v" when it is further along the same line, "\n" when it is elsewhere.
+ */
+function between(a, b) {
+  if (!a.transform || !b.transform) return '\t';
   const [ax, ay, , , x0, y0] = a.transform, [bx, by, , , x1, y1] = b.transform;
   const ea = Math.hypot(ax, ay), eb = Math.hypot(bx, by), small = Math.min(ea, eb);
-  if (!(ax * bx + ay * by > 0.9 * ea * eb)) return false;                   // another direction
+  if (!(ax * bx + ay * by > 0.9 * ea * eb)) return '\n';                    // another direction
   const along = ((x1 - x0) * ax + (y1 - y0) * ay) / ea, across = ((y1 - y0) * ax - (x1 - x0) * ay) / ea;
-  if (Math.abs(across) > Math.max(ea, eb) / 2) return false;                // another line
-  if (!(a.width > 0)) return along > 0;                                     // a drawing's text has no width: anywhere after it on its line
-  return along - a.width > -0.5 * small && along - a.width < 1.2 * small;   // a space is 0.3 to 0.6 of the type size
+  if (Math.abs(across) > Math.max(ea, eb) / 2) return '\n';                 // another line
+  if (!(a.width > 0)) return along > 0 ? '\t' : '\n';                       // a drawing's text has no width: anywhere after it on its line
+  const space = along - a.width;                                            // a space is 0.3 to 0.6 of the type size
+  return space > -0.5 * small ? (space < 1.2 * small ? '\t' : '\v') : '\n';
 }
 
 /** pdf.js text content → one string (a notation in several texts, "1/4"" "=" "1'-0"", reads as one). */
@@ -109,7 +117,7 @@ export function pageText(content) {
   let out = '', last = null;
   for (const it of content?.items || []) {
     const str = it.str || '', blank = !str.trim();
-    out += (blank || !last ? ' ' : goesOn(last, it) ? '\t' : '\n') + str;
+    out += (blank || !last ? ' ' : between(last, it)) + str;
     if (!blank) last = it;
   }
   return out.slice(1);

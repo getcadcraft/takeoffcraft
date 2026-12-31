@@ -72,6 +72,21 @@ eq(page(item('1', 144, 306, 12, 6.67), gap(150.67, 306, 12, 12), item(HALF, 162.
 eq(page(item('1', 144, 306, 12, 6.67), item('1', 151.67, 310.5, 7, 3.89), item('/', 155.56, 308, 7, 1.95), item('2', 157.51, 305, 7, 3.89), item('" = 1\'-0"', 161.9, 306, 12, 41.83)), OPEN, 'a 1 and a small raised fraction');
 eq(page(item('1', 354, 144, 12, 6.67, true), gap(354, 150.67, 12, 3.3, true), item(HALF, 354, 153.97, 12, 58.51, true)), OPEN, 'the same up the page');
 eq(page({ ...item('SCALE: 1', 144, 320, 12, 52.69), hasEOL: true }, item(HALF, 144, 306, 12, 58.51)), OPEN, 'SCALE: 1 above 1/2" = 1\'-0" (one notation on two lines)');
+{
+  // letter-spaced text: pdf.js gives each wide gap as a text of its own, so the 1 of 1 1/2" stands as far off as a view number would
+  const spaced = (...parts) => {
+    let x = 144;
+    return parts.flatMap(([str, width, after]) => {
+      const it = item(str, x, 306, 12, width), sp = gap(x + width, 306, 12, after);
+      x += width + after;
+      return after ? [it, sp] : [it];
+    });
+  };
+  eq(page(...spaced(['1', 6.67, 15.34], ['1 / 2 "', 38.94, 15.34], ['=', 7.01, 15.34], ['1 \' - 0 "', 47.89, 0])), OPEN, '1 1/2" = 1\'-0" with half the type size between the letters');
+  eq(page(...spaced(['1', 6.67, 22.54], ['1', 6.67, 9.6], ['/', 3.34, 9.6], ['2', 6.67, 9.6], ['"', 4.26, 9.6], ['=', 7.01, 9.6], ['1', 6.67, 9.6], ['\'', 2.29, 9.6], ['-', 4, 9.6], ['0', 6.67, 9.6], ['"', 4.26, 0])), OPEN, '1 1/2"=1\'-0" with 0.8 of the type size between the letters');
+  eq(page(...spaced(['1', 6.67, 15.34], ['1/2"', 17.6, 15.34], ['=', 7.01, 15.34], ['1\'-0"', 23.4, 0])), OPEN, '1 1/2" = 1\'-0" with wide spaces between the words');
+  eq(page(item('D E T A I L', 144, 330, 12, 54.01), gap(198.01, 330, 12, 8.14), { ...item('1', 206.15, 330, 12, 6.67), hasEOL: true }, ...spaced(['1 / 2 "', 28.14, 8.14], ['=', 7.01, 8.14], ['1 \' - 0 "', 33.49, 0])), 'a1/2', 'a letter-spaced DETAIL 1 above a letter-spaced 1/2" = 1\'-0"');
+}
 eq(text('A-101 ' + EIGHTH), 'a1/8', 'only one reading is a preset scale: A-101 1/8" = 1\'-0"');
 {
   const r = sheetScale('SCALE: 1/4" = 1\'-0"\nDETAIL ' + ONE_AND_HALF);
