@@ -369,7 +369,7 @@
     "file.saved": "Status bar after Save takeoff downloaded the project; {file} its file name.",
     "file.written": "Status bar after Save takeoff wrote the file in place (desktop app); {file} its path or name.",
     "file.save_failed": "Status bar when saving failed; {error} the system's message.",
-    "export.backout.note": "Notes column of the exported estimate: area taken out by back-outs; {value} {unit} already formatted.",
+    "export.backout.note": "Notes column of the exported estimate, and an area's detail on the Marks sheet: area taken out by back-outs; {value} {unit} already formatted.",
     "item.backout": "Item editor checkbox (area items): this item's marks are back-outs.",
     "item.backout.of": "Item editor label above the list of items a back-out takes area out of.",
     "item.backout.none": "Shown when there is no other area item to take area out of.",
