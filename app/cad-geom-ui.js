@@ -37,15 +37,18 @@ export function mountCadGeom(mc) {
     countDone(r);
   }
 
-  const geomCache = new Map();                                // sheet key → { tag, items, skipped, clipped }
+  const geomCache = new Map();                                // sheet key → { tag, items, other, skipped, clipped }
   const geomBar = root.querySelector('[data-geombar]');
   function geomList(s) {
-    const tag = [...s.file.cad.layerOverride].join(';');     // the layer panel changes what is offered
+    const scale = model.scaleOf(s.key);
+    const tag = [...s.file.cad.layerOverride].join(';')      // the layer panel changes what is offered
+      + (s.file.cad.sheets[s.info.index].mixed ? '|' + JSON.stringify([scale?.ftPerUnit, scale?.cal]) : '');   // …and so does the scale, on a layout with viewports at different scales
     let c = geomCache.get(s.key);
-    if (!c || c.tag !== tag) { c = { tag, ...ST.geomMod.collectGeometry(s.file, s.info.index) }; geomCache.set(s.key, c); if (app.geom) app.geom.sel.clear(); }
+    if (!c || c.tag !== tag) { c = { tag, ...ST.geomMod.collectGeometry(s.file, s.info.index, { scale }) }; geomCache.set(s.key, c); if (app.geom) app.geom.sel.clear(); }
     return c;
   }
   const geomItems = () => (ST.cur && isCad(ST.cur.file) && ST.geomMod ? geomList(ST.cur).items : []);
+  const geomOther = () => (ST.cur && isCad(ST.cur.file) && ST.geomMod ? geomList(ST.cur).other : []);   // in a viewport that is not at the sheet's scale: never picked, only named
   /** The kind the active item measures by: 'linear' or 'area' (its own type, else a second condition it has), else null. */
   function geomKind() {
     const it = model.item(app.active);
@@ -56,8 +59,9 @@ export function mountCadGeom(mc) {
   }
   const geomSelected = () => (app.geom ? geomItems().filter((i) => app.geom.sel.has(i.id)) : []);
   function geomClick(p, additive) {
-    const hit = ST.geomMod.hitTest(geomItems(), p, hitPx() / view.z);
+    const other = geomOther(), hit = ST.geomMod.hitTest([...geomItems(), ...other], p, hitPx() / view.z);
     if (!app.geom) return;
+    if (other.includes(hit)) { status(t('cad.geom.left.scale', { n: 1 }), 9000); return; }
     if (!hit) { if (!additive) geomClear(); return; }
     if (app.geom.sel.has(hit.id)) app.geom.sel.delete(hit.id);
     else app.geom.sel.add(hit.id);                           // a click adds: several objects, one after another
@@ -67,6 +71,9 @@ export function mountCadGeom(mc) {
     if (!app.geom) return;
     if (!additive) app.geom.sel.clear();
     for (const it of ST.geomMod.inWindow(geomItems(), a, b)) app.geom.sel.add(it.id);
+    const got = new Set(geomSelected().map((i) => i.src));   // an enlarged detail shows what the plan shows: what is picked there is not left out
+    const n = new Set(ST.geomMod.inWindow(geomOther(), a, b).map((i) => i.src).filter((e) => !got.has(e))).size;
+    if (n) status(t('cad.geom.left.scale', { n }), 9000);
     renderGeomBar(); view.overlayOnly();
   }
   function geomClear() { if (app.geom) app.geom.sel.clear(); renderGeomBar(); view.overlayOnly(); }

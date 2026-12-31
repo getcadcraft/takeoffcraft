@@ -89,7 +89,8 @@ TakeoffCraft explains most refusals in the status bar at the bottom of the windo
 | Only one marked PDF downloaded | The browser blocked several downloads at once. | Allow multiple downloads for this site, and export again. |
 | (file) is not a TakeoffCraft project (it is not valid JSON). / This is not a TakeoffCraft project file. | Wrong file, or a damaged one. | Pick the `.takeoffcraft` file (or an older `.takeoff.json`). |
 | This project was saved by a newer TakeoffCraft. Open it there. | The file comes from a newer build. | Open it in the newer build. |
-| (n) marks were damaged and left out. | Part of the file was damaged or edited by hand. | The rest opened. Redraw the missing marks, or open an older copy. |
+| (n) marks were damaged and left out. | Part of the file was damaged or edited by hand. | The rest opened. Redraw the missing marks, or open an older copy. If a version up to 0.17 said this, open the same file again in this version: the marks may be on a plan missing from its list (next row). |
+| (n) plans missing from the file's list were put back. … | In versions up to 0.17, Undo could take a plan off the list right after it was opened. | Nothing to redraw. Open that plan's PDF to see its marks, then save the takeoff. See [A plan missing from the list](topic:save-and-reopen#a-plan-missing-from-the-list). |
 | Marks missing after reopening | The PDFs are not open, or one of them changed. | See [Save and reopen a takeoff](topic:save-and-reopen#when-a-pdf-has-changed). |
 | The browser asks "Leave site?" | There are unsaved changes. | Stay, and save with {{key:Mod+S}}. |
 

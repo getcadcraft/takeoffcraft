@@ -6,6 +6,7 @@
  */
 import { t } from './i18n.js';
 import { measureMark, wallRule, kindsOf, wallArea, methodNote, backouts } from './model.js';
+import { isConvex } from './geom.js';
 import { el } from './ui-util.js';
 import * as U from './units.js';
 
@@ -75,7 +76,7 @@ export function mountMarkProps(ctx) {
       if (cut > 0) rows.push(...kv(t('props.backouts'), '−' + areaShow(cut, it)));
       if (r.factor > 1) rows.push(...kv(t('props.plan_area'), areaShow(Math.max(0, r.planSqft - cut / r.factor), it)), ...kv(t('props.slope_factor'), U.fixed(r.factor, 4)));
       rows.push(...markPitchField(m, it));
-      if (it.backout && !G.isConvex(m.pts)) extra.push(el('p', { className: 'tc-field-err' }, t('backout.mark.convex')));
+      if (it.backout && !isConvex(m.pts)) extra.push(el('p', { className: 'tc-field-err' }, t('backout.mark.convex')));
       if (m.holes.length) rows.push(...kv(t('mark.f.outline'), areaShow(r.grossSqft, it)), ...kv(t('mark.f.cutouts'), t('mark.cutouts.a', { n: m.holes.length, area: areaShow(r.cutSqft, it) })));
       rows.push(...kv(t('mark.f.perimeter'), m.holes.length ? t('mark.perimeter.holes', { len: ftIn(r.perimeterFt) }) : ftIn(r.perimeterFt)));
     } else {

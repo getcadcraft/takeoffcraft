@@ -29,7 +29,9 @@ The legend's own symbols are not counted on its sheet. A sheet drawn at another 
 
 ## Add them
 
-Choose {{ui:Add N marks}}. Each symbol becomes a count item with a mark on every find. A name that is already a count item of yours is reused (nothing is doubled where you already marked by hand). The whole run is one step: {{key:Ctrl+Z}} takes every item and mark back.
+Choose {{ui:Add N marks}}. Each symbol becomes a count item with a mark on every find. A name that is already a count item of yours is reused. The whole run is one step: {{key:Ctrl+Z}} takes every item and mark back.
+
+A spot that already has a count mark of that item is not added again, whether you marked it by hand or in an earlier run. The panel says how many there are, and the number on the button leaves them out. So you can count the same legend again after you open more sheets: only what is new is added.
 
 What you accept also feeds {{ui:Learned}}: the symbols are remembered in the takeoff's file for next time.
 
@@ -46,3 +48,4 @@ Tick {{ui:Symbols at any angle}} before you count to also find symbols drawn at 
 - It needs symbols drawn the same way as in the legend. A legend drawn at a different size from the sheets is fine when the sheets' scales are set; without scales, the symbols are searched at the legend's size.
 - A symbol with a wall or a long line drawn straight through it can be missed, because it no longer looks like the legend's picture. Check the finds on the first sheet before trusting the rest.
 - A scan with no text still works: the symbols are found by their rows, and you type the names.
+- In version 0.17 and earlier, counting the same legend again put a second mark on every spot, so the counts doubled. Marks already in your takeoff are never taken away for you: check a takeoff you counted more than once. To take an extra mark off, choose {{ui:Select}}, click the dot and press {{key:Delete}}; one mark goes, the other stays.

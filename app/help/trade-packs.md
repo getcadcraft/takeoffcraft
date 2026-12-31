@@ -22,6 +22,8 @@ The pack's items appear in the library, tagged with the pack's name. To use them
 **A pack brings no prices.** Its items show "set your rate" in the library. Rates are yours: type them in the library or the item editor, or import your price list as a CSV and use {{ui:Update prices}}.
 :::
 
+While an item from a pack says "set your rate" in the library, {{ui:Update prices}} leaves the rates and the waste you typed in the takeoff as they are. Once it has a rate from [a supplier's file](topic:supplier-stock), that rate goes into the takeoff and the rest of yours stay. An item in a price list you import takes the place of the pack's item of the same name and type: its waste, material and labor all go into the takeoff, so fill in all three.
+
 If you already have an item of the same name and type in your library, the pack leaves yours as it is. Adding a pack again replaces its own items with the new version.
 
 ## Remove a pack

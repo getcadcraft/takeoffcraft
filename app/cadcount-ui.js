@@ -21,11 +21,11 @@ const LIST_MAX = 400;   // rows shown in a list; the search narrows it
 export async function openCadCount({ root, ask, t, set, sheetIndex, items, activeId, existingFor, commit, status, preset = null }) {
   const cad = set.cad, ix = cad.index();
   const sheet = cad.sheets[sheetIndex];
-  const S = { tab: 'block', scope: 'sheet', block: null, variant: undefined, nested: true, layer: '', hidden: false, q: '',
+  const S = { tab: 'block', scope: 'sheet', block: null, variant: undefined, nested: true, layer: '', hidden: false, legend: false, q: '',
     shapeLayer: '', shapeType: '', inside: false, text: '', mode: 'exact', attr: '', target: '', newName: '', ...(preset || {}) };
   const refsOf = (scope) => (scope === 'sheet' ? sheetRefs(sheet, ix).map((e) => e.ref) : ix.all);
   const cats = new Map();
-  const catFor = (scope) => { if (!cats.has(scope)) cats.set(scope, catalog(ix, refsOf(scope))); return cats.get(scope); };
+  const catFor = (scope) => { const k = scope + S.legend; if (!cats.has(k)) cats.set(k, catalog(ix, refsOf(scope), { legend: S.legend ? 'include' : 'skip' })); return cats.get(k); };
   const hiddenIn = (scope) => hiddenLayers(ix, refsOf(scope));
 
   const count = () => {
@@ -33,7 +33,7 @@ export async function openCadCount({ root, ask, t, set, sheetIndex, items, activ
     const hidden = S.hidden ? 'include' : 'skip';
     if (S.tab === 'block') {
       if (!S.block) return null;
-      return countBlocks(ix, refs, { names: [S.block], variant: S.variant, nested: S.nested ? 'all' : 'top', layers: S.layer ? [S.layer] : null, hidden });
+      return countBlocks(ix, refs, { names: [S.block], variant: S.variant, nested: S.nested ? 'all' : 'top', layers: S.layer ? [S.layer] : null, hidden, legend: S.legend ? 'include' : 'skip' });
     }
     if (S.tab === 'shape') {
       if (!S.shapeLayer && !S.shapeType) return null;
@@ -86,7 +86,7 @@ export async function openCadCount({ root, ask, t, set, sheetIndex, items, activ
         sub);
     }));
     const more = rows.length > LIST_MAX ? el('p', { className: 'tc-cc-more' }, t('cad.count.more', { n: rows.length - LIST_MAX })) : null;
-    const none = !rows.length ? el('p', { className: 'tc-cc-more' }, t(cat.blocks.length ? 'cad.count.nomatch' : 'cad.count.noblocks')) : null;
+    const none = !rows.length ? el('p', { className: 'tc-cc-more' }, t(cat.blocks.length ? 'cad.count.nomatch' : cat.legend.length ? 'cad.count.legend.only' : 'cad.count.noblocks')) : null;
     const cur = cat.blocks.find((b) => b.key === S.block);
     const layerSel = cur && cur.layers.length > 1 ? el('label', { className: 'tc-cc-field' }, t('cad.count.layer'),
       el('select', { className: 'select-cc', onchange: (e) => { S.layer = e.target.value; S.newName = ''; draw(); } },
@@ -146,6 +146,15 @@ export async function openCadCount({ root, ask, t, set, sheetIndex, items, activ
     const res = count();
     notes.replaceChildren();
     if (hcount) notes.append(el('li', {}, check(S.hidden, (e) => { S.hidden = e.target.checked; draw(); }, t('cad.count.hidden', { n: hcount, layers: hid.slice(0, 4).map((l) => l.name).join(', ') }))));
+    // blocks taken as legend samples: named, and a choice (the rectangle round the word can be a room or the sheet's border)
+    const samples = S.tab === 'block' ? catFor(S.scope).legend : [];
+    if (samples.length) notes.append(el('li', {}, check(S.legend, (e) => {
+      S.legend = e.target.checked;
+      const b = catFor(S.scope).blocks.find((x) => x.key === S.block);   // a layer or variant only a sample has does not stay chosen
+      if (!b?.layers.some((l) => l.name === S.layer)) S.layer = '';
+      if (!b?.variants.some((v) => v.state === S.variant)) S.variant = undefined;
+      draw();
+    }, t('cad.count.legend', { n: samples.reduce((a, s) => a + s.count, 0), words: [...new Set(samples.flatMap((s) => s.words))].slice(0, 4).join(', '), list: samples.slice(0, 4).map((s) => s.name).join(', ') + (samples.length > 4 ? '…' : '') }))));
     if (cad.xrefs.some((x) => !x.loaded)) notes.append(el('li', { className: 'is-warn' }, t('cad.count.xref', { n: cad.xrefs.filter((x) => !x.loaded).length })));
     const gone = Object.keys(ix.skipped).filter((k) => k.startsWith('missing block ')).map((k) => k.slice('missing block '.length));   // i18n-ignore: a code made in cadcount.js
     if (gone.length) notes.append(el('li', {}, t('cad.count.skipped.missing', { n: gone.length, list: gone.slice(0, 4).join(', ') })));

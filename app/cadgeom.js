@@ -2,22 +2,24 @@
 /**
  * cadgeom.js — the drawing's own geometry as takeoff geometry (0.7 TD.4). DOM-free; Node tests.
  *
- *   const g = collectGeometry(set, sheetIndex)    → { items, skipped: { type: n }, clipped, truncated }
+ *   const g = collectGeometry(set, sheetIndex, { scale })    → { items, other, skipped: { type: n }, clipped, truncated }
  *   hitTest(items, p, tol) · inWindow(items, a, b)                      pick on the sheet
  *   marksFor(items, 'linear' | 'area')            → { list: [{ pts, holes }], skipped: { ... } }  ready for model.addMarks
  *
  * Lines, arcs, circles, polylines (bulges kept), closed hatches (their loops, holes kept) and 2D solids on the layers the sheet
  * shows, placed on the sheet (a layout shows model space through its viewports: an object is taken by the first viewport that
- * contains all of it, so nothing is measured twice). Lengths and areas then come out of the takeoff's own exact arithmetic
+ * contains all of it, so nothing is measured twice). A sheet has one scale (`scale`, its record; else the drawing's own): on a layout with
+ * viewports at different scales only what is in the viewports at that scale is in `items`; what is in another one is in `other`, which
+ * is never measured, only named (an object can be in both: `src` says which it is). Lengths and areas then come out of the takeoff's own exact arithmetic
  * (geom.js: r·|θ|, circular segments), not out of a flattened picture. What is only approximated — an ellipse, a spline, a hatch whose
  * boundary is made of edges — is flagged `approx` (chords of 1° and finer: error well under 0.1 %) and the page says so.
  * Not taken, and listed: 3D polylines, meshes, regions and solids, text, blocks (those are counted, not measured).
  *
- * An item: { id, handle, type, layer, closed, pts [{x, y, b?}] (page user space, y up), holes [[…]], approx, bbox, label }.
+ * An item: { id, src (the drawing's object), handle, type, layer, closed, pts [{x, y, b?}] (page user space, y up), holes [[…]], approx, bbox, label }.
  */
 
 import * as G from './geom.js';
-import { layerShown } from './cadset.js';
+import { layerShown, viewportsAtScale } from './cadset.js';
 import { splinePoints, hatchRings } from './dwg-compile.js';
 import { affineMul as mul } from './geom-vec.js';   // shared helpers (0.11 PERF.74; tools/perf/util-copies.mjs)
 
@@ -115,17 +117,19 @@ function hatchShapes(e) {
 const SKIP_NAMES = new Set(['INSERT', 'MINSERT', 'VIEWPORT', 'ATTDEF', 'ATTRIB', 'SEQEND', 'TEXT', 'MTEXT', 'POINT', 'MULTILEADER', 'LEADER', 'IMAGE', 'XLINE', 'RAY']);
 
 /** Every measurable object the sheet shows (see the header). */
-export function collectGeometry(set, sheetIndex, { limits = {} } = {}) {
+export function collectGeometry(set, sheetIndex, { limits = {}, scale = null } = {}) {
   const cap = { ...LIMITS, ...limits };
   const cad = set.cad, sheet = cad.sheets[sheetIndex];
-  const items = [], skipped = {};
+  const items = [], other = [], skipped = {};
   let clipped = 0, truncated = false;
   const skip = (name) => { skipped[name] = (skipped[name] || 0) + 1; };
-  const take = (entities, T, vp, onTaken = null) => {
+  const within = (bb, r) => bb.minX >= r.x0 - 1e-6 && bb.maxX <= r.x1 + 1e-6 && bb.minY >= r.y0 - 1e-6 && bb.maxY <= r.y1 + 1e-6;
+  let views = [];                                                     // a layout's viewports on the page
+  const take = (entities, T, vp, taken = null) => {
     const det = T[0] * T[3] - T[1] * T[2];
     for (const e of entities) {
       if (!e || e.invisible) continue;
-      if (items.length >= cap.items) { truncated = true; return; }
+      if (items.length + other.length >= cap.items) { truncated = true; return; }
       if (SKIP_NAMES.has(e.type)) continue;
       const layer = e.layer || '0';
       if (!layerShown(cad, layer)) continue;
@@ -136,30 +140,36 @@ export function collectGeometry(set, sheetIndex, { limits = {} } = {}) {
         if (!/^(DIMENSION|ACAD_TABLE|ARC_DIMENSION|LARGE_RADIAL)/.test(e.type)) skip(e.type === 'UNKNOWN' ? (e.dxfName || e.className || 'UNKNOWN') : e.type);   // listed: never dropped without a word
         continue;
       }
+      const again = !!taken?.has(e);
       for (const s of shapes) {
         const flip = (det * mirror < 0) ? -1 : 1;                      // a mirror turns an arc's direction round
         const tp = (v) => ({ x: T[0] * mirror * v.x + T[2] * v.y + T[4], y: T[1] * mirror * v.x + T[3] * v.y + T[5], ...(v.b ? { b: v.b * flip } : {}) });
+        const p0 = tp(s.pts[0]);
+        if (vp && !within({ minX: p0.x, maxX: p0.x, minY: p0.y, maxY: p0.y }, vp.pageRect)) { if (!again) clipped++; continue; }   // most objects are nowhere near a small viewport
         const pts = s.pts.map(tp), holes = (s.holes || []).map((h) => h.map(tp));
         const bb = G.bounds(G.flatten(pts, s.closed));
-        if (vp && !(bb.minX >= vp.pageRect.x0 - 1e-6 && bb.maxX <= vp.pageRect.x1 + 1e-6 && bb.minY >= vp.pageRect.y0 - 1e-6 && bb.maxY <= vp.pageRect.y1 + 1e-6)) { clipped++; continue; }
-        onTaken?.(e);
-        items.push({ id: items.length, handle: e.handle || '', type: e.type, layer, closed: s.closed, pts, holes, approx: !!s.approx, bbox: bb, label: e.type + (e.handle ? ' ' + e.handle : '') });
+        if (vp && !within(bb, vp.pageRect)) { if (!again) clipped++; continue; }
+        taken?.add(e);
+        const at = vp || views.find((v) => within(bb, v.pageRect));   // a line of the layout itself, drawn over a viewport, is at that one's scale
+        const list = !at || at.fits ? items : other;
+        list.push({ id: list.length, src: e, handle: e.handle || '', type: e.type, layer, closed: s.closed, pts, holes, approx: !!s.approx, bbox: bb, label: e.type + (e.handle ? ' ' + e.handle : '') });
       }
     }
   };
-  if (!sheet) return { items, skipped, clipped, truncated };
+  if (!sheet) return { items, other, skipped, clipped, truncated };
   if (sheet.kind === 'model') take(spaceEntities(cad.model, sheet), sheet.toPage, null);
   else {
+    const t0 = sheet.toPage, sc = scale || sheet.scale, fit = sc ? viewportsAtScale(sheet, cad.units, sc) : sheet.viewports;
+    views = sheet.viewports.map((v) => ({ m: v.m, frozen: v.frozen, fits: fit.includes(v), size: v.w * v.h,
+      pageRect: { x0: t0[0] * v.rect.x0 + t0[4], x1: t0[0] * v.rect.x1 + t0[4], y0: t0[3] * v.rect.y0 + t0[5], y1: t0[3] * v.rect.y1 + t0[5] } }));
+    const inOrder = [...views.filter((v) => v.fits), ...views.filter((v) => !v.fits)];   // what a viewport at the sheet's scale shows is taken there
+    views.sort((a, b) => a.size - b.size);                            // the smallest first: a detail set into a plan
     take(spaceEntities(cad.model, sheet), sheet.toPage, null);        // the layout's own lines (a border, a title block)
     const modelEntities = spaceEntities(cad.model, { kind: 'model' });
     const taken = new Set();                                          // model objects an earlier viewport already showed
-    for (const v of sheet.viewports) {
-      const t0 = sheet.toPage;
-      const pageRect = { x0: t0[0] * v.rect.x0 + t0[4], x1: t0[0] * v.rect.x1 + t0[4], y0: t0[3] * v.rect.y0 + t0[5], y1: t0[3] * v.rect.y1 + t0[5] };
-      take(modelEntities.filter((e) => !taken.has(e)), v.m, { frozen: v.frozen, pageRect }, (e) => taken.add(e));
-    }
+    for (const v of inOrder) take(v.fits ? modelEntities.filter((e) => !taken.has(e)) : modelEntities, v.m, v, taken);
   }
-  return { items, skipped, clipped, truncated };
+  return { items, other, skipped, clipped, truncated };
 }
 
 /** The item nearest to `p` within `tol` page units, else the smallest closed item that contains it. */

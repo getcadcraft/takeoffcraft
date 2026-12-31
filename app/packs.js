@@ -24,7 +24,7 @@ import { t } from './i18n.js';
 import { TYPES, VARS, normalItem, csiOk } from './model.js';
 import { UNITS } from './units.js';
 import { parse } from './formula.js';
-import { entryFromItem, entryMeta, mergeEntries, PACK_ID_RE, SEMVER_RE, LIBRARY_MAX } from './library.js';
+import { entryFromItem, entryMeta, mergeEntries, rateUnset, PACK_ID_RE, SEMVER_RE, LIBRARY_MAX } from './library.js';
 
 export const PACK_FORMAT = 'takeoffcraft-pack';
 export const PACK_VERSION = 1;
@@ -205,7 +205,7 @@ export function installedPacks(lib) {
   return [...by.values()];
 }
 
-export const rateUnset = (e) => !e.mat && !e.lab && !e.crew && (e.components || []).every((c) => !c.mat && !c.lab);
+export { rateUnset };
 
 /**
  * Your own library as a pack. meta = { id, name, version, author, description, rates: bool, region, date, currency }.

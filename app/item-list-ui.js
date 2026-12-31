@@ -54,13 +54,14 @@ export function mountItemList(ctx) {
     }
   }
 
-  /** 0.10 BK.142: select the marks an item's figures came from (its marks on the sheet shown, else on the first sheet that has some). → how many */
+  /** 0.10 BK.142: select the marks an item's figures came from (its marks on the sheet shown, else on the first sheet that has some); `id` may be a list of items shown as one line. → how many */
   async function selectMarks(id) {
-    const marks = model.state.marks.filter((m) => m.item === id);
+    const ids = [id].flat();
+    const marks = model.state.marks.filter((m) => ids.includes(m.item));
     if (!marks.length) return 0;
     if (!marks.some((m) => m.sheet === ST.cur?.key)) { const target = ST.sheets.find((s) => marks.some((m) => m.sheet === s.key)); if (!target) { status(t('item.marks.closed')); return 0; } await showSheet(target.key); }
     const here = marks.filter((m) => m.sheet === ST.cur?.key).map((m) => m.id);
-    if (app.active !== id) setActive(id);
+    if (!ids.includes(app.active)) setActive(ids[0]);
     if (app.tool !== 'select') setTool('select');
     setSelection(here);
     ctx.renderMarkProps(); view.overlayOnly();

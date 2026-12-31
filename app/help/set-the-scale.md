@@ -33,6 +33,8 @@ Most drawings say their scale: `SCALE: 1/4" = 1'-0"` in the title block, `1:100`
 
 It reads architectural (`3/16" = 1'-0"`, `1 1/2" = 1'-0"`), engineering (`1" = 20'`) and metric (`1:50`) notations that match a [preset](topic:scale-presets). When a sheet says more than one scale (a plan with enlarged details), it takes the one it says most often, and one written after the word SCALE counts double; the others are shown in red so you can check. A scanned sheet has no text: set its scale by hand.
 
+A number in a text of its own before a scale is not part of it: `DETAIL 1` above `1/2" = 1'-0"` is read as `1/2" = 1'-0"`. When the text can be read both ways, as `DETAIL 1 1/2" = 1'-0"` on one line can, the list shows both scales in red and the sheet is not ticked. Look at the drawing, then tick the sheet to set the first of the two, or leave it and pick the other from the {{ui:Preset}} list. A view number typed right before the fraction with nothing in front of it looks the same as `1 1/2"` and is read that way, so check a dimension on that sheet.
+
 ## Calibrate on a known dimension
 
 Use this when there is no printed scale you trust, the set was resized, or the sheet says "not to scale" but has dimensions.

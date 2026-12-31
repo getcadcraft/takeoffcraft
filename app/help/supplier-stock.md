@@ -18,8 +18,8 @@ A CSV file with a header row. It needs a name or SKU column and a stock or lead-
 
 ## Check the takeoff
 
-1. Choose {{ui:Supply}}, then {{ui:Add a supplier file…}} and pick the CSV. Add more than one: up to five files, 2,000 rows kept in all, those that match your items first.
-2. Each item, second condition and assembly part with a quantity is matched to a row by name, or by SKU in its name. A similar name (one inside the other) is used when there is no exact one, and says so.
+1. Choose {{ui:Supply}}, then {{ui:Add a supplier file…}} and pick the CSV. Add more than one: up to five files, 2,000 rows kept in all, those that match your items first, whichever file they are in. The status line says how many rows were left out of the new file and of the earlier ones. A row that is left out is not checked and prices nothing.
+2. Each item, second condition and assembly part with a quantity is matched to a row by name, or by SKU in its name, written as in the file ("Drywall fastener DWS-114"). A SKU with a hyphen, dot or slash in it is looked for when it has a digit and no space and does not read as a size ("3/4", "1.5"). A [typed quantity](topic:create-items#typed-quantities-no-drawing) is checked too, except a lump sum (LS), which is not something a supplier has a number of in stock. A similar name (one inside the other) is used when there is no exact one, and says so.
 3. Under {{ui:What the takeoff needs}}, short ones come first: "Short by 120 EA", "Lead time 21 days", "On backorder", "Unit differs", "No stock figure" or "In stock". The need includes waste. A supplier unit that is not the estimate's (a ton against a foot) is reported and never compared. Each row has {{ui:Select the item}}, which jumps to the item.
 4. Set {{ui:Longest wait wanted (days)}} (default 14). An item that is not in stock and waits longer than that is flagged, and the summary names the longest wait that matters.
 5. {{ui:Order list (CSV)}} downloads the short items with the amount short, the supplier and the lead time. {{ui:Leave out}} takes a need out of the check (it is an undo step).
@@ -28,7 +28,7 @@ A CSV file with a header row. It needs a name or SKU column and a stock or lead-
 
 A supplier's list can be an Excel workbook (.xlsx) as well as a CSV: the first sheet is read, with the same column names. Formulas are never run; the value the file holds is what is read.
 
-Once a file with prices has been added, {{ui:Prices into the Library}} in the dialog sets the material price of each [Library](topic:price-library) entry the file prices: same name, and a unit that is the same (or not said). Labor, waste, height and assemblies stay as they are, and the entry's note says which file the price came from. An entry in meters is not priced from a list in feet, and one with no matching name is left alone; the status line says how many were skipped for the unit. Reprice from the Library to bring the new prices into this takeoff.
+Once a file with prices has been added, {{ui:Prices into the Library}} in the dialog sets the material price of each [Library](topic:price-library) entry the file prices: same name (or the row's SKU in the entry's name), and a unit that is the same (or not said). Labor, waste, height and assemblies stay as they are, and the entry's note says which file the price came from. An entry in meters is not priced from a list in feet, and one with no matching name is left alone. So is one the file has only a similar name for: "Duplex outlet" does not take the price of "Duplex outlet cover plate". To price it, give the entry the supplier's name or put the SKU in its name. The status line says how many were skipped for the unit, and how many because only a similar name has a price. Reprice from the Library to bring the new prices into this takeoff.
 
 ## In the Problems panel
 

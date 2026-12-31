@@ -9,17 +9,19 @@
  *   countBlocks(ix, refs, query)                    by block name (+ dynamic variant, layer, nested or top level)
  *   countShapes(ix, refs, query)                    by layer + entity type
  *   countTexts(ix, refs, query)                     by text (TEXT, MTEXT, attribute values, multileader text)
- *   hiddenLayers(ix)                                layers that are off or frozen (not counted unless chosen)
+ *   hiddenLayers(ix)                                layers that are off, frozen or do not plot (not counted unless chosen)
  *
  * `refs` is the list to count among: `ix.all` (the whole drawing, every object once) or the objects one sheet shows
  * (`cadset.js` → `sheet.refs(ix)`: model-space objects seen through a layout's viewports, minus the layers that viewport freezes).
  *
  * A reference ("ref") is `{ id, kind: 'insert'|'shape'|'text', type, name (block's true name, lower case in `key`), variant, layer,
  * x, y (the drawing's own coordinates in its space), space ('model' | 'layout:<handle>'), depth (0 = placed directly in the space),
- * via ([names of the blocks it sits inside]), hidden (layer off or frozen), handle, rot, attribs { TAG: value }, text }`.
+ * via ([names of the blocks it sits inside]), hidden (layer not drawn), handle, rot, attribs { TAG: value }, text }`. A top-level text is
+ * two refs, a 'text' and a 'shape' with `again`: skip those where objects are added up.
  *
- * Layers (TD.5): a layer that is off or frozen in the file is "hidden"; `ix.override` (Map name → true shown | false hidden, shared with the
- * page's layer panel) overrides the file either way, and `ix.isHidden(name)` is the one answer. Hidden layers are not counted unless the
+ * Layers (TD.5): a layer that is off, frozen or does not plot in the file is "hidden" (what the sheets do not draw: cadset.js layerShown);
+ * `ix.override` (Map name → true shown | false hidden, shared with the page's layer panel) overrides the file either way, and
+ * `ix.isHidden(name)` is the one answer. Hidden layers are not counted unless the
  * query says `hidden: 'include'`; the count says how many it left out. Linked drawings (xrefs) count where they are inserted when their
  * model is passed in (`xrefs`); `ix.xrefs` lists each with whether it was loaded. Objects that cannot be placed (proxy / unknown
  * classes, no usable point) are listed by type in `ix.unplacedBy` and `ix.unknown` — never dropped without a word.
@@ -30,7 +32,7 @@
  */
 
 import { dynamicDefs, dynamicOf } from './dwg-dynamic.js';
-import { plainText, mtextLines, planOcs } from './dwg-compile.js';
+import { plainText, mtextLines, planOcs, layerPlots } from './dwg-compile.js';
 import { affineMul as mul } from './geom-vec.js';   // shared helpers (0.11 PERF.74; tools/perf/util-copies.mjs)
 
 export const LIMITS = Object.freeze({ depth: 20, refs: 1_500_000, array: 1_000_000 });
@@ -129,8 +131,8 @@ export function indexDrawing(model, { xrefs = new Map(), limits = {}, override =
   const modelSpace = (model.blocks || []).find((b) => /^\*model_space$/i.test(b.name)) || null;
   const defs = dynamicDefs(model);
   const layerInfo = new Map();
-  for (const l of model.tables?.layers || []) layerInfo.set(l.name, { name: l.name, handle: l.handle || '', on: !l.off, frozen: !!l.frozen, off: !!l.off });
-  const layerOf = (name) => layerInfo.get(name) || { name, handle: '', on: true, frozen: false, off: false };
+  for (const l of model.tables?.layers || []) layerInfo.set(l.name, { name: l.name, handle: l.handle || '', on: !l.off, frozen: !!l.frozen, off: !!l.off, plot: layerPlots(l) });
+  const layerOf = (name) => layerInfo.get(name) || { name, handle: '', on: true, frozen: false, off: false, plot: true };
 
   const out = { refs: [], all: null, units: drawingUnits(model), layers: layerInfo, skipped: {}, truncated: false, unplaced: 0, unplacedBy: {}, unknown: {}, spaces: [], xrefs: [], override };
   const noPlace = (e) => { out.unplaced++; const k = typeName(e); out.unplacedBy[k] = (out.unplacedBy[k] || 0) + 1; };
@@ -147,16 +149,16 @@ export function indexDrawing(model, { xrefs = new Map(), limits = {}, override =
     xdata.set(key, { model: xm, blocks: bl, byRecord: new Map((xm.blocks || []).filter((b) => b.record).map((b) => [b.record, b])), entities: ms ? ms.entities || [] : [], base: xm.header?.INSBASE || { x: 0, y: 0 }, defs: xdefs, layers: new Map((xm.tables?.layers || []).map((l) => [l.name, l])) });
   }
   for (const b of model.blocks || []) if (b.flags & 4) out.xrefs.push({ name: b.name, loaded: xdata.has(String(b.name).toLowerCase()) });
-  // one answer to "is this layer hidden": the page's override, else the file (off or frozen), also for a linked drawing's layers ("<xref>|<layer>")
+  // one answer to "is this layer hidden": the page's override, else the file (off, frozen or not plotted), also for a linked drawing's layers ("<xref>|<layer>")
   const fileLayer = (name) => {
     const l = layerInfo.get(name);
     if (l) return l;
     const i = String(name).indexOf('|');
     const x = i > 0 ? xdata.get(name.slice(0, i).toLowerCase()) : null;
     const xl = x?.layers.get(name.slice(i + 1));
-    return xl ? { off: !!xl.off, frozen: !!xl.frozen } : null;
+    return xl ? { off: !!xl.off, frozen: !!xl.frozen, plot: layerPlots(xl) } : null;
   };
-  const hiddenLayer = (name) => (override.has(name) ? !override.get(name) : !!(fileLayer(name)?.off || fileLayer(name)?.frozen));
+  const hiddenLayer = (name) => { if (override.has(name)) return !override.get(name); const l = fileLayer(name); return !!l && (l.off || l.frozen || !l.plot); };
   out.isHidden = hiddenLayer;
 
   /** ctx: { m, layer (inherited by layer "0"), depth, via[], space, blocks, defs, model, xp (xref prefix) } */
@@ -175,13 +177,14 @@ export function indexDrawing(model, { xrefs = new Map(), limits = {}, override =
       if (!p0) { noPlace(e); continue; }
       const p = at(m, p0.x, p0.y);
       const base = { id: seq++, layer, x: p.x, y: p.y, space: ctx.space, depth: ctx.depth, via: ctx.via, hidden: hiddenLayer(src === '0' && ctx.layer ? ctx.layer : src), handle: e.handle || '' };
-      if (txt && (e.type === 'TEXT' || e.type === 'MTEXT' || e.type === 'MULTILEADER')) {
+      const isText = !!txt && (e.type === 'TEXT' || e.type === 'MTEXT' || e.type === 'MULTILEADER');
+      if (isText) {
         out.refs.push({ ...base, kind: 'text', type: e.type, text: txt });
-        if (ctx.depth === 0 && !ctx.xp && LEGEND_WORD.test(txt)) legendTexts.push({ space: ctx.space, x: p.x, y: p.y });
+        if (ctx.depth === 0 && !ctx.xp && LEGEND_WORD.test(txt)) legendTexts.push({ word: txt, space: ctx.space, x: p.x, y: p.y });
       }
       if (ctx.depth === 0 && !ctx.xp) { const rc = rectOf(e, m); if (rc) rects.push({ ...rc, space: ctx.space }); }
       // text is a shape too (layer + type "TEXT" is a fair question), but only at the top level: nested copies would multiply
-      if (ctx.depth === 0 || ctx.deepShapes) out.refs.push({ ...base, id: seq++, kind: 'shape', type: typeName(e) });
+      if (ctx.depth === 0 || ctx.deepShapes) out.refs.push({ ...base, id: seq++, kind: 'shape', type: typeName(e), ...(isText ? { again: true } : {}) });
     }
   }
 
@@ -260,14 +263,15 @@ export function indexDrawing(model, { xrefs = new Map(), limits = {}, override =
     walk(rec.entities || [], { ...base, space: key });
   }
   // FX.1124: a legend is the smallest rectangle round the word LEGEND (or KEY, SYMBOL KEY ...); the block references drawn inside it are
-  // samples of the symbols, not things in the building, and are left out of a count (`legend: 'include'` counts them).
+  // samples of the symbols, not things in the building, and are left out of a count (`legend: 'include'` counts them). Where the legend has
+  // no rectangle of its own that one is a room or the sheet's border: what is left out is always named (catalog's `legend`), with the word.
   out.legend = [];
   for (const lt of legendTexts) {
     let best = null;
     for (const r of rects) if (r.space === lt.space && lt.x >= r.x0 && lt.x <= r.x1 && lt.y >= r.y0 && lt.y <= r.y1 && (!best || (r.x1 - r.x0) * (r.y1 - r.y0) < (best.x1 - best.x0) * (best.y1 - best.y0))) best = r;
-    if (best && !out.legend.includes(best)) out.legend.push(best);
+    if (best && !out.legend.includes(best)) { best.word = lt.word; out.legend.push(best); }
   }
-  if (out.legend.length) for (const r of out.refs) if (r.kind === 'insert' && out.legend.some((g) => g.space === r.space && r.x >= g.x0 && r.x <= g.x1 && r.y >= g.y0 && r.y <= g.y1)) r.legend = true;
+  if (out.legend.length) for (const r of out.refs) if (r.kind === 'insert') r.legend = out.legend.find((g) => g.space === r.space && r.x >= g.x0 && r.x <= g.x1 && r.y >= g.y0 && r.y <= g.y1)?.word;
   out.all = out.refs;
   out.layerOf = layerOf;
   return out;
@@ -406,17 +410,26 @@ export function countTexts(ix, refs, query = {}) {
 // =====================================================================================================================
 // What a person can pick
 
-/** Blocks, layer × type and texts in `refs`, most numerous first. */
-export function catalog(ix, refs) {
-  const blocks = new Map(), shapes = new Map(), layers = new Map(), texts = new Map(), attrs = new Map();
+/**
+ * Blocks, layer × type and texts in `refs`, most numerous first. `legend` lists the blocks taken as legend samples ([{ name, count,
+ * words }]): they are in `blocks` only with `legend: 'include'`, as in countBlocks. Their attribute values are texts and always count.
+ */
+export function catalog(ix, refs, { legend = 'skip' } = {}) {
+  const blocks = new Map(), shapes = new Map(), layers = new Map(), texts = new Map(), attrs = new Map(), samples = new Map();
   for (const r of refs) {
-    if (r.kind === 'insert' && r.legend) continue;   // FX.1124: a symbol drawn in the legend is a sample, not an object of the drawing
     if (r.kind === 'insert') {
-      let b = blocks.get(r.key);
-      if (!b) { b = { name: r.name, key: r.key, count: 0, top: 0, nested: 0, dynamic: false, variants: new Map(), layers: new Map(), anon: r.anon || '' }; blocks.set(r.key, b); }
-      b.count++; r.depth === 0 ? b.top++ : b.nested++;
-      if (r.dynamic) { b.dynamic = true; b.variants.set(r.variant ?? '', (b.variants.get(r.variant ?? '') || 0) + 1); }
-      b.layers.set(r.layer, (b.layers.get(r.layer) || 0) + 1);
+      if (r.legend) {   // FX.1124: a symbol drawn in the legend is a sample, not an object of the drawing
+        let s = samples.get(r.key);
+        if (!s) { s = { name: r.name || r.anon, count: 0, words: [] }; samples.set(r.key, s); }
+        s.count++; if (!s.words.includes(r.legend)) s.words.push(r.legend);
+      }
+      if (legendOk(r, { legend })) {
+        let b = blocks.get(r.key);
+        if (!b) { b = { name: r.name, key: r.key, count: 0, top: 0, nested: 0, dynamic: false, variants: new Map(), layers: new Map(), anon: r.anon || '' }; blocks.set(r.key, b); }
+        b.count++; r.depth === 0 ? b.top++ : b.nested++;
+        if (r.dynamic) { b.dynamic = true; b.variants.set(r.variant ?? '', (b.variants.get(r.variant ?? '') || 0) + 1); }
+        b.layers.set(r.layer, (b.layers.get(r.layer) || 0) + 1);
+      }
       for (const [tag, v] of Object.entries(r.attribs || {})) if (v) { const k = tag + '\u0000' + v; attrs.set(k, (attrs.get(k) || 0) + 1); }
     } else if (r.kind === 'shape') {
       const k = r.layer + '\u0000' + r.type;
@@ -424,22 +437,23 @@ export function catalog(ix, refs) {
     } else if (r.kind === 'text') {
       texts.set(r.text, (texts.get(r.text) || 0) + 1);
     }
-    layers.set(r.layer, (layers.get(r.layer) || 0) + 1);
+    if (!r.again) layers.set(r.layer, (layers.get(r.layer) || 0) + 1);
   }
   const desc = (a, b) => b.count - a.count || String(a.name ?? a.text ?? a.layer).localeCompare(String(b.name ?? b.text ?? b.layer), undefined, { numeric: true });
   return {
     blocks: [...blocks.values()].map((b) => ({ ...b, variants: [...b.variants].map(([state, count]) => ({ state, count })).sort((a, c) => c.count - a.count || a.state.localeCompare(c.state)), layers: [...b.layers].map(([name, count]) => ({ name, count })).sort(desc) })).sort(desc),
     shapes: [...shapes].map(([k, count]) => { const [layer, type] = k.split('\u0000'); return { layer, type, count }; }).sort(desc),
     layers: [...layers].map(([name, count]) => ({ name, count, ...(ix.layerOf(name)), hidden: ix.isHidden(name) })).sort(desc),
+    legend: [...samples.values()].sort(desc),
     texts: [...texts].map(([text, count]) => ({ text, count })).sort(desc),
     attributes: [...attrs].map(([k, count]) => { const [tag, value] = k.split('\u0000'); return { tag, value, count }; }).sort((a, b) => b.count - a.count || a.tag.localeCompare(b.tag) || a.value.localeCompare(b.value, undefined, { numeric: true })),
   };
 }
 
-/** Layers that are off or frozen, with how many indexed objects sit on them. */
+/** Layers that are hidden (off, frozen, not plotted, or unticked in the layer panel), with how many indexed objects sit on them. */
 export function hiddenLayers(ix, refs = ix.all) {
   const n = new Map();
-  for (const r of refs) if (ix.isHidden(r.layer)) n.set(r.layer, (n.get(r.layer) || 0) + 1);
+  for (const r of refs) if (!r.again && ix.isHidden(r.layer)) n.set(r.layer, (n.get(r.layer) || 0) + 1);
   return [...n].map(([name, count]) => ({ name, count, ...ix.layerOf(name), hidden: true })).sort((a, b) => b.count - a.count || a.name.localeCompare(b.name));
 }
 
