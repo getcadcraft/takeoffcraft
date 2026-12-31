@@ -26,6 +26,7 @@ const rowNote = (r) => {
   if (r.formula !== undefined && !r.error) n.push(t('x.note.formula', { formula: r.formula }));
   if (r.unscaled) n.push(t('x.note.unscaled', { n: r.unscaled }));
   if (r.noRate) n.push(t('x.note.norate'));   // 0.10 BK.62: a quantity with no rate
+  if (r.height) n.push(t(r.type === 'linear' ? 'x.note.height' : 'x.note.depth', { value: r.height }));
   if (r.wallArea?.head > 0) n.push(t('x.note.wallhead', { value: roundTo(r.wallArea.head, 2), unit: r.wallArea.unit }));   // the wall above the opening head of deducted stretches, in the wall area
   if (r.wallArea?.junctions > 0) n.push(t('x.note.walljunc', { value: roundTo(r.wallArea.junctions, 2), unit: r.wallArea.unit }));   // 0.10 BK.42
   if (r.wallArea) n.push(r.wallArea.deductions > 0 ? t('x.note.wallnet', { value: roundTo(r.wallArea.value, 2), unit: r.wallArea.unit, gross: roundTo(r.wallArea.gross, 2), deductions: roundTo(r.wallArea.deductions, 2) }) : t('x.note.wall', { value: roundTo(r.wallArea.value, 2), unit: r.wallArea.unit }));

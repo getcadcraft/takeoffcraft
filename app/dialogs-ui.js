@@ -206,7 +206,8 @@ export function mountDialogs(ctx) {
       const r = readLibraryCsv(await f.text());
       if (!r.ok) { say(t('lib.err.read', { file: f.name, why: r.error })); return; }
       const m = mergeEntries(lib, r.entries);
-      store(m.lib, t('lib.imported', { file: f.name, added: m.added, updated: m.updated }) + (r.warnings.length ? ' ' + t('lib.skipped', { n: r.warnings.length, first: r.warnings[0] }) : ''));
+      store(m.lib, t('lib.imported', { file: f.name, added: m.added, updated: m.updated }) + (r.warnings.length ? ' ' + t('lib.skipped', { n: r.warnings.length, first: r.warnings[0] }) : '')
+        + (r.noHeight.length ? ' ' + t('lib.noheight', { n: r.noHeight.length, first: r.noHeight[0] }) : ''));
     });
     const btn = (label, data, fn, ic) => { const b = el('button', { type: 'button', className: 'btn-line btn-sm-cc', dataset: data }, ic ? icon(ic) : null, ic ? ' ' + label : label); b.addEventListener('click', fn); return b; };
     const clear = btn(t('lib.clear'), { libClear: '' }, () => {

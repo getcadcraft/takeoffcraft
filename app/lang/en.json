@@ -670,6 +670,8 @@
     "x.note.error": "Notes column.",
     "x.note.formula": "Notes column; the formula stays as typed.",
     "x.note.unscaled": "Notes column.",
+    "x.note.height": "Notes column of a linear item; {value} already formatted, with its unit. An import into the price library reads the height from this note.",
+    "x.note.depth": "Notes column of an area item; {value} already formatted, with its unit. An import into the price library reads the depth from this note.",
     "x.note.wall": "Notes column; {value} {unit} already formatted.",
     "x.note.wallnet": "Notes column of the exported estimate; all values already formatted, {unit} applies to all three.",
     "x.component": "Type column of an assembly component row.",
@@ -899,6 +901,7 @@
     "lib.err.none": "Reason.",
     "lib.imported": "Message after an import.",
     "lib.skipped": "Follows lib.imported.",
+    "lib.noheight": "Follows lib.imported: items that need a height or depth the imported file does not give; {first} = the first one's name.",
     "lib.saved": "Message.",
     "lib.save.none": "Message.",
     "lib.added": "Status.",
@@ -2029,6 +2032,8 @@
     "one": "1 mark on sheets with no scale (not counted)",
     "other": "{n} marks on sheets with no scale (not counted)"
   },
+  "x.note.height": "Height {value}",
+  "x.note.depth": "Depth {value}",
   "x.note.wall": "Wall area {value} {unit}",
   "x.note.wallnet": "Wall area {value} {unit} net ({gross} gross less {deductions} of openings)",
   "x.note.perimeter": "Perimeter {value} {unit}",
@@ -2652,6 +2657,10 @@
   "lib.skipped": {
     "one": "1 row skipped ({first}).",
     "other": "{n} rows skipped (first: {first})."
+  },
+  "lib.noheight": {
+    "one": "The file gives no height or depth for {first}. Type it in after you add the item: quantities that use it are wrong until then.",
+    "other": "The file gives no height or depth for {n} items (first: {first}). Type it in after you add them: quantities that use it are wrong until then."
   },
   "lib.saved": "{added} new, {updated} updated from this takeoff.",
   "lib.save.none": "This takeoff has no items yet.",

@@ -47,7 +47,7 @@ import { cleanAddonData } from './addons.js';
 import { segmentLengths, areaWithHoles, isConvex, overlapArea, bounds } from './geom.js';
 import { normalBid, patchBid, bidUsed } from './bid.js';
 import { cleanBids, cleanAwards, applyAwards, cleanRequests } from './level.js';
-import { UNITS, UNITS_FOR, DEFAULT_UNIT, lengthUnitOf, areaUnitOf, ftTo, sqftTo, withWaste, extendCents, MAX_PITCH, slopeFactor, hipFactor, roundTo, currencySymbol } from './units.js';
+import { UNITS, UNITS_FOR, DEFAULT_UNIT, lengthText, lengthUnitOf, areaUnitOf, ftTo, sqftTo, withWaste, extendCents, MAX_PITCH, slopeFactor, hipFactor, roundTo, currencySymbol } from './units.js';
 import { parse, evaluate } from './formula.js';
 import { t } from './i18n.js';
 import { wallSide, deducts } from './quantities/rules.js';   // 0.10 BK.11 (bk-quantities-10): the one stated measuring rule, shared with BimCraft
@@ -1263,6 +1263,7 @@ export function estimate(state, q = quantities(state), elsewhere = null) {
     if (row.work) { hours += row.work.hours; workerHours += row.work.workerHours; }
     row.unscaled = t.unscaled;
     row.marks = t.marks - Object.values(t.conds || {}).reduce((n, c) => n + c.marks, 0);
+    if (it.heightFt > 0 && (it.type === 'linear' || it.type === 'area')) row.height = lengthText(it.heightFt, lengthUnitOf(it.unit) === 'm');   // for the Notes: the price library reads it back
     if (t.backoutSqft > 0) row.backout = { value: sqftTo(t.backoutSqft, it.unit), unit: UNITS[it.unit].label };
     if (it.type === 'linear' && it.heightFt > 0) {
       const wa = wallArea(it, t), au = areaUnitOf(it.unit);
