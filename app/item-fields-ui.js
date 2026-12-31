@@ -69,6 +69,7 @@ export function mountItemFields(ctx) {
       out.push(...fieldRow(t('item.f.area'), sel));
     }
     out.push(el('span', { className: 'k' }), el('p', { className: 'tc-note', dataset: { itemOrigin: '' } }, it.origin ? originText(it.origin) : t('item.typed.note')));
+    if (it.note) out.push(el('span', { className: 'k' }), el('p', { className: 'tc-note', dataset: { itemNote: '' } }, it.note));   // the note that came with it
     return out;
   }
 
