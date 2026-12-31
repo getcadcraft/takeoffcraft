@@ -1216,8 +1216,9 @@ export function itemQty(it, t) {
  * The priced estimate: a row per item and per component, extended in cents.
  *   qty → qty × (1 + waste) → × material rate, × labor rate (each rounded to the cent) → total
  * A component whose formula fails gets `error` and no amounts; the estimate is then `incomplete`.
+ * `elsewhere` (itemsElsewhere): the items whose components come to 0 because `q` is a part of the job they are not in.
  */
-export function estimate(state, q = quantities(state)) {
+export function estimate(state, q = quantities(state), elsewhere = null) {
   const rows = [];
   let mat = 0, lab = 0, errors = 0, unscaled = 0, hours = 0, workerHours = 0;
   for (const it of state.items) {
@@ -1251,7 +1252,7 @@ export function estimate(state, q = quantities(state)) {
       let cr;
       if (!p.ok) cr = { kind: 'component', itemId: it.id, compId: c.id, name: c.name, unit: c.unit, error: p.error, waste: c.waste, mat: c.mat, lab: c.lab };
       else {
-        try { cr = priced({ kind: 'component', itemId: it.id, compId: c.id, name: c.name, unit: c.unit, qty: evaluate(p.ast, vars), waste: c.waste, mat: c.mat, lab: c.lab }); }
+        try { const n = evaluate(p.ast, vars); cr = priced({ kind: 'component', itemId: it.id, compId: c.id, name: c.name, unit: c.unit, qty: elsewhere?.has(it.id) ? 0 : n, waste: c.waste, mat: c.mat, lab: c.lab }); }
         catch (err) { cr = { kind: 'component', itemId: it.id, compId: c.id, name: c.name, unit: c.unit, error: err.message, waste: c.waste, mat: c.mat, lab: c.lab }; }
       }
       cr.formula = c.formula;
@@ -1323,17 +1324,39 @@ export function signoffHolds(state) {
 
 
 /**
+ * The items that are not in a part of the job: one bid area (`area`; null: no bid area) or the base bid (`exclude`, the add
+ * alternates), the same choices as quantities(). A formula can give a quantity with nothing measured (`1`, `max(1, ceil(N / 12))`),
+ * so 0 marks alone do not make an item's components 0. An item is where its marks are; a typed quantity is in its bid area; a count
+ * from a file, and an item nothing is measured for yet, are in no bid area.
+ */
+function itemsElsewhere(state, { area, exclude }) {
+  const inPart = (a) => (area !== undefined ? a === area : !exclude.has(a));
+  const marked = new Set(), here = new Set();
+  for (const m of state.marks) { marked.add(m.item); if (inPart(m.area || null)) here.add(m.item); }
+  const out = new Set();
+  for (const it of state.items) {
+    const noMarks = it.type === 'fixed' || it.given > 0 || !marked.has(it.id);   // it counts somewhere without a mark there
+    const at = it.type === 'fixed' ? it.area || null : null;
+    if (!here.has(it.id) && !(noMarks && inPart(at))) out.add(it.id);
+  }
+  return out;
+}
+
+/**
  * The estimate of each bid area (T12): [{ area: {id, name} | null (marks in no bid area), est }], in the
- * bid areas' order, then "no bid area" — only areas that hold marks, and "no bid area" only when the takeoff has areas
- * or such marks. Assembly formulas run on each area's own totals. The rows of all areas add up to the job when no
- * formula rounds (ceil/round per area can make the parts differ from the whole, as on a real bid).
+ * bid areas' order, then "no bid area" — only areas that hold marks or something to price, and "no bid area" only when the
+ * takeoff has areas. Assembly formulas run on each area's own totals. The rows of all areas add up to the job when no
+ * formula rounds and no item with a fixed or minimum quantity is in more than one (as on a real bid).
  */
 export function areaEstimates(state) {
   const out = [];
+  if (!state.areas?.length) return out;
   const used = new Set(state.marks.map((m) => m.area || null));
   for (const it of state.items) if ((it.type === 'fixed' && it.qty > 0) || it.given > 0) used.add(it.area || null);   // typed quantities (TK.5+) too
-  for (const a of state.areas || []) if (used.has(a.id)) out.push({ area: a, est: estimate(state, quantities(state, { area: a.id })) });
-  if (used.has(null) && (state.areas || []).length) out.push({ area: null, est: estimate(state, quantities(state, { area: null })) });
+  for (const a of [...state.areas, null]) {
+    const part = { area: a ? a.id : null }, est = estimate(state, quantities(state, part), itemsElsewhere(state, part));
+    if (used.has(part.area) || est.rows.some((r) => r.kind === 'component' && r.qty > 0)) out.push({ area: a, est });
+  }
   return out;
 }
 
@@ -1347,7 +1370,7 @@ export const addAlternates = (state) => new Set((state.areas || []).filter((a) =
  */
 export function baseEstimate(state, { awards = true } = {}) {
   const ex = addAlternates(state);
-  const est = estimate(state, ex.size ? quantities(state, { exclude: ex }) : quantities(state));
+  const est = ex.size ? estimate(state, quantities(state, { exclude: ex }), itemsElsewhere(state, { exclude: ex })) : estimate(state);
   const out = awards ? applyAwards(state, est) : est;
   if (awards) out.noRate = flagNoRate(out.rows);   // 0.10 BK.62: a package given to a subcontractor is not a missing rate
   return out;
@@ -1362,9 +1385,9 @@ export function alternates(state) {
   const out = [];
   for (const a of state.areas || []) {
     if (!a.alt) continue;
-    const est = estimate(state, quantities(state, { area: a.id }));
-    const live = new Set(est.rows.filter((r) => (r.kind === 'item' || r.kind === 'condition') && (r.marks > 0 || r.given > 0 || (r.type === 'fixed' && r.qty > 0))).map((r) => r.itemId));
-    const rows = est.rows.filter((r) => live.has(r.itemId));
+    const part = { area: a.id }, elsewhere = itemsElsewhere(state, part);
+    const est = estimate(state, quantities(state, part), elsewhere);
+    const rows = est.rows.filter((r) => !elsewhere.has(r.itemId));
     const total = rows.reduce((n, r) => n + (r.error ? 0 : r.total), 0);
     out.push({ area: a, alt: a.alt, est: { ...est, rows, total, matTotal: rows.reduce((n, r) => n + (r.error ? 0 : r.matExt), 0), labTotal: rows.reduce((n, r) => n + (r.error ? 0 : r.labExt), 0) }, amount: a.alt === 'add' ? total : -total });
   }

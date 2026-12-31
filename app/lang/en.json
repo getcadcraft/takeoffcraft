@@ -1471,7 +1471,7 @@
   "export.areas.subtotal": "{area} subtotal",
   "export.areas.incomplete": "Incomplete: see the notes above",
   "export.areas.all": "All bid areas",
-  "export.areas.all.note": "Formulas run per area, so rounding up (ceil) per area can make this a little more than the job total on Estimate.",
+  "export.areas.all.note": "Formulas run per area, so rounding up (ceil), or a part with a fixed or minimum quantity in several areas, can make this more than the job total on Estimate.",
   "undo.area.new": "New bid area",
   "undo.area.rename": "Rename bid area",
   "undo.area.delete": "Delete bid area",
