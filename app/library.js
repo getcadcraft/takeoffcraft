@@ -107,7 +107,8 @@ export function readLibraryCsv(text) {
   const cols = {};
   rows[0].forEach((h, i) => { const f = hm.get(key(h)); if (f && !(f in cols)) cols[f] = i; });
   if (!('name' in cols)) return { ok: false, error: t('lib.err.head') };
-  const formulaNote = [notePattern('x.note.formula', 'formula')], heightNote = [notePattern('x.note.height', 'value'), notePattern('x.note.depth', 'value')];
+  const formulaNote = [notePattern('x.note.formula', 'formula')];
+  const heightNote = { linear: [notePattern('x.note.height', 'value'), /^Height (.+)$/], area: [notePattern('x.note.depth', 'value'), /^Depth (.+)$/] };   // the English words too: a language writes them until it has its own
   const secondNote = [notePattern('export.cond.note', 'type')], wallNote = [notePattern('x.note.wall', 'value', 'unit'), notePattern('x.note.wallnet', 'value', 'unit', 'gross', 'deductions')];
   const entries = [], warnings = [], walls = new Set();
   const total = key(t('x.total')), base = key(t('export.alt.base')), altHead = key(t('export.alt.h'));
@@ -126,7 +127,7 @@ export function readLibraryCsv(text) {
     // its other lines that are no items have no unit and no rates: the office layout's headings and subtotals; under the total, the bid summary and the sign-off
     if (!comp && !cell(r, 'unit') && !cell(r, 'mat') && !cell(r, 'lab') && (ended ? !tyRaw || tyRaw.endsWith('%') : !tyRaw && (groups.has(key(name)) || key(name).replace(/\d+$/, '') === subtotal))) { last = null; continue; }
     const waste = parsePercent(cell(r, 'waste').replace(/^'/, '')), mat = parseRate(cell(r, 'mat')), lab = parseRate(cell(r, 'lab'));
-    if (!waste.ok || !mat.ok || !lab.ok) { warnings.push(t('lib.warn.row', { line, why: (!waste.ok ? waste : !mat.ok ? mat : lab).error })); if (!comp && ty !== 'component') last = null; continue; }   // a skipped item's parts are not the item's above it
+    if (!waste.ok || !mat.ok || !lab.ok) { warnings.push(t('lib.warn.row', { line, why: (!waste.ok ? waste : !mat.ok ? mat : lab).error })); if (!comp && ty !== 'component' && !noted(r, secondNote)) last = null; continue; }   // a skipped item's parts are not the item's above it
     if (comp || ty === 'component') {
       if (!last) { warnings.push(t('lib.warn.orphan', { line })); continue; }
       const formula = cell(r, 'formula').replace(/^'/, '') || noted(r, formulaNote);
@@ -141,7 +142,7 @@ export function readLibraryCsv(text) {
     const unit = readUnit(unitRaw, ty);
     if (unitRaw && !unit) warnings.push(t('lib.warn.unit', { line, unit: unitRaw, def: UNITS[DEFAULT_UNIT[ty]].label }));
     let heightFt = 0;
-    const hRaw = cell(r, 'height') || noted(r, heightNote);
+    const hNote = noted(r, heightNote[ty] || []), hRaw = cell(r, 'height') || (hNote.match(/['"a-z]/i) ? hNote : '');   // the estimate's note always has its unit; a person's "Height 2400" does not say which
     if (hRaw && ty !== 'count') {
       const h = parseLength(hRaw, { defaultUnit: unit === 'm' || unit === 'm²' ? 'm' : 'ft' });
       if (h.ok) heightFt = h.ft; else if (cell(r, 'height')) warnings.push(t('lib.warn.height', { line, why: h.error }));   // a note such as "Height varies" is no height

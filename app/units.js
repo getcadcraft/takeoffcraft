@@ -170,11 +170,12 @@ export function formatFtIn(ft, denom = 16) {
   const zero = feet === 0 && inch === 0 && num === 0;
   return (neg && !zero ? '-' : '') + feet + "'-" + inch + (num ? ' ' + num + '/' + den : '') + '"';
 }
-/** A length for a file, which parseLength reads back as the same length: 9'-0", or 8.9 ft when sixteenths of an inch do not give it; 2.7 m. */
+/** A length for a file, which parseLength reads back as the same length: 2.7 m for a metric item, else 9'-0"; when sixteenths of an inch do not give it 8.9 ft, or 2.4 m for a height that was typed in meters. */
 export function lengthText(ft, metric = false) {
-  if (metric) return roundTo(ft * M_PER_FT, 6) + ' m';
-  const s = formatFtIn(ft);
-  return Math.abs(parseLength(s).ft - ft) < 1e-9 ? s : roundTo(ft, 6) + ' ft';
+  const text = (v, u) => Number(v.toPrecision(12)) + ' ' + u, m = text(ft * M_PER_FT, 'm');
+  if (metric) return m;
+  const s = formatFtIn(ft), f = text(ft, 'ft');
+  return Math.abs(parseLength(s).ft - ft) < 1e-9 ? s : m.length < f.length - 2 ? m : f;
 }
 
 /** A length for display in a chosen unit: 'ftin', 'ft' (decimal), 'in', 'm', 'mm'. */

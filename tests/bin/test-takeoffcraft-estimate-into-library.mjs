@@ -78,13 +78,15 @@ for (const [name, unit, height, run1, formula, want] of [
   ['8.9 ft: 890 SF ÷ 10 = 89', 'LF', '8.9', 100, 'ceil(A / 10)', 89],                                        // 8'-10 13/16", the nearest 1/16", would make 90
   ['2.7 m: 108 m² × 2 ÷ 2.88 = 75', 'm', '2.7 m', 40 / 0.3048, 'ceil(A * 2 / 2.88)', 75],
   ['9\' on a wall in meters: 40 m × 2.7432 m = 109.728 m² ÷ 2.7432 = 40', 'm', '9\'', 40 / 0.3048, 'ceil(A / 2.7432)', 40],
-  ['100 mm on a wall in feet: 100 LF × 0.3281 ft × 0.3048 = 10', 'LF', '100 mm', 100, 'ceil(A * 0.3048 - 0.00001)', 10],
+  ['100 mm on a wall in feet: 100 LF × 0.3281 ft × 0.3048 = 10', 'LF', '100 mm', 100, 'ceil(A * 0.3048)', 10],
+  ['2400 mm on a wall in feet: 7.874 ft × 304.8 = 2,400 ÷ 600 = 4', 'LF', '2400 mm', 100, 'ceil(H * 304.8 / 600)', 4],                  // 7.874016 ft would make 5
+  ['8\'-10 13/16" on a wall in meters: 106.8125 in × 25.4 = 2,713.0375 mm', 'm', '8\'-10 13/16"', 40 / 0.3048, 'ceil(H * 1000 / 2713.0375)', 1],
 ]) {
   const list = [{ item: { name: 'Wall', type: 'linear', unit, heightFt: ft(height), components: [part('Board', 'EA', formula, '1')] }, draw: [['linear', run(run1)]] }];
   const board = (r) => r.find((x) => x.startsWith('Board'));
   eq([board(rows(takeoff(list))), board(again(list).rows)], [`Board: ${want} EA $${want}.00`, `Board: ${want} EA $${want}.00`], 'taken off, and with the imported item: ' + name);
   const kept = readLibraryCsv(libraryCsv(readLibraryCsv(estimateCsv(takeoff(list).state)).entries)).entries[0];
-  eq(+kept.heightFt.toFixed(5), +ft(height).toFixed(5), 'and through the library\'s own Export CSV: ' + name);
+  eq(+kept.heightFt.toFixed(10), +ft(height).toFixed(10), 'and through the library\'s own Export CSV: ' + name);
 }
 
 // a file from before heights were in it reads as it did, and says whose height is not in it
@@ -111,6 +113,9 @@ eq(readLibraryCsv('Item,Type,Component,Formula\nWall,Linear,,\n,,Board,ceil(A / 
 {
   const r = readLibraryCsv('Item,Type,Notes\nFence,Linear,Height varies\nDitch,Linear,Depth to match\n');
   eq([r.entries.map((e) => e.heightFt), r.warnings, r.noHeight], [[0, 0], [], []], 'notes like "Height varies"');
+  const n = readLibraryCsv('Item,Type,Notes\nWall,Linear,Height 2400\nFence,Linear,Height 6 ft\n');
+  eq(n.entries.map((e) => e.heightFt), [0, 6], 'a height with no unit is not taken for 2,400 feet; one with its unit is read');
+  eq(readLibraryCsv('Item,Type,Notes\nCeiling tile,Area,Height 10 ft\nSlab,Area,Depth 4 in\n').entries.map((e) => +e.heightFt.toFixed(4)), [0, 0.3333], 'the height a ceiling hangs at is not its depth');
 }
 
 // the estimate's own lines that are no items, in every form the export has
@@ -149,6 +154,8 @@ eq(readLibraryCsv('Item,Type,Component,Formula\nWall,Linear,,\n,,Board,ceil(A / 
 {
   const r = readLibraryCsv('Item,Type,Unit,Material per unit,Component,Formula\nCurb,Linear,LF,12,,\nWall,Linear,LF,abc,,\n,,EA,4,Studs,ceil(L / 1.333)\nBase,Linear,LF,3,,\n,,EA,1,Clips,L\n');
   eq([r.entries.map((e) => e.name + ' ' + e.components.map((c) => c.name).join('+')), r.warnings.map((w) => w.slice(0, 6))], [['Curb ', 'Base Clips'], ['row 3:', 'row 4:']], 'an unreadable rate: the wall and its studs are reported, the curb gets no studs');
+  const second = readLibraryCsv(OLD.replace('2,0,2,80,', '2,0,2,abc,'));
+  eq([second.entries.at(-1).name, second.entries.at(-1).components.length, second.warnings.length], ['Room 101', 1, 1], 'an unreadable rate on the second kind: only that row is reported, the tile stays on the room');
 }
 // in another language the file reads back in that language, with the heights still in English there
 {
@@ -156,6 +163,8 @@ eq(readLibraryCsv('Item,Type,Component,Formula\nWall,Linear,,\n,,Board,ceil(A / 
   const csv = estimateCsv(takeoff(JOB).state);
   const lib = readLibraryCsv(csv);
   eq([csv.startsWith('Item,Type'), lib.entries.map((e) => [e.type, +e.heightFt.toFixed(4), e.components.length].join(' ')), lib.warnings, lib.noHeight], [false, ['linear 9 1', 'area 0.3333 1', 'linear 0.5 0', 'area 0 1', 'count 0 0'], [], []], 'the German file');
+  speak('de', { ...words('de.json'), 'x.note.height': 'Höhe {value}', 'x.note.depth': 'Tiefe {value}' });
+  eq(readLibraryCsv(csv).entries.map((e) => +e.heightFt.toFixed(4)), [9, 0.3333, 0.5, 0, 0], 'and it still reads once German has its own words for them');
   speak('en');
 }
 
