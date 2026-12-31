@@ -48,7 +48,7 @@ Its conditions are also kept as a set named after that job. Its marks and quanti
 
 ## Assemblies you use most
 
-An item that has an assembly counts as used once per job when it has a quantity and you save the takeoff. A job is the set of plan files it is taken off, so saving the same takeoff again does not count twice. The list under {{ui:Assemblies you use most}} puts the ones you use most first. It leaves out the ones this takeoff already has. {{ui:Add}} puts one in as you last used it, with all its parts.
+An item that has an assembly counts as used once per job when it has a quantity and you save the takeoff. A job is the set of plan files it is taken off, so saving the same takeoff again does not count twice. The list under {{ui:Assemblies you use most}} puts the ones you use most first. It leaves out the ones this takeoff already has. {{ui:Add}} puts one in as you last used it, with all its parts. A back-out comes in with nothing ticked under **Takes area out of**; the message says so.
 
 ## Repeat on every page
 

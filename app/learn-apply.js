@@ -103,15 +103,16 @@ export function addSetItems(model, s, items, add) {
   for (const f of add) {
     if (s.items.length >= LIMITS.items) throw new Error(t('err.items.many'));
     const id = model.nextId('i');
-    s.items.push(normalItem({ ...clone(f), id, backoutOf: [], components: (f.components || []).map((c) => ({ ...clone(c), id: model.nextId('c') })) }));
+    s.items.push(normalItem({ ...clone(f), id, components: (f.components || []).map((c) => ({ ...clone(c), id: model.nextId('c') })) }));
     ids.set(f, id);
   }
-  const here = (f) => s.items.find((i) => (ids.has(f) ? i.id === ids.get(f) : i.type === f.type && !i.backout && sameName(i.name, f.name)));
-  for (const [f, id] of ids) {
-    if (!f.backout || !f.backoutOf?.length) continue;
-    const of = f.backoutOf.map((x) => items.find((i) => i.id === x)).filter(Boolean).map(here).filter((i) => i?.type === 'area' && !i.backout);
-    s.items.find((i) => i.id === id).backoutOf = [...new Set(of.map((i) => i.id))];
+  const here = new Map();                                      // the set's id of an item → its id in the takeoff
+  for (const f of items) {
+    if (!f.id || f.type !== 'area' || f.backout || here.has(f.id)) continue;
+    const id = ids.get(f) || s.items.find((i) => i.type === 'area' && !i.backout && sameName(i.name, f.name))?.id;
+    if (id) here.set(f.id, id);
   }
+  for (const [f, id] of ids) if (f.backout && f.outOf) s.items.find((i) => i.id === id).backoutOf = [...new Set(f.outOf.map((x) => here.get(x)).filter(Boolean))];
   return [...ids.values()];
 }
 /** Add a condition set's items this takeoff does not have yet, ONE undo step. → { ids, have: [names] } */

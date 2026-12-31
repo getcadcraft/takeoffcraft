@@ -120,12 +120,22 @@ eq(draw(last, [byName(last, 'Ceiling'), byName(last, 'Floor')], byName(last, 'Co
 }
 { // what a set keeps
   const set = Lr.setItems(last.state.items), plain = Lr.setItems(job('Floor', 'Wall').state.items);
-  eq(set.map((i) => ['id' in i, 'backoutOf' in i]), [[false, false], [true, false], [false, true]], 'only the item a back-out comes out of keeps its id');
-  ok(plain.every((i) => !('id' in i) && !('backoutOf' in i)), 'a set without back-outs is saved as before');
+  eq(set.map((i) => ['id' in i, 'outOf' in i]), [[false, false], [true, false], [false, true]], 'only the item a back-out comes out of keeps its id');
+  ok(plain.every((i) => !('id' in i) && !('outOf' in i)), 'a set without back-outs is saved as before');
+  const older = job('Tile', 'Base');                              // an older version in the same live session adds the items of the set as they are
+  older.addItems(JSON.parse(JSON.stringify(set)));
+  eq(ticks(older, 'Columns'), [], 'there the ids of the set are not taken for items of this takeoff ("Base" has the id the floor had)');
   // a file someone edited: ids that lead nowhere, or are no ids
-  const raw = { ...Lr.emptyLearn(), sets: [{ id: 'k1', name: 'S', at: '', items: [{ ...set[1], id: { a: 1 } }, { ...set[2], backoutOf: ['i999', 7, 'x', null] }] }] };
+  const raw = { ...Lr.emptyLearn(), sets: [{ id: 'k1', name: 'S', at: '', items: [{ ...set[1], id: { a: 1 } }, { ...set[2], outOf: ['i999', 7, 'x', null] }] }] };
   const read = Lr.readLearn(raw, (await load('model.js')).normalItem).learn.sets[0], m = job('Tile');
   La.applySet(m, read);
   eq(ticks(m, 'Columns'), [], 'ids that lead nowhere tick nothing');
+}
+{ // the floor of the last job was made a back-out after it was ticked: nothing came out of it, so nothing comes out of the floor here
+  const was = job('Floor'), m = job('Floor');
+  backout(was, 'Columns', [byName(was, 'Floor').id]);
+  was.updateItem(byName(was, 'Floor').id, { backout: true });
+  La.applySet(m, { name: 'S', items: Lr.setItems(was.state.items) });
+  eq(ticks(m, 'Columns'), [], 'an item that was a back-out itself is not ticked');
 }
 console.log(pass + ' passed, ' + fail + ' failed'); process.exit(fail ? 1 : 0);
