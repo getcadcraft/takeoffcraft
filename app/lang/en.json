@@ -93,6 +93,9 @@
     "eg68.on": "Checkbox: remember prices on save.",
     "eg68.off.note": "Note shown while the switch is off.",
     "eg68.learn.done": "Status; {n} items, {job} the takeoff's name, {fresh} how many names are new.",
+    "eg68.learn.older": "Status after learning from an older takeoff; {n} items whose remembered prices are all newer.",
+    "eg68.learn.dated": "Status, after the sentences above; {job} is a takeoff's name, {date} the day its file was last saved.",
+    "eg68.learn.undated": "The same when the file has no date.",
     "eg68.learn.none": "Status; {job} is a takeoff's name.",
     "eg68.here.h": "Section heading.",
     "eg68.here.intro": "Section intro.",
@@ -105,6 +108,7 @@
     "eg68.rates": "Fragment: material and labor rates, formatted money.",
     "eg68.similar": "A remembered name that is close, not equal.",
     "eg68.unit": "Warning; units like LF or EA.",
+    "eg68.left": "After the rates of an item; {n} jobs remembered in another unit, {units} a list like SF, SQ.",
     "eg68.per": "Fragment after a rate; {unit} like LF.",
     "eg68.use.last": "Button: use the last job's rates.",
     "eg68.use.median": "Button: use the typical (median) rates.",
@@ -4163,6 +4167,12 @@
     "one": "Remembered the price of {n} item from {job} ({fresh} new).",
     "other": "Remembered the prices of {n} items from {job} ({fresh} new)."
   },
+  "eg68.learn.older": {
+    "one": "{n} item keeps its newer remembered prices.",
+    "other": "{n} items keep their newer remembered prices."
+  },
+  "eg68.learn.dated": "{job} was last saved on {date}, and its prices count from that day.",
+  "eg68.learn.undated": "{job} does not say when it was saved, so its prices count as the oldest.",
   "eg68.learn.none": "{job} has no priced items in use to remember.",
   "eg68.here.h": "This takeoff",
   "eg68.here.intro": "Items here that have a remembered price. Use puts the rates on the item; Ctrl+Z takes it back.",
@@ -4178,6 +4188,10 @@
   "eg68.rates": "{mat} material + {lab} labor",
   "eg68.similar": "Similar name: {name}.",
   "eg68.unit": "Remembered per {was}; this item is per {is}.",
+  "eg68.left": {
+    "one": "{n} job in another unit ({units}) is left out.",
+    "other": "{n} jobs in another unit ({units}) are left out."
+  },
   "eg68.per": "Per {unit}.",
   "eg68.use.last": "Use last",
   "eg68.use.median": "Use typical",
