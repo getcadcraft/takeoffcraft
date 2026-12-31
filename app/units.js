@@ -358,6 +358,14 @@ export function parsePercent(text) {
   if (v > 1000) return { ok: false, error: t('pct.err.big') };
   return { ok: true, bp: Math.round(roundTo(v, 2) * 100) };
 }
+/** A markup percent: "8.875" → 88750 (1/10000 of a percent). Up to 4 decimals; `rounded` says that more were typed. */
+export function parsePercent4(text) {
+  const r = parsePercent(text);
+  if (!r.ok) return r;
+  const v = Number(String(text ?? '').trim().replace(/[%\s]/g, ''));
+  const pct4 = Math.round(roundTo(v, 4) * 10000);
+  return { ok: true, pct4, rounded: pct4 / 10000 !== v };
+}
 /** The money symbol shown before amounts (Settings › TakeoffCraft › Currency): $ € £ … Display only; amounts are never converted. */
 let CUR = '$';
 export const CURRENCIES = Object.freeze(['$', '€', '£', 'CHF ', 'kr ', 'zł ', 'R ', 'A$', 'C$']);
@@ -375,7 +383,7 @@ export function formatRate(rate4) {
   return CUR + s.replace(/^(\d+)/, (m) => m.replace(/\B(?=(\d{3})+(?!\d))/g, ','));
 }
 export const rateInput = (rate4) => (rate4 / 10000).toFixed(4).replace(/(\.\d\d\d*?)0+$/, '$1');
-export const percentInput = (bp) => String(bp / 100);
+export const percentInput = (bp) => String(Math.round(bp * 100) / 10000);   // basis points; a markup's may have two decimals
 export const formatPercent = (bp) => String(bp / 100) + '%';
 
 /** Extended amount in cents: quantity × unit rate, rounded half away from zero to the cent. */

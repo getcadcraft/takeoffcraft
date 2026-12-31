@@ -3,7 +3,10 @@
  * bid.js — the bid summary and the proposal PDF (0.4 item T19). DOM-free (tested in Node; the PDF is drawn with pdf-lib).
  *
  *   normalBid(raw)                      → the takeoff's bid settings, clean (state.bid in the file)
+ *   patchBid(bid, patch)                → the settings after an edit, clean
+ *   markupPct4(bid, key)                → a markup in 1/10000 of a percent (8.875 % → 88750)
  *   bidSummary(est, bid, alts)          → { lines: [{ key, label, pct?, cents }], total, alts: [{ name, alt, amount, withMarkup }] }
+ *                                         pct: basis points, with two decimals when the percent has more than two
  *   proposalPdf(PDFLib, input)          → Promise<Uint8Array>   input = { state, est, alts, date, items? }
  *
  * The summary, on the base bid's cost (est: model.baseEstimate):
@@ -15,10 +18,15 @@
  *   = bid
  * Each line is rounded to the cent; the bid is their sum. An alternate gets the same markups on its own cost
  * (`withMarkup`), so the owner sees what taking it really changes.
+ *
+ * A percent is kept in whole basis points (tax: 888). One with more than two decimals (8.875 %) also has its exact figure in
+ * `pct4`: { tax: 88750 }, in 1/10000 of a percent. Versions up to 0.17 read anything but whole basis points as 0, so the rounded
+ * number stays in its place for them: they show and work with 8.88 %, and drop `pct4` when they save. The exact figure counts only
+ * beside the whole number it rounds to, so a percent changed anywhere else wins over it.
  */
 
 import { t } from './i18n.js';
-import { formatCents } from './units.js';
+import { formatCents, percentInput } from './units.js';
 
 const pct = (v) => (Number.isInteger(v) && v >= 0 && v <= 100000 ? v : 0);              // basis points, 0–1000 %
 const text = (v, max = 4000) => String(v ?? '').replace(/\r\n?/g, '\n').replace(/[\u0000-\u0009\u000b-\u001f\u007f]/g, ' ').slice(0, max);
@@ -27,27 +35,41 @@ const text = (v, max = 4000) => String(v ?? '').replace(/\r\n?/g, '\n').replace(
 export const BID_FIELDS = ['tax', 'overhead', 'profit', 'bond'];
 export const BID_PCTS = ['burden', ...BID_FIELDS];
 
+/** A markup in 1/10000 of a percent: its exact figure when it has one, or its basis points. */
+export function markupPct4(b, k) {
+  const bp = b[k] || 0, fine = b.pct4?.[k];
+  return Number.isInteger(fine) && fine > 0 && fine <= 1e7 && Math.round(fine / 100) === bp ? fine : bp * 100;
+}
+
 export function normalBid(raw) {
   const b = raw && typeof raw === 'object' ? raw : {};
-  return {
+  const out = {
     burden: pct(b.burden), tax: pct(b.tax), overhead: pct(b.overhead), profit: pct(b.profit), bond: pct(b.bond),
     to: text(b.to, 400), project: text(b.project, 200), by: text(b.by, 400),
     incl: text(b.incl), excl: text(b.excl), terms: text(b.terms),
     items: b.items === false ? false : true,
   };
+  const fine = BID_PCTS.map((k) => [k, markupPct4({ ...out, pct4: b.pct4 }, k)]).filter(([, v]) => v % 100);
+  return fine.length ? { ...out, pct4: Object.fromEntries(fine) } : out;
 }
-export const bidUsed = (b) => !!b && (BID_PCTS.some((k) => b[k] > 0) || ['to', 'project', 'by', 'incl', 'excl', 'terms'].some((k) => b[k]));
+/** A markup in `patch` replaces the one there was, its exact figure too. */
+export function patchBid(bid, patch) {
+  const b = normalBid(bid), pct4 = { ...b.pct4 };
+  for (const k of BID_PCTS) if (k in patch) delete pct4[k];
+  return normalBid({ ...b, ...patch, pct4: { ...pct4, ...patch.pct4 } });
+}
+export const bidUsed = (b) => !!b && (BID_PCTS.some((k) => markupPct4(b, k) > 0) || ['to', 'project', 'by', 'incl', 'excl', 'terms'].some((k) => b[k]));
 
-const share = (cents, bp) => Math.round(cents * bp / 10000);
+const share = (cents, p4) => Math.round(p4 % 100 ? cents * p4 / 1e6 : cents * (p4 / 100) / 10000);   // whole basis points: the sum it always was
 
 /** The markups on a cost of `mat` + `lab` cents (+ the labor burden). */
 export function markup(mat, lab, b, subcontract = 0) {
-  const burden = share(lab, b.burden || 0);
+  const burden = share(lab, markupPct4(b, 'burden'));
   const cost = mat + lab + burden + subcontract;      // a chosen sub bid (0.7 B3): no tax on it, no burden; overhead, profit and bond do apply
-  const tax = share(mat, b.tax);
-  const overhead = share(cost + tax, b.overhead);
-  const profit = share(cost + tax + overhead, b.profit);
-  const bond = share(cost + tax + overhead + profit, b.bond);
+  const tax = share(mat, markupPct4(b, 'tax'));
+  const overhead = share(cost + tax, markupPct4(b, 'overhead'));
+  const profit = share(cost + tax + overhead, markupPct4(b, 'profit'));
+  const bond = share(cost + tax + overhead + profit, markupPct4(b, 'bond'));
   return { burden, cost, tax, overhead, profit, bond, total: cost + tax + overhead + profit + bond };
 }
 
@@ -55,14 +77,15 @@ export function bidSummary(est, bidRaw, alts = []) {
   const b = normalBid(bidRaw);
   const subc = est.subTotal || 0;
   const m = markup(est.matTotal, est.labTotal, b, subc);
+  const pctOf = (k) => markupPct4(b, k) / 100;
   const lines = [
     { key: 'mat', label: t('bid.l.mat'), cents: est.matTotal },
     { key: 'lab', label: t('bid.l.lab'), cents: est.labTotal },
-    ...(b.burden > 0 ? [{ key: 'burden', label: t('bid.l.burden'), pct: b.burden, cents: m.burden }] : []),
+    ...(pctOf('burden') > 0 ? [{ key: 'burden', label: t('bid.l.burden'), pct: pctOf('burden'), cents: m.burden }] : []),
     ...(subc > 0 ? [{ key: 'sub', label: t('bid.l.sub'), cents: subc }] : []),
     { key: 'cost', label: t('bid.l.cost'), cents: m.cost, sub: true },
   ];
-  for (const k of BID_FIELDS) if (b[k] > 0) lines.push({ key: k, label: t('bid.l.' + k), pct: b[k], cents: m[k] });
+  for (const k of BID_FIELDS) if (pctOf(k) > 0) lines.push({ key: k, label: t('bid.l.' + k), pct: pctOf(k), cents: m[k] });
   lines.push({ key: 'total', label: t('bid.l.total'), cents: m.total, sub: true });
   const altOut = alts.map((a) => {
     const am = markup(a.est.matTotal, a.est.labTotal, b);
@@ -76,7 +99,8 @@ export function bidSummary(est, bidRaw, alts = []) {
 
 /** Helvetica (WinAnsi) can't draw every character; anything else prints as "?". */
 const winAnsi = (s) => String(s).replace(/[^\x20-\x7E\xA0-\xFF€‚ƒ„…†‡ˆ‰Š‹ŒŽ‘’“”•–—˜™š›œžŸ\n]/g, '?');
-const pctText = (bp) => (bp / 100).toFixed(2).replace(/\.?0+$/, '') + ' %';
+/** A line's name with its percent: "Sales tax on material (8.875 %)". */
+export const pctLabel = (l) => t('bid.l.pct', { label: l.label, pct: percentInput(l.pct) + ' %' });
 
 /** Words → lines no wider than `w` points. */
 function wrap(str, font, size, w) {
@@ -134,7 +158,7 @@ export async function proposalPdf(PDFLib, { state, est, alts = [], date = new Da
   heading(t('bid.pdf.price'));
   for (const l of sum.lines) {
     need(16);
-    const label = l.pct ? t('bid.l.pct', { label: l.label, pct: pctText(l.pct) }) : l.label;
+    const label = l.pct ? pctLabel(l) : l.label;
     textAt(label, M + (l.sub ? 0 : 12), l.key === 'total' ? 12 : 10, l.sub ? bold : font);
     right(formatCents(l.cents), W - M, l.key === 'total' ? 12 : 10, l.sub ? bold : font);
     y -= l.key === 'total' ? 20 : 15;

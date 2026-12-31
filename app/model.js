@@ -36,7 +36,7 @@
  *   bids    [{ id, pkg, bidder, amount (cents), excl: [item ids], note }]   subcontractor bids by package, for leveling (0.6 LC.13, level.js)
  *   bidreqs [{ uuid, pkg, title, at, due, opens, n }]   packages sent to the website for bids (0.7 LC.13 B4, level.js)
  *   awards  [{ pkg, bid }]   the bid chosen for a package: in the base bid it is the package's price (0.7 LC.13 B3, level.js applyAwards)
- *   bid     { burden (labor burden, TK.4), tax, overhead, profit, bond (basis points), to, project, by, incl, excl, terms, items }   the bid summary and
+ *   bid     { burden (labor burden, TK.4), tax, overhead, profit, bond (basis points), pct4? (bid.js), to, project, by, incl, excl, terms, items }   the bid summary and
  *           proposal (T19, bid.js)
  *
  * Every edit goes through `change(label, fn)` — one undo step. Quantities are always computed
@@ -45,7 +45,7 @@
 
 import { cleanAddonData } from './addons.js';
 import { segmentLengths, areaWithHoles, isConvex, overlapArea, bounds } from './geom.js';
-import { normalBid, bidUsed } from './bid.js';
+import { normalBid, patchBid, bidUsed } from './bid.js';
 import { cleanBids, cleanAwards, applyAwards, cleanRequests } from './level.js';
 import { UNITS, UNITS_FOR, DEFAULT_UNIT, lengthUnitOf, areaUnitOf, ftTo, sqftTo, withWaste, extendCents, MAX_PITCH, slopeFactor, hipFactor, roundTo, currencySymbol } from './units.js';
 import { parse, evaluate } from './formula.js';
@@ -590,7 +590,7 @@ export class Takeoff {
   bid() { return normalBid(this.state.bid); }
   setBid(patch, label = t('undo.bid')) {
     return this.change(label, (s) => {
-      const next = normalBid({ ...normalBid(s.bid), ...patch });
+      const next = patchBid(s.bid, patch);
       if (JSON.stringify(next) === JSON.stringify(normalBid(s.bid))) return false;
       s.bid = next;
     });
