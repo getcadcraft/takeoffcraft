@@ -82,6 +82,12 @@ While drawing:
 3. Click where the opening ends. The segment is drawn dashed; "Length" in the status bar leaves it out.
 4. Press {{key:E}} again and carry on along the wall.
 
+If you finish a run while every segment is a deduct, it is not added yet: the status bar says so and the run stays open, as you drew it. Then do one of these:
+
+- turn {{ui:Deduct}} off ({{key:E}}) and draw a segment that counts,
+- press {{key:Backspace}} to take points back, and click them again with {{ui:Deduct}} off,
+- or press {{key:Esc}} to throw the run away.
+
 After drawing: select the run. Under **Selected mark**, each segment has a {{ui:Deduct}} box: tick it to deduct that segment, untick it to count it again. Each change is one undo step.
 
 A run always keeps at least one segment that counts. The panel then shows **Deducts** (the deducted length) and **Drawn** (the whole run); **Length**, the item's quantity, the wall area and the costs all use the length without the deducts. The 3D check view leaves a gap in the wall, the marked PDF draws the deducts dashed, and the exported **Marks** sheet lists them.
