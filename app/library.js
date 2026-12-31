@@ -10,6 +10,7 @@
  *   entryFromItem(item)           an item of a takeoff as a library entry (rates, height, assembly; no marks)
  *   itemFromEntry(entry)          fields for model.addItem / the takeoff file
  *   repricePatches(items, lib)    → [{ id, patch }] the takeoff's items that have a library entry, with its rates
+ *   rateUnset(entry)              true when neither the entry nor any component has a rate ("set your rate")
  *   entryMeta(e)                  an entry's pack / source / note (0.5 TK.1), validated; trade packs themselves: packs.js
  *
  * The CSV: one row per item, then a row per component of its assembly. Columns are found by their header (any order,
@@ -222,24 +223,33 @@ export function libraryCsv(entries) {
   return lines.join('\r\n') + '\r\n';
 }
 
+export const rateUnset = (e) => !e.mat && !e.lab && !e.crew && (e.components || []).every((c) => !c.mat && !c.lab);
+
 /**
  * New prices for the takeoff's items that the library has (same name and type): waste and rates, and the same for each
  * assembly component of the same name. Height, unit and formulas stay as they are. → [{ id, patch }] (changed ones only)
+ * A rate that is not set never replaces one in the takeoff: an entry without any rate gives nothing, and a trade pack's entry
+ * gives only the rates it has been given since (a pack brings no prices; its waste, and a crew if it has one, are starting
+ * figures). In any other entry a 0 beside a rate is a price: an assembly may be priced through its components alone.
  */
 export function repricePatches(items, lib) {
   const out = [];
   for (const it of items) {
     const e = lib.find((x) => sameEntry(x, it));
-    if (!e) continue;
-    const patch = {};
-    for (const k of ['waste', 'mat', 'lab']) if (it[k] !== e[k]) patch[k] = e[k];
-    if (e.crew && JSON.stringify(e.crew) !== JSON.stringify(it.crew)) patch.crew = { ...e.crew };
+    if (!e || rateUnset(e)) continue;
+    const news = (from, to) => {                                   // what `from` (the entry or a component of it) changes in `to`
+      const keys = e.pack ? ['mat', 'lab'].filter((k) => from[k]) : ['waste', 'mat', 'lab'];
+      return Object.fromEntries(keys.filter((k) => from[k] !== to[k]).map((k) => [k, from[k]]));
+    };
+    const patch = news(e, it);
+    if (e.crew && !e.pack && JSON.stringify(e.crew) !== JSON.stringify(it.crew)) patch.crew = { ...e.crew };
     let compChanged = false;
     const components = it.components.map((c) => {
       const ec = (e.components || []).find((x) => x.name.trim().toLowerCase() === c.name.trim().toLowerCase());
-      if (!ec || (ec.waste === c.waste && ec.mat === c.mat && ec.lab === c.lab)) return c;
+      const change = ec ? news(ec, c) : {};
+      if (!Object.keys(change).length) return c;
       compChanged = true;
-      return { ...c, waste: ec.waste, mat: ec.mat, lab: ec.lab };
+      return { ...c, ...change };
     });
     if (compChanged) patch.components = components;
     if (Object.keys(patch).length) out.push({ id: it.id, patch });
