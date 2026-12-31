@@ -70,6 +70,8 @@ Message: "Type an amount like 12.50." or "That amount is too large." Negative ra
 
 Extended amounts (material, labor, totals) are worked out to the cent: quantity with waste × rate, rounded half away from zero, exactly like a spreadsheet's `ROUND(x, 2)`.
 
+In version 0.17 and earlier, large amounts could come out too high: by a cent now and then below $5,000,000, and by a cent or more nearly always above it. A takeoff from such a version is worked out again when you open it. A rate of $50,000 or more was also kept slightly too high, `60000` as `60000.0001`. A saved takeoff still has that rate, and its amount can stay too high: type the rate again.
+
 ## Waste percent
 
 | You type | It means |
