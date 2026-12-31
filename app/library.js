@@ -4,24 +4,27 @@
  * kept in the browser and reused across takeoffs. DOM-free (tested in Node); the app stores it (localStorage
  * "takeoffcraft.library") and shows it in the Library dialog.
  *
- *   readLibraryCsv(text)          → { ok, entries, warnings } | { ok: false, error }
+ *   readLibraryCsv(text)          → { ok, entries, warnings, noHeight: [names] } | { ok: false, error }
+ *                                   noHeight: items that had, or whose assembly needs, a height or depth the file does not give
  *   libraryCsv(entries)           → CSV text that reads back the same (the import format, with a header)
  *   mergeEntries(lib, entries)    → { lib, added, updated }   same name and type (any case) = the same entry, replaced
  *   entryFromItem(item)           an item of a takeoff as a library entry (rates, height, assembly; no marks)
  *   itemFromEntry(entry)          fields for model.addItem / the takeoff file
  *   repricePatches(items, lib)    → [{ id, patch }] the takeoff's items that have a library entry, with its rates
+ *   rateUnset(entry)              true when neither the entry nor any component has a rate ("set your rate")
  *   entryMeta(e)                  an entry's pack / source / note (0.5 TK.1), validated; trade packs themselves: packs.js
  *
  * The CSV: one row per item, then a row per component of its assembly. Columns are found by their header (any order,
  * any case, English names or the app's own export headers): Item (or Name), Type, Unit, Waste %, Material per unit,
  * Labor per unit, Height (or Depth), Component, Formula, Notes. A row is a component when its Component column is
- * filled, or its Type says Component (the app's estimate CSV: the formula is then read from its Notes). The estimate CSV
- * TakeoffCraft exports reads in as a library, so the prices of one job seed the next.
+ * filled, or its Type says Component (the app's estimate CSV: the formula is then read from its Notes, and an item's height
+ * or depth from its own). The estimate CSV TakeoffCraft exports reads in as a library, so the prices of one job seed the next.
  */
 
 import { t } from './i18n.js';
-import { TYPES, normalItem, normalComponent, LIMITS } from './model.js';
-import { UNITS_FOR, DEFAULT_UNIT, UNITS, parseRate, parsePercent, parseLength, formatFtIn, roundTo } from './units.js';
+import { TYPES, VARS, normalItem, normalComponent, LIMITS } from './model.js';
+import { parse } from './formula.js';
+import { UNITS_FOR, DEFAULT_UNIT, UNITS, parseRate, parsePercent, parseLength, lengthText, lengthUnitOf, roundTo } from './units.js';
 import { csvLine } from './export.js';
 
 export const LIBRARY_MAX = 5000;
@@ -51,6 +54,8 @@ export function parseCsv(text) {
 }
 
 const key = (s) => String(s).toLowerCase().replace(/[^a-z0-9\u00c0-\uffff]+/g, '');
+/** The key of a unit: key() drops a superscript, so it is made a digit first (m² = m2, m³ = m3, and neither is m). */
+const unitKey = (s) => key(String(s).replace(/[²³㎡㎥]/g, (c) => c.normalize('NFKC')));
 /** Header names → field. English names, then the app's export headers (in the language it runs in). */
 function headerMap() {
   const m = new Map();
@@ -73,7 +78,7 @@ function headerMap() {
 
 /** "Linear", "LF", "area", "SF", "Count", "EA", the app's own type names … → 'linear' | 'area' | 'count' | 'component' | null */
 function readType(v) {
-  const k = key(v);
+  const k = unitKey(v);
   if (!k) return null;
   if (k === key(t('x.component')) || k === 'component' || k === 'part') return 'component';
   for (const ty of TYPES) if (k === key(t('type.' + ty)) || k === ty) return ty;
@@ -84,13 +89,20 @@ function readType(v) {
 }
 /** A unit as typed → a unit id of `type` (null when it is none of its units). */
 function readUnit(v, type) {
-  const k = key(v).replace('²', '2');
+  const k = unitKey(v);
   if (!k) return null;
-  for (const u of UNITS_FOR[type]) if (key(u).replace('²', '2') === k || key(UNITS[u].label).replace('²', '2') === k) return u;
-  return null;
+  for (const u of UNITS_FOR[type]) if (unitKey(u) === k || unitKey(UNITS[u].label) === k) return u;
+  return type === 'area' && k === 'm' ? 'm²' : null;   // a row that says Area and m is in square meters
 }
+/** The unit of a row whose own does not fit its type: the type's usual one, and a metric one when the row is in m² or m³. */
+const unitInstead = (v, type) => (['m2', 'm3'].includes(unitKey(v)) && { linear: 'm', area: 'm²' }[type]) || DEFAULT_UNIT[type];
 // a typed quantity (TK.5+) only when the Type column says so: a bare CY or LS row is not guessed into one
 const typeOfUnit = (v) => { for (const ty of TYPES) if (ty !== 'fixed' && readUnit(v, ty)) return ty; return null; };
+
+/** One of the estimate's notes (x.note.formula …) as a pattern: its fills are the groups. */
+const notePattern = (k, ...fills) => new RegExp('^' + t(k, Object.fromEntries(fills.map((f) => [f, '\u0000']))).replace(/[.*+?^${}()|[\]\\]/g, '\\$&').replaceAll('\u0000', '(.+)') + '$');
+/** Does the entry's assembly use a height or depth (H, or a linear item's wall area A)? */
+const usesHeight = (e) => e.components.some((c) => parse(c.formula, VARS[e.type]).uses?.some((v) => v === 'H' || (v === 'A' && e.type === 'linear')));
 
 /** CSV text → library entries. Rows it cannot read are skipped, each with a warning. */
 export function readLibraryCsv(text) {
@@ -100,25 +112,30 @@ export function readLibraryCsv(text) {
   const cols = {};
   rows[0].forEach((h, i) => { const f = hm.get(key(h)); if (f && !(f in cols)) cols[f] = i; });
   if (!('name' in cols)) return { ok: false, error: t('lib.err.head') };
-  const formulaNote = new RegExp('^' + t('x.note.formula', { formula: '\u0000' }).replace(/[.*+?^${}()|[\]\\]/g, '\\$&').replace('\u0000', '(.+)') + '$');
-  const entries = [], warnings = [];
+  const formulaNote = [notePattern('x.note.formula', 'formula')];
+  const heightNote = { linear: [notePattern('x.note.height', 'value'), /^Height (.+)$/], area: [notePattern('x.note.depth', 'value'), /^Depth (.+)$/] };   // the English words too: a language writes them until it has its own
+  const secondNote = [notePattern('export.cond.note', 'type')], wallNote = [notePattern('x.note.wall', 'value', 'unit'), notePattern('x.note.wallnet', 'value', 'unit', 'gross', 'deductions')];
+  const entries = [], warnings = [], walls = new Set();
   const total = key(t('x.total')), base = key(t('export.alt.base')), altHead = key(t('export.alt.h'));
+  const groups = new Set([...TYPES.map((ty) => t('type.' + ty)), t('x.sub')].map((v) => key(t('x.head.type') + v))), subtotal = key(t('lay.subtotal'));
   const cell = (r, f) => (f in cols ? String(r[cols[f]] ?? '').trim() : '');
-  let last = null;
+  const noted = (r, patterns) => { for (const part of cell(r, 'notes').split(/;\s*/)) for (const p of patterns) { const m = p.exec(part.trim()); if (m) return (m[1] ?? '').trim(); } return ''; };
+  let last = null, ended = false;
   for (let i = 1; i < rows.length; i++) {
     const r = rows[i], line = i + 1;
     const name = cell(r, 'name').replace(/^'/, ''), comp = cell(r, 'component').replace(/^'/, '');
     const tyRaw = cell(r, 'type');
     let ty = readType(tyRaw);
     if (!name && !comp) continue;
-    if ((key(name) === total || key(name) === base) && !tyRaw) continue;  // the estimate's "Job total" / "Base bid" row
+    if ((key(name) === total || key(name) === base) && !tyRaw) { ended = true; continue; }  // the estimate's "Job total" / "Base bid" row
     if (key(name) === altHead && !comp) break;                          // its alternates (T17) follow: not items
+    // its other lines that are no items have no unit and no rates: the office layout's headings and subtotals; under the total, the bid summary and the sign-off
+    if (!comp && !cell(r, 'unit') && !cell(r, 'mat') && !cell(r, 'lab') && (ended ? !tyRaw || tyRaw.endsWith('%') : !tyRaw && (groups.has(key(name)) || key(name).replace(/\d+$/, '') === subtotal))) { last = null; continue; }
     const waste = parsePercent(cell(r, 'waste').replace(/^'/, '')), mat = parseRate(cell(r, 'mat')), lab = parseRate(cell(r, 'lab'));
-    if (!waste.ok || !mat.ok || !lab.ok) { warnings.push(t('lib.warn.row', { line, why: (!waste.ok ? waste : !mat.ok ? mat : lab).error })); continue; }
+    if (!waste.ok || !mat.ok || !lab.ok) { warnings.push(t('lib.warn.row', { line, why: (!waste.ok ? waste : !mat.ok ? mat : lab).error })); if (!comp && ty !== 'component' && !noted(r, secondNote)) last = null; continue; }   // a skipped item's parts are not the item's above it
     if (comp || ty === 'component') {
       if (!last) { warnings.push(t('lib.warn.orphan', { line })); continue; }
-      let formula = cell(r, 'formula').replace(/^'/, '');
-      if (!formula) for (const part of cell(r, 'notes').split(/;\s*/)) { const m = formulaNote.exec(part.trim()); if (m) { formula = m[1].trim(); break; } }
+      const formula = cell(r, 'formula').replace(/^'/, '') || noted(r, formulaNote);
       if (!formula) { warnings.push(t('lib.warn.formula', { line })); continue; }
       if (last.components.length >= LIMITS.components) { warnings.push(t('lib.warn.comps', { line })); continue; }
       last.components.push(normalComponent({ id: 'c' + (last.components.length + 1), name: comp || name, unit: cell(r, 'unit') || 'EA', formula, waste: waste.bp, mat: mat.rate4, lab: lab.rate4 }));
@@ -127,20 +144,26 @@ export function readLibraryCsv(text) {
     if (!ty) ty = typeOfUnit(cell(r, 'unit'));
     if (!ty) { warnings.push(t('lib.warn.type', { line, type: tyRaw || '—' })); last = null; continue; }
     const unitRaw = cell(r, 'unit');
-    const unit = readUnit(unitRaw, ty);
-    if (unitRaw && !unit) warnings.push(t('lib.warn.unit', { line, unit: unitRaw, def: UNITS[DEFAULT_UNIT[ty]].label }));
+    const fits = readUnit(unitRaw || tyRaw, ty);                         // no Unit: the Type may name one (SY, m²)
+    const unit = fits || unitInstead(unitRaw, ty);
+    if (unitRaw && !fits) warnings.push(t('lib.warn.unit', { line, unit: unitRaw, def: UNITS[unit].label }));
     let heightFt = 0;
-    const hRaw = cell(r, 'height');
+    const hNote = noted(r, heightNote[ty] || []), hRaw = cell(r, 'height') || (hNote.match(/['"a-z]/i) ? hNote : '');   // the estimate's note always has its unit; a person's "Height 2400" does not say which
     if (hRaw && ty !== 'count') {
       const h = parseLength(hRaw, { defaultUnit: unit === 'm' || unit === 'm²' ? 'm' : 'ft' });
-      if (h.ok) heightFt = h.ft; else warnings.push(t('lib.warn.height', { line, why: h.error }));
+      if (h.ok) heightFt = h.ft; else if (cell(r, 'height')) warnings.push(t('lib.warn.height', { line, why: h.error }));   // a note such as "Height varies" is no height
     }
+    const above = last;
     if (entries.length >= LIBRARY_MAX) { warnings.push(t('lib.warn.max', { n: LIBRARY_MAX })); break; }
-    last = { name: name.slice(0, LIMITS.name), type: ty, unit: unit || DEFAULT_UNIT[ty], heightFt, waste: waste.bp, mat: mat.rate4, lab: lab.rate4, components: [] };
+    last = { name: name.slice(0, LIMITS.name), type: ty, unit, heightFt, waste: waste.bp, mat: mat.rate4, lab: lab.rate4, components: [] };
     entries.push(last);
+    if (noted(r, wallNote)) walls.add(last);
+    if (noted(r, secondNote)) last = above;                             // an item's second kind: the assembly under it is the item's
   }
   if (!entries.length) return { ok: false, error: warnings[0] || t('lib.err.none') };
-  return { ok: true, entries: mergeEntries([], entries).lib, warnings };
+  const list = mergeEntries([], entries).lib;
+  const noHeight = 'height' in cols ? [] : list.filter((e) => !(e.heightFt > 0) && (walls.has(e) || usesHeight(e))).map((e) => e.name);
+  return { ok: true, entries: list, warnings, noHeight };
 }
 
 const sameEntry = (a, b) => a.type === b.type && a.name.trim().toLowerCase() === b.name.trim().toLowerCase();
@@ -211,30 +234,39 @@ export function libraryCsv(entries) {
   const lines = [csvLine(head)];
   const money = (r4) => roundTo(r4 / 10000, 4);
   for (const e of entries) {
-    lines.push(csvLine([e.name, t('type.' + e.type), UNITS[e.unit].label, e.waste / 100, money(e.mat), money(e.lab), e.heightFt > 0 ? (e.unit === 'm' || e.unit === 'm²' ? roundTo(e.heightFt * 0.3048, 4) + ' m' : formatFtIn(e.heightFt)) : '', '', '']));
+    lines.push(csvLine([e.name, t('type.' + e.type), UNITS[e.unit].label, e.waste / 100, money(e.mat), money(e.lab), e.heightFt > 0 ? lengthText(e.heightFt, lengthUnitOf(e.unit) === 'm') : '', '', '']));
     for (const c of e.components || []) lines.push(csvLine(['', t('x.component'), c.unit, c.waste / 100, money(c.mat), money(c.lab), '', c.name, c.formula]));
   }
   return lines.join('\r\n') + '\r\n';
 }
 
+export const rateUnset = (e) => !e.mat && !e.lab && !e.crew && (e.components || []).every((c) => !c.mat && !c.lab);
+
 /**
  * New prices for the takeoff's items that the library has (same name and type): waste and rates, and the same for each
  * assembly component of the same name. Height, unit and formulas stay as they are. → [{ id, patch }] (changed ones only)
+ * A rate that is not set never replaces one in the takeoff: an entry without any rate gives nothing, and a trade pack's entry
+ * gives only the rates it has been given since (a pack brings no prices; its waste, and a crew if it has one, are starting
+ * figures). In any other entry a 0 beside a rate is a price: an assembly may be priced through its components alone.
  */
 export function repricePatches(items, lib) {
   const out = [];
   for (const it of items) {
     const e = lib.find((x) => sameEntry(x, it));
-    if (!e) continue;
-    const patch = {};
-    for (const k of ['waste', 'mat', 'lab']) if (it[k] !== e[k]) patch[k] = e[k];
-    if (e.crew && JSON.stringify(e.crew) !== JSON.stringify(it.crew)) patch.crew = { ...e.crew };
+    if (!e || rateUnset(e)) continue;
+    const news = (from, to) => {                                   // what `from` (the entry or a component of it) changes in `to`
+      const keys = e.pack ? ['mat', 'lab'].filter((k) => from[k]) : ['waste', 'mat', 'lab'];
+      return Object.fromEntries(keys.filter((k) => from[k] !== to[k]).map((k) => [k, from[k]]));
+    };
+    const patch = news(e, it);
+    if (e.crew && !e.pack && JSON.stringify(e.crew) !== JSON.stringify(it.crew)) patch.crew = { ...e.crew };
     let compChanged = false;
     const components = it.components.map((c) => {
       const ec = (e.components || []).find((x) => x.name.trim().toLowerCase() === c.name.trim().toLowerCase());
-      if (!ec || (ec.waste === c.waste && ec.mat === c.mat && ec.lab === c.lab)) return c;
+      const change = ec ? news(ec, c) : {};
+      if (!Object.keys(change).length) return c;
       compChanged = true;
-      return { ...c, waste: ec.waste, mat: ec.mat, lab: ec.lab };
+      return { ...c, ...change };
     });
     if (compChanged) patch.components = components;
     if (Object.keys(patch).length) out.push({ id: it.id, patch });

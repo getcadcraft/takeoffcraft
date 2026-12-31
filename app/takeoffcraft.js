@@ -22,7 +22,7 @@
  * exposes a small API for tests and the console.
  */
 
-import { safeName } from './ui-util.js';
+import { drawAll, safeName } from './ui-util.js';
 import { PageView } from './viewer.js';
 import { createViewports } from './viewports-takeoffcraft.js';   // 0.12 FX.306
 import { Takeoff, sheetKey, quantities, baseEstimate } from './model.js';
@@ -560,7 +560,7 @@ function init(root) {
   function renderToolbar() {
     const st = model.state;
     const hasPdf = files.length > 0;
-    const hasWork = hasPdf || st.items.length > 0;
+    const hasWork = hasPdf || st.items.length > 0 || !!st.bids?.length;
     const hasSel = !!app.sel || selMore.size > 0;
     for (const b of root.querySelectorAll('[data-act]')) {
       const a = b.dataset.act;
@@ -590,7 +590,7 @@ function init(root) {
     if (app.active && !model.item(app.active)) app.active = null;
     for (const id of selMore) if (!model.mark(id)) selMore.delete(id);
     if (app.sel && !model.mark(app.sel)) setSelection([...selMore]);
-    renderAreas(); renderGroups(); renderNotes(); renderNoteProps(); renderFlags(); renderCmp(); renderItems(); renderItemProps(); renderMarkProps(); renderQty(); renderSheetBar(); renderSheets(); renderMissing();
+    drawAll([renderAreas, renderGroups, renderNotes, renderNoteProps, renderFlags, renderCmp, renderItems, renderItemProps, renderMarkProps, renderQty, renderSheetBar, renderSheets, renderMissing]);
     root.querySelector('[data-act="undo"]').disabled = !model.canUndo;
     root.querySelector('[data-act="redo"]').disabled = !model.canRedo;
     view.overlayOnly();
@@ -748,7 +748,7 @@ function init(root) {
     endTool: () => { if (app.tool !== 'select') setTool('select'); },
     conditions: () => model.state.items.map((it) => ({ id: it.id, name: it.name, color: it.color, qty: qtyLabel(it), active: app.active === it.id })),
     estimate: () => ({ rows: ST.est.rows.filter((r) => r.kind === 'item').map((r) => ({ id: r.itemId, name: r.name, total: Number.isFinite(r.total) ? U.formatCents(r.total) : '' })),
-      total: model.state.items.length ? ui.jobTotal.textContent : '' }),
+      total: ui.jobTotal.textContent }),
     focusItem,
     openQty: () => { ST.qtyAuto = false; if (root.classList.contains('is-qty-closed')) qtySet(false); },   // opened by code: not the person's pick (tc-qty)
     reason: whyOff, presetLabel, placePreset,
@@ -867,7 +867,7 @@ function init(root) {
     return t('myobj.use.item.done', { name });
   } }] });
   root.querySelector('[data-act="my-objects"]')?.addEventListener('click', () => ST.myObjects.open());
-  ST.tagQtyUi = mountTagQty({ root, model, status, importFile: importQuantityFile });
+  ST.tagQtyUi = mountTagQty({ root, model, status, importFile: importQuantityFile, itemList });
 
   // ---- AI assistants and scripts (0.4 part 2 X.7, session agents; agents.js on host.js's control channel): off until Settings › Assistants ----
   // ---- 0.8 round 3 (takeoff_PART_3): the shell's seven modules, attached once host.control has its tools

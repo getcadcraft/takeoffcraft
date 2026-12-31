@@ -72,6 +72,9 @@
     "eg51.col.price": "CSV column.",
     "eg51.file.done": "Status after reading a file.",
     "eg51.file.dropped": "Appended to the status.",
+    "eg51.file.earlier": "Appended to the status: rows of the other supplier files that had to go.",
+    "eg51.file.lost": "Appended to the status: rows that match the takeoff and did not fit.",
+    "eg51.file.gone": "Appended to the status; {file} is an earlier supplier file of which nothing is kept.",
     "eg51.file.err": "Status; {why} is a sentence from the reader.",
     "eg51.file.bad": "Status.",
     "eg51.undo.add": "Undo step names.",
@@ -93,6 +96,9 @@
     "eg68.on": "Checkbox: remember prices on save.",
     "eg68.off.note": "Note shown while the switch is off.",
     "eg68.learn.done": "Status; {n} items, {job} the takeoff's name, {fresh} how many names are new.",
+    "eg68.learn.older": "Status after learning from an older takeoff; {n} items whose remembered prices are all newer.",
+    "eg68.learn.dated": "Status, after the sentences above; {job} is a takeoff's name, {date} the day its file was last saved.",
+    "eg68.learn.undated": "The same when the file has no date.",
     "eg68.learn.none": "Status; {job} is a takeoff's name.",
     "eg68.here.h": "Section heading.",
     "eg68.here.intro": "Section intro.",
@@ -105,6 +111,7 @@
     "eg68.rates": "Fragment: material and labor rates, formatted money.",
     "eg68.similar": "A remembered name that is close, not equal.",
     "eg68.unit": "Warning; units like LF or EA.",
+    "eg68.left": "After the rates of an item; {n} jobs remembered in another unit, {units} a list like SF, SQ.",
     "eg68.per": "Fragment after a rate; {unit} like LF.",
     "eg68.use.last": "Button: use the last job's rates.",
     "eg68.use.median": "Button: use the typical (median) rates.",
@@ -138,6 +145,7 @@
     "eg67.mixed": "Note: two symbols look alike; {a} and {b} are item names.",
     "eg67.sheetn": "A link to a sheet with its count; {title} is the sheet's name.",
     "eg67.go": "Tooltip of a sheet link.",
+    "eg67.already": "Note in the panel, and added to the status after adding: found spots that have a mark of the same item from before.",
     "eg67.add": "Button; {n} marks.",
     "eg67.done": "Status when a run finished.",
     "eg67.added": "Status after adding; {mod} is Ctrl or Cmd.",
@@ -157,6 +165,8 @@
     "lvl.h": "Dialog title.",
     "lvl.text": "Dialog lead.",
     "lvl.pkg.facts": "Under a package heading.",
+    "lvl.pkg.empty": "Under a package heading, in place of lvl.pkg.facts, when all its items were deleted or moved to another package.",
+    "lvl.pkg.empty.chosen": "Follows lvl.pkg.empty; {button} is the button's own words (lvl.award.on).",
     "lvl.head.bidder": "Table column.",
     "lvl.head.bid": "Table column.",
     "lvl.head.left": "Table column: scope the bid excludes.",
@@ -215,6 +225,8 @@
     "qty.in.failed": "Status line.",
     "qty.in.done": "Status line after bringing quantities in.",
     "qty.in.unit": "Status line; {items} = quoted item names.",
+    "qty.in.shared": "Bringing a tag schedule in again: said in its dialog, and in the status line after; {items} = quoted item names.",
+    "qty.in.shared.as": "Follows qty.in.shared for an item whose name is none of the tags; {item} = its quoted name, {tag} = the quoted tag whose quantity it takes.",
     "qty.in.skipped": "Status line.",
     "ifc43.none": "Status line; {file} = the IFC file, {schema} = its schema name: no roads, rails, bridges or other infrastructure elements found.",
     "ifc43.failed": "Status line; {file}, {error}: the IFC file could not be read.",
@@ -256,7 +268,8 @@
     "toolbar.deduct.title": "Tooltip of toolbar.deduct (E is its key).",
     "deduct.on": "Status bar when deduct mode turns on.",
     "deduct.off": "Status bar when deduct mode turns off.",
-    "deduct.all": "Status bar refusing a run whose every segment is a deduct.",
+    "deduct.all": "Status bar refusing to deduct the last segment that counts in a finished run (Selected mark panel).",
+    "deduct.all.draw": "Status bar when a run is finished while every segment of it is a deduct: it is not added and stays open for drawing. E, Backspace and Esc are its keys.",
     "deduct.seg": "Live measurement while drawing: the segment under way is a deduct; {len} is its length, formatted.",
     "deduct.undo.on": "Undo label: a segment was made a deduct.",
     "deduct.undo.off": "Undo label: a segment counts again.",
@@ -369,7 +382,7 @@
     "file.saved": "Status bar after Save takeoff downloaded the project; {file} its file name.",
     "file.written": "Status bar after Save takeoff wrote the file in place (desktop app); {file} its path or name.",
     "file.save_failed": "Status bar when saving failed; {error} the system's message.",
-    "export.backout.note": "Notes column of the exported estimate: area taken out by back-outs; {value} {unit} already formatted.",
+    "export.backout.note": "Notes column of the exported estimate, and an area's detail on the Marks sheet: area taken out by back-outs; {value} {unit} already formatted.",
     "item.backout": "Item editor checkbox (area items): this item's marks are back-outs.",
     "item.backout.of": "Item editor label above the list of items a back-out takes area out of.",
     "item.backout.none": "Shown when there is no other area item to take area out of.",
@@ -657,6 +670,8 @@
     "x.note.error": "Notes column.",
     "x.note.formula": "Notes column; the formula stays as typed.",
     "x.note.unscaled": "Notes column.",
+    "x.note.height": "Notes column of a linear item; {value} already formatted, with its unit. An import into the price library reads the height from this note.",
+    "x.note.depth": "Notes column of an area item; {value} already formatted, with its unit. An import into the price library reads the depth from this note.",
     "x.note.wall": "Notes column; {value} {unit} already formatted.",
     "x.note.wallnet": "Notes column of the exported estimate; all values already formatted, {unit} applies to all three.",
     "x.component": "Type column of an assembly component row.",
@@ -686,6 +701,8 @@
     "discard.discard": "Button.",
     "discard.save": "Button.",
     "missing.file": "A PDF the takeoff needs; {size} like 2.4 MB.",
+    "file.unlisted": "Stands in for a plan's file name (under Sheets, in exports) until its PDF is opened; {n} is its place in the takeoff's list of plans.",
+    "file.warn.unlisted": "Status bar, right after open.project.done; {n} plans, {marks} is n.marks. One line: keep it short.",
     "sheetbar.scale": "Sheet bar; {scale} like 1/4\" = 1'-0\".",
     "rescale.title": "Dialog title.",
     "rescale.ok": "Button.",
@@ -780,6 +797,7 @@
     "undo.item.dup": "Undo label.",
     "undo.item.paste": "Undo label.",
     "paste.items": "{items}: item names in quotes; {n} how many.",
+    "paste.backout": "Status bar, after paste.items or item.dup.done; {items}: item names in quotes; {n} how many. These items are back-outs (item.backout). One line: keep it short.",
     "undo.paste": "Undo label.",
     "undo.duplicate": "Undo label.",
     "undo.inplace": "Undo label.",
@@ -787,6 +805,8 @@
     "qty.warn.errors": "Part of qty.warn.",
     "qty.warn.unscaled": "Part of qty.warn.",
     "qty.warn": "Quantities warning; {list} the problems, comma-separated.",
+    "qty.warn.nopkg": "Quantities warning; {list} is qty.warn.nopkg.bid for each such bid.",
+    "qty.warn.nopkg.bid": "Part of qty.warn.nopkg: {pkg} like \"08 Openings\", {amount} like $600.00.",
     "qty.total": "Quantities header; {total} like $1,597.87.",
     "qty.col.item": "Quantities table column.",
     "qty.cell.waste": "Screen-reader label of a quantities table box.",
@@ -881,6 +901,7 @@
     "lib.err.none": "Reason.",
     "lib.imported": "Message after an import.",
     "lib.skipped": "Follows lib.imported.",
+    "lib.noheight": "Follows lib.imported: items that need a height or depth the imported file does not give; {first} = the first one's name.",
     "lib.saved": "Message.",
     "lib.save.none": "Message.",
     "lib.added": "Status.",
@@ -1018,6 +1039,7 @@
     "bid.f.overhead": "Field.",
     "bid.f.profit": "Field.",
     "bid.f.bond": "Field.",
+    "bid.pct.rounded": "Message under the bid summary's percent fields when more than four decimals were typed; {pct} is the percent that was kept, like 8.8751.",
     "bid.f.project": "Field.",
     "bid.f.project.ph": "Placeholder.",
     "bid.f.to": "Field: the client.",
@@ -1041,6 +1063,7 @@
     "scale.detect.text": "Dialog text.",
     "scale.detect.nothing": "Dialog text.",
     "scale.detect.found": "A sheet’s finding.",
+    "scale.detect.open": "A sheet’s finding when a number before the scale may or may not be part of it; {scale} with the number, like 1 1/2\" = 1'-0\", {other} without it, like 1/2\" = 1'-0\".",
     "scale.detect.same": "A sheet’s finding.",
     "scale.detect.others": "A warning after the finding.",
     "scale.detect.remeasure": "A note when the sheet has a different scale and marks.",
@@ -1137,10 +1160,13 @@
     "x.sub": "Type column of a chosen sub bid's row (0.7 LC.13 B3).",
     "bid.l.sub": "Bid summary line: the chosen sub bids (no tax, no labor burden on them).",
     "export.sub.note": "Notes column of a subcontract row: {pkg} is the division.",
+    "export.sub.note.empty": "The same when the package has no items left.",
     "export.awarded.note": "Notes column of an item whose package has a chosen bid: {own} is our own price, a number.",
     "undo.award.set": "Undo label.",
     "undo.award.clear": "Undo label.",
     "qty.sub.row": "Quantities table: the row that stands for a package priced by a bid.",
+    "qty.sub.empty": "Flag on that row when the package has no items left.",
+    "qty.sub.empty.title": "Tooltip of the flag.",
     "qty.awarded": "Flag on an item whose package has a chosen bid.",
     "qty.awarded.title": "Tooltip of the flag.",
     "lvl.head.award": "Table column: choose this bid as the package's price in the estimate.",
@@ -1148,6 +1174,7 @@
     "lvl.award.on": "Button state: this bid is the package's price.",
     "lvl.award.title": "Tooltip.",
     "lvl.award.off.title": "Tooltip.",
+    "lvl.award.empty.title": "Tooltip of the greyed-out button.",
     "undo.bidreq": "Undo label: a package was recorded as sent to the website.",
     "undo.bid.sync": "Undo label: prices pulled in from the website.",
     "bids.err.connect": "Status: the app has no sign-in for bid packages.",
@@ -1441,6 +1468,7 @@
   "deduct.on": "Deduct on: the next segments of a run are drawn but not counted, like a door in a wall. E turns it off.",
   "deduct.off": "Deduct off: segments count again.",
   "deduct.all": "A run needs at least one segment that counts. Leave one segment counted, or delete the run.",
+  "deduct.all.draw": "No segment of this run counts yet. Draw one with Deduct off (E), step back with Backspace or cancel with Esc.",
   "deduct.seg": "{len} (deduct)",
   "deduct.undo.on": "Deduct segment",
   "deduct.undo.off": "Count segment",
@@ -1471,7 +1499,7 @@
   "export.areas.subtotal": "{area} subtotal",
   "export.areas.incomplete": "Incomplete: see the notes above",
   "export.areas.all": "All bid areas",
-  "export.areas.all.note": "Formulas run per area, so rounding up (ceil) per area can make this a little more than the job total on Estimate.",
+  "export.areas.all.note": "Formulas run per area, so rounding up (ceil), or a part with a fixed or minimum quantity in several areas, can make this more than the job total on Estimate.",
   "undo.area.new": "New bid area",
   "undo.area.rename": "Rename bid area",
   "undo.area.delete": "Delete bid area",
@@ -1971,6 +1999,11 @@
   "file.err.version": "This project file has no version.",
   "file.err.newer": "This project was saved by a newer TakeoffCraft. Open it there.",
   "file.warn.hash": "A file entry without a valid hash was skipped.",
+  "file.unlisted": "Plan {n} (its name was not in the file)",
+  "file.warn.unlisted": {
+    "one": "1 plan missing from the file's list was put back. Its scales and {marks} show when its PDF is open.",
+    "other": "{n} plans missing from the file's list were put back. Their scales and {marks} show when their PDFs are open."
+  },
   "file.warn.dropped": {
     "one": "1 mark was damaged and left out.",
     "other": "{n} marks were damaged and left out."
@@ -1999,6 +2032,8 @@
     "one": "1 mark on sheets with no scale (not counted)",
     "other": "{n} marks on sheets with no scale (not counted)"
   },
+  "x.note.height": "Height {value}",
+  "x.note.depth": "Depth {value}",
   "x.note.wall": "Wall area {value} {unit}",
   "x.note.wallnet": "Wall area {value} {unit} net ({gross} gross less {deductions} of openings)",
   "x.note.perimeter": "Perimeter {value} {unit}",
@@ -2314,6 +2349,10 @@
     "one": "Added {items} with its assembly.",
     "other": "Added {items} with their assemblies."
   },
+  "paste.backout": {
+    "one": "{items} takes area out of nothing yet: tick the items in its settings.",
+    "other": "{items} take area out of nothing yet: tick the items in their settings."
+  },
   "paste.empty": "Nothing to paste: select marks and copy them first ({mod}+C).",
   "dup.none": "Select marks to duplicate first.",
   "dup.sheet": "Open the sheet the marks are on to duplicate them.",
@@ -2354,6 +2393,11 @@
     "other": "{n} marks on sheets with no scale"
   },
   "qty.warn": "Incomplete: {list} (not in the totals)",
+  "qty.warn.nopkg": {
+    "one": "{list}: still in the total, but the package has no items",
+    "other": "{list}: still in the total, but the packages have no items"
+  },
+  "qty.warn.nopkg.bid": "{bidder}'s bid for {pkg}, {amount}",
   "qty.total": "Job total {total}",
   "qty.col.item": "Item",
   "qty.col.qty": "Quantity",
@@ -2613,6 +2657,10 @@
   "lib.skipped": {
     "one": "1 row skipped ({first}).",
     "other": "{n} rows skipped (first: {first})."
+  },
+  "lib.noheight": {
+    "one": "The file gives no height or depth for {first}. Type it in after you add the item: quantities that use it are wrong until then.",
+    "other": "The file gives no height or depth for {n} items (first: {first}). Type it in after you add them: quantities that use it are wrong until then."
   },
   "lib.saved": "{added} new, {updated} updated from this takeoff.",
   "lib.save.none": "This takeoff has no items yet.",
@@ -2962,6 +3010,7 @@
   "bid.f.overhead": "Overhead %",
   "bid.f.profit": "Profit %",
   "bid.f.bond": "Bond %",
+  "bid.pct.rounded": "Rounded to {pct} %: a markup percent has up to four decimals.",
   "bid.f.project": "Project",
   "bid.f.project.ph": "The takeoff’s name",
   "bid.f.to": "To",
@@ -2988,6 +3037,7 @@
   },
   "scale.detect.nothing": "No sheet says its scale in its text (a scanned sheet has no text). Pick a preset or calibrate.",
   "scale.detect.found": "Says {scale}.",
+  "scale.detect.open": "Says {scale}, or {other} if the first number is a view or sheet number: check the drawing. The tick sets {scale}.",
   "scale.detect.same": "Says {scale}, already set.",
   "scale.detect.others": "Also says {list}: check it (details at another scale?).",
   "scale.detect.remeasure": {
@@ -3312,6 +3362,8 @@
   "qty.in.failed": "Could not bring in {file}: {error}",
   "qty.in.done": "Quantities from {app} ({file}): {added} added, {updated} updated, {same} unchanged.",
   "qty.in.unit": "The unit changed for {items}: check the rates.",
+  "qty.in.shared": "{items}: different tags may have been added together here. Each tag gets its own item, and the new ones have no rates yet.",
+  "qty.in.shared.as": "{item} goes on as the tag {tag}: check its name and rates.",
   "qty.in.skipped": "{n} entries were left out (missing key, unit or quantity).",
   "ifc43.none": "{file} ({schema}) holds no IFC 4.3 infrastructure elements (roads, rails, bridges, courses, curbs, earthworks …), so nothing was brought in.",
   "ifc43.failed": "Could not read {file}: {error}",
@@ -3321,6 +3373,8 @@
   "lvl.h": "Bid packages and leveling",
   "lvl.text": "One package per CSI division your items use (items without a number make their own). Download a package's scope for subcontractors, then enter each bid that comes back. Scope a bid leaves out is filled with our own cost of it, so the bids compare on the same scope.",
   "lvl.pkg.facts": "{items} on {sheets}; our cost {cost}.",
+  "lvl.pkg.empty": "No items in this package now. It is listed because it has bids.",
+  "lvl.pkg.empty.chosen": "{bidder}'s bid is still in the job total: choose {button} to take it back.",
   "lvl.head.bidder": "Bidder",
   "lvl.head.bid": "Bid",
   "lvl.head.left": "Left out",
@@ -3651,6 +3705,7 @@
   "cad.count.more": "{n} more: search to narrow the list.",
   "cad.count.nomatch": "No block name matches.",
   "cad.count.noblocks": "No blocks are placed here.",
+  "cad.count.legend.only": "The only blocks here are taken as legend samples: see below.",
   "cad.count.layer": "On layer",
   "cad.count.layer.all": "Any layer",
   "cad.count.nested.on": "Count blocks inside other blocks too",
@@ -3669,6 +3724,10 @@
   "cad.count.target.new": "A new count item",
   "cad.count.newname": "Name of the new item",
   "cad.count.hidden": "{n} on hidden layers ({layers}) are not counted. Count them too",
+  "cad.count.legend": {
+    "one": "1 block inside the rectangle around “{words}” ({list}) is taken as a legend sample and not counted. Count it too",
+    "other": "{n} blocks inside the rectangle around “{words}” ({list}) are taken as legend samples and not counted. Count them too"
+  },
   "cad.count.xref": {
     "one": "1 linked drawing (xref) is not open: what it draws is not counted. Open its file too.",
     "other": "{n} linked drawings (xrefs) are not open: what they draw is not counted. Open their files too."
@@ -3710,9 +3769,10 @@
   "cad.layers.title": "This drawing's layers: show or hide them. A layer that is hidden is not counted unless you choose to.",
   "cad.layers.showall": "Show all",
   "cad.layers.reset": "Back to the file's layers",
-  "cad.layers.note": "Layers the file turned off or froze start hidden. What is hidden is left out of counts unless you count hidden layers too.",
+  "cad.layers.note": "Layers the file turned off, froze or set not to plot start hidden. What is hidden is left out of counts unless you count hidden layers too.",
   "cad.layers.frozen": "frozen in the file",
   "cad.layers.off": "off in the file",
+  "cad.layers.noplot": "does not plot",
   "cad.layers.here": "changed here",
   "cad.layers.n": {
     "one": "1 object",
@@ -3753,6 +3813,10 @@
   "cad.geom.left.hatch": {
     "one": "1 hatch is left out (it has an area, not a length).",
     "other": "{n} hatches are left out (they have an area, not a length)."
+  },
+  "cad.geom.left.scale": {
+    "one": "1 object is left out: its viewport is not at this sheet's scale. Measure it on the Model sheet.",
+    "other": "{n} objects are left out: their viewport is not at this sheet's scale. Measure them on the Model sheet."
   },
   "cad.geom.approx": {
     "one": "1 is a curve measured in very fine chords (an ellipse, a spline).",
@@ -3805,10 +3869,13 @@
   "x.sub": "Subcontract",
   "bid.l.sub": "Subcontract bids",
   "export.sub.note": "Chosen bid for {pkg}; replaces the package's own pricing",
+  "export.sub.note.empty": "Chosen bid for {pkg}; no items in the package now",
   "export.awarded.note": "Priced by {bidder}'s bid (our own price {own} not counted)",
   "undo.award.set": "Choose a bid",
   "undo.award.clear": "Clear the chosen bid",
   "qty.sub.row": "Chosen bid: {bidder}, for {pkg}",
+  "qty.sub.empty": "no items in the package",
+  "qty.sub.empty.title": "The package's items were deleted or moved to another division, and the bid is still in the job total. To take it back, open Bid packages and leveling in the Export menu.",
   "qty.awarded": "bid: {bidder}",
   "qty.awarded.title": "Priced by the chosen bid. Our own price for it is {own}, not counted.",
   "lvl.head.award": "Estimate",
@@ -3816,6 +3883,7 @@
   "lvl.award.on": "In estimate",
   "lvl.award.title": "Use this bid as the price of the whole package in the estimate. The items stay as quantities.",
   "lvl.award.off.title": "Back to our own prices for this package",
+  "lvl.award.empty.title": "The package has no items for this bid to price",
   "undo.bidreq": "Send a bid package",
   "undo.bid.sync": "Get bid prices",
   "bids.err.connect": "Connect to your CadCraft account first (the Connect button in the Send dialog).",
@@ -4138,6 +4206,10 @@
   },
   "eg67.sheetn": "{title}: {n}",
   "eg67.go": "Go to {sheet}",
+  "eg67.already": {
+    "one": "{n} spot already has a count mark of its item. It is not added again.",
+    "other": "{n} spots already have a count mark of their item. They are not added again."
+  },
   "eg67.add": {
     "one": "Add {n} mark",
     "other": "Add {n} marks"
@@ -4147,7 +4219,7 @@
     "other": "Found {n} on {sheets}. Review them, then add."
   },
   "eg67.added": {
-    "one": "Added {n} mark to {items}. {mod}+Z takes it back.",
+    "one": "Added {n} mark to {items} item. {mod}+Z takes it back.",
     "other": "Added {n} marks to {items} items. {mod}+Z takes them all back."
   },
   "eg67.undo": "Count everything: {n} marks on {items} items",
@@ -4167,6 +4239,12 @@
     "one": "Remembered the price of {n} item from {job} ({fresh} new).",
     "other": "Remembered the prices of {n} items from {job} ({fresh} new)."
   },
+  "eg68.learn.older": {
+    "one": "{n} item keeps its newer remembered prices.",
+    "other": "{n} items keep their newer remembered prices."
+  },
+  "eg68.learn.dated": "{job} was last saved on {date}, and its prices count from that day.",
+  "eg68.learn.undated": "{job} does not say when it was saved, so its prices count as the oldest.",
   "eg68.learn.none": "{job} has no priced items in use to remember.",
   "eg68.here.h": "This takeoff",
   "eg68.here.intro": "Items here that have a remembered price. Use puts the rates on the item; Ctrl+Z takes it back.",
@@ -4182,6 +4260,10 @@
   "eg68.rates": "{mat} material + {lab} labor",
   "eg68.similar": "Similar name: {name}.",
   "eg68.unit": "Remembered per {was}; this item is per {is}.",
+  "eg68.left": {
+    "one": "{n} job in another unit ({units}) is left out.",
+    "other": "{n} jobs in another unit ({units}) are left out."
+  },
   "eg68.per": "Per {unit}.",
   "eg68.use.last": "Use last",
   "eg68.use.median": "Use typical",
@@ -4214,7 +4296,7 @@
   "eg51.summary": "{short} short, {late} waiting longer than you want, {ok} fine, {un} with no match in the file.",
   "eg51.critical": "The longest wait that matters: {name}, {days} days.",
   "eg51.needs.h": "What the takeoff needs",
-  "eg51.needs.intro": "Each item, second condition and assembly part with a quantity, matched to a row of the file by name or SKU. Short ones first.",
+  "eg51.needs.intro": "Each item, second condition and assembly part with a quantity, matched to a row of the file by name or SKU. Short ones first. Typed lump sums (LS) are not checked.",
   "eg51.needs.empty": "Nothing in this takeoff matched a row of the file.",
   "eg51.files.h": "Supplier files",
   "eg51.files.intro": "The rows kept in this takeoff, up to 2,000 (those that match your items first). Add the file again to refresh it.",
@@ -4248,6 +4330,15 @@
     "other": "Read {n} rows from {file}; {matched} match the takeoff."
   },
   "eg51.file.dropped": "{n} rows that match nothing were left out to keep the takeoff file small.",
+  "eg51.file.earlier": {
+    "one": "{n} row of the files added earlier matches nothing and was left out to make room.",
+    "other": "{n} rows of the files added earlier match nothing and were left out to make room."
+  },
+  "eg51.file.lost": {
+    "one": "{n} matching row was left out: a takeoff keeps up to 2,000 supplier rows.",
+    "other": "{n} matching rows were left out: a takeoff keeps up to 2,000 supplier rows."
+  },
+  "eg51.file.gone": "{file} is no longer kept: a takeoff keeps up to 5 supplier files and 2,000 rows.",
   "eg51.file.err": "{file}: {why}",
   "eg51.file.bad": "{file} could not be read as a CSV or Excel file.",
   "eg51.undo.add": "Supplier file {file}",
@@ -4290,6 +4381,10 @@
   "eg51.lib.nosave": "The Library could not be saved in this browser.",
   "eg51.lib.done": "The supplier's prices went into {n} of {of} Library entries. Labor, waste and assemblies are unchanged; Reprice in the Library brings them into this takeoff.",
   "eg51.lib.unit": "{n} entries were left alone because the supplier's unit is not theirs.",
+  "eg51.lib.similar": {
+    "one": "{n} entry was left alone because the files price only a similar name.",
+    "other": "{n} entries were left alone because the files price only a similar name for them."
+  },
   "eg51.lib.none": "No Library entry has a priced row in the supplier files, or the prices are already the same.",
   "eg14.tool": "Carbon",
   "eg14.tool.title": "Embodied carbon of the takeoff, and the rates as a 5D price table",
@@ -4346,6 +4441,11 @@
   "eg915.unit": "Unit",
   "eg915.mult": "Multiply by",
   "eg915.summary": "{n} quantities will be added or updated; {skipped} cells were not numbers and were left out.",
+  "eg915.over.rows": "Only the first {max} rows are read. Rows left out: {n}.",
+  "eg915.over.tags": {
+    "one": "One schedule brings in at most {max} tags. Left out: the tag with the smallest quantity (rows: {rows}).",
+    "other": "One schedule brings in at most {max} tags. Left out: the {n} tags (rows: {rows}) with the smallest quantities."
+  },
   "eg915.more": "And {n} more.",
   "eg915.add": "Add the quantities",
   "eg915.file.bad": "{file} could not be read.",

@@ -71,6 +71,17 @@ TakeoffCraft checks every project file before using it. Messages you may see:
 - "This is not a TakeoffCraft project file."
 - "This project was saved by a newer TakeoffCraft. Open it there."
 - "3 marks were damaged and left out." (the rest opens)
+- "1 plan missing from the file's list was put back. Its scales and 21 marks show when its PDF is open." (see below)
+
+## A plan missing from the list
+
+In versions up to 0.17, Undo could take a plan off the takeoff's list right after you opened it, while you went on measuring on its sheets. The saved file then holds that plan's scales and marks but not its name, and those versions opened it without them. TakeoffCraft now puts the plan back on the list and says so in the status bar.
+
+- The plan's marks count in every total and export again, so the totals can be higher than when an older version opened the same file.
+- Until its PDF is open, the plan is called "Plan 2 (its name was not in the file)". Open the PDF you measured on: TakeoffCraft recognizes it by its contents, the marks appear on its sheets, and the plan gets its own name back.
+- Save the takeoff afterwards, so the file lists the plan by name.
+
+A file that an older version opened and saved again no longer holds those marks. Open the copy from before that, if you have one.
 
 ## A handed-over takeoff
 

@@ -14,11 +14,15 @@ Open it with {{ui:Library}} at the top of the {{ui:Items}} panel.
 
 - {{ui:Import CSV…}} reads a spreadsheet saved as CSV (see the columns below). Items whose name and type are already in the library are replaced; the rest are added. Rows it cannot read are skipped, and it says which and why.
 - {{ui:Add this takeoff's items}} copies every item of the open takeoff into the library, with its rates and assembly (not its marks).
-- The estimate CSV TakeoffCraft exports ([Export the estimate](topic:export-estimate)) imports as it is: last job's prices seed the next one.
+- The estimate CSV TakeoffCraft exports ([Export the estimate](topic:export-estimate)) imports as it is: last job's prices seed the next one. Each item brings its height or depth, waste, rates and assembly. An item with a second kind of mark ({{ui:Also measure}}) comes in as one item per kind; its assembly stays with the item's own type.
 
 - {{ui:Trade packs…}} adds free assemblies for a trade, such as drywall, electrical or concrete, without prices. See [Trade packs](topic:trade-packs).
 
 {{ui:Export CSV}} saves the library as a CSV, to keep a copy, to edit it in a spreadsheet or to give it to a colleague. {{ui:Clear}} empties it (click twice).
+
+:::note
+Formulas, heights and depths are read from the estimate CSV's Notes column, so keep that column if you edit the file. An older estimate CSV has no heights or depths: the import then says how many items need one and names the first. Type it in after you add the item, or its assembly comes out wrong.
+:::
 
 :::note
 The library lives in this browser's storage. Another browser, another computer or a private window has its own (or none). Export it to move it.
@@ -29,6 +33,10 @@ The library lives in this browser's storage. Another browser, another computer o
 - Tick items (type in {{ui:Find in the library}} to narrow the list) and choose {{ui:Add to takeoff}}. They are added with their assemblies in one step that {{key:Mod+Z}} takes back. A name already in the takeoff gets a number, like `Carpet (2)`.
 - {{ui:Update prices}} gives the takeoff's items the library's waste and rates, for every item whose name and type match a library item, and the same for assembly components of the same name. Heights, units and formulas stay as they are. One {{key:Mod+Z}} puts all the old prices back.
 
+:::note
+**"Set your rate" is not a price of $0.00.** An item that says "set your rate" in the library changes nothing in the takeoff, so the rates and the waste you typed there stay. An item that came from a [trade pack](topic:trade-packs) gives only the rates above $0.00 it has in the library, never its waste. Every other item that has a rate, or a part with one, gives its waste and both its rates. An empty cell or a missing column in a price list counts as 0 there and replaces what you typed, so fill in the waste, the material and the labor before you update from it.
+:::
+
 ## The CSV columns
 
 The first row names the columns, in any order; other columns are ignored.
@@ -36,8 +44,8 @@ The first row names the columns, in any order; other columns are ignored.
 | Column | What goes in it |
 |---|---|
 | Item (or Name) | The item's name. Required. |
-| Type | Linear, Area or Count (LF, SF and EA work too). Left empty, the unit decides. |
-| Unit | LF or m; SF, SY or m²; EA. Empty: the type's usual unit. |
+| Type | Linear, Area or Count (a unit works too: LF, SF, m², EA). Left empty, the unit decides. |
+| Unit | LF or m; SF, SY or m² (`m2` works too); EA. Empty: the unit given as the type, or else the type's usual unit. |
 | Waste % | `10` or `10%`. |
 | Material per unit, Labor per unit | Rates like `2.10` or `$1,250`. |
 | Height (or Depth) | `9'-0"`, `9`, or `2.7` for metric units. |

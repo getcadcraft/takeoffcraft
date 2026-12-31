@@ -29,7 +29,7 @@ Zoom, pan, snapping to the drawing's own lines, marks, notes, {{ui:Calibrate}} a
 
 A sheet starts with the scale the drawing gives:
 
-- **A layout** takes the scale of its biggest viewport. A scale such as 1/2" = 1'-0" is named as the preset it is; any other is shown as "From the drawing's viewport: 1" = 2.5'". If a layout has viewports at other scales, the biggest sets the sheet's scale: check the others with {{ui:Check}}.
+- **A layout** takes the scale of its biggest viewport. A scale such as 1/2" = 1'-0" is named as the preset it is; any other is shown as "From the drawing's viewport: 1" = 2.5'". If a layout has viewports at other scales, the biggest sets the sheet's scale: check the others with {{ui:Check}}. {{ui:Measure drawing}} leaves out what is in them.
 - **Model** takes the drawing's units (inches, millimeters, feet…) as its scale, "Drawing units (inches)".
 - **A drawing with no units** (the drawing never said whether a unit is an inch or a millimeter) has no scale: the sheet says "No scale", and measuring on it is refused, as on a PDF with no scale. Counting needs no scale. Give it one with {{ui:Calibrate}}.
 
@@ -37,7 +37,7 @@ A sheet starts with the scale the drawing gives:
 
 ## Layers
 
-{{ui:Layers}} on the sheet bar lists the drawing's layers with how many objects each has on this sheet. Layers the file turned off or froze start hidden. Untick a layer to hide it, or tick a hidden one to show it: the sheet draws again, and what is hidden is left out of counts and of the objects offered to {{ui:Measure drawing}}, unless you ask to count hidden layers too. {{ui:Show all}} shows every layer; {{ui:Back to the file's layers}} undoes your changes. Layer choices belong to this session, not to the takeoff file.
+{{ui:Layers}} on the sheet bar lists the drawing's layers with how many objects each has on this sheet. Layers the file turned off, froze or set not to plot start hidden, and so does Defpoints, which never plots. Untick a layer to hide it, or tick a hidden one to show it: the sheet draws again, and what is hidden is left out of counts and of the objects offered to {{ui:Measure drawing}}, unless you ask to count hidden layers too. {{ui:Show all}} shows every layer; {{ui:Back to the file's layers}} undoes your changes. Layer choices belong to this session, not to the takeoff file.
 
 ## Linked drawings (xrefs)
 

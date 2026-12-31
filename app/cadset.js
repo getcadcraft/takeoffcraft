@@ -189,6 +189,9 @@ function makeSheet(sp, cad, model0, index) {
  * `ftPerUnit` is real feet per page unit. A scale the app can name (1/4" = 1'-0", 1:100…) becomes that preset.
  */
 function sheetScale(sheet, units) {
+  // the biggest viewport sets the sheet's scale; with viewports at other scales (mixed) it is not right for all: viewportsAtScale()
+  const biggest = [...sheet.viewports].sort((a, c) => c.w * c.h - a.w * a.h)[0];
+  sheet.mixed = sheet.viewports.some((v) => !sameScale(vpScale(v), vpScale(biggest)));
   const ft = units.feetPerUnit;
   if (!ft) { sheet.note = units.code === 0 ? 'nounits' : 'badunits'; return null; }
   if (sheet.kind === 'model') {
@@ -196,13 +199,38 @@ function sheetScale(sheet, units) {
     return { method: 'drawing', ftPerUnit: f, preset: null, label: t('cad.scale.units', { units: unitLabel(units) }) };
   }
   if (!sheet.viewports.length) { sheet.note = 'noviewport'; return null; }
-  // the biggest viewport sets the sheet's scale; a sheet with viewports at other scales says so
-  const biggest = [...sheet.viewports].sort((a, c) => c.w * c.h - a.w * a.h)[0];
-  const s = biggest.h / biggest.viewHeight;                 // paper units per model unit
+  const s = vpScale(biggest);
   if (!fin(s) || s <= 0) { sheet.note = 'noviewport'; return null; }
   const f = (1 / sheet.ptU) / s * ft;                       // feet per point
-  sheet.mixed = sheet.viewports.some((v) => Math.abs(v.h / v.viewHeight / s - 1) > 0.01);
   return { method: 'drawing', ftPerUnit: f, preset: null, label: '', viewportScale: s };
+}
+
+/** Paper units per model unit of a viewport. */
+const vpScale = (v) => v.h / v.viewHeight;
+const SAME = 0.01;                                          // scales within 1 % of each other are one scale
+const sameScale = (a, b) => Math.abs(a / b - 1) <= SAME;
+/** Feet per unit of the units drawings are usually made in: inches, feet, millimeters, centimeters, meters. */
+const USUAL_UNITS = [1, 2, 4, 5, 6].map((code) => drawingUnits({ header: { INSUNITS: code } }).feetPerUnit);
+
+/**
+ * The viewports of a layout that the sheet's one scale is right for: all of them, unless they have different scales (`sheet.mixed`).
+ * `scale` is the sheet's scale record, which a person may have set. Calibrated on a length inside a viewport, it is that viewport's scale.
+ * Else it is the scale of the viewports where it gives a drawing unit its size: the size the file says, or, when that fits no viewport
+ * (no units, or wrong ones), a usual unit's. None when it fits no viewport, or two by different units (inches in one, feet in the other).
+ */
+export function viewportsAtScale(sheet, units, scale) {
+  if (!sheet.mixed) return sheet.viewports;
+  if (scale.cal) {
+    const ends = [scale.cal.a, scale.cal.b].map(([x, y]) => toDrawing(sheet, x, y));
+    const at = sheet.viewports.filter(({ rect: r }) => ends.every((p) => p.x >= r.x0 && p.x <= r.x1 && p.y >= r.y0 && p.y <= r.y1)).sort((a, c) => a.w * a.h - c.w * c.h)[0];
+    if (at) return sheet.viewports.filter((v) => sameScale(vpScale(v), vpScale(at)));
+  }
+  for (const sizes of [[units.feetPerUnit], USUAL_UNITS]) {
+    const off = (v) => Math.min(...sizes.map((ft) => (ft ? Math.abs(scale.ftPerUnit * sheet.ptU * vpScale(v) / ft - 1) : Infinity)));   // feet per drawing unit in v, against ft
+    const [best, ...rest] = sheet.viewports.filter((v) => off(v) <= SAME).sort((a, c) => off(a) - off(c));
+    if (best) return rest.some((v) => Math.abs(Math.log2(vpScale(v) / vpScale(best))) > 1) ? [] : sheet.viewports.filter((v) => sameScale(vpScale(v), vpScale(best)));
+  }
+  return [];
 }
 
 // =====================================================================================================================
