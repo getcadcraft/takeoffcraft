@@ -9,7 +9,7 @@
  * A file is untrusted: a cell is text or a number, nothing in it is followed.
  *
  *   readSchedule(text)                          → { ok, head, rows, over: rows past MAX_ROWS, not read } | { ok: false, error }
- *   guess(sched)                                → { nameCol, qtyCol | null, unit, mult }
+ *   guess(sched, before)                        → { nameCol, qtyCol | null, unit, mult }; before: as the versions that did not keep the choice guessed
  *   used(state, sched)                          → [{ project, pick: as guess() gives it }]: what the takeoff's schedules came in with, where this one has those columns too
  *   amounts(sched, pick)                        → the names of the other columns that read like a quantity
  *   build(sched, { nameCol, qtyCol, unit, mult, project, label }) → { ok, file (a quantities file), groups, skipped, dropped: groups past the limit, droppedRows } | { ok: false, error }
@@ -21,7 +21,7 @@ import { parseCsv } from './library.js';
 import { QTY_FORMAT, QTY_VERSION, QTY_MAX_ITEMS } from './fixedqty.js';
 import { UNITS_FOR } from './units.js';
 
-const clean = (s, n = 200) => String(s ?? '').replace(/[\u0000-\u001f\u007f-\u009f‪-‮⁦-⁩]/g, ' ').replace(/\s+/g, ' ').trim().slice(0, n);
+export const clean = (s, n = 200) => String(s ?? '').replace(/[\u0000-\u001f\u007f-\u009f‪-‮⁦-⁩]/g, ' ').replace(/\s+/g, ' ').trim().slice(0, n);
 export const MAX_ROWS = 100000;
 const APP = 'Tag schedule';
 
@@ -42,18 +42,22 @@ export function readSchedule(text) {
 const numericShare = (sched, c) => { let n = 0, k = 0; for (const r of sched.rows.slice(0, 500)) if (r[c].trim()) { k++; if (parseNum(r[c]) !== null) n++; } return k ? n / k : 0; };
 const NAMES = /(^|[^a-z])(tag|mark|type|group|assembly|class|name)([^a-z]|$)/;
 /** A column name that says how much there is, "Area" and not "Area type". A width or a height says how large one thing is: often there to read, not to add up. */
-const AMOUNT = /(area|length|volume|perimeter|qty|quantity|count)s?(?![a-z]|[^a-z]+(tag|mark|type|group|assembly|class|name)([^a-z]|$))|quantities|(^|[^a-z])m[23²³]/;
+const AMOUNT = /(area|length|volume|perimeter|qty|quantity|(?<!ac|dis)count)s?(?![a-z]|[^a-z]+(tag|mark|type|group|assembly|class|name)([^a-z]|$))|quantities|(^|[^a-z])m[23²³]/;
 /**
  * A first choice the person can change: a column that says tag / mark / type names the line; a mostly numeric column with area, length, volume or qty in its header is the number.
  * An unreadable cell or two must not turn the quantities into a count of the rows, or the column they are in into the name: where the header says how much there is, half
  * of the cells is enough (build() leaves the others out and counts them), and with fewer it still does not name the line while another column can.
+ * A column named only "Area" can hold places ("101", "Lobby"): with cells that are no numbers it gives way to a full count column, and when most of its cells are none it is no amount.
+ * With every column numbers the first names the line, a length or an area too when there is a full count column (a list of sizes); a count never does.
  */
-export function guess(sched) {
-  const h = sched.head.map((x) => x.toLowerCase()), share = h.map((_, c) => numericShare(sched, c)), amount = h.map((x) => AMOUNT.test(x));
+export function guess(sched, before = false) {
+  const h = sched.head.map((x) => x.toLowerCase()), share = h.map((_, c) => numericShare(sched, c));
+  const says = h.map((x) => !before && AMOUNT.test(x)), count = h.map((x, c) => says[c] && /qty|quantit|count/.test(x)), full = count.some((is, c) => is && share[c] >= 0.9);
+  const amount = says.map((is, c) => is && !(/^areas?$/.test(h[c]) && share[c] < (full ? 0.9 : 0.5)));
   const isNum = share.map((n, c) => n >= (amount[c] ? 0.5 : 0.9));
   let nameCol = h.findIndex((x, c) => NAMES.test(x) && !isNum[c]);
   if (nameCol < 0) nameCol = isNum.findIndex((n, c) => !n && !(amount[c] && share[c]));
-  if (nameCol < 0) nameCol = Math.max(0, amount.indexOf(false));
+  if (nameCol < 0) nameCol = Math.max(0, (full ? count : amount).indexOf(false));
   const qtyCol = h.findIndex((x, c) => c !== nameCol && isNum[c] && /(area|length|volume|qty|quantity|count|width|height|perimeter|m2|m²|m3|m³)/.test(x));
   const q = qtyCol >= 0 ? h[qtyCol] : '';
   const unit = /volume|m3|m³|cy/.test(q) ? 'm³' : /area|m2|m²/.test(q) ? 'm²' : /length|width|height|perimeter|\bmm\b|\bm\b/.test(q) ? 'm' : 'EA';

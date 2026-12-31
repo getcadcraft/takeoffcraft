@@ -101,6 +101,13 @@ const DOORS = 'Tag,Count\nD1,4\nD2,6\nD3,8\nD4,2\nD5,3\n', UNREAD = DOORS.replac
   same(await start('Description,Qty per type\nFlush,4\nGlazed,tbd\nFire door,8\n'), ['Description', 'Qty per type', 'EA', 1], 'nor when its own name has the word type in it');
   same(await start('Count,Mark\n4,101\n6,102\n'), ['Mark', 'Count', 'EA', 1], 'nor when it comes first and the marks are numbers too');
   same(await start('Area type,Area\n1A,20\n2B,30\nOffice,40\n'), ['Area type', 'Area', 'm²', 1], 'a type with a number in it is no quantity');
+  // a column that says Area can hold places, and other words end in "count": neither goes before the count of a schedule that was right
+  same(await start('Tag,Area,Count\nD1,101,4\nD2,102,6\nD3,Lobby,8\n'), ['Tag', 'Count', 'EA', 1], 'room numbers under Area are not square meters');
+  same(await start('Area,Room,Count\n101,A,4\n102,B,6\nLobby,C,8\n'), ['Area', 'Count', 'EA', 1], 'and they still name the line');
+  same(await start('Area,Level\n1,L1\nNorth,L2\nSouth,L3\n'), ['Area', 'Count the rows', 'EA', 1], 'also when most are words');
+  same(await start('Tag,Net area,Count\nW1,12.5,1\nW2,n/a,1\nW3,30,1\n'), ['Tag', 'Net area', 'm²', 1], 'an area that is a size goes first, as with every cell filled in');
+  same(await start('Length,Item,Count\n2400,1,10\n3000,2,6\n'), ['Length', 'Count', 'EA', 1], 'a list of sizes, every column numbers: the lengths name the lines');
+  same(await start('Tag,Account,Qty\nD1,1001,4\nD2,none,6\nD3,1003,8\n'), ['Tag', 'Qty', 'EA', 1], 'an account number is no count');
   // as before
   same(await start(DOORS), ['Tag', 'Count', 'EA', 1], 'every cell a number');
   same(await start('Tag,Count\n101,4\n102,6\n'), ['Tag', 'Count', 'EA', 1], 'tags that are numbers');
@@ -155,6 +162,12 @@ async function walls() {
   same(c.starts(), ['Tag', 'Net area', 'SF', 1], 'also in a takeoff that was saved and opened');
   await c.pick(WALLS, 'walls (1).csv');
   ok(c.asks() && JSON.stringify(c.starts()) === '["Tag","Net area","SF",1]', 'and under the name of a second download', c.starts());
+  await a.pick(WALLS, 'walls  level 1.csv');
+  a.choose(3, 'Another schedule');
+  a.add();
+  await a.pick(WALLS, 'walls  level 1.csv');
+  same([a.asks(), ...a.starts()], [false, 'Tag', 'Net area', 'SF', 1], 'also with two spaces in the file name');
+  ok(a.add().includes('0 added, 0 updated, 2 unchanged'), 'and nothing changes', list(t));
   await c.pick('Tag,Width\nX1,200\nX2,300\n', 'other.csv');
   same([c.asks(), ...c.starts()], [false, 'Tag', 'Width', 'm', 0.001], 'a schedule with none of its tags is a guess again');
   await c.pick(WALLS.replaceAll('W1', 'X1').replaceAll('W2', 'X2'), 'other.csv');
@@ -201,6 +214,39 @@ async function walls() {
   await a.pick('Type,Tag,Count\nA,D1,5\nB,D2,tbd\nC,D3,tbd\n');
   same(a.starts()[1], 'Count', 'a column that was used stays in use, also with most of its cells unreadable');
   ok(a.add().includes('No new number for "D2", "D3"') && list(t).join() === 'D1 5 EA,D2 6 EA,D3 8 EA', 'its tags keep their numbers and are named', list(t));
+}
+{
+  // a takeoff from a version that did not keep the choice: the same schedule goes on from the column its quantities came from
+  const earlier = async (csv, ...choose) => {
+    const t = new Takeoff(), a = app(t);
+    await a.pick(csv);
+    choose.forEach((c, i) => a.choose(i, c));
+    if (choose.length) a.times(1);
+    a.add();
+    const j = JSON.parse(JSON.stringify(t.toJSON(), (k, v) => (k === 'cols' ? undefined : v))), was = new Takeoff();
+    was.load(j);
+    ok(was.state.items.length > 0 && was.state.items.every((i) => !('cols' in i.origin)), 'no choice is kept in it');
+    return { t: was, a: app(was) };
+  };
+  const BEAMS = 'Mark,Length,Count\nB1,2500,4\nB2,varies,6\nB3,4000,8\n';
+  same(await start(BEAMS), ['Mark', 'Length', 'm', 0.001], 'a new takeoff: the first column with an amount');
+  const b = await earlier(BEAMS, 'Mark', 'Count', 'EA');
+  await b.a.pick(BEAMS);
+  same(b.a.starts(), ['Mark', 'Count', 'EA', 1], 'one with the counts in it: the counts, not 2.5 m where there were 4');
+  ok(b.a.add().includes('0 added, 0 updated, 3 unchanged'), 'and nothing changes', list(b.t));
+  const z = await earlier('Tag,Area\nD1,101\nD2,102\nD3,Lobby\n', 'Tag', 'Count the rows', 'EA');
+  await z.a.pick('Tag,Area\nD1,101\nD2,102\nD3,Lobby\n');
+  ok(z.a.starts()[1] === 'Count the rows' && z.a.shown().includes('"Area" reads like a quantity'), 'counted rows are not turned into square meters: the dialog names the column', z.a.shown());
+  const d = await earlier(DOORS);
+  await d.a.pick('Tag,Count\nD1,5\nD2,tbd\nD3,9\nD4,tbd\n');
+  same(d.a.starts(), ['Tag', 'Count', 'EA', 1], 'a count that is half unreadable now stays where the quantities come from');
+  d.a.add();
+  same(list(d.t), ['D3 9 EA', 'D2 6 EA', 'D1 5 EA', 'D5 3 EA', 'D4 2 EA'], 'two new numbers, and the other three as they were');
+  const r = await earlier(UNREAD, 'Tag', 'Count the rows', 'EA');
+  same(list(r.t).join(), 'D1 1 EA,D2 1 EA,D3 1 EA,D4 1 EA,D5 1 EA', 'a takeoff with this fault in it');
+  await r.a.pick(UNREAD);
+  r.a.add();
+  same(list(r.t), ['D1 4 EA', 'D2 1 EA', 'D3 8 EA', 'D4 2 EA', 'D5 3 EA'], 'gets its counts, and D2 keeps the 1 it had');
 }
 {
   // a takeoff from before the choice was kept, and a damaged file

@@ -7,8 +7,8 @@
  * Mounted by takeoffcraft.js: mountTagQty(ctx) → { open, drive }.
  */
 import { el } from './ui-util.js';
-import { readSchedule, guess, used, amounts, build, MAX_ROWS } from './tagqty.js';
-import { readQuantities, alsoIn, leftBehind, QTY_MAX_ITEMS, sharedBefore, sharedText } from './fixedqty.js';
+import { readSchedule, guess, used, amounts, build, clean, MAX_ROWS } from './tagqty.js';
+import { readQuantities, alsoIn, suits, leftBehind, QTY_MAX_ITEMS, sharedBefore, sharedText } from './fixedqty.js';
 import { UNITS_FOR } from './units.js';
 import { t } from './i18n.js';
 
@@ -34,15 +34,16 @@ export function mountTagQty(ctx) {
     sched = s; name = file.name; pick = start(); label = ''; as = null;
     render();
   }
-  const project = () => name.replace(/\.[^.]+$/, '');
-  /** What the dialog starts with: the columns and unit this schedule came in with before, under its own name or as an earlier one with some of its tags; else a guess. */
+  const project = () => clean(name.replace(/\.[^.]+$/, '')).trim();   // as the takeoff keeps it: "doors  1" is "doors 1" there
+  /** What the dialog starts with: the columns and unit this schedule came in with before, under its own name or as an earlier one with some of its tags; else a guess.
+   *  Quantities from before the choice was kept: the guess of that time where they fit it better, so the same schedule does not come in from another column. */
   function start() {
-    const before = used(ctx.model.state, sched);
-    const again = before.find((u) => u.project === project()) || before.find((u) => {
-      const r = readQuantities(build(sched, { ...u.pick, project: project() }).file);
-      return r.ok && alsoIn(ctx.model.state, r).some((e) => e.project === u.project);
-    });
-    return again ? again.pick : guess(sched);
+    const { state } = ctx.model, read = (p) => readQuantities(build(sched, { ...p, project: project() }).file), before = used(state, sched);
+    const again = before.find((u) => u.project === project()) || before.find((u) => { const r = read(u.pick); return r.ok && alsoIn(state, r).some((e) => e.project === u.project); });
+    if (again) return again.pick;
+    const fit = (p) => { const r = read(p), n = r.ok ? suits(state, r) : 0; return p.qtyCol === null ? Math.min(n, 0.5) : n; };   // counted rows: often not what was wanted, only their unit says something
+    const now = guess(sched), then = guess(sched, true);
+    return fit(then) > fit(now) ? then : now;
   }
   /** What would come in now: build()'s answer, and `earlier` = the schedules it may be again, `ask` = which one is still to be said, `gone` = what the chosen one has no number for now. */
   function preview() {

@@ -152,6 +152,12 @@ export function alsoIn(state, file) {
   for (const { origin: o } of cameFrom(state, file)) if (keys.has(o.key.toLowerCase())) n.set(o.project, (n.get(o.project) || 0) + 1);
   return n.has(file.project) ? [] : [...n].map(([project, k]) => ({ project, n: k })).sort((a, b) => b.n - a.n);
 }
+/** How well a read file suits the quantities the takeoff has from its app: how many would stay as they are, and a half when some have its unit. */
+export function suits(state, file) {
+  const of = new Map(file.items.flatMap((q) => [q.was || q.key, q.key].map((k) => [k.toLowerCase(), q]))), now = (it) => of.get(it.origin.key.toLowerCase());
+  const had = cameFrom(state, file).filter((it) => now(it)?.unit === it.unit);
+  return had.filter((it) => now(it).qty === it.qty).length + (had.length ? 0.5 : 0);
+}
 /** The names of the project's items that a read file has no quantity for: they keep the one they have (an item at 0 counts nothing and is left out). */
 export function leftBehind(state, file) {
   const keys = keysOf(file);
