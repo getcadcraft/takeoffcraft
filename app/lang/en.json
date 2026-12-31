@@ -3754,6 +3754,10 @@
     "one": "1 hatch is left out (it has an area, not a length).",
     "other": "{n} hatches are left out (they have an area, not a length)."
   },
+  "cad.geom.left.scale": {
+    "one": "1 object is left out: its viewport is not at this sheet's scale. Measure it on the Model sheet.",
+    "other": "{n} objects are left out: their viewport is not at this sheet's scale. Measure them on the Model sheet."
+  },
   "cad.geom.approx": {
     "one": "1 is a curve measured in very fine chords (an ellipse, a spline).",
     "other": "{n} are curves measured in very fine chords (ellipses, splines)."

@@ -29,7 +29,7 @@ Zoom, pan, snapping to the drawing's own lines, marks, notes, {{ui:Calibrate}} a
 
 A sheet starts with the scale the drawing gives:
 
-- **A layout** takes the scale of its biggest viewport. A scale such as 1/2" = 1'-0" is named as the preset it is; any other is shown as "From the drawing's viewport: 1" = 2.5'". If a layout has viewports at other scales, the biggest sets the sheet's scale: check the others with {{ui:Check}}.
+- **A layout** takes the scale of its biggest viewport. A scale such as 1/2" = 1'-0" is named as the preset it is; any other is shown as "From the drawing's viewport: 1" = 2.5'". If a layout has viewports at other scales, the biggest sets the sheet's scale: check the others with {{ui:Check}}. {{ui:Measure drawing}} leaves out what is in them.
 - **Model** takes the drawing's units (inches, millimeters, feet…) as its scale, "Drawing units (inches)".
 - **A drawing with no units** (the drawing never said whether a unit is an inch or a millimeter) has no scale: the sheet says "No scale", and measuring on it is refused, as on a PDF with no scale. Counting needs no scale. Give it one with {{ui:Calibrate}}.
 

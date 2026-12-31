@@ -27,4 +27,5 @@ Lines, arcs (any bulge), polylines with bulges and circles are exact: lengths an
 ## What it takes from where
 
 - **Model**: objects in model space. **A layout**: its own lines, and the model objects inside a viewport, scaled through it. An object that crosses a viewport's edge is not offered (it plots clipped); an object two viewports both show is taken once.
+- **A layout with viewports at different scales** (a plan and an enlarged detail): a sheet has one scale, so only what is in the viewports at that scale is offered. Objects in another viewport are left out, and the status bar says so: measure them on **Model**, where everything is at one scale. If you {{ui:Calibrate}} the layout on a length inside a viewport, the sheet's scale is that viewport's.
 - Only layers the sheet shows. Blocks are counted, not measured: see [Count from a drawing](topic:count-from-a-drawing). 3D polylines, meshes, solids and regions are not offered.

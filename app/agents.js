@@ -221,15 +221,17 @@ export async function cadMeasure(model, set, i, { item, layers = null, types = n
   if (it.type !== 'linear' && it.type !== 'area') throw new Error(it.name + ' is a ' + it.type + ' item: measuring from geometry takes a linear or an area item (count with cad_count_add).');
   const key = sheetKey(set.hash, i);
   if (!model.scaleOf(key)) throw new Error('That sheet has no scale: the drawing gives it none (no units or no viewport). The person sets one (Calibrate or a preset) first; lengths and areas are never counted as zero.');
-  const g = Geo.collectGeometry(set, i);
+  const g = Geo.collectGeometry(set, i, { scale: model.scaleOf(key) });
   const L = layers && layers.length ? new Set(layers.map((x) => String(x).toLowerCase())) : null, T = types && types.length ? new Set(types.map((x) => String(x).toUpperCase())) : null, Hs = handles && handles.length ? new Set(handles.map((x) => String(x).toUpperCase())) : null;
-  const picked = g.items.filter((x) => (!L || L.has(String(x.layer).toLowerCase())) && (!T || T.has(x.type)) && (!Hs || Hs.has(String(x.handle).toUpperCase())));
+  const wanted = (x) => (!L || L.has(String(x.layer).toLowerCase())) && (!T || T.has(x.type)) && (!Hs || Hs.has(String(x.handle).toUpperCase()));
+  const picked = g.items.filter(wanted), left = g.other.filter((x) => !x.again && wanted(x)).length;   // left: in a viewport at another scale, and only there
+  if (!picked.length && left) throw new Error('Nothing that matches is at that sheet\'s scale: ' + left + ' matching object' + (left === 1 ? ' is' : 's are') + ' in a viewport at another scale. Measure on the Model sheet.');
   if (!picked.length) throw new Error('Nothing measurable on that sheet matches (' + g.items.length + ' measurable objects in all).');
   const mk = Geo.marksFor(picked, it.type);
   const label = 'Assistant: measure ' + mk.list.length + ' ' + it.type + (mk.list.length === 1 ? ' mark' : ' marks');
   const ids = mk.list.length ? model.addMarks(it.id, mk.list.map((m) => ({ sheet: key, pts: m.pts, holes: m.holes })), label, it.type) : [];
   const q = quantities(model.state).get(it.id);
-  return { item: it.id, name: it.name, picked: picked.length, added: ids.length, skipped: mk.skipped, approximate: mk.approx, ...(Object.keys(g.skipped).length ? { notMeasurable: g.skipped } : {}), ...(g.truncated ? { truncated: true } : {}),
+  return { item: it.id, name: it.name, picked: picked.length, added: ids.length, skipped: mk.skipped, approximate: mk.approx, ...(Object.keys(g.skipped).length ? { notMeasurable: g.skipped } : {}), ...(left ? { notAtSheetScale: left } : {}), ...(g.truncated ? { truncated: true } : {}),
     quantity: r4(itemQty(it, q)), unit: unitLabel(it.unit), ...(ids.length ? { undo: label } : {}) };
 }
 
@@ -395,7 +397,7 @@ export function installAgents(app) {
     C.tool({ name: 'cad_count_add', group: 'edit', rollbackPreview: true, title: 'Count into the takeoff', description: 'Count in the drawing (as cad_count) and put a count mark on each object found, into a count item (item: its id or name) or a new count item (name): one undo step. Counting again adds only the objects not marked yet; two objects drawn on top of each other stay two.',
       inputSchema: obj({ sheet: SHEET, ...CAD_QUERY_SCHEMA, item: { description: 'Name of the count item to put the marks on.', type: 'string', minLength: 1, maxLength: 200 }, name: { description: 'Name of a new count item to make when item does not exist.', type: 'string', minLength: 1, maxLength: 200 } }),
       run: async (a) => { const { sh, set, i } = cadSheet(a.sheet); return { sheet: sh.title, ...(await cadCountAdd(app.model, set, i, a, { item: a.item || null, name: a.name || '' })) }; } });
-    C.tool({ name: 'cad_measure', group: 'edit', rollbackPreview: true, title: 'Measure from a drawing', description: 'Measure a linear or an area item from the drawing\'s own geometry, as the Measure drawing tool does: the lines, arcs, polylines (bulges kept), circles, hatches (holes kept) and solids the sheet shows, filtered by layers, entity types or handles, become one mark each — one undo step. The sheet needs a scale; ellipses and splines are flagged approximate.',
+    C.tool({ name: 'cad_measure', group: 'edit', rollbackPreview: true, title: 'Measure from a drawing', description: 'Measure a linear or an area item from the drawing\'s own geometry, as the Measure drawing tool does: the lines, arcs, polylines (bulges kept), circles, hatches (holes kept) and solids the sheet shows, filtered by layers, entity types or handles, become one mark each — one undo step. The sheet needs a scale; ellipses and splines are flagged approximate. A layout has one scale: objects in a viewport at another one are left out and counted in notAtSheetScale (measure them on the Model sheet).',
       inputSchema: obj({ sheet: SHEET, item: { description: 'Name of the linear or area item to measure for.', type: 'string', minLength: 1, maxLength: 200 }, layers: { description: 'Only objects on these layers.', type: 'array', items: { type: 'string', maxLength: 255 }, maxItems: 200 }, types: { description: 'Only objects of these types (line, poly, arc, circle …).', type: 'array', items: { type: 'string', maxLength: 40 }, maxItems: 40 }, handles: { description: 'Only these object handles.', type: 'array', items: { type: 'string', maxLength: 32 }, maxItems: 100000 } }, ['item']),
       run: async (a) => { const { sh, set, i } = cadSheet(a.sheet); return { sheet: sh.title, ...(await cadMeasure(app.model, set, i, a)) }; } });
   }
