@@ -10,8 +10,8 @@ import { el, icon, ask } from './ui-util.js';
 import { readProject } from './model.js';
 import { formatRate } from './units.js';
 import { jobKey } from './learn.js';
-import { emptyStore, readStore, recordJob, statsOf, find, plan, forget, clear, count, keyOf } from './prices.js';
-import { t } from './i18n.js';
+import { emptyStore, readStore, recordJob, savedDate, statsOf, unitsOf, find, plan, forget, clear, count, keyOf } from './prices.js';
+import { t, locale } from './i18n.js';
 
 const KEY = 'takeoffcraft.prices';
 
@@ -76,26 +76,34 @@ export function mountPrices(ctx) {
     if (!r.ok) { ctx.status(r.error, 10000); await ctx.host.recent.refused(list[0]); return; }
     const key = jobKey(r.state) || ('j' + [...keyOf(r.state.name + list[0].name)].reduce((h, c) => (Math.imul(h ^ c.charCodeAt(0), 16777619) >>> 0), 2166136261).toString(16).padStart(8, '0') + '00000000');
     const was = count(store);
-    const out = recordJob(load(), r.state, key);
-    if (!out.seen) { ctx.status(t('eg68.learn.none', { job: r.state.name }), 9000); return; }
+    const at = savedDate(json), out = recordJob(load(), r.state, key, at, { past: true });   // its place among the jobs is the day it was last saved, not today
+    if (!out.seen && !out.older) { ctx.status(t('eg68.learn.none', { job: r.state.name }), 9000); return; }
     store = out.store; save(store); badge();
-    ctx.status(t('eg68.learn.done', { n: out.seen, job: r.state.name, fresh: count(store) - was }), 12000);
+    ctx.status([
+      out.seen ? t('eg68.learn.done', { n: out.seen, job: r.state.name, fresh: count(store) - was }) : '',
+      out.older ? t('eg68.learn.older', { n: out.older }) : '',
+      !out.seen ? '' : at ? t('eg68.learn.dated', { job: r.state.name, date: new Date(at).toLocaleDateString(locale(), { dateStyle: 'medium' }) }) : t('eg68.learn.undated', { job: r.state.name }),
+    ].filter(Boolean).join(' '), 12000);
     render();
   }
+
+  const summary = (st) => (st.jobs === 1 ? t('eg68.row.one', { last: rates(st.last) }) : t('eg68.row', { last: rates(st.last), median: rates(st.median), n: st.jobs, min: formatRate(st.min), max: formatRate(st.max) }));
 
   function render() {
     if (!dlg) return;
     const names = Object.entries(store.names).sort((a, b) => a[1].name.localeCompare(b[1].name));
+    const words = names.map(([k]) => k.split('|')[0]), twice = new Set(words.filter((w, i) => words.indexOf(w) !== i));
+    const called = (k, r) => (twice.has(k.split('|')[0]) ? r.name + ' · ' + t('type.' + r.type) : r.name);   // the same words on two kinds of item: say which
     const here = model.state.items.filter((it) => it.type !== 'fixed').map((it) => ({ it, f: find(store, it) })).filter((x) => x.f.exact || x.f.similar.length);
     const unpriced = plan(store, model.state.items, { mode: 'last', only: 'unpriced' });
     const rows = here.map(({ it, f }) => {
-      const rec = f.exact || f.similar[0], st = statsOf(rec), unitDiff = st.last.unit && st.last.unit !== it.unit;
+      const rec = f.exact || f.similar[0], st = statsOf(rec, it.unit), unitDiff = st.differs;
       const same = (m) => { const x = m === 'median' ? st.median : st.last; return x.mat === it.mat && x.lab === it.lab; };
       const sub = [
         it.mat || it.lab ? t('eg68.now', { rates: rates(it) }) : t('eg68.noprice'),
-        st.jobs === 1 ? t('eg68.row.one', { last: rates(st.last) }) : t('eg68.row', { last: rates(st.last), median: rates(st.median), n: st.jobs, min: formatRate(st.min), max: formatRate(st.max) }),
+        summary(st),
         f.exact ? '' : t('eg68.similar', { name: rec.name }),
-        unitDiff ? t('eg68.unit', { was: st.last.unit, is: it.unit }) : '',
+        unitDiff ? t('eg68.unit', { was: st.unit, is: it.unit }) : st.others.length ? t('eg68.left', { n: st.others.length, units: [...new Set(st.others)].join(', ') }) : '',
       ].filter(Boolean).join(' ');
       return el('li', { className: 'tc-learn-row', dataset: { pricesItem: it.id } },
         el('div', { className: 'tc-learn-main' }, el('span', { className: 'tc-learn-name' }, it.name), el('span', { className: 'tc-learn-sub' }, sub)),
@@ -103,9 +111,9 @@ export function mountPrices(ctx) {
           small(t('eg68.use.last'), () => useOne(it, 'last', !f.exact), { pricesUseLast: it.id }, unitDiff || same('last')),
           st.jobs > 1 ? small(t('eg68.use.median'), () => useOne(it, 'median', !f.exact), { pricesUseMedian: it.id }, unitDiff || same('median')) : null));
     });
-    const memRows = names.map(([k, r]) => { const st = statsOf(r); return el('li', { className: 'tc-learn-row', dataset: { pricesName: k } },
-      el('div', { className: 'tc-learn-main' }, el('span', { className: 'tc-learn-name' }, r.name), el('span', { className: 'tc-learn-sub' }, (st.jobs === 1 ? t('eg68.row.one', { last: rates(st.last) }) : t('eg68.row', { last: rates(st.last), median: rates(st.median), n: st.jobs, min: formatRate(st.min), max: formatRate(st.max) })) + ' ' + t('eg68.per', { unit: r.unit }))),
-      el('div', { className: 'tc-learn-acts' }, el('button', { type: 'button', className: 'tc-iconbtn btn-icon-cc', title: t('eg68.forget', { name: r.name }), 'aria-label': t('eg68.forget', { name: r.name }), dataset: { pricesForget: k }, onclick: () => change((s) => forget(s, k)) }, icon('trash')))); });
+    const memRows = names.map(([k, r]) => { const name = called(k, r); return el('li', { className: 'tc-learn-row', dataset: { pricesName: k } },
+      el('div', { className: 'tc-learn-main' }, el('span', { className: 'tc-learn-name' }, name), unitsOf(r).map((unit) => el('span', { className: 'tc-learn-sub' }, summary(statsOf(r, unit)) + ' ' + t('eg68.per', { unit })))),
+      el('div', { className: 'tc-learn-acts' }, el('button', { type: 'button', className: 'tc-iconbtn btn-icon-cc', title: t('eg68.forget', { name }), 'aria-label': t('eg68.forget', { name }), dataset: { pricesForget: k }, onclick: () => change((s) => forget(s, k)) }, icon('trash')))); });
     const section = (key, title, intro, list, empty, extra = null) => el('section', { className: 'tc-learn-sec', dataset: { pricesSec: key } }, el('h3', { className: 'tc-learn-h3' }, title), intro ? el('p', { className: 'tc-learn-intro' }, intro) : null, extra, list.length ? el('ul', { className: 'tc-learn-list' }, list) : el('p', { className: 'tc-learn-empty' }, empty));
     const on = el('input', { type: 'checkbox', checked: !store.off, dataset: { pricesOn: '' }, onchange: (e) => change((s) => ({ ...s, off: !e.target.checked })) });
     dlg.replaceChildren(
@@ -125,7 +133,7 @@ export function mountPrices(ctx) {
 
   /** What the assistant's tools drive (the same list and the same Use). */
   const drive = {
-    list: () => model.state.items.filter((it) => it.type !== 'fixed').map((it) => { const f = find(store, it), rec = f.exact || f.similar[0]; if (!rec) return null; const st = statsOf(rec); return { id: it.id, name: it.name, unit: it.unit, exact: !!f.exact, remembered: rec.name, jobs: st.jobs, last: st.last, typical: st.median, lowestTotal: st.min, highestTotal: st.max, now: { mat: it.mat, lab: it.lab }, unitDiffers: !!(st.last.unit && st.last.unit !== it.unit) }; }).filter(Boolean),
+    list: () => model.state.items.filter((it) => it.type !== 'fixed').map((it) => { const f = find(store, it), rec = f.exact || f.similar[0]; if (!rec) return null; const st = statsOf(rec, it.unit); return { id: it.id, name: it.name, unit: it.unit, exact: !!f.exact, remembered: rec.name, jobs: st.jobs, last: st.last, typical: st.median, lowestTotal: st.min, highestTotal: st.max, now: { mat: it.mat, lab: it.lab }, unitDiffers: st.differs, jobsInOtherUnits: st.others.length }; }).filter(Boolean),
     plan: (o) => { const p = plan(store, model.state.items, o); return { items: p.map((x) => ({ id: x.id, name: x.name, from: x.from, patch: x.patch, jobs: x.jobs })), skipped: p.skipped }; },
     apply: (o, label) => { const p = plan(store, model.state.items, o); if (!p.length) return 0; model.updateItems(p.map(({ id, patch }) => ({ id, patch })), label); return p.length; },
     count: () => count(store),
