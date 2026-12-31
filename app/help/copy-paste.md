@@ -27,7 +27,7 @@ With several marks selected, the right panel shows **Selected marks**: how many 
 
 In the same takeoff, pasted marks go on the **same items**, so their quantities add to those items. In another takeoff (another tab, or after {{ui:New}}), an item with the same name and type is used; otherwise the item is added with its assembly. If the name is taken by an item of another type, the added item is called "(name) (copy)".
 
-Copy [back-outs](topic:measure-areas#back-outs-columns-shafts-and-openings-taken-out-of-several-items) together with the areas they come out of. A back-out item added to another takeoff takes area out of the items you copied with it, and of no others. Copied without them, the added item takes nothing out until you tick items under **Takes area out of** in its settings; the status bar says so.
+Copy [back-outs](topic:measure-areas#back-outs-columns-shafts-and-openings-taken-out-of-several-items) together with the areas they come out of. A back-out item added to another takeoff takes area out of the items you copied with it, and of no others. Copied without them, it goes by the back-out of the same name in that takeoff. If there is none, it takes nothing out until you tick items under **Takes area out of** in its settings; the status bar says so.
 
 Pasted marks go in the bid area chosen at the top of the {{ui:Items}} panel (or in none). See [Bid areas](topic:bid-areas).
 

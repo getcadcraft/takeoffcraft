@@ -168,6 +168,11 @@ const reopened = (t) => { const r = readProject(JSON.parse(JSON.stringify(t.toJS
   tabB.startPaste(false);
   ok(of(b, 'Columns') === '' && tabB.last() === 'Added "Columns". Nothing yet: "Columns".', 'Paste in another tab: it comes out of nothing, and the status says so', [of(b, 'Columns'), tabB.last()]);
 
+  const own = takeoff(), tabOwn = tab(own);
+  area(own, 'Floor', ROOM); backout(own, 'Columns', [area(own, 'Ceiling', ROOM)]);
+  tabOwn.startPaste(false);
+  ok(of(own, 'Columns (copy)') === 'Ceiling' && areas(own) === 'Floor 200, Ceiling 200, Columns 0, Columns (copy) 0' && !tabOwn.last().includes('Nothing yet'), 'Paste where there is a back-out of that name: it goes by that one', [of(own, 'Columns (copy)'), areas(own)]);
+
   const { t: d } = first(), tabD = tab(d), e = takeoff(), tabE = tab(e);
   area(e, 'Ceiling', ROOM);
   tabD.copySelection();
