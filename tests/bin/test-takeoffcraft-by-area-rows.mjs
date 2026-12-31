@@ -186,9 +186,9 @@ const spot = (t, item, area) => t.addMark({ item, sheet: SHEET, pts: [{ x: 5, y:
   ], 'the alternate, the base bid and what the alternate adds to it');
 
   // the rows as the page uses them: a click on an item's row picks it and its area; a part is marked as one, for its look and the "no rate" flag
-  const { rows, app, picked } = draw(t), [item, part] = rows;
+  const { rows, app, picked } = draw(t), [item, part] = rows, { click } = item.on;
   eq([item.className, item.dataset.qtyRow, item.dataset.qtyArea], ['is-item', lights, alt], 'an item row is marked as before');
-  item.on.click();
+  click();
   eq([picked, app.curArea], [[lights], alt], 'and a click on it still picks the item and makes its area the current one');
   const c = t.item(lights).components[0].id;
   eq([part.className, part.dataset.qtyComp, part.dataset.qtyArea, 'qtyRow' in part.dataset, 'click' in part.on], ['is-comp', lights + ':' + c, alt, false, false], 'a part row is one of By item\'s parts, with its area');
