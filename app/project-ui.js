@@ -35,8 +35,8 @@ export function mountProject(ctx) {
     if (!r.ok) { status(r.error, 10000); await opts.onRefused?.(file); return; }   // Owner 2026-11-28: a file this app could not open leaves Recent files (host.recent.refused)
     const m = matchFiles(model.state.files, files);
     const msg = [t('open.project.done', { file: file.name, items: t('n.items', { n: model.state.items.length }), marks: t('n.marks', { n: model.state.marks.length }) })];
+    for (const w of r.warnings) msg.push(w);   // before the PDFs to open: the status bar cuts a long line, and those are listed under Sheets too
     if (m.missing.length || m.changed.length) msg.push(t('open.project.pdfs'));
-    for (const w of r.warnings) msg.push(w);
     status(msg.join(' '), 12000);
   }
   /** 0.8 SU.882: an IFC 4.3 file (roads, rails, bridges, earthworks …) becomes a quantities file: a count per class and predefined type, and the lengths, areas and volumes the file states. */
@@ -136,7 +136,7 @@ export function mountProject(ctx) {
     const m = matchFiles(missing, files);
     ui.missing.append(el('div', { className: 'tc-missing' },
       el('p', {}, t('missing.text')),
-      el('ul', {}, missing.map((f) => el('li', {}, t(m.changed.some((c) => c.want.hash === f.hash) ? 'missing.file.changed' : 'missing.file', { file: f.name, size: bytes(f.size) }))))));
+      el('ul', {}, missing.map((f) => el('li', {}, !f.size ? f.name : t(m.changed.some((c) => c.want.hash === f.hash) ? 'missing.file.changed' : 'missing.file', { file: f.name, size: bytes(f.size) }))))));
   }
 
   return { confirmDiscard, openProject, importIfcFile, importQuantityFile, loadProject, saveProject, saveOlder, renderMissing };
