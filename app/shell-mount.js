@@ -41,6 +41,10 @@ function lessonsOf(tc) {
   };
 }
 
+/** The shell's modules whose data the takeoff's file holds, each with its key there and what it holds now. */
+const stores = () => Object.entries({ calcs: window.ccCalc?.calcs, reasons: window.ccReasons?.reasons, docinfo: window.ccDocInfo?.info }).filter(([, s]) => s);
+const held = (s) => (s.empty() ? '' : JSON.stringify(s.save()));
+
 /** What TakeoffCraft hands over (the doc's table, § 3). */
 export function takeoffHost(tc) {
   const model = tc.model;
@@ -49,8 +53,17 @@ export function takeoffHost(tc) {
   const ASSIST = () => assistantPrefs(getHost({ app: 'takeoffcraft' }));
   const host = {
     control: tc.control,
-    // one undo step: the module's changes (and what file.set writes) are kept in the model's snapshot
-    step: (label, fn) => { inStep = true; try { return model.change(label, () => fn()); } finally { inStep = false; } },
+    // one undo step: the module's changes (and what file.set writes) are kept in the model's snapshot. A module writes to the file a moment
+    // after its change, outside the step, so the step is told here which modules it changed: Undo takes those back (model.js OUTSIDE)
+    step: (label, fn) => {
+      const was = stores().map(([key, s]) => [key, s, held(s)]);
+      inStep = true;
+      try {
+        const r = model.change(label, () => fn());
+        if (r !== false) model.undoStack.at(-1).own.push(...was.filter(([, s, old]) => held(s) !== old).map(([key]) => key));
+        return r;
+      } finally { inStep = false; }
+    },
     file: {
       set: (key, json) => {
         seen[key] = JSON.stringify(json ?? null);

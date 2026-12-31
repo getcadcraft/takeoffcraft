@@ -46,8 +46,7 @@ export function mountFiles(ctx) {
           if (files.some((x) => x.hash === hash)) { status(t('open.already', { file: f.name })); continue; }
           const set = await ST.cadMod.openCad(data, f.name, { hash, readers: await ST.cadMod.defaultReaders() });
           files.push({ ...set, bytes: data });
-          model.addFile({ hash: set.hash, name: set.name, size: set.size, pages: set.pages.length });
-          if (model.state.name === 'Takeoff' && !model.state.items.length) model.state.name = f.name.replace(CAD_RE, '');   // i18n-ignore
+          if (model.addFile({ hash: set.hash, name: set.name, size: set.size, pages: set.pages.length })) model.nameAfterPlan(f.name.replace(CAD_RE, ''));
           applyDrawingScales(set);
           if (set.cad.warnings.length) status(set.cad.warnings.join(' '), 12000);
           first ??= sheetKey(set.hash, 0);
@@ -59,9 +58,7 @@ export function mountFiles(ctx) {
         if (emb) { set.hash = emb.standsFor; embedded ??= { ...emb, file: f.name }; }
         if (files.some((x) => x.hash === set.hash)) { status(t('open.already', { file: f.name })); set.doc.destroy(); continue; }
         files.push({ ...set, bytes: data });
-        model.addFile({ hash: set.hash, name: set.name, size: set.size, pages: set.pages.length });
-        // 'Takeoff' is the default name a new takeoff carries in its file (not a UI string)
-        if (model.state.name === 'Takeoff' && !model.state.items.length) model.state.name = f.name.replace(/\.pdf$/i, '');   // i18n-ignore
+        if (model.addFile({ hash: set.hash, name: set.name, size: set.size, pages: set.pages.length })) model.nameAfterPlan(f.name.replace(/\.pdf$/i, ''));
         first ??= sheetKey(set.hash, 0);
       } catch (err) {
         console.error(err);
