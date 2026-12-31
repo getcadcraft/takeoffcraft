@@ -166,13 +166,15 @@ export function mountCountAll(ctx) {
 
   /** The marks a click on Add would make: [{ entry, name, item, marks, already }] (nothing changes). */
   const planNow = () => planItems(st.entries, st.live, model.state.items, model.state.marks.filter((m) => m.kind === 'count'), 1);
+  const alreadyIn = (plan) => plan.reduce((a, p) => a + p.already, 0);
 
   function accept(label = null) {
     if (!st || st.phase !== 'results') return null;
     const s = st;
-    const plan = planItems(s.entries, s.live, model.state.items, model.state.marks.filter((m) => m.kind === 'count'), 1);
+    const all = planNow(), already = alreadyIn(all), plan = all.filter((p) => p.marks.length);
     const n = plan.reduce((a, p) => a + p.marks.length, 0);
-    if (!plan.length) { close(); return null; }
+    if (!all.length) { close(); return null; }
+    if (!n) return null;                           // every spot has its mark: no empty undo step, and the panel stays and says so
     const groups = plan.map((p) => {
       const e = s.entries.find((x) => x.id === p.entry);
       return p.item ? { item: p.item, list: p.marks.map((m) => ({ ...m, ...ctx.inArea() })) } : { create: { name: p.name }, list: p.marks.map((m) => ({ ...m, ...ctx.inArea() })), e };
@@ -185,8 +187,8 @@ export function mountCountAll(ctx) {
     });
     close();
     if (out[0]) ctx.setActive(out[0].item);
-    ctx.status(t('eg67.added', { n, items: plan.length, mod: ctx.modKey }), 9000);
-    return { n, items: plan.length };
+    ctx.status(t('eg67.added', { n, items: plan.length, mod: ctx.modKey }) + (already ? ' ' + t('eg67.already', { n: already }) : ''), 9000);
+    return { n, items: plan.length, already };
   }
 
   function close() {
@@ -242,13 +244,14 @@ export function mountCountAll(ctx) {
       if (st.running) renderProgress();
       return;
     }
-    const nLive = st.tal.all;
+    const nLive = st.tal.all, plan = planNow(), already = alreadyIn(plan), nAdd = plan.reduce((a, p) => a + p.marks.length, 0);
     panel.replaceChildren(
       el('h2', { className: 'tc-learn-h3' }, t('eg67.h')),
       el('p', { className: 'tc-learn-intro', dataset: { caSummary: '' } }, t('eg67.found', { n: nLive, sheets: t('ac.sheets', { n: st.tal.sheets.length }), s: Math.max(0.1, Math.round(st.ms / 100) / 10) }) + (st.skipped ? ' ' + t('eg67.skipped', { n: st.skipped }) : '')),
       el('label', { className: 'tc-learn-field' }, t('eg67.level', { pct: Math.round(st.th * 100) }),
         el('input', { type: 'range', min: String(FLOOR), max: '1', step: '0.01', value: String(st.th), dataset: { caLevel: '' }, oninput: (ev) => { st.th = Number(ev.target.value); decideNow(); render(); ctx.overlay(); } })),
       st.mixed.size ? el('p', { className: 'tc-learn-note', role: 'note' }, [...st.mixed].map(([k, c]) => t('eg67.mixed', { a: nameOf(k.split('|')[0]), b: nameOf(k.split('|')[1]), n: c })).join(' ')) : '',
+      already ? el('p', { className: 'tc-learn-note', role: 'note', dataset: { caAlready: '' } }, t('eg67.already', { n: already })) : '',
       el('ul', { className: 'tc-learn-list' }, st.entries.filter((e) => e.on && !e.problem).map((e) => el('li', { className: 'tc-learn-row', dataset: { caResult: e.id } },
         thumb(e),
         el('div', { className: 'tc-learn-main' },
@@ -256,7 +259,7 @@ export function mountCountAll(ctx) {
           el('span', { className: 'tc-learn-sub' }, sheetLinks(e.id, st.tal, order, titleOf).slice(0, 40).map((l) => el('button', { type: 'button', className: 'btn-link-cc tc-ca-link', dataset: { caSheet: l.sheet }, title: t('eg67.go', { sheet: l.title }),
             onclick: () => { ctx.showSheet(l.sheet); } }, t('eg67.sheetn', { title: l.title, n: l.n })))))))),
       el('div', { className: 'tc-learn-top' },
-        el('button', { type: 'button', className: 'btn-plot btn-sm-cc', dataset: { caAdd: '' }, disabled: !nLive, onclick: () => accept() }, t('eg67.add', { n: nLive })),
+        el('button', { type: 'button', className: 'btn-plot btn-sm-cc', dataset: { caAdd: '' }, disabled: !nAdd, onclick: () => accept() }, t('eg67.add', { n: nAdd })),
         small(t('ac.discard'), () => { close(); ctx.status(t('ac.discarded')); }, { caDiscard: '' })));
   }
   const nameOf = (id) => st?.entries.find((e) => e.id === id)?.name || id;
@@ -292,7 +295,10 @@ export function mountCountAll(ctx) {
     return true;
   }
 
-  model.on((why) => { if (why === 'load' && st) close(); });
+  model.on((why) => {
+    if (why === 'load' && st) close();
+    else if (why === 'change' && st?.phase === 'results') render();   // a mark made, deleted or undone meanwhile: what is left to add changes
+  });
 
   /** What the assistant's tools drive: the same panel, the same run, the same Add (rule 34). */
   const drive = {
