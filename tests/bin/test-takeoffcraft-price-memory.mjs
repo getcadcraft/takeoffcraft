@@ -28,6 +28,8 @@ const job = (plan, items) => {
 };
 const save = (store, state, at) => P.recordJob(store, state, jobKey(state), at).store;
 const learn = (store, state, at) => P.recordJob(store, state, jobKey(state), at, { past: true });
+/** The memory as a version before this one left it: it did not note which dates are known to be the day of a save. */
+const asReleased = (store) => { const s = JSON.parse(JSON.stringify(store)); for (const r of Object.values(s.names)) for (const o of r.obs) delete o.dated; return s; };
 const item = (name, type, unit, more = {}) => ({ id: 'i1', name, type, unit, mat: 0, lab: 0, waste: 0, ...more });
 const day = (d) => d + 'T12:00:00.000Z';
 
@@ -72,7 +74,7 @@ const day = (d) => d + 'T12:00:00.000Z';
   eq(last(learn(thisYear, old, '').store), { mat: 30000, lab: 10000 }, 'a file without a date is never the last job');
 
   // learned by an earlier version, so dated the moment it was learned: picking the file again puts it right
-  const wrong = save(thisYear, old, day('2026-12-20'));
+  const wrong = asReleased(save(thisYear, old, day('2026-12-20')));
   eq(last(wrong), { mat: 18000, lab: 6000 }, '(the old job is taken for the last one)');
   r = learn(wrong, old, day('2024-05-06'));
   eq([r.seen, r.changed, last(r.store)], [1, 1, { mat: 30000, lab: 10000 }], 'learning the same file again corrects its date');
@@ -82,6 +84,17 @@ const day = (d) => d + 'T12:00:00.000Z';
   // an older copy of a job that is already remembered
   r = learn(thisYear, job('a', tile(20000, 5000)), day('2026-03-01'));
   eq([r.seen, r.changed, r.older, last(r.store)], [0, 0, 1, { mat: 30000, lab: 10000 }], 'an older copy of the same job does not replace its newer price, and that is counted');
+  // the same with an unchanged price: the job stays where it is, in whatever order its copies are learned
+  {
+    const two = save(save(P.emptyStore(), old, day('2026-09-01')), job('a', tile(30000, 10000)), day('2026-11-01'));
+    for (const at of [day('2026-05-01'), '']) {
+      r = learn(two, job('a', tile(30000, 10000)), at);
+      eq([r.seen, r.older, r.store], [0, 1, two], 'an older copy with the same price does not make the job older (' + (at || 'no date') + ')');
+    }
+    r = learn(learn(P.emptyStore(), job('a', tile(30000, 10000)), day('2026-05-01')).store, job('a', tile(30000, 10000)), day('2026-11-01'));
+    eq([r.changed, P.statsOf(r.store.names['carpet tile']).at], [1, day('2026-11-01')], 'a newer copy with the same price makes it newer');
+    eq(P.readStore(JSON.parse(JSON.stringify(two))), two, 'the known dates are read back');
+  }
   // a save in the app always replaces its own, also when the clock was set back
   eq(last(save(thisYear, job('a', tile(31000, 10000)), day('2026-10-01'))), { mat: 31000, lab: 10000 }, 'saving the job again with a new price replaces its own');
 
@@ -169,7 +182,7 @@ const day = (d) => d + 'T12:00:00.000Z';
   eq(await learnFile('Shop', 'b', day('2024-05-06'), [area('Sheet vinyl', 'SF', 10000), area('Carpet tile', 'SF', 18000), base('count', 250000)]),
     'Remembered the prices of 3 items from Shop (1 new). Shop was last saved on May 6, 2024, and its prices count from that day.', 'the status line says the date the prices count from');
   eq(await learnFile('Office', 'a', day('2025-01-02'), [area('Carpet tile', 'SF', 27000)]),
-    '1 item keeps its newer remembered prices. Office was last saved on Jan 2, 2025, and its prices count from that day.', 'and says when an older copy changes nothing');
+    '1 item keeps its newer remembered prices.', 'and says when an older copy changes nothing');
   eq(await learnFile('Undated', 'c', 'some day', [area('Rug', 'SF', 20000)]),
     'Remembered the price of 1 item from Undated (1 new). Undated does not say when it was saved, so its prices count as the oldest.', 'a file without a date');
 

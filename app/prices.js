@@ -7,9 +7,10 @@
  * network: it reads only your saved takeoffs (or a past takeoff file you point it at) and the page keeps the list in this browser
  * or Studio's storage next to the price Library (library.js), where you can see it, change a price, forget a name or clear it all.
  *
- *   emptyStore()                                   → { v: 1, off: false, names: { key: { name, type, unit, obs: [{ job, at, mat, lab, waste, unit }] } } }
+ *   emptyStore()                                   → { v: 1, off: false, names: { key: { name, type, unit, obs: [{ job, at, mat, lab, waste, unit, dated? }] } } }
  *   readStore(json) / writeStore(store)            validated both ways (untrusted storage)
- *                                                    (a second type under the same words is kept under 'key|type': a build before that passes over it)
+ *                                                    (a second type under the same words is kept under 'key|type': a build before that passes over it;
+ *                                                    dated = `at` is known to be the day the job was saved: a build before that also wrote the moment a file was learned)
  *   recordJob(store, state, jobKey, at, { past })  → { store, seen, changed, older }  the takeoff's priced, used items become this job's observations
  *   savedDate(json)                                → when a takeoff file was last saved, as an ISO date; '' when it does not say
  *   statsOf(rec, unit)                             → { unit, differs, last, median, min, max, jobs, at, others }  the jobs in that unit; rates in the model's integer rate units
@@ -44,7 +45,7 @@ export function readStore(json) {
     const obs = [];
     for (const o of r.obs.slice(-OBS_MAX)) {
       if (!o || typeof o !== 'object' || !JOB_RE.test(o.job) || !(num(o.mat) || num(o.lab))) continue;
-      obs.push({ job: o.job, at: typeof o.at === 'string' ? o.at.slice(0, 24) : '', mat: num(o.mat), lab: num(o.lab), waste: num(o.waste), unit: typeof o.unit === 'string' ? o.unit.slice(0, 8) : '' });
+      obs.push({ job: o.job, at: typeof o.at === 'string' ? o.at.slice(0, 24) : '', mat: num(o.mat), lab: num(o.lab), waste: num(o.waste), unit: typeof o.unit === 'string' ? o.unit.slice(0, 8) : '', ...(o.dated === true ? { dated: true } : {}) });
     }
     if (!obs.length) continue;
     s.names[k] = { name, type: r.type, unit: typeof r.unit === 'string' ? r.unit.slice(0, 8) : obs[obs.length - 1].unit, obs };
@@ -68,8 +69,8 @@ export function savedDate(json, now = Date.now()) {
 
 /**
  * This takeoff (one job, `jobKey` from learn.js: its plan files) becomes observations; saving it again replaces its own.
- * past = a takeoff file learned from, `at` its savedDate: it takes its place among the jobs by that date (also when it was remembered with
- * another one) and never replaces a newer price. older = its items left out because the memory has only newer prices for them.
+ * past = a takeoff file learned from, `at` its savedDate: it takes its place among the jobs by that date and never replaces a newer price of its
+ * job, nor makes an unchanged one older, unless that one's date is not known to be right (not `dated`). older = its items left out for that.
  */
 export function recordJob(store, state, jobKey, at = new Date().toISOString(), { past = false } = {}) {
   const out = readStore(writeStore(store));
@@ -84,12 +85,12 @@ export function recordJob(store, state, jobKey, at = new Date().toISOString(), {
       if (Object.keys(out.names).length >= NAMES_MAX) continue;
       rec = out.names[key] = { name: clean(it.name), type: it.type, unit: it.unit, obs: [] };
     }
-    const o = { job: jobKey, at, mat: num(it.mat), lab: num(it.lab), waste: num(it.waste), unit: it.unit };
+    const o = { job: jobKey, at, mat: num(it.mat), lab: num(it.lab), waste: num(it.waste), unit: it.unit, ...(at ? { dated: true } : {}) };
     const i = rec.obs.findIndex((x) => x.job === jobKey);
     if (i >= 0) {
       const p = rec.obs[i], same = p.mat === o.mat && p.lab === o.lab && p.waste === o.waste && p.unit === o.unit;
-      if (same && (!past || !at || p.at === at)) { seen++; continue; }
-      if (past && !same && p.at > at) { older++; continue; }
+      if (same && (!past || p.at === at)) { seen++; continue; }
+      if (past && p.at > at && (!same || !at || p.dated)) { older++; continue; }
       rec.obs.splice(i, 1);
     } else if (past && rec.obs.length >= OBS_MAX && rec.obs[0].at > at) { older++; continue; }
     rec.obs.push(o); seen++; changed++;

@@ -82,7 +82,7 @@ export function mountPrices(ctx) {
     ctx.status([
       out.seen ? t('eg68.learn.done', { n: out.seen, job: r.state.name, fresh: count(store) - was }) : '',
       out.older ? t('eg68.learn.older', { n: out.older }) : '',
-      at ? t('eg68.learn.dated', { job: r.state.name, date: new Date(at).toLocaleDateString(locale(), { dateStyle: 'medium' }) }) : t('eg68.learn.undated', { job: r.state.name }),
+      !out.seen ? '' : at ? t('eg68.learn.dated', { job: r.state.name, date: new Date(at).toLocaleDateString(locale(), { dateStyle: 'medium' }) }) : t('eg68.learn.undated', { job: r.state.name }),
     ].filter(Boolean).join(' '), 12000);
     render();
   }
