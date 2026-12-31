@@ -190,6 +190,22 @@ const extrasCtx = (s) => ({ areas: areaIds(s), groups: new Set((s.groups || []).
 const repeatOk = (n) => Number.isInteger(n) && n >= 1 && n <= LIMITS.repeat;
 const clone = (v) => JSON.parse(JSON.stringify(v));
 
+/**
+ * What is also written outside an undo step: opening a plan lists it and can name the takeoff, Save as names it, stepping through the
+ * marks to check ticks them as seen, and the shell keeps its calc sheets, design reasons and drawing details here. Undo and Redo leave
+ * these as they are now, except where the step itself wrote them (Accept all; an assistant's calc row; Save in Design reasons or Drawing details).
+ */
+const OUTSIDE = ['files', 'name', 'reviewed', 'calcs', 'reasons', 'docinfo'];
+/** The marks seen after a step back or forward: the ticks there are now, and a mark back at figures it was seen with before is seen. */
+function seenAfter(marks, now = {}, kept = {}) {
+  const out = {};
+  for (const m of marks) {
+    const tick = kept[m.id] && kept[m.id] !== now[m.id] && kept[m.id] === markSig(m) ? kept[m.id] : now[m.id];
+    if (tick) out[m.id] = tick;
+  }
+  return Object.keys(out).length ? out : undefined;
+}
+
 export class Takeoff {
   constructor(state = emptyState()) {
     this.state = state;
@@ -210,13 +226,14 @@ export class Takeoff {
   /** One undoable edit. fn(state) mutates; returning false cancels it (nothing recorded). */
   change(label, fn) {
     if (this.state.handover) { this.emit('refused'); return false; }   // MW.446: a handed-over takeoff opens read only: every edit comes through here, and is refused with one message
-    const before = clone(this.state);
+    const before = clone(this.state), was = OUTSIDE.map((k) => this.state[k]);
     let r;
     try { r = fn(this.state); } catch (err) { this.state = before; throw err; }
     if (r === false) { this.state = before; return false; }
     // 0.10 BK.62: an edit that changes any figure of a signed-off estimate clears the sign-off (inside this undo step: undo brings both back)
     if (this.state.signoff && !signoffHolds(this.state)) { this.cleared = this.state.signoff; delete this.state.signoff; } else this.cleared = null;
-    this.undoStack.push({ label, before });
+    // own: what it wrote of OUTSIDE itself. By content: an edit called off inside this one puts a copy of the state in place
+    this.undoStack.push({ label, before, own: OUTSIDE.filter((k, i) => this.state[k] !== was[i] && JSON.stringify(this.state[k]) !== JSON.stringify(before[k])) });
     if (this.undoStack.length > 300) this.undoStack.shift();
     this.redoStack = [];
     this.version++;
@@ -226,20 +243,28 @@ export class Takeoff {
   undo() {
     const s = this.undoStack.pop();
     if (!s) return null;
-    this.redoStack.push({ label: s.label, before: clone(this.state) });
-    this.state = { ...s.before, files: this.state.files };   // the list of plans is not part of a step (addFile): it stays as it is
-    this.version++;
-    this.emit('change');
+    this.redoStack.push({ label: s.label, before: clone(this.state), own: s.own });
+    this.goTo(s);
     return s.label;
   }
   redo() {
     const s = this.redoStack.pop();
     if (!s) return null;
-    this.undoStack.push({ label: s.label, before: clone(this.state) });
-    this.state = { ...s.before, files: this.state.files };
+    this.undoStack.push({ label: s.label, before: clone(this.state), own: s.own });
+    this.goTo(s);
+    return s.label;
+  }
+  /** The state kept for a step, with the values of OUTSIDE that the step did not write itself as they are now. */
+  goTo(s) {
+    const now = this.state, next = s.before;
+    for (const k of OUTSIDE) {
+      if (s.own.includes(k)) continue;
+      const v = k === 'reviewed' ? seenAfter(next.marks, now.reviewed, next.reviewed) : now[k];
+      if (v === undefined) delete next[k]; else next[k] = v;
+    }
+    this.state = next;
     this.version++;
     this.emit('change');
-    return s.label;
   }
   get canUndo() { return this.undoStack.length > 0; }
   get canRedo() { return this.redoStack.length > 0; }
@@ -265,6 +290,10 @@ export class Takeoff {
     // not an undo step: opening a PDF is not an edit of the takeoff
     this.state.files.push({ hash: f.hash, name: f.name, size: f.size, pages: f.pages });
     return true;
+  }
+  /** A new takeoff takes the name of the first plan opened in it, also when it has items already. For a plan addFile has just listed; no undo step either. */
+  nameAfterPlan(name) {
+    if (this.state.name === 'Takeoff' && this.state.files.length === 1 && !this.state.handover) this.state.name = name;   // i18n-ignore: the default name a new takeoff carries in its file
   }
   /** A sheet's floor elevation in feet for stacking in 3D (T4); null takes it out of the stack. */
   setLevel(sheet, elevFt) {
