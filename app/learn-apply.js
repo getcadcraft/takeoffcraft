@@ -6,7 +6,7 @@
  */
 
 import { normalItem, readExtras, kindsOf, LIMITS } from "./model.js";
-import { readClip, scaleProblem, sizeProblem, freeName } from "./clipboard.js";
+import { readClip, scaleProblem, sizeProblem, freeName, linkBackouts } from "./clipboard.js";
 import { saveRepeat, repeatUsed, setPlan, emptyLearn } from "./learn.js";
 import { t } from "./i18n.js";
 
@@ -66,6 +66,7 @@ export function repeatOnSheets(model, clip, keys, { wire = null, learn = null, l
       map.set(ci.id, id);
       added.push(id);
     }
+    linkBackouts(s, clip.items, map, added);
     if (s.marks.length + clip.marks.length * keys.length > LIMITS.marks) throw new Error(t('err.marks.many'));
     const areas = new Set((s.areas || []).map((a) => a.id));
     let n = 0;

@@ -19,7 +19,8 @@
  * matches the one they were copied from (`scaleProblem`); counts paste anywhere. "Paste in place"
  * keeps the PDF coordinates, so it also needs a sheet of the same size (`sizeProblem`).
  * `pasteClip` is ONE undo step (model.change): marks go onto the item of the same name and type when the
- * takeoff has one, otherwise the item is added with its assembly.
+ * takeoff has one, otherwise the item is added with its assembly. A back-out's list of items goes by the items it was
+ * copied with, never by their ids (`linkBackouts`).
  */
 
 import { FORMAT, LIMITS, readProject, normalItem, markExtras, readExtras, MARK_EXTRAS, kindsOf } from './model.js';
@@ -180,6 +181,31 @@ export function freeName(name, items) {
 }
 
 /**
+ * The items a pasted back-out takes area out of. The copied item names them (`backoutOf`) by their ids in the takeoff it came
+ * from; the same ids are other items here, so they are read through `map` (copied id → id here):
+ *   - a back-out this paste added comes out of the items copied with it;
+ *   - one that was here already is used as it is, and also comes out of those of them that this paste added;
+ *   - one added without any of its items (Duplicate item, Copy item) comes out of the same items as the back-out of its name
+ *     here. With none here it comes out of nothing: no item is picked for it, and the caller says so.
+ * s: the state being edited; items: the clip's items; added: the ids of the items this paste added.
+ */
+export function linkBackouts(s, items, map, added) {
+  const at = new Map(s.items.map((i) => [i.id, i])), isNew = new Set(added);
+  const takes = (id) => at.get(id)?.type === 'area' && !at.get(id).backout;       // what readProject keeps: area items that are not back-outs
+  for (const id of added) if (at.get(id).backout) at.get(id).backoutOf = [];
+  for (const ci of items) {
+    const it = at.get(map.get(ci.id));
+    if (!ci.backout || !it?.backout) continue;
+    let of = ci.backoutOf.map((id) => map.get(id)).filter((id) => takes(id) && (isNew.has(it.id) || isNew.has(id)));
+    if (!of.length && isNew.has(it.id)) {
+      const same = (i) => !isNew.has(i.id) && i.backout && i.name === ci.name;
+      of = (s.items.find((i) => i.id === ci.id && same(i)) || s.items.find(same))?.backoutOf.filter(takes) || [];
+    }
+    it.backoutOf = [...new Set([...it.backoutOf, ...of])];
+  }
+}
+
+/**
  * Paste the clip onto `sheet`, moved by (dx, dy) PDF units, as ONE undo step.
  * Marks go onto the takeoff's item of the same name and type (the same item when it was copied from this
  * takeoff); missing items are added with their assembly. A clip of items only adds copies of the items.
@@ -208,6 +234,7 @@ export function pasteClip(model, clip, { sheet = null, dx = 0, dy = 0, label = '
       map.set(ci.id, id);
       out.items.push(id);
     }
+    linkBackouts(s, clip.items, map, out.items);
     if (s.marks.length + clip.marks.length > LIMITS.marks) throw new Error(t('err.marks.many'));
     const mv = (p) => {
       const q = { x: p.x + dx, y: p.y + dy };

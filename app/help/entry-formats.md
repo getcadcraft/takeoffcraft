@@ -80,6 +80,10 @@ Extended amounts (material, labor, totals) are worked out to the cent: quantity 
 
 Up to two decimals, from 0% to 1000%. Messages: "Type a percentage like 10 or 7.5." or "Waste above 1000% is not allowed."
 
+## Markup percent
+
+The percents of the [bid summary](topic:bid-summary) (labor burden, sales tax, overhead, profit and bond) are typed the same way, with up to four decimals: `8.875` is 8.875%. If you type more, the box shows the percent rounded to four decimals, with the message "Rounded to 8.8751 %: a markup percent has up to four decimals."
+
 ## Names and units
 
 - Item and component names: up to 200 characters.

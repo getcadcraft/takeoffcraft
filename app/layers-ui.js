@@ -20,11 +20,11 @@ export function mountLayers(ctx) {
     const box = layersMenu.querySelector('[data-layers-list]');
     const cad = ST.cur.file.cad, ix = cad.index(), here = cad.sheets[ST.cur.info.index];
     const counts = new Map();
-    for (const e of ST.cadMod.sheetRefs(here, ix)) counts.set(e.ref.layer, (counts.get(e.ref.layer) || 0) + 1);
+    for (const e of ST.cadMod.sheetRefs(here, ix)) if (!e.ref.again) counts.set(e.ref.layer, (counts.get(e.ref.layer) || 0) + 1);
     const names = [...new Set([...cad.drawing.layers.map((l) => l.name), ...counts.keys()])].sort((a, b) => a.localeCompare(b, undefined, { numeric: true }));
     const change = (name, on) => {
-      const fileHidden = !!(ix.layers.get(name)?.off || ix.layers.get(name)?.frozen);
-      if (on === !fileHidden) cad.layerOverride.delete(name); else cad.layerOverride.set(name, on);
+      cad.layerOverride.delete(name);
+      if (ST.cadMod.layerShown(cad, name) !== on) cad.layerOverride.set(name, on);   // not what the file says: a choice of its own
       view.rerender(); renderLayers();
     };
     box.replaceChildren(
@@ -34,8 +34,8 @@ export function mountLayers(ctx) {
       el('p', { className: 'tc-layers-note' }, t('cad.layers.note')),
       el('ul', { className: 'tc-layers-list' }, names.map((n) => {
         const f = ix.layers.get(n), shown = ST.cadMod.layerShown(cad, n);
-        const state = f?.frozen ? t('cad.layers.frozen') : f?.off ? t('cad.layers.off') : '';
         const lay = cad.layerByName.get(n);
+        const state = f?.frozen ? t('cad.layers.frozen') : f?.off ? t('cad.layers.off') : lay?.plot === false ? t('cad.layers.noplot') : '';
         return el('li', {}, el('label', { className: 'tc-layers-row' },
           el('input', { type: 'checkbox', checked: shown, dataset: { layer: n }, onchange: (e) => change(n, e.target.checked) }),
           el('span', { className: 'tc-layers-sw', style: { background: lay && lay.color !== 'ink' ? lay.color : 'currentColor' }, 'aria-hidden': 'true' }),

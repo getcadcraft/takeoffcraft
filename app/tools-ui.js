@@ -74,6 +74,7 @@ export function mountTools(ctx) {
 
   /** Backspace / the touch bar's Back: the pending arc point first, then the last point (and the arc that led to it). */
   function dropLastPoint() {
+    if (app.draft) app.draft.lastScreen = null;            // what was taken back can be clicked again on the same spot (click() skips a double-click's second click)
     if (app.draft?.mid) { app.draft.mid = null; ctx.liveMeasure(); ctx.view.overlayOnly(); return; }
     if (app.draft?.arcGot?.length) { app.draft.arcGot.pop(); ctx.arcPrompt(); ctx.liveMeasure(); ctx.view.overlayOnly(); return; }   // FX.137: the arc's last input
     if (!app.draft?.pts.length) return;
