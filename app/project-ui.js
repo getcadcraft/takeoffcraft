@@ -67,7 +67,7 @@ export function mountProject(ctx) {
     if (o.unitChanged.length) msg.push(t('qty.in.unit', { items: ctx.itemList(o.unitChanged) }));
     msg.push(...sharedText(o.shared, ctx.itemList));
     if (r.skipped) msg.push(t('qty.in.skipped', { n: r.skipped }));
-    msg.push(...more);   // sentences the sender adds (tagqty-ui.js: what a limit left out)
+    msg.push(...more);   // sentences the sender adds (tagqty-ui.js: what a limit left out, and the tags that are no longer in the schedule)
     if (o.ids.length) ctx.setActive(o.ids[0], false);
     status(msg.join(' '), 12000);
     return true;   // 0.11 MT.4: window.takeoffcraft.importQuantities says whether the file joined the takeoff

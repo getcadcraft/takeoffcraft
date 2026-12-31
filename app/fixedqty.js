@@ -10,11 +10,14 @@
  *
  * `key` names the quantity in the app that sent it; units are TakeoffCraft's (LS EA CY m³ LF m SF SY m²). Each item becomes a
  * typed quantity (item type `fixed`) with `origin` { app, project, key, at }. Opening a newer file from the same app and
- * project updates those items' quantities (names, rates, waste and assemblies stay the estimator's) instead of adding more.
+ * project updates those items' quantities (names, rates, waste and assemblies stay the estimator's) instead of adding more. The item
+ * keeps the file's `note` (how a number was found, or what is missing from it): like the quantity, it follows the file.
  *
  * 0.12 CL: an item may say `"as": "count"` (optional; absent = a typed quantity, exactly as before). It then becomes a true count item
  * (type `count`, unit EA, whole-number qty kept as `given`, no marks needed; marks added later count on top), with its `note` kept on the item.
  * Sending again updates the count, the note and, for these items only, the name.
+ *
+ * A tag schedule's file says which of its columns it was made from (`cols`, optional; model.js cleanOrigin): kept with the quantities, so the same schedule starts there again.
  *
  * An app that changes how it makes its keys says an item's earlier key in `was` (optional), so a takeoff saved with that one is still
  * updated and nothing is added twice. Several items may share it: the tag schedule once put different tags in one quantity (tagqty.js).
@@ -59,7 +62,7 @@ export function readQuantities(json) {
   }
   skipped += Math.max(0, list.length - QTY_MAX_ITEMS);
   if (!items.length) return { ok: false, error: t('qty.in.err.empty') };
-  return { ok: true, app, project, made, items, skipped };
+  return { ok: true, app, project, made, items, skipped, ...(json.cols ? { cols: json.cols } : {}) };
 }
 
 /** The typed quantity a file's item already became in this takeoff (same app, project and key), or null. */
@@ -102,7 +105,7 @@ export function importQuantities(model, file) {
     const was = earlier(s, file);
     out.shared = was.shared;
     for (const q of file.items) {
-      const origin = cleanOrigin({ app: file.app, project: file.project, key: q.key, at });
+      const origin = cleanOrigin({ app: file.app, project: file.project, key: q.key, at, cols: file.cols });
       const old = findImported(s, file.app, file.project, q.key) || was.of.get(q);
       if (old) {
         out.ids.push(old.id);
@@ -118,9 +121,11 @@ export function importQuantities(model, file) {
           out.updated++; n++;
           continue;
         }
-        if (old.qty === q.qty && old.unit === q.unit) { out.same++; continue; }
+        const next = normalItem({ ...old, qty: q.qty, unit: q.unit, note: q.note, origin });
+        if (old.qty === q.qty && old.unit === q.unit && old.note === next.note) { out.same++; continue; }
         if (old.unit !== q.unit) out.unitChanged.push(old.name);
-        Object.assign(old, normalItem({ ...old, qty: q.qty, unit: q.unit, origin }));
+        if (!next.note) delete old.note;
+        Object.assign(old, next);
         out.updated++; n++;
         continue;
       }
@@ -128,13 +133,35 @@ export function importQuantities(model, file) {
       const id = model.nextId('i');
       s.items.push(normalItem(q.as === 'count'
         ? { id, name: q.name, type: 'count', unit: 'EA', given: q.qty, origin, note: q.note, color: PALETTE[s.items.length % PALETTE.length] }
-        : { id, name: q.name, type: 'fixed', unit: q.unit, qty: q.qty, origin, color: PALETTE[s.items.length % PALETTE.length] }));
+        : { id, name: q.name, type: 'fixed', unit: q.unit, qty: q.qty, origin, note: q.note, color: PALETTE[s.items.length % PALETTE.length] }));
       out.ids.push(id);
       out.added++; n++;
     }
     if (!n) return false;                                 // nothing new: no undo step
   });
   return out;
+}
+
+/** The keys a file's quantities may have in a takeoff: their own, and the earlier one of a takeoff that still has that. */
+const keysOf = (file) => new Set(file.items.flatMap((q) => [q.key, q.was || q.key]).map((k) => k.toLowerCase()));
+/** The items of the takeoff that came from the app a file is from, in any of its projects. */
+const cameFrom = (state, { app }) => state.items.filter((it) => it.origin?.app === app && (it.type === 'fixed' || it.given !== undefined));
+/** The app's other projects that already have some of a read file's quantities: → [{ project, n }], most first. None when the file's own project has some: that one is updated. */
+export function alsoIn(state, file) {
+  const keys = keysOf(file), n = new Map();
+  for (const { origin: o } of cameFrom(state, file)) if (keys.has(o.key.toLowerCase())) n.set(o.project, (n.get(o.project) || 0) + 1);
+  return n.has(file.project) ? [] : [...n].map(([project, k]) => ({ project, n: k })).sort((a, b) => b.n - a.n);
+}
+/** How well a read file suits the quantities the takeoff has from its app: how many would stay as they are, and a half when some have its unit. */
+export function suits(state, file) {
+  const of = new Map(file.items.flatMap((q) => [q.was || q.key, q.key].map((k) => [k.toLowerCase(), q]))), now = (it) => of.get(it.origin.key.toLowerCase());
+  const had = cameFrom(state, file).filter((it) => now(it)?.unit === it.unit);
+  return had.filter((it) => now(it).qty === it.qty).length + (had.length ? 0.5 : 0);
+}
+/** The names of the project's items that a read file has no quantity for: they keep the one they have (an item at 0 counts nothing and is left out). */
+export function leftBehind(state, file) {
+  const keys = keysOf(file);
+  return cameFrom(state, file).filter((it) => it.origin.project === file.project && !keys.has(it.origin.key.toLowerCase()) && (it.qty || it.given)).map((it) => it.name);
 }
 
 /** "From CivilCraft, North lot (earthwork:cut), 2026-10-18" — where a typed quantity came from, for notes and the editor. */

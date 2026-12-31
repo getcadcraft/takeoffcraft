@@ -25,7 +25,7 @@ Some things in an estimate are never drawn: mobilization, permits, a contingency
 2. In the item editor pick the {{ui:Unit}} (LS for a lump sum) and type the {{ui:Quantity}}: `1`, `2.5` or `1,250`.
 3. Set waste and rates as for any other item. An assembly's formulas use `Q`, the quantity, for example `ceil(Q / 12)` truck loads.
 
-A typed quantity takes no marks and never makes the estimate incomplete. When the takeoff has bid areas, the editor also has {{ui:Bid area}}: the quantity then counts in that area, its alternates and its totals, just as a mark there would. Quantities brought in from another app say where they came from, see [Earthwork and spot elevations](topic:earthwork#cut-and-fill-from-civilcraft).
+A typed quantity takes no marks and never makes the estimate incomplete. When the takeoff has bid areas, the editor also has {{ui:Bid area}}: the quantity then counts in that area, its alternates and its totals, just as a mark there would. Quantities brought in from another app say where they came from, see [Earthwork and spot elevations](topic:earthwork#cut-and-fill-from-civilcraft). A note that came with a quantity, for example that some elements of a model stated no volume, is shown under that, and in the notes column of the exported estimate.
 
 ## Make an item
 
