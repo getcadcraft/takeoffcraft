@@ -73,6 +73,31 @@ for (const [v, d, want] of [[1.005, 2, 1.01], [2.675, 2, 2.68], [1.255, 2, 1.26]
   eq([U.extendCents(few, $(0.01)), U.extendCents(few, $(3.01))], [3, 753], '2.5 at $0.01 = $0.025 → $0.03, at $3.01 = $7.525 → $7.53');
 }
 
+// ---- and with the noise that measuring leaves: rooms of whole half feet anywhere on a 36 x 24 in sheet, one to three of them, with waste ----
+{
+  const HASH = 'b'.repeat(64), SHEET = HASH + ':0';
+  let s = 777; const rnd = () => { s = (Math.imul(s, 1664525) + 1013904223) >>> 0; return s / 4294967296; }, int = (a, b) => a + Math.floor(rnd() * (b - a + 1));
+  let halves = 0, noisy = 0, off = 0, first = null;
+  for (let i = 0; i < 12000; i++) {
+    const scale = ['a1/8', 'a1/4', 'a1/16', 'e10', 'e20', 'e40'][int(0, 5)], ft = U.presetFtPerUnit(scale), cents = int(1, 5000), waste = [0, 500, 1000][int(0, 2)];
+    const rooms = Array.from({ length: int(1, 3) }, () => ({ w: int(2, 80), h: int(2, 60), x: rnd() * 2592, y: rnd() * 1728 }));
+    // half feet x half feet = quarters of a SF: exact amount in cents = quarters x cents x (10000 + waste) / 40000
+    const num = BigInt(rooms.reduce((n, r) => n + r.w * r.h, 0)) * BigInt(cents) * BigInt(10000 + waste);
+    if (num % 40000n !== 20000n) continue;
+    halves++;
+    const m = new M.Takeoff();
+    m.addFile({ hash: HASH, name: 'plan.pdf', size: 1, pages: 1 });
+    m.setScale(SHEET, { method: 'preset', ftPerUnit: ft, preset: scale, label: '', cal: null });
+    const item = m.addItem({ name: 'Floor', type: 'area', waste, mat: cents * 100 });
+    for (const { w, h, x, y } of rooms) { const X1 = x + w / 2 / ft, Y1 = y + h / 2 / ft; m.addMark({ item, sheet: SHEET, pts: [{ x, y }, { x: X1, y }, { x: X1, y: Y1 }, { x, y: Y1 }] }); }
+    const row = M.baseEstimate(m.state).rows[0], want = Number(num / 40000n) + 1, raw = row.qtyW * cents;
+    if (want - 0.5 - raw > 1e-14 * raw && want - 0.5 - raw > 1e-9) noisy++;
+    if (row.matExt !== want) { off++; first ??= { scale, rooms, rate: cents / 100, waste, got: row.matExt, want }; }
+  }
+  eq([off, first], [0, null], 'a measured half cent rounds up, with the noise of measuring');
+  ok(halves > 500 && noisy > 50, 'with enough of them, and enough noise', [halves, noisy]);
+}
+
 // ---- rates and figures on the screen ----
 eq(['49999.99', '50000', '60000', '$1,250,000.50', '987654.3211', '1000000000'].map((x) => U.parseRate(x).rate4), [499999900, 500000000, 600000000, 12500005000, 9876543211, 1e13], 'a typed rate is kept as it is typed');
 eq([U.rateInput(U.parseRate('60000').rate4), U.formatRate(U.parseRate('75000').rate4)], ['60000.00', '$75,000.00'], 'and shown so');
