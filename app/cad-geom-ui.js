@@ -71,7 +71,8 @@ export function mountCadGeom(mc) {
     if (!app.geom) return;
     if (!additive) app.geom.sel.clear();
     for (const it of ST.geomMod.inWindow(geomItems(), a, b)) app.geom.sel.add(it.id);
-    const n = ST.geomMod.inWindow(geomOther(), a, b).length;
+    const got = new Set(geomSelected().map((i) => i.src));   // an enlarged detail shows what the plan shows: what is picked there is not left out
+    const n = new Set(ST.geomMod.inWindow(geomOther(), a, b).map((i) => i.src).filter((e) => !got.has(e))).size;
     if (n) status(t('cad.geom.left.scale', { n }), 9000);
     renderGeomBar(); view.overlayOnly();
   }

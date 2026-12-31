@@ -224,7 +224,8 @@ export async function cadMeasure(model, set, i, { item, layers = null, types = n
   const g = Geo.collectGeometry(set, i, { scale: model.scaleOf(key) });
   const L = layers && layers.length ? new Set(layers.map((x) => String(x).toLowerCase())) : null, T = types && types.length ? new Set(types.map((x) => String(x).toUpperCase())) : null, Hs = handles && handles.length ? new Set(handles.map((x) => String(x).toUpperCase())) : null;
   const wanted = (x) => (!L || L.has(String(x.layer).toLowerCase())) && (!T || T.has(x.type)) && (!Hs || Hs.has(String(x.handle).toUpperCase()));
-  const picked = g.items.filter(wanted), left = g.other.filter((x) => !x.again && wanted(x)).length;   // left: in a viewport at another scale, and only there
+  const picked = g.items.filter(wanted), got = new Set(picked.map((x) => x.src));
+  const left = new Set(g.other.filter((x) => wanted(x) && !got.has(x.src)).map((x) => x.src)).size;   // objects in a viewport at another scale, and only there
   if (!picked.length && left) throw new Error('Nothing that matches is at that sheet\'s scale: ' + left + ' matching object' + (left === 1 ? ' is' : 's are') + ' in a viewport at another scale. Measure on the Model sheet.');
   if (!picked.length) throw new Error('Nothing measurable on that sheet matches (' + g.items.length + ' measurable objects in all).');
   const mk = Geo.marksFor(picked, it.type);

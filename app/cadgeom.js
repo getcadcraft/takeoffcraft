@@ -10,12 +10,12 @@
  * shows, placed on the sheet (a layout shows model space through its viewports: an object is taken by the first viewport that
  * contains all of it, so nothing is measured twice). A sheet has one scale (`scale`, its record; else the drawing's own): on a layout with
  * viewports at different scales only what is in the viewports at that scale is in `items`; what is in another one is in `other`, which
- * is never measured, only named (`again`: the same object is in `items` too). Lengths and areas then come out of the takeoff's own exact arithmetic
+ * is never measured, only named (an object can be in both: `src` says which it is). Lengths and areas then come out of the takeoff's own exact arithmetic
  * (geom.js: r·|θ|, circular segments), not out of a flattened picture. What is only approximated — an ellipse, a spline, a hatch whose
  * boundary is made of edges — is flagged `approx` (chords of 1° and finer: error well under 0.1 %) and the page says so.
  * Not taken, and listed: 3D polylines, meshes, regions and solids, text, blocks (those are counted, not measured).
  *
- * An item: { id, handle, type, layer, closed, pts [{x, y, b?}] (page user space, y up), holes [[…]], approx, bbox, label }.
+ * An item: { id, src (the drawing's object), handle, type, layer, closed, pts [{x, y, b?}] (page user space, y up), holes [[…]], approx, bbox, label }.
  */
 
 import * as G from './geom.js';
@@ -152,7 +152,7 @@ export function collectGeometry(set, sheetIndex, { limits = {}, scale = null } =
         taken?.add(e);
         const at = vp || views.find((v) => within(bb, v.pageRect));   // a line of the layout itself, drawn over a viewport, is at that one's scale
         const list = !at || at.fits ? items : other;
-        list.push({ id: list.length, ...(again ? { again } : {}), handle: e.handle || '', type: e.type, layer, closed: s.closed, pts, holes, approx: !!s.approx, bbox: bb, label: e.type + (e.handle ? ' ' + e.handle : '') });
+        list.push({ id: list.length, src: e, handle: e.handle || '', type: e.type, layer, closed: s.closed, pts, holes, approx: !!s.approx, bbox: bb, label: e.type + (e.handle ? ' ' + e.handle : '') });
       }
     }
   };

@@ -107,30 +107,52 @@ for (const [units, what] of [[0, 'no units'], [6, 'meters by mistake']]) {
 }
 
 // ---- the tool: clicks, windows, the bar and the marks
-{
-  const set = await open({ model: LINES }), model = new Takeoff();
+/** A takeoff with the drawing in it, an item to measure for, and the Measure drawing tool on the layout: bar() is its total, said() the last message (then forgotten). */
+const tool = (set) => {
+  const model = new Takeoff();
   model.addFile({ hash: HASH, name: set.name, size: set.size, pages: 2 });
   model.setScales(drawingScales(set, model));
-  const item = model.addItem({ name: 'Edge', type: 'linear' });
-  const parts = {}, part = (q) => (parts[q] ??= { textContent: '', disabled: false, hidden: false, addEventListener() {}, querySelector: part });
-  let said = '';
+  const item = model.addItem({ name: 'Edge', type: 'linear' }), parts = {}, part = (q) => (parts[q] ??= { textContent: '', disabled: false, hidden: false, addEventListener() {}, querySelector: part });
+  let msg = '';
   const app = { active: item, tool: 'cadgeom', geom: { sel: new Set() } };
-  const ui = mountCadGeom({ ST: { cur: { file: set, info: set.pages[1], key: KEY }, geomMod: Geo }, model, isCad: () => true, app, view: { z: 1, overlayOnly() {} }, status: (s) => { said = s; }, busy() {},
+  const ui = mountCadGeom({ ST: { cur: { file: set, info: set.pages[1], key: KEY }, geomMod: Geo }, model, isCad: () => true, app, view: { z: 1, overlayOnly() {} }, status: (s) => { msg = s; }, busy() {},
     ftIn: (ft) => ft.toFixed(3) + ' ft', areaShow: (a) => a.toFixed(3) + ' sf', hitPx: () => 6, setActive() {}, modKey: 'Ctrl', inArea: () => ({}), root: { querySelector: part } });
+  return { model, ui, bar: () => parts['[data-geom-summary]'].textContent, said: () => { const m = msg; msg = ''; return m; } };
+};
+{
+  const { model, ui, bar, said } = tool(await open({ model: LINES }));
   ui.geomClick({ x: 200, y: 199 });
-  ok(parts['[data-geom-summary]'].textContent === '1 run: 10.000 ft.' && said === '', 'a click on the plan\'s line: 10 ft', parts['[data-geom-summary]'].textContent);
+  ok(bar() === '1 run: 10.000 ft.' && said() === '', 'a click on the plan\'s line: 10 ft', bar());
   ui.geomClick({ x: 1441, y: 600 });
-  ok(parts['[data-geom-summary]'].textContent === '1 run: 10.000 ft.', 'a click on the detail\'s line adds nothing to the total', parts['[data-geom-summary]'].textContent);
-  ok(said === "1 object is left out: its viewport is not at this sheet's scale. Measure it on the Model sheet.", '…and says why', said);
-  said = '';
+  ok(bar() === '1 run: 10.000 ft.', 'a click on the detail\'s line adds nothing to the total', bar());
+  const why = said();
+  ok(why === "1 object is left out: its viewport is not at this sheet's scale. Measure it on the Model sheet.", '…and says why', why);
   ui.geomWindow({ x: 0, y: 0 }, { x: 1728, y: 1296 });
-  ok(parts['[data-geom-summary]'].textContent === '1 run: 10.000 ft.' && said === "2 objects are left out: their viewport is not at this sheet's scale. Measure them on the Model sheet.", 'a window round the sheet takes the plan\'s line and says what it left out', [parts['[data-geom-summary]'].textContent, said]);
+  const left = said();
+  ok(bar() === '1 run: 10.000 ft.' && left === "2 objects are left out: their viewport is not at this sheet's scale. Measure them on the Model sheet.", 'a window round the sheet takes the plan\'s line and says what it left out', [bar(), left]);
   ui.addGeometry();
   ok(model.state.marks.length === 1 && near(G.polylineLength(model.state.marks[0].pts) * model.scaleOf(KEY).ftPerUnit, 10), 'Add takes that one line', model.state.marks.length);
+  said();
   model.setScale(KEY, ONE);
-  said = '';
   ui.geomClick({ x: 1441, y: 600 });
-  ok(parts['[data-geom-summary]'].textContent === '1 run: 10.000 ft.' && said === '', 'the sheet at the detail\'s scale: its line is 10 ft', [parts['[data-geom-summary]'].textContent, said]);
+  const quiet = said();
+  ok(bar() === '1 run: 10.000 ft.' && quiet === '', 'the sheet at the detail\'s scale: its line is 10 ft', [bar(), quiet]);
+}
+
+// ---- a detail that enlarges a part of the plan: what the plan's viewport gives is not left out, and an object in two details is one object
+{
+  const model = [line(100, 282, 100, 318), line(300, 0, 540, 0), line(2000, 282, 2000, 318)];   // 3 ft in the plan and a detail; 20 ft in the plan; 3 ft in two details
+  const detail = (id, y, look) => viewport(id, [20, y], [7, 5], look, 12);
+  const set = await open({ model, views: [PLAN, detail(3, 15, [100, 300]), detail(4, 9, [2000, 300]), detail(5, 3, [2000, 300])] }), t = tool(set);
+  t.ui.geomWindow({ x: 0, y: 0 }, { x: 1728, y: 1296 });
+  const all = t.said();
+  ok(t.bar() === '2 runs: 23.000 ft in all.' && all.startsWith('1 object is left out:'), 'a window round the sheet: 3 ft and 20 ft from the plan, one object left out', [t.bar(), all]);
+  t.ui.geomClear();
+  t.ui.geomWindow({ x: 1180, y: 900 }, { x: 1728, y: 1296 });
+  const one = t.said();
+  ok(one.startsWith('1 object is left out:'), 'a window round the first detail alone says that its line is left out', one);
+  const r = await cadMeasure(t.model, set, 1, { item: 'Edge' });
+  ok(r.added === 2 && r.quantity === 23 && r.notAtSheetScale === 1, 'cad_measure the same: 23 ft, one object left out', r);
 }
 
 // ---- the assistants' cad_measure
