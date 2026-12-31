@@ -52,6 +52,7 @@ function app(t) {
   const dlg = () => root.kids[root.kids.length - 1];
   const question = () => all(dlg(), 'tagqtyAs')[0];
   return {
+    open() { T.open(); },
     async pick(csv, name) { said = ''; T.open(); await T.drive.load({ name, text: async () => csv }); },
     shown: () => dlg().textContent,
     said: () => said,
@@ -128,6 +129,10 @@ async function doors() {
   a.answer('Another schedule');
   await a.pick(DOORS, 'doors (2).csv');
   ok(!a.canAdd() && a.answers()?.length === 3, 'another file picked: asked again');
+  // the dialog closed without adding, then opened again: perhaps on another takeoff
+  a.answer('Another schedule');
+  a.open();
+  ok(!a.canAdd() && a.answers()?.length === 3, 'the dialog opened again: asked again');
   // the file name of the windows, with the doors in it
   await a.pick(DOORS, 'windows.csv');
   ok(!a.canAdd() && a.answers()?.[1].includes('"doors"'), 'a known file name does not hide that its tags are another schedule\'s', a.answers());

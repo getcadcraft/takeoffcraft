@@ -21,6 +21,7 @@ export function mountTagQty(ctx) {
   let as = null;   // what the person said of a schedule with an earlier one's tags: { project } = that one again, {} = another one, null = nothing yet
   function open() {
     if (!dlg) { dlg = el('dialog', { className: 'tc-dialog tc-learn', 'aria-labelledby': 'tc-tagqty-h', dataset: { tagqtyDialog: '' } }); dlg.addEventListener('close', () => dlg.remove()); }
+    as = null;   // said the last time the dialog was open, perhaps of another takeoff: asked again
     render();
     if (!dlg.isConnected) root.append(dlg);
     if (!dlg.open) dlg.showModal();
@@ -47,7 +48,7 @@ export function mountTagQty(ctx) {
   function addNow() {
     const b = preview();
     if (!b?.ok) { ctx.status(t('eg915.file.err', { file: name, why: t('eg915.err.' + (b?.error || 'none')) }), 12000); return null; }
-    if (b.ask) { ctx.status(t('eg915.as.ask'), 12000); return null; }
+    if (b.ask) { ctx.status(t('eg915.as.ask'), 12000); render(); return null; }
     ctx.importFile(b.file, name, goneText(b, 'eg915.gone.short'));
     sched = null; pick = null;      // the next time starts with a file again
     dlg?.close();
