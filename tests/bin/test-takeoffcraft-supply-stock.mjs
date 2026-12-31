@@ -100,12 +100,21 @@ const other = (n, what = 'Other part') => Array.from({ length: n }, (_, i) => wh
   eq([Object.keys(e.files()), again], [['2.csv', '4.csv', '5.csv', '6.csv', '3.csv'], 'Read 1 row from 3.csv; 1 match the takeoff.'], 'adding a file again refreshes it, and no other goes');
 }
 
-// ---- 3. a SKU with a hyphen, dot, slash or space in it ----
+{ // a "Part" or "Code" column of names: a name is not a SKU, so it is a similar name to a longer one and prices nothing
+  const d = desk({ 'Stud anchor bolt': 5 }, ['Duplex outlet cover plate', 'Duplex outlet', 'Stud anchor bolt', 'T-bar clip', 'Wedge bolt A1234'].map((n) => entry(n, 'EA', 100)));
+  await d.add('parts.csv', ['Part,In stock,Unit,Price', 'Duplex outlet,100,EA,3.50', 'Stud,60,EA,2.15', 'T-bar,9,EA,7', 'A1234,5,EA,9']);
+  const s = d.price();
+  eq(d.shelf.lib.map((x) => x.mat), [100, 35000, 100, 100, 90000], 'only the same name (3.50) and the part number in the name (9.00) are priced');
+  ok(s.includes('went into 2 of 5 Library entries') && s.includes('3 entries were left alone because the files price only a similar name for them.'), 'and the status line says so', s);
+  eq(d.row('Stud anchor bolt').exact, false, 'in the check, a part name inside the item\'s name is a similar name');
+}
+
+// ---- 3. a SKU with a hyphen, dot or slash in it ----
 {
   const found = async (name, ...skus) => { const d = desk({ [name]: 25 }); await d.add('s.csv', ['Item,SKU,In stock', ...skus.map((k, i) => 'Zz' + i + ',' + k + ',' + (i + 1) * 10)]); const r = d.row(name); return r ? [r.row.sku, r.exact, r.short] : null; };
-  for (const [name, sku] of [['Drywall fastener DWS-114', 'DWS-114'], ['Valve 12.345.6', '12.345.6'], ['Hanger 405-12', '405-12'], ['Breaker (qo/120)', 'QO/120'], ['DW 58 board', 'DW 58'], ['Fastener DWS\u2011114, coarse', 'DWS-114'], ['Wedge bolt A1234', 'A1234'], ['Bolt/A1234', 'A1234'], ['Tile #A1234', '#A1234']])
+  for (const [name, sku] of [['Drywall fastener DWS-114', 'DWS-114'], ['Valve 12.345.6', '12.345.6'], ['Hanger 405-12', '405-12'], ['Breaker (qo/120)', 'QO/120'], ['Fastener DWS\u2011114, coarse', 'DWS-114'], ['Wedge bolt A1234', 'A1234'], ['Bolt/A1234', 'A1234'], ['Tile #A1234', '#A1234']])
     eq(await found(name, sku), [sku, true, 15], name + ' is matched by the SKU ' + sku);
-  for (const [name, sku] of [['Fastener DWS-114-B', 'DWS-114'], ['Fastener XDWS-114', 'DWS-114'], ['Fastener DWS-1145', 'DWS-114'], ['Partition type A 1-hour', 'A-1'], ['Drywall type X 5/8', 'X-5'], ['Drywall 5/8', '5/8'], ['Pipe 1.5 in', '1.5'], ['Elbow 1-1/2 copper', '1-1/2']])
+  for (const [name, sku] of [['Fastener DWS-114-B', 'DWS-114'], ['Fastener XDWS-114', 'DWS-114'], ['Fastener DWS-1145', 'DWS-114'], ['Partition type A 1-hour', 'A-1'], ['Drywall type X 5/8', 'X-5'], ['Drywall 5/8', '5/8'], ['Pipe 1.5 in', '1.5'], ['Elbow 1-1/2 copper', '1-1/2'], ['Outlet 15A white', 'Outlet 15A'], ['T-bar clip', 'T-bar']])
     eq(await found(name, sku), null, name + ' is not the SKU ' + sku);
   eq(await found('Fastener DWS-114', '114', 'DWS-114', 'DWS'), ['DWS-114', true, 5], 'the whole SKU goes before one that is a piece of it, whatever their stock');
   const d = desk({ 'Fastener DWS-114': 25 });

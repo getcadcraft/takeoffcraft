@@ -147,8 +147,9 @@ const written = (s) => String(s ?? '').normalize('NFKD').toLowerCase().replace(/
 const wanted = (name) => { const key = keyOf(name); return { key, parts: words(key), text: written(name) }; };
 const offered = (row) => {
   const key = keyOf(row.name), sku = written(row.sku).replace(/^[^\p{L}\p{N}]+|[^\p{L}\p{N}]+$/gu, ''), oneWord = sku === keyOf(sku) && !sku.includes(' ');
-  const size = !oneWord && !sku.match(/\p{L}/u) && sku.replace(/\D/g, '').length < 5;   // "3/4", "1.5", "2-1": in a name these are a size, not the number of a row in the supplier's list
-  return { row, key, parts: words(key), sku: size ? '' : sku, oneWord };
+  // Not looked for in a name: words ("Part" can be a column of names, and "Duplex outlet" is not the SKU of "Duplex outlet cover plate"), and what reads as a size there ("3/4", "1.5", "2-1").
+  const digits = sku.replace(/\D/g, '').length, not = oneWord ? !digits && sku === key : !digits || sku.includes(' ') || (digits < 5 && !sku.match(/\p{L}/u));
+  return { row, key, parts: words(key), sku: not ? '' : sku, oneWord };
 };
 const allIn = (a, b) => { for (const x of a) if (!b.has(x)) return false; return true; };
 /** Is this SKU in the text, whole: "dws-114" is in "screw dws-114, coarse" and not in "screw dws-114-b" or "dws-1145". */
