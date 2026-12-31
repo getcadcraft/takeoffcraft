@@ -336,10 +336,10 @@ function marksSheetRows(state, sheetLabel) {
     } else {
       const k = UNITS[unit].perSqFt;
       const left = m.kind === it.type ? Math.max(0, r.areaSqft - bo.cut(m, sc.ftPerUnit) * r.factor) : r.areaSqft;   // back-outs (T14) off the item's own marks, on the slope; not off a second condition's (T8)
-      const out = r.areaSqft - left;
+      const out = r.areaSqft - left, took = roundTo(out * k, 2);   // took: 0 for a sliver too small to print, and then the detail does not mention it
       const slopeNote = r.factor > 1 ? t('export.slope.area', { pitch: formatPitch(r.pitch), plan: roundTo((r.planSqft - out / r.factor) * k, 2) }) + '; ' : '';
       markRow(addArea(m, [...row, { v: left * k, s: 'qty' }, UNITS[unit].label, slopeNote + (m.holes.length ? t('x.gross', { gross: roundTo(r.grossSqft * k, 2), cut: roundTo(r.cutSqft * k, 2) }) + '; ' : '') +
-        (out > 0 ? t('export.backout.note', { value: roundTo(out * k, 2), unit: UNITS[unit].label }) + '; ' : '') + t('x.perimeter', { len: formatFtIn(r.perimeterFt) })]));
+        (took > 0 ? t('export.backout.note', { value: took, unit: UNITS[unit].label }) + '; ' : '') + t('x.perimeter', { len: formatFtIn(r.perimeterFt) })]));
     }
   }
 

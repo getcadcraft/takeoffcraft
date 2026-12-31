@@ -121,6 +121,18 @@ const sum = (rows) => rows.reduce((n, r) => n + r[0], 0);
   eq([estQty(w, 'Pad'), val(estRow(w, 'Pad')[11]).includes('Back-outs took out 4 SF')], [0, true], 'the same as the Estimate');
 }
 
+// a column that only just laps over the floor's edge, 0.01' x 0.2' = 0.002 SF: too little to print, so the detail does not say "took out 0 SF"
+{
+  const t = takeoff();
+  const floor = area(t, 'Floor'), cols = area(t, 'Columns', { backout: true, backoutOf: [floor] });
+  draw(t, floor, box(0, 0, 20, 10));
+  draw(t, cols, box(19.99, 4, 0.2, 0.2));
+  const w = sheets(t), [f] = rowsOf(w, 'Floor');
+  near(f[0], 199.998, 'the sliver still comes off');
+  eq(f[2], "perimeter 60'-0\"", 'and the detail stays plain');
+  eq(f[0], estQty(w, 'Floor'), 'the same as the Estimate');
+}
+
 // a typical unit counted x3, with bid areas: the row is one unit, 200 - 4 = 196; 3 x 196 = 588 on the Estimate
 {
   const t = takeoff();
