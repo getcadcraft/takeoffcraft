@@ -42,7 +42,7 @@ A package inside an alternate's bid area is not repriced: alternates and bid-are
 
 ### When a package has no items left
 
-Change the {{ui:CSI number}} of a package's last item, or delete that item, and the bid you chose for the package has nothing left to price. It is not taken out for you: it stays in the job total, and an item you moved is counted at your own cost as well. {{ui:Quantities}} says so next to the job total, with the bidder, the package and the amount, and the notes column of the workbook and the CSV says that the package has no items.
+Change the {{ui:CSI number}} of a package's last item, or delete that item, and the bid you chose for the package has nothing left to price. It is not taken out for you: it stays in the job total, and an item you moved is priced in its new package as well. {{ui:Quantities}} says so next to the job total, with the bidder, the package and the amount, and the notes column of the workbook and the CSV says that the package has no items.
 
 To take the bid out of the total, open {{ui:Export}} › {{ui:Bid packages and leveling…}} and choose {{ui:In estimate}} on it. The bid itself is kept until you remove it with ×. To use it again, give an item a number in that division, then choose {{ui:Use}}.
 

@@ -748,7 +748,7 @@ function init(root) {
     endTool: () => { if (app.tool !== 'select') setTool('select'); },
     conditions: () => model.state.items.map((it) => ({ id: it.id, name: it.name, color: it.color, qty: qtyLabel(it), active: app.active === it.id })),
     estimate: () => ({ rows: ST.est.rows.filter((r) => r.kind === 'item').map((r) => ({ id: r.itemId, name: r.name, total: Number.isFinite(r.total) ? U.formatCents(r.total) : '' })),
-      total: model.state.items.length ? ui.jobTotal.textContent : '' }),
+      total: ui.jobTotal.textContent }),
     focusItem,
     openQty: () => { ST.qtyAuto = false; if (root.classList.contains('is-qty-closed')) qtySet(false); },   // opened by code: not the person's pick (tc-qty)
     reason: whyOff, presetLabel, placePreset,
