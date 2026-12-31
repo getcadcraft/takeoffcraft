@@ -80,8 +80,8 @@ export class GeoCtx {
     if (depth > 8 || u === null) return null;
     const t = this.t(u);
     if (t === 'IFCSIUNIT') {
-      const p = this.enm(this.a(u, 'Prefix'));
-      return p ? PREFIX[p] ?? 1 : 1;
+      const p = this.enm(this.a(u, 'Prefix')), k = p ? PREFIX[p] ?? 1 : 1, kind = this.enm(this.a(u, 'UnitType'));
+      return kind === 'AREAUNIT' ? k * k : kind === 'VOLUMEUNIT' ? k * k * k : k;   // the prefix is the metre's: MILLI SQUARE_METRE is mm² = (1e-3 m)²
     }
     if (t === 'IFCCONVERSIONBASEDUNIT' || t === 'IFCCONVERSIONBASEDUNITWITHOFFSET') {
       const m = this.ref(this.a(u, 'ConversionFactor'));

@@ -15,6 +15,7 @@
  *   classify(schemaName, cls) → group name | null   (the infrastructure groups, GROUPS below)
  *   quantitiesFile(read, { project, app }) → a 'cadcraft-quantities' document (TakeoffCraft's typed quantities, fixedqty.js)
  *   summary(read) → [{ group, cls, predefined, count, length, area, volume, counted: { length, area, volume } }]  one row per class + predefined type
+ *   otherVolumes(read) → [{ label, name, count, of, volume }]   the stated volumes summary() does not take, by class, predefined type and name
  *   write43(spec) → { bytes, text, counts }   a new IFC4X3_ADD2 file; spec in the comment above writeSpec
  *
  * What is NOT done: IfcAlignmentHorizontal / Vertical / Cant "business logic" is read by geo-align.js and CivilCraft (ifc-civil-read.js); this file
@@ -41,11 +42,10 @@ export const FACILITIES = { IFCROAD: 'road', IFCRAILWAY: 'railway', IFCBRIDGE: '
 export const FACILITY_PARTS = { IFCROADPART: 'road', IFCRAILWAYPART: 'railway', IFCBRIDGEPART: 'bridge', IFCMARINEPART: 'marine', IFCFACILITYPART: 'facility' };
 
 const AREA_NAMES = ['NetSurfaceArea', 'NetFootprintArea', 'NetArea', 'NetSideArea', 'GrossSurfaceArea', 'GrossFootprintArea', 'GrossArea', 'GrossSideArea', 'CrossSectionArea'];
-const VOLUME_NAMES = ['NetVolume', 'GrossVolume'];
+const VOLUME_NAMES = ['NetVolume', 'GrossVolume', 'Volume'];   // the standard's quantity sets for curbs, courses, rails and reinforced soil say Volume
 const LENGTH_NAMES = ['Length'];
 const KIND_OF = { IFCQUANTITYLENGTH: ['length', 'LengthValue'], IFCQUANTITYAREA: ['area', 'AreaValue'], IFCQUANTITYVOLUME: ['volume', 'VolumeValue'],
   IFCQUANTITYWEIGHT: ['mass', 'WeightValue'], IFCQUANTITYCOUNT: ['count', 'CountValue'], IFCQUANTITYTIME: ['time', 'TimeValue'] };
-const PREFIX = { EXA: 1e18, PETA: 1e15, TERA: 1e12, GIGA: 1e9, MEGA: 1e6, KILO: 1e3, HECTO: 1e2, DECA: 10, DECI: 0.1, CENTI: 0.01, MILLI: 1e-3, MICRO: 1e-6, NANO: 1e-9 };
 
 const ref = (v) => (v && typeof v === 'object' && v.ref !== undefined ? v.ref : null);
 const refs = (v) => (Array.isArray(v) ? v.map(ref).filter((x) => x !== null) : []);
@@ -74,15 +74,9 @@ function unitScales(g) {
     const kind = enm(g.a(u, 'UnitType'));
     const key = kind === 'AREAUNIT' ? 'area' : kind === 'VOLUMEUNIT' ? 'volume' : kind === 'MASSUNIT' ? 'mass' : null;
     if (!key) continue;
-    const t = f.type(u);
-    if (t === 'IFCSIUNIT') {
-      const p = enm(g.a(u, 'Prefix'));
-      out[key] = p ? PREFIX[p] ?? 1 : 1;
-      if (key === 'mass' && String(enm(g.a(u, 'Name'))) === 'GRAM') out.mass *= 1e-3;
-    } else {
-      const v = g.unitFactor(u, 'METRE');
-      if (v) out[key] = v;
-    }
+    const v = g.unitFactor(u, 'METRE');
+    if (v) out[key] = v;
+    if (key === 'mass' && f.type(u) === 'IFCSIUNIT' && String(enm(g.a(u, 'Name'))) === 'GRAM') out.mass *= 1e-3;
   }
   return out;
 }
@@ -291,7 +285,29 @@ export function summary(r) {
   return [...rows.values()].map((x) => ({ ...x, length: ROUND(x.length), area: ROUND(x.area), volume: ROUND(x.volume) })).sort((a, b) => a.group.localeCompare(b.group) || a.cls.localeCompare(b.cls) || a.predefined.localeCompare(b.predefined));
 }
 
+/** The volumes a file states under any other name than VOLUME_NAMES (an earthworks cut's UndisturbedVolume and LooseVolume): which one to price is the
+ *  estimator's choice, so they are listed, never added up into one volume. One row per class, predefined type and name: `volume` in m³, stated by
+ *  `count` of the `of` elements. */
+export function otherVolumes(r) {
+  const rows = new Map(), of = new Map();
+  for (const e of r.elements) {
+    const label = labelOf(e), said = new Set();   // a name stated in two of an element's sets counts once, as in summary()
+    of.set(label, (of.get(label) || 0) + 1);
+    for (const [k, q] of Object.entries(e.quantities)) {
+      if (q.kind !== 'volume' || !q.value || VOLUME_NAMES.some((n) => k.endsWith('.' + n))) continue;
+      const name = k.slice(k.indexOf('.') + 1), key = label + '|' + name;
+      if (said.has(name)) continue;
+      said.add(name);
+      if (!rows.has(key)) rows.set(key, { label, name, count: 0, of: 0, volume: 0 });
+      const row = rows.get(key);
+      row.count++; row.volume += q.value;
+    }
+  }
+  return [...rows.values()].map((x) => ({ ...x, of: of.get(x.label), volume: ROUND(x.volume) }));
+}
+
 const words = (s) => String(s).replace(/^Ifc/, '').replace(/([a-z])([A-Z])/g, '$1 $2');
+const labelOf = ({ cls, predefined }) => words(cls) + (predefined && predefined !== 'NOTDEFINED' ? ' (' + predefined.toLowerCase().replace(/_/g, ' ') + ')' : '');
 const slug = (s) => String(s).toLowerCase().replace(/[^a-z0-9]+/g, '-').replace(/^-|-$/g, '');
 
 /** A 'cadcraft-quantities' document (TakeoffCraft's fixedqty.js reads it): a count per class and predefined type, and its length, area and volume when the file states them. */
@@ -299,7 +315,7 @@ export function quantitiesFile(r, { project = '', app = 'BimCraft', made = new D
   const items = [];
   for (const row of summary(r)) {
     const base = 'ifc43:' + slug(row.cls.replace(/^Ifc/, '')) + (row.predefined ? ':' + slug(row.predefined) : '');
-    const label = words(row.cls) + (row.predefined && row.predefined !== 'NOTDEFINED' ? ' (' + row.predefined.toLowerCase().replace(/_/g, ' ') + ')' : '');
+    const label = labelOf(row);
     items.push({ key: base + ':count', name: label + ': count', unit: 'EA', qty: row.count, note: row.count + ' element(s) in the IFC file.' });
     for (const [kind, unit, word] of [['length', 'm', 'length'], ['area', 'm²', 'area'], ['volume', 'm³', 'volume']]) {
       if (!row.counted[kind]) continue;
