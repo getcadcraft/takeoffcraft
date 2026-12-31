@@ -22,7 +22,7 @@ In **Quantities › By item**, a line that has a quantity and no material or lab
 
 The sign-off belongs to the figures you signed. Any later change to a quantity, a rate or a line clears it, and TakeoffCraft tells you. Undo brings back the estimate you signed, and its sign-off with it. Renaming a line is not a change of a figure. **Remove the sign-off** takes it away.
 
-A takeoff file that was edited outside TakeoffCraft after it was signed opens without the sign-off, with a note saying so. The exported estimate (CSV and XLSX) names the sign-off under the totals.
+A takeoff file that was edited outside TakeoffCraft after it was signed opens without the sign-off, with a note saying so. So does one that was signed in version 0.17 or earlier with an amount that came out a cent or more too high, as [large amounts](topic:entry-formats) could: check the total and sign it off again. The exported estimate (CSV and XLSX) names the sign-off under the totals.
 
 Only a person signs. An AI assistant can read whether the estimate is signed off and which rates are missing; it has no way to sign.
 
@@ -34,7 +34,7 @@ The dialog lists what was reviewed: how many marks were seen, how many lines hav
 
 {{ui:Save the handover file}} writes a copy of the takeoff with who handed it over, when, the sign-off, the review counts and a seal. The seal is the print of the figures the sign-off covers. Tick {{ui:Also save the PDF with the takeoff inside}} to get the PDF as well. Your own takeoff stays as it is, editable.
 
-When someone opens the copy, a bar says "Handed over by … on …, read only". Every change to the takeoff is refused with one message. You can still view, filter, measure to check a dimension (the measurement is not kept), export and print. Autosave and Save do not write over it. If a figure was changed outside TakeoffCraft after the handover, the bar adds "Changed outside TakeoffCraft after it was handed over", and the file still opens read only.
+When someone opens the copy, a bar says "Handed over by … on …, read only". Every change to the takeoff is refused with one message. You can still view, filter, measure to check a dimension (the measurement is not kept), export and print. Autosave and Save do not write over it. If a figure was changed outside TakeoffCraft after the handover, the bar adds "Changed outside TakeoffCraft after it was handed over", and the file still opens read only. A copy handed over from version 0.17 or earlier with an amount that came out too high there says this too, although nobody changed it.
 
 {{ui:Make a working copy}} turns it into a new takeoff with everything in it and no sign-off. The file keeps a line "From the handover of … on …".
 

@@ -199,11 +199,18 @@ export function fixed(v, digits = 2) {
   return (r < 0 ? '-' : '') + i.replace(/\B(?=(\d{3})+(?!\d))/g, ',') + (f ? '.' + f : '');
 }
 
-/** Half away from zero, tolerant of binary noise (1.005 → 1.01, 2.675 → 2.68). */
+/**
+ * Half away from zero, tolerant of binary noise (1.005 → 1.01, 2.675 → 2.68): 1.005 × 100 is 100.49999999999999. A number just
+ * below the half counts as the half when it is no further from it than such noise: a billionth of the number, but no more than
+ * 0.000005 of the last place kept. That covers what measuring a room on a large sheet leaves, and is less than typed figures
+ * differ by. Above 500,000,000 of the last place, where a number itself is no finer, it is 1e-14 of it (about 45 steps), and never
+ * more than a hundredth of the last place, so a whole number stays what it is.
+ */
 export function roundTo(v, digits = 0) {
   const f = 10 ** digits;
-  const y = Math.abs(v) * f;
-  const r = Math.floor(y + 0.5 + 1e-9 * Math.max(1, y));
+  const y = Math.abs(v) * f, whole = Math.floor(y);
+  const noise = Math.min(0.01, Math.max(Math.min(1e-9 * Math.max(1, y), 5e-6), 1e-14 * y));
+  const r = y - whole >= 0.5 - noise ? whole + 1 : whole;   // y - whole is exact at any size; y + 0.5 is not
   return (v < 0 ? -r : r) / f;
 }
 
