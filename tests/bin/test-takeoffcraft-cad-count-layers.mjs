@@ -32,7 +32,7 @@ class Node {
   closest() { return null; }
 }
 globalThis.document = { createElement: (tag) => new Node(tag) };
-const { openCad, layerShown, sheetRefs } = await load('cadset.js');
+const { openCad, layerShown, sheetRefs, cadLinework } = await load('cadset.js');
 const { indexDrawing, hiddenLayers, catalog, countBlocks, countTexts } = await load('cadcount.js');
 const { openCadCount } = await load('cadcount-ui.js');
 const { mountLayers } = await load('layers-ui.js');
@@ -179,6 +179,16 @@ function layersPanel(set) {
   same([drawn(), agree()], [7, true], 'Show all: seven');
   p.press(1);
   same([drawn(), agree()], [2, true], 'Back to the file\'s layers: two');
+}
+
+// ---- a block goes by the layer it is placed on, also where its own line is on a layer that shows: said, never silent
+{
+  const set = await open(dxf(insert('BENCH', 10, 10, 'SHOWN') + insert('BENCH', 50, 10, 'NOPLOT'), { layers: layer('SHOWN') + layer('NOPLOT', { plot: false }), blocks: block('BENCH', line(0, 0, 5, 0, 'SHOWN')) }));
+  const w = await countWindow(set);
+  w.pick('BENCH');
+  same([cadLinework(set.cad, 0).n, w.result()], [2, '1 found, 1 to add. 1 on hidden layers left out.'], 'two are drawn, one is counted and the other is named');
+  w.tick('on hidden layers');
+  same(w.result(), '2 found, 2 to add.', 'and it can be ticked in');
 }
 
 // ---- a linked drawing's own layers: the same answers

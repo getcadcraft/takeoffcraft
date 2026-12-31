@@ -28,7 +28,7 @@ It is one undo step: {{key:Mod+Z}} takes the marks (and a new item) away togethe
 
 ### What does not
 
-- **Hidden layers.** An object on a layer that is off, frozen or set not to plot in the file (or that you hid in {{ui:Layers}}) is left out, and the line says how many: "3 on hidden layers left out". Tick {{ui:Count them too}} to include them.
+- **Hidden layers.** An object on a layer that is off, frozen or set not to plot in the file (or that you hid in {{ui:Layers}}) is left out, and the line says how many: "3 on hidden layers left out". For a block, the layer it is placed on decides, also when its own lines are on a layer that shows. Tick {{ui:Count them too}} to include them.
 - **The drawing's legend.** Blocks inside the rectangle around the word LEGEND or KEY (or SYMBOLS, SYMBOL LEGEND and the like) are taken as samples of the symbols and left out. The window names them, and the word. If the legend has no closed rectangle of its own, the smallest one around the word can be a room or the sheet's border, and real blocks are left out: tick {{ui:Count them too}}. The legend's own samples are then counted as well, so delete their marks.
 - **Linked drawings that are not open** are not counted; the window says so.
 - **Objects stacked exactly on another of the same kind** are counted as two (they are two objects) and the window says so: it is usually a drafting slip worth a look.
