@@ -4,7 +4,7 @@
  * kept in the browser and reused across takeoffs. DOM-free (tested in Node); the app stores it (localStorage
  * "takeoffcraft.library") and shows it in the Library dialog.
  *
- *   readLibraryCsv(text)          → { ok, entries, warnings, noHeight: [names] } | { ok: false, error }
+ *   readLibraryCsv(text)          → { ok, entries, warnings, notes, noHeight: [names] } | { ok: false, error }   notes: rows read, with something to check
  *                                   noHeight: items that had, or whose assembly needs, a height or depth the file does not give
  *   libraryCsv(entries)           → CSV text that reads back the same (the import format, with a header)
  *   mergeEntries(lib, entries)    → { lib, added, updated }   same name and type (any case) = the same entry, replaced
@@ -19,12 +19,14 @@
  * Labor per unit, Height (or Depth), Component, Formula, Notes. A row is a component when its Component column is
  * filled, or its Type says Component (the app's estimate CSV: the formula is then read from its Notes, and an item's height
  * or depth from its own). The estimate CSV TakeoffCraft exports reads in as a library, so the prices of one job seed the next.
+ * Last, an item's CSI number and its crew (T18): Crew production per hour, Crew size, Crew wage per hour each. Labor per unit
+ * then holds the rate the crew comes to, for a reader without those columns.
  */
 
 import { t } from './i18n.js';
-import { TYPES, VARS, normalItem, normalComponent, LIMITS } from './model.js';
+import { TYPES, VARS, normalItem, normalComponent, LIMITS, crewOf, crewWork, csiOk } from './model.js';
 import { parse } from './formula.js';
-import { UNITS_FOR, DEFAULT_UNIT, UNITS, parseRate, parsePercent, parseLength, lengthText, lengthUnitOf, roundTo } from './units.js';
+import { UNITS_FOR, DEFAULT_UNIT, UNITS, parseRate, parsePercent, parseLength, lengthText, lengthUnitOf, formatRate, roundTo } from './units.js';
 import { csvLine } from './export.js';
 
 export const LIBRARY_MAX = 5000;
@@ -70,9 +72,13 @@ function headerMap() {
   add('component', 'component', 'part', 'assemblycomponent');
   add('formula', 'formula', 'quantityformula', 'qtyformula');
   add('notes', 'notes', 'note', 'comments');
+  add('csi', 'csinumber', 'csi');
+  add('crewprod', 'crewproductionperhour');                       // only these: a list of one's own may name a crew in columns of its own
+  add('crewsize', 'crewsize');
+  add('crewwage', 'crewwageperhoureach');
   // the estimate CSV's own headers (x.head.*), so an export reads back
   for (const [k, f] of [['item', 'name'], ['type', 'type'], ['unit', 'unit'], ['waste', 'waste'], ['matu', 'mat'], ['labu', 'lab'], ['notes', 'notes']]) add(f, t('x.head.' + k));
-  for (const [k, f] of [['name', 'name'], ['type', 'type'], ['unit', 'unit'], ['waste', 'waste'], ['mat', 'mat'], ['lab', 'lab'], ['height', 'height'], ['component', 'component'], ['formula', 'formula']]) add(f, t('lib.head.' + k));
+  for (const [k, f] of [['name', 'name'], ['type', 'type'], ['unit', 'unit'], ['waste', 'waste'], ['mat', 'mat'], ['lab', 'lab'], ['height', 'height'], ['component', 'component'], ['formula', 'formula'], ['csi', 'csi'], ['crewprod', 'crewprod'], ['crewsize', 'crewsize'], ['crewwage', 'crewwage']]) add(f, t('lib.head.' + k));
   return m;
 }
 
@@ -99,6 +105,21 @@ const unitInstead = (v, type) => (['m2', 'm3'].includes(unitKey(v)) && { linear:
 // a typed quantity (TK.5+) only when the Type column says so: a bare CY or LS row is not guessed into one
 const typeOfUnit = (v) => { for (const ty of TYPES) if (ty !== 'fixed' && readUnit(v, ty)) return ty; return null; };
 
+/**
+ * A row's crew → { crew } | { error }, or {} without a production (labor is then the row's own rate). A crew with a part
+ * missing or unreadable is an error: filled in with a guess, it would price labor wrong.
+ */
+function readCrew(prodRaw, sizeRaw, wageRaw) {
+  if (!prodRaw) return {};
+  const num = (v) => Number(v.replace(/[,\s]/g, ''));
+  const size = num(sizeRaw), wage = parseRate(wageRaw);
+  const crew = crewOf({ prod: num(prodRaw), size, wage: wage.rate4 });   // puts its own value in the place of one it does not take
+  if (!crew) return { error: t('crew.err.prod') };
+  if (crew.size !== size) return { error: t('crew.err.size') };
+  if (!wageRaw || !wage.ok) return { error: wage.error || t('rate.err.read') };
+  return crew.wage === wage.rate4 ? { crew } : { error: t('rate.err.big') };
+}
+
 /** One of the estimate's notes (x.note.formula …) as a pattern: its fills are the groups. */
 const notePattern = (k, ...fills) => new RegExp('^' + t(k, Object.fromEntries(fills.map((f) => [f, '\u0000']))).replace(/[.*+?^${}()|[\]\\]/g, '\\$&').replaceAll('\u0000', '(.+)') + '$');
 /** Does the entry's assembly use a height or depth (H, or a linear item's wall area A)? */
@@ -115,7 +136,7 @@ export function readLibraryCsv(text) {
   const formulaNote = [notePattern('x.note.formula', 'formula')];
   const heightNote = { linear: [notePattern('x.note.height', 'value'), /^Height (.+)$/], area: [notePattern('x.note.depth', 'value'), /^Depth (.+)$/] };   // the English words too: a language writes them until it has its own
   const secondNote = [notePattern('export.cond.note', 'type')], wallNote = [notePattern('x.note.wall', 'value', 'unit'), notePattern('x.note.wallnet', 'value', 'unit', 'gross', 'deductions')];
-  const entries = [], warnings = [], walls = new Set();
+  const entries = [], warnings = [], notes = [], walls = new Set();
   const total = key(t('x.total')), base = key(t('export.alt.base')), altHead = key(t('export.alt.h'));
   const groups = new Set([...TYPES.map((ty) => t('type.' + ty)), t('x.sub')].map((v) => key(t('x.head.type') + v))), subtotal = key(t('lay.subtotal'));
   const cell = (r, f) => (f in cols ? String(r[cols[f]] ?? '').trim() : '');
@@ -141,6 +162,8 @@ export function readLibraryCsv(text) {
       last.components.push(normalComponent({ id: 'c' + (last.components.length + 1), name: comp || name, unit: cell(r, 'unit') || 'EA', formula, waste: waste.bp, mat: mat.rate4, lab: lab.rate4 }));
       continue;
     }
+    const { crew, error: crewError } = readCrew(cell(r, 'crewprod'), cell(r, 'crewsize'), cell(r, 'crewwage'));
+    if (crewError) { warnings.push(t('lib.warn.row', { line, why: crewError })); last = null; continue; }
     if (!ty) ty = typeOfUnit(cell(r, 'unit'));
     if (!ty) { warnings.push(t('lib.warn.type', { line, type: tyRaw || '—' })); last = null; continue; }
     const unitRaw = cell(r, 'unit');
@@ -157,13 +180,21 @@ export function readLibraryCsv(text) {
     if (entries.length >= LIBRARY_MAX) { warnings.push(t('lib.warn.max', { n: LIBRARY_MAX })); break; }
     last = { name: name.slice(0, LIMITS.name), type: ty, unit, heightFt, waste: waste.bp, mat: mat.rate4, lab: lab.rate4, components: [] };
     entries.push(last);
+    if (crew) {
+      last.crew = crew;
+      last.lab = crewWork(crew, 0).rate;
+      if (cell(r, 'lab') && Math.abs(lab.rate4 - last.lab) > last.lab / 1e8) notes.push(t('lib.note.crew', { line, rate: formatRate(last.lab), typed: formatRate(lab.rate4) }));   // a rate above $50,000 may come back 0.0001 off
+    }
+    const csi = cell(r, 'csi').replace(/\s+/g, ' ').replace(/^\d$/, '0$&');   // a spreadsheet makes 9 of division 09
+    if (csiOk(csi)) last.csi = csi;
+    else if (csi) notes.push(t('lib.warn.row', { line, why: t('item.csi.err') }));
     if (noted(r, wallNote)) walls.add(last);
     if (noted(r, secondNote)) last = above;                             // an item's second kind: the assembly under it is the item's
   }
   if (!entries.length) return { ok: false, error: warnings[0] || t('lib.err.none') };
   const list = mergeEntries([], entries).lib;
   const noHeight = 'height' in cols ? [] : list.filter((e) => !(e.heightFt > 0) && (walls.has(e) || usesHeight(e))).map((e) => e.name);
-  return { ok: true, entries: list, warnings, noHeight };
+  return { ok: true, entries: list, warnings, notes, noHeight };
 }
 
 const sameEntry = (a, b) => a.type === b.type && a.name.trim().toLowerCase() === b.name.trim().toLowerCase();
@@ -183,7 +214,7 @@ export function mergeEntries(lib, entries) {
 export function entryFromItem(it) {
   return {
     name: it.name, type: it.type, unit: it.unit, heightFt: it.heightFt || 0, waste: it.waste, mat: it.mat, lab: it.lab,
-    ...(it.crew ? { crew: { ...it.crew } } : {}),                  // T18: a crew travels with the item (not in the CSV)
+    ...(it.crew ? { crew: { ...it.crew } } : {}),                  // T18: a crew travels with the item
     ...(it.csi ? { csi: it.csi } : {}),                            // TK.4: its CSI MasterFormat number
     components: (it.components || []).map((c, i) => ({ id: 'c' + (i + 1), name: c.name, unit: c.unit, formula: c.formula, waste: c.waste, mat: c.mat, lab: c.lab })),
   };
@@ -230,12 +261,13 @@ export function readStored(json) {
 
 /** The library as CSV in the import format (reads back the same). */
 export function libraryCsv(entries) {
-  const head = ['name', 'type', 'unit', 'waste', 'mat', 'lab', 'height', 'component', 'formula'].map((k) => t('lib.head.' + k));
+  const head = ['name', 'type', 'unit', 'waste', 'mat', 'lab', 'height', 'component', 'formula', 'csi', 'crewprod', 'crewsize', 'crewwage'].map((k) => t('lib.head.' + k));
   const lines = [csvLine(head)];
   const money = (r4) => roundTo(r4 / 10000, 4);
   for (const e of entries) {
-    lines.push(csvLine([e.name, t('type.' + e.type), UNITS[e.unit].label, e.waste / 100, money(e.mat), money(e.lab), e.heightFt > 0 ? lengthText(e.heightFt, lengthUnitOf(e.unit) === 'm') : '', '', '']));
-    for (const c of e.components || []) lines.push(csvLine(['', t('x.component'), c.unit, c.waste / 100, money(c.mat), money(c.lab), '', c.name, c.formula]));
+    const crew = e.crew;
+    lines.push(csvLine([e.name, t('type.' + e.type), UNITS[e.unit].label, e.waste / 100, money(e.mat), money(crew ? crewWork(crew, 0).rate : e.lab), e.heightFt > 0 ? lengthText(e.heightFt, lengthUnitOf(e.unit) === 'm') : '', '', '', e.csi || '', ...(crew ? [crew.prod, crew.size, money(crew.wage)] : ['', '', ''])]));
+    for (const c of e.components || []) lines.push(csvLine(['', t('x.component'), c.unit, c.waste / 100, money(c.mat), money(c.lab), '', c.name, c.formula, '', '', '', '']));
   }
   return lines.join('\r\n') + '\r\n';
 }

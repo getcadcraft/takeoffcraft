@@ -901,6 +901,7 @@
     "lib.err.none": "Reason.",
     "lib.imported": "Message after an import.",
     "lib.skipped": "Follows lib.imported.",
+    "lib.notes": "Follows lib.imported and lib.skipped: what to look at in rows that were imported.",
     "lib.noheight": "Follows lib.imported: items that need a height or depth the imported file does not give; {first} = the first one's name.",
     "lib.saved": "Message.",
     "lib.save.none": "Message.",
@@ -916,6 +917,7 @@
     "lib.warn.unit": "Note.",
     "lib.warn.height": "Note.",
     "lib.warn.max": "Note.",
+    "lib.note.crew": "Note, inside lib.notes; {rate} and {typed} like \"$4.50\".",
     "lib.head.name": "Library CSV header.",
     "lib.head.type": "Library CSV header.",
     "lib.head.unit": "Library CSV header.",
@@ -925,6 +927,10 @@
     "lib.head.height": "Library CSV header.",
     "lib.head.component": "Library CSV header.",
     "lib.head.formula": "Library CSV header.",
+    "lib.head.csi": "Library CSV header.",
+    "lib.head.crewprod": "Library CSV header: how much the whole crew puts in per hour, in the item's unit.",
+    "lib.head.crewsize": "Library CSV header: number of workers.",
+    "lib.head.crewwage": "Library CSV header: what one worker earns per hour.",
     "undo.items.add": "Undo label.",
     "undo.items.reprice": "Undo label.",
     "d3.png": "3D bar button: save the view as an image (keep \"PNG\").",
@@ -2658,6 +2664,10 @@
     "one": "1 row skipped ({first}).",
     "other": "{n} rows skipped (first: {first})."
   },
+  "lib.notes": {
+    "one": "1 thing to check ({first}).",
+    "other": "{n} things to check (first: {first})."
+  },
   "lib.noheight": {
     "one": "The file gives no height or depth for {first}. Type it in after you add the item: quantities that use it are wrong until then.",
     "other": "The file gives no height or depth for {n} items (first: {first}). Type it in after you add them: quantities that use it are wrong until then."
@@ -2682,6 +2692,7 @@
   "lib.warn.unit": "row {line}: unit \"{unit}\" does not fit its type; {def} used",
   "lib.warn.height": "row {line}: height not read ({why})",
   "lib.warn.max": "only the first {n} items were read",
+  "lib.note.crew": "row {line}: labor comes from its crew, {rate} per unit; the labor rate {typed} is not used",
   "lib.head.name": "Item",
   "lib.head.type": "Type",
   "lib.head.unit": "Unit",
@@ -2691,6 +2702,10 @@
   "lib.head.height": "Height",
   "lib.head.component": "Component",
   "lib.head.formula": "Formula",
+  "lib.head.csi": "CSI number",
+  "lib.head.crewprod": "Crew production per hour",
+  "lib.head.crewsize": "Crew size",
+  "lib.head.crewwage": "Crew wage per hour each",
   "pack.err.format": "this is not a TakeoffCraft trade pack",
   "pack.err.version": "the pack has no format version",
   "pack.err.newer": "the pack was made for a newer TakeoffCraft",

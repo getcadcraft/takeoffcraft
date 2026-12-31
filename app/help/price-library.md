@@ -18,7 +18,7 @@ Open it with {{ui:Library}} at the top of the {{ui:Items}} panel.
 
 - {{ui:Trade packs…}} adds free assemblies for a trade, such as drywall, electrical or concrete, without prices. See [Trade packs](topic:trade-packs).
 
-{{ui:Export CSV}} saves the library as a CSV, to keep a copy, to edit it in a spreadsheet or to give it to a colleague. {{ui:Clear}} empties it (click twice).
+{{ui:Export CSV}} saves the library as a CSV, to keep a copy, to edit it in a spreadsheet or to give it to a colleague. Each item's crew ([Labor by crew](topic:create-items#labor-by-crew)) and CSI number go with it. The trade pack an item came from, its sources and its notes do not. {{ui:Clear}} empties it (click twice).
 
 :::note
 Formulas, heights and depths are read from the estimate CSV's Notes column, so keep that column if you edit the file. An older estimate CSV has no heights or depths: the import then says how many items need one and names the first. Type it in after you add the item, or its assembly comes out wrong.
@@ -50,6 +50,10 @@ The first row names the columns, in any order; other columns are ignored.
 | Material per unit, Labor per unit | Rates like `2.10` or `$1,250`. |
 | Height (or Depth) | `9'-0"`, `9`, or `2.7` for metric units. |
 | Component, Formula | A row with a Component name (or the Type `Component`) is part of the assembly of the item above it. Its Unit, Waste and rates are its own; its Formula uses the item's letters, see [Assemblies and formulas](topic:assemblies). |
+| CSI number | Like `09 21 16`, or just the division, `09`. |
+| Crew production per hour, Crew size, Crew wage per hour each | For labor by crew: how much the whole crew puts in per hour, in the item's unit; how many people; what each earns. Fill in all three: a row with a production but no crew size or wage is skipped. Leave the production empty to price labor by Labor per unit. |
+
+When a row has a crew, its labor comes from the crew. {{ui:Export CSV}} writes the rate the crew comes to under Labor per unit; changing that rate alone does not change the labor, and the import says so.
 
 ```
 Item,Type,Unit,Waste %,Material per unit,Labor per unit,Height,Component,Formula
