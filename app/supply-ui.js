@@ -70,7 +70,9 @@ export function mountSupply(ctx) {
     if (!r.ok) { ctx.status(t('eg51.file.err', { file: file.name, why: r.error }), 12000); return; }
     let info;
     edit(t('eg51.undo.add', { file: file.name }), (s) => { const o = addSource(s, { name: file.name, at: new Date().toISOString(), rows: r.rows }, ctx.estimate()); info = o; return o.supply; });
-    ctx.status(t('eg51.file.done', { n: r.rows.length, file: file.name, matched: info.matched }) + (info.dropped ? ' ' + t('eg51.file.dropped', { n: info.dropped }) : '') + (r.warnings.length ? ' ' + r.warnings[0] : ''), 12000);
+    const left = info.left;
+    ctx.status([t('eg51.file.done', { n: r.rows.length, file: file.name, matched: info.matched }), left.here ? t('eg51.file.dropped', { n: left.here }) : '', left.earlier ? t('eg51.file.earlier', { n: left.earlier }) : '',
+      left.matching ? t('eg51.file.lost', { n: left.matching }) : '', ...left.files.map((name) => t('eg51.file.gone', { file: name })), r.warnings[0] || ''].filter(Boolean).join(' '), 12000);
     render();
   }
   function orderCsv() {
@@ -80,14 +82,14 @@ export function mountSupply(ctx) {
     ctx.host.download('﻿' + lines.join('\r\n') + '\r\n', t('eg51.order.file') + '.csv', 'text/csv;charset=utf-8');
   }
 
-  /** Supplier prices into the price Library (library.js entries): the material rate of each entry the file prices; a plain summary says what moved. */
+  /** Supplier prices into the price Library (library.js entries): the material rate of each entry the file prices by its name or SKU, never by a similar name (Undo does not reach the Library); a plain summary says what moved and what did not. */
   function toLibrary() {
     const lib = ctx.library?.load() || [];
     if (!lib.length) { ctx.status(t('eg51.lib.empty'), 9000); return null; }
-    const r = libraryPrices(lib, sup());
+    const r = libraryPrices(lib, sup(), { only: 'exact' });
     if (r.updated.length && !ctx.library.save(r.lib)) { ctx.status(t('eg51.lib.nosave'), 9000); return null; }
-    const unit = r.skipped.filter((x) => x.why === 'unit').length;
-    ctx.status(r.updated.length ? t('eg51.lib.done', { n: r.updated.length, of: lib.length }) + (unit ? ' ' + t('eg51.lib.unit', { n: unit }) : '') : t('eg51.lib.none'), 12000);
+    const left = (why) => r.skipped.filter((x) => x.why === why).length, unit = left('unit'), similar = left('similar');
+    ctx.status([r.updated.length ? t('eg51.lib.done', { n: r.updated.length, of: lib.length }) : t('eg51.lib.none'), unit ? t('eg51.lib.unit', { n: unit }) : '', similar ? t('eg51.lib.similar', { n: similar }) : ''].filter(Boolean).join(' '), 12000);
     return r;
   }
 

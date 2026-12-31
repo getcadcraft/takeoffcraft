@@ -72,6 +72,9 @@
     "eg51.col.price": "CSV column.",
     "eg51.file.done": "Status after reading a file.",
     "eg51.file.dropped": "Appended to the status.",
+    "eg51.file.earlier": "Appended to the status: rows of the other supplier files that had to go.",
+    "eg51.file.lost": "Appended to the status: rows that match the takeoff and did not fit.",
+    "eg51.file.gone": "Appended to the status; {file} is an earlier supplier file of which nothing is kept.",
     "eg51.file.err": "Status; {why} is a sentence from the reader.",
     "eg51.file.bad": "Status.",
     "eg51.undo.add": "Undo step names.",
@@ -4210,7 +4213,7 @@
   "eg51.summary": "{short} short, {late} waiting longer than you want, {ok} fine, {un} with no match in the file.",
   "eg51.critical": "The longest wait that matters: {name}, {days} days.",
   "eg51.needs.h": "What the takeoff needs",
-  "eg51.needs.intro": "Each item, second condition and assembly part with a quantity, matched to a row of the file by name or SKU. Short ones first.",
+  "eg51.needs.intro": "Each item, second condition and assembly part with a quantity, matched to a row of the file by name or SKU. Short ones first. Typed lump sums (LS) are not checked.",
   "eg51.needs.empty": "Nothing in this takeoff matched a row of the file.",
   "eg51.files.h": "Supplier files",
   "eg51.files.intro": "The rows kept in this takeoff, up to 2,000 (those that match your items first). Add the file again to refresh it.",
@@ -4244,6 +4247,15 @@
     "other": "Read {n} rows from {file}; {matched} match the takeoff."
   },
   "eg51.file.dropped": "{n} rows that match nothing were left out to keep the takeoff file small.",
+  "eg51.file.earlier": {
+    "one": "{n} row of the files added earlier matches nothing and was left out to make room.",
+    "other": "{n} rows of the files added earlier match nothing and were left out to make room."
+  },
+  "eg51.file.lost": {
+    "one": "{n} matching row was left out: a takeoff keeps up to 2,000 supplier rows.",
+    "other": "{n} matching rows were left out: a takeoff keeps up to 2,000 supplier rows."
+  },
+  "eg51.file.gone": "{file} is no longer kept: a takeoff keeps up to 5 supplier files and 2,000 rows.",
   "eg51.file.err": "{file}: {why}",
   "eg51.file.bad": "{file} could not be read as a CSV or Excel file.",
   "eg51.undo.add": "Supplier file {file}",
@@ -4286,6 +4298,10 @@
   "eg51.lib.nosave": "The Library could not be saved in this browser.",
   "eg51.lib.done": "The supplier's prices went into {n} of {of} Library entries. Labor, waste and assemblies are unchanged; Reprice in the Library brings them into this takeoff.",
   "eg51.lib.unit": "{n} entries were left alone because the supplier's unit is not theirs.",
+  "eg51.lib.similar": {
+    "one": "{n} entry was left alone because the files price only a similar name.",
+    "other": "{n} entries were left alone because the files price only a similar name for them."
+  },
   "eg51.lib.none": "No Library entry has a priced row in the supplier files, or the prices are already the same.",
   "eg14.tool": "Carbon",
   "eg14.tool.title": "Embodied carbon of the takeoff, and the rates as a 5D price table",
