@@ -116,6 +116,12 @@
     "eg68.forget": "Tooltip of the trash button; {name} the item.",
     "eg68.clear": "Button and dialog title.",
     "eg68.clear.text": "Confirmation text.",
+    "eg915.as.ask": "Tag schedule dialog: note above the question eg915.as.",
+    "eg915.as": "Field label; the choices in its list finish the sentence (eg915.as.again, eg915.as.new).",
+    "eg915.as.again": "Choice in the list; {items} = the quoted name of a schedule already in the takeoff, {n} = how many of its tags are in this one too.",
+    "eg915.as.new": "Choice in the list.",
+    "eg915.gone": "Tag schedule dialog: note before the quantities are added; {items} = quoted item names, the end of a long list is mt.more.",
+    "eg915.gone.short": "Added to the status line after; keep it short. {items} as in eg915.gone.",
     "input.cmd.takeoff.prices": "Name of the command in the input profile menus.",
     "eg67.tool": "Toolbar button (keep it short): count every symbol of a legend across the whole plan set (0.8 EG.67).",
     "eg67.tool.title": "Tooltip of the Count everything tool.",
@@ -4342,6 +4348,18 @@
   "eg915.unit": "Unit",
   "eg915.mult": "Multiply by",
   "eg915.summary": "{n} quantities will be added or updated; {skipped} cells were not numbers and were left out.",
+  "eg915.as.ask": "Some of these tags are already in the takeoff, from a file with another name. If this is the same schedule, choose that one and its quantities are updated: added as another schedule, they count twice.",
+  "eg915.as": "This schedule is",
+  "eg915.as.again": {
+    "one": "{items} again: update it (1 tag)",
+    "other": "{items} again: update it ({n} tags)"
+  },
+  "eg915.as.new": "Another schedule: add its quantities as well",
+  "eg915.gone": {
+    "one": "No new number for {items}. It is not in what you are bringing in now, so it keeps its old number: delete it yourself if the design dropped it.",
+    "other": "No new number for {items}. These {n} quantities are not in what you are bringing in now, so they keep their old numbers: delete them yourself if the design dropped them."
+  },
+  "eg915.gone.short": "No new number for {items}.",
   "eg915.more": "And {n} more.",
   "eg915.add": "Add the quantities",
   "eg915.file.bad": "{file} could not be read.",

@@ -35,7 +35,7 @@ const rowNote = (r) => {
   if (r.awarded) n.push(t('export.awarded.note', { bidder: r.awarded, own: dollars(r.ownTotal) }));
   if (r.kind === 'condition') n.push(t('export.cond.note', { type: TYPE_LABELS[r.cond].toLowerCase() }));
   if (r.kind === 'item' && r.type === 'count' && r.given !== undefined) n.push(t('x.note.given', { n: r.given }) + (r.origin ? ' ' + originText(r.origin) : '') + (r.note ? ' ' + r.note : ''));    // 0.12 CL: a count from a file, not from marks
-  if (r.kind === 'item' && r.type === 'fixed') n.push(r.origin ? originText(r.origin) : t('x.note.typed'));    // TK.5+: typed, not measured
+  if (r.kind === 'item' && r.type === 'fixed') n.push(r.origin ? originText(r.origin) : t('x.note.typed'), ...(r.note ? [r.note] : []));    // TK.5+: typed, not measured; the note that came with it
   if (r.work) n.push(t('export.crew.note', { hours: roundTo(r.work.hours, 2), size: r.crew.size, wh: roundTo(r.work.workerHours, 2), days: roundTo(r.work.days, 2), prod: roundTo(r.crew.prod, 4), unit: r.unit, wage: roundTo(r.crew.wage / 10000, 4) }));
   return n.join('; ');
 };

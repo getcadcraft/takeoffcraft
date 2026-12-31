@@ -16,6 +16,12 @@ keywords: tags, tag schedule, building model, bimcraft, ifc, quantities, csv, sc
 
 Rows with the same tag are added together. A cell that is not a number is left out and counted in the summary. Bringing the same schedule again updates the quantities you already have instead of adding more; their names, rates and waste stay yours.
 
+A schedule is known by its file name. When some of its tags are already in the takeoff from a file with another name (a browser saves a second download as `doors (1).csv`), the dialog asks before anything is added. Under {{ui:This schedule is}}, choose the earlier schedule to update its quantities. Choose {{ui:Another schedule: add its quantities as well}} only when both count, for example the doors of two levels.
+
+A tag that is no longer in the schedule, or has no number in it now, keeps its old quantity. The dialog and the status line name these tags: delete their items yourself if the design dropped them.
+
 ## Good to know
 
-A typed quantity is not measured on a sheet, so it has no marks. Nothing is sent anywhere; the file is read here.
+A typed quantity is not measured on a sheet, so it has no marks. Nothing is sent anywhere; the file is read here. The item says which file it came from and how many rows it adds up.
+
+An earlier version added a schedule a second time without asking when its file had another name. If a takeoff has the same tags twice, look at which file each item came from, and delete the items of one of the two.

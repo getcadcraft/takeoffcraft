@@ -58,7 +58,7 @@ export function mountProject(ctx) {
   }
 
   /** A quantities file (fixedqty.js, e.g. CivilCraft's cut and fill): its items join the takeoff as typed quantities, one undo step. */
-  function importQuantityFile(json, name) {
+  function importQuantityFile(json, name, more = []) {
     const r = readQuantities(json);
     if (!r.ok) { status(t('qty.in.failed', { file: name, error: r.error }), 12000); return false; }
     let o;
@@ -66,6 +66,7 @@ export function mountProject(ctx) {
     const msg = [t('qty.in.done', { file: name, app: r.app, added: o.added, updated: o.updated, same: o.same })];
     if (o.unitChanged.length) msg.push(t('qty.in.unit', { items: ctx.itemList(o.unitChanged) }));
     if (r.skipped) msg.push(t('qty.in.skipped', { n: r.skipped }));
+    msg.push(...more);   // sentences the sender adds (tagqty-ui.js: the tags that are no longer in the schedule)
     if (o.ids.length) ctx.setActive(o.ids[0], false);
     status(msg.join(' '), 12000);
     return true;   // 0.11 MT.4: window.takeoffcraft.importQuantities says whether the file joined the takeoff
