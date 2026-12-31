@@ -6,7 +6,7 @@
  */
 import { ask, safeName, el, bytes } from './ui-util.js';
 import { t } from './i18n.js';
-import { isQuantities, readQuantities, importQuantities } from './fixedqty.js';
+import { isQuantities, readQuantities, importQuantities, sharedText } from './fixedqty.js';
 import { matchFiles } from './pdfset.js';
 import { olderCopy } from './model.js';
 
@@ -58,14 +58,16 @@ export function mountProject(ctx) {
   }
 
   /** A quantities file (fixedqty.js, e.g. CivilCraft's cut and fill): its items join the takeoff as typed quantities, one undo step. */
-  function importQuantityFile(json, name) {
+  function importQuantityFile(json, name, more = []) {
     const r = readQuantities(json);
     if (!r.ok) { status(t('qty.in.failed', { file: name, error: r.error }), 12000); return false; }
     let o;
     try { o = importQuantities(model, r); } catch (err) { status(err.message, 12000); return false; }
     const msg = [t('qty.in.done', { file: name, app: r.app, added: o.added, updated: o.updated, same: o.same })];
     if (o.unitChanged.length) msg.push(t('qty.in.unit', { items: ctx.itemList(o.unitChanged) }));
+    msg.push(...sharedText(o.shared, ctx.itemList));
     if (r.skipped) msg.push(t('qty.in.skipped', { n: r.skipped }));
+    msg.push(...more);   // sentences the sender adds (tagqty-ui.js: what a limit left out)
     if (o.ids.length) ctx.setActive(o.ids[0], false);
     status(msg.join(' '), 12000);
     return true;   // 0.11 MT.4: window.takeoffcraft.importQuantities says whether the file joined the takeoff

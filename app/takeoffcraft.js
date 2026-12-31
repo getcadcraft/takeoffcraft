@@ -867,7 +867,7 @@ function init(root) {
     return t('myobj.use.item.done', { name });
   } }] });
   root.querySelector('[data-act="my-objects"]')?.addEventListener('click', () => ST.myObjects.open());
-  ST.tagQtyUi = mountTagQty({ root, model, status, importFile: importQuantityFile });
+  ST.tagQtyUi = mountTagQty({ root, model, status, importFile: importQuantityFile, itemList });
 
   // ---- AI assistants and scripts (0.4 part 2 X.7, session agents; agents.js on host.js's control channel): off until Settings › Assistants ----
   // ---- 0.8 round 3 (takeoff_PART_3): the shell's seven modules, attached once host.control has its tools
