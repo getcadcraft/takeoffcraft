@@ -4,6 +4,7 @@
  *
  *   normalBid(raw)                      → the takeoff's bid settings, clean (state.bid in the file)
  *   patchBid(bid, patch)                → the settings after an edit, clean
+ *   longText(key, text)                 → { n, max } when a text is longer than is kept (BID_TEXT), or null
  *   markupPct4(bid, key)                → a markup in 1/10000 of a percent (8.875 % → 88750)
  *   bidSummary(est, bid, alts)          → { lines: [{ key, label, pct?, cents }], total, alts: [{ name, alt, amount, withMarkup }] }
  *                                         pct: basis points, with two decimals when the percent has more than two
@@ -29,7 +30,19 @@ import { t } from './i18n.js';
 import { formatCents, percentInput } from './units.js';
 
 const pct = (v) => (Number.isInteger(v) && v >= 0 && v <= 100000 ? v : 0);              // basis points, 0–1000 %
-const text = (v, max = 4000) => String(v ?? '').replace(/\r\n?/g, '\n').replace(/[\u0000-\u0009\u000b-\u001f\u007f]/g, ' ').slice(0, max);
+const clean = (v) => String(v ?? '').replace(/\r\n?/g, '\n').replace(/[\u0000-\u0009\u000b-\u001f\u007f]/g, ' ');
+
+/**
+ * The most characters of each of the proposal's texts. normalBid() cuts there, so ask longText() first and refuse what does not fit:
+ * terms must never lose their end without a word. Every version since 0.4 cuts there when it opens a takeoff: a higher number here
+ * would lose text in those.
+ */
+export const BID_TEXT = { project: 200, to: 400, by: 400, incl: 4000, excl: 4000, terms: 4000 };
+export function longText(k, v) {
+  const n = clean(v).length, max = BID_TEXT[k];
+  return n > max ? { n, max } : null;
+}
+const text = (b, k) => clean(b[k]).slice(0, BID_TEXT[k]);
 
 /** The markups after the cost, in order. `burden` (on labor, part of the cost) comes before them (0.5 TK.4). */
 export const BID_FIELDS = ['tax', 'overhead', 'profit', 'bond'];
@@ -45,8 +58,8 @@ export function normalBid(raw) {
   const b = raw && typeof raw === 'object' ? raw : {};
   const out = {
     burden: pct(b.burden), tax: pct(b.tax), overhead: pct(b.overhead), profit: pct(b.profit), bond: pct(b.bond),
-    to: text(b.to, 400), project: text(b.project, 200), by: text(b.by, 400),
-    incl: text(b.incl), excl: text(b.excl), terms: text(b.terms),
+    to: text(b, 'to'), project: text(b, 'project'), by: text(b, 'by'),
+    incl: text(b, 'incl'), excl: text(b, 'excl'), terms: text(b, 'terms'),
     items: b.items === false ? false : true,
   };
   const fine = BID_PCTS.map((k) => [k, markupPct4({ ...out, pct4: b.pct4 }, k)]).filter(([, v]) => v % 100);
@@ -150,7 +163,7 @@ export async function proposalPdf(PDFLib, { state, est, alts = [], date = new Da
     const lines = wrap(v, font, 10, W - 2 * M - 90);
     need(lines.length * 14);
     textAt(k, M, 10, bold, grey);
-    for (const line of lines) { textAt(line, M + 90, 10); y -= 14; }
+    for (const line of lines) { need(14); textAt(line, M + 90, 10); y -= 14; }   // more lines than a page holds go on to the next
   }
   y -= 4;
 
@@ -178,12 +191,13 @@ export async function proposalPdf(PDFLib, { state, est, alts = [], date = new Da
     para(t('bid.pdf.alts.note'), 9, font, grey);
   }
 
-  // scope: the items and their quantities (no prices)
-  const rows = items ?? est.rows.filter((r) => (r.kind === 'item' || r.kind === 'condition') && r.marks > 0);
+  // scope: the items and their quantities (no prices). A typed quantity and a count from a file are in the price without a mark.
+  const rows = items ?? est.rows.filter((r) => (r.kind === 'item' || r.kind === 'condition') && (r.marks > 0 || r.qty > 0));
   if (b.items && rows.length) {
     heading(t('bid.pdf.scope'));
     for (const r of rows) {
-      const q = (Math.round(r.qty * 100) / 100).toLocaleString('en-US', { maximumFractionDigits: 2 }) + ' ' + r.unit;
+      const places = r.type === 'fixed' && !r.origin ? 4 : 2;   // a typed 0.125 ton is not 0.13 ton
+      const q = (Math.round(r.qty * 10 ** places) / 10 ** places).toLocaleString('en-US', { maximumFractionDigits: places }) + ' ' + r.unit;
       const name = r.kind === 'condition' ? t('qty.cond.name', { item: r.name, type: t('type.' + r.cond).toLowerCase() }) : r.name;
       const lines = wrap(name, font, 10, W - 2 * M - 120);
       need(lines.length * 14);
@@ -201,7 +215,7 @@ export async function proposalPdf(PDFLib, { state, est, alts = [], date = new Da
       const lines = wrap(it, font, 10, W - 2 * M - 16);
       need(lines.length * 14);
       textAt('•', M + 2, 10);
-      for (const line of lines) { textAt(line, M + 16, 10); y -= 14; }
+      for (const line of lines) { need(14); textAt(line, M + 16, 10); y -= 14; }
     }
   };
   list(t('bid.pdf.incl'), b.incl);
