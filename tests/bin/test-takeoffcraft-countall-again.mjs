@@ -3,7 +3,8 @@
 /**
  * Count everything leaves out a spot that already has a count mark of its item: marks made by hand, by an earlier run, or read
  * back from a saved takeoff. The takeoff's own marks are used throughout, and the page's panel is driven from the box round the
- * legend to Add, over a small plan drawn here (a plain stand-in for the page's elements, no browser).
+ * legend to Add, over a small plan drawn here (a plain stand-in for the page's elements, no browser). And a find left out with a
+ * click on its box: how it is drawn, the counts, the match level, a second click, Add.
  * Run: node bin/test-takeoffcraft-countall-again.mjs
  */
 import fs from 'node:fs';
@@ -36,7 +37,9 @@ I18N.init({ strings: JSON.parse(fs.readFileSync(path.join(APP, 'lang/en.json'), 
 const { Takeoff } = await load('model.js');
 const { planItems } = await load('countall.js');
 const { mountCountAll } = await load('countall-ui.js');
-const { searchSheet } = await load('legend.js');
+const legend = await load('legend.js');
+let fixed = null;                // (px per point) => the finds to answer with, where a check needs its own scores and boxes
+const searchSheet = (img, jobs) => (fixed ? fixed(img.w / W) : legend.searchSheet(img, jobs));
 globalThis.Worker = class {      // countall-worker.js on this thread
   postMessage({ id, img, jobs }) { queueMicrotask(() => this.onmessage({ data: { id, type: 'done', res: searchSheet(img, jobs) } })); }
   terminate() {}
@@ -116,8 +119,28 @@ function page(model) {
     add: () => part('ca-add').on.click(),
     button: () => [part('ca-add').textContent, part('ca-add').disabled],
     note: () => part('ca-already')?.textContent || '',
+    press: ([x, y]) => tool.toggleAt({ x, y: H - y }),
+    level: (v) => part('ca-level').on.input({ target: { value: String(v) } }),
+    /** Each symbol's total and the text of its sheet links, as the panel shows them. */
+    rows: () => panel.all().filter((e) => e.dataset.caTotal).map((e, i) => [e.textContent, panel.all().filter((r) => r.dataset.caResult)[i].all().filter((b) => b.dataset.caSheet).map((b) => b.textContent).join()]),
+    /** The boxes on the sheet, by the middle of each (y down): 'solid', 'dashed', or 'dashed crossed'. */
+    boxes() {
+      const out = [];
+      let ring = null, path = [], dash = false;
+      const c = {
+        beginPath() { path = []; ring = null; }, moveTo(x, y) { path.push([x, y]); }, lineTo(x, y) { path.push([x, y]); }, setLineDash(d) { dash = d.length > 0; }, fill() {},
+        stroke() {
+          if (ring) { out.push([...ring, dash ? 'dashed' : 'solid']); return; }
+          const last = out.at(-1), mid = (a, b) => [Math.round((a[0] + b[0]) / 2), Math.round((a[1] + b[1]) / 2)];
+          if (path.length === 4 && JSON.stringify([mid(path[0], path[1]), mid(path[2], path[3])]) === JSON.stringify([last.slice(0, 2), last.slice(0, 2)])) last[2] += ' crossed';
+        },
+      };
+      tool.draw(c, (q) => ({ x: q.x, y: H - q.y }), (pts) => { c.beginPath(); ring = [Math.round((pts[0].x + pts[2].x) / 2), Math.round(H - (pts[0].y + pts[2].y) / 2)]; });
+      return Object.fromEntries(out.map(([x, y, how]) => [x + ',' + y, how]));
+    },
   };
 }
+const sorted = (o) => Object.entries(o).map((e) => JSON.stringify(e)).sort();
 const totals = (m) => Object.fromEntries(m.state.items.map((i) => [i.name, m.state.marks.filter((k) => k.item === i.id).length]));
 const ALL = { 'Duplex receptacle': DUPLEX.length, 'Quad receptacle': QUAD.length };
 
@@ -178,6 +201,71 @@ const ALL = { 'Duplex receptacle': DUPLEX.length, 'Quad receptacle': QUAD.length
   await p.count();
   eq([p.button(), p.note()], [['Add 0 marks', true], '5 spots already have a count mark of their item. They are not added again.'], 'doubled before: five spots, nothing to add');
   eq([JSON.stringify(m.state.marks) === before, m.state.marks.length], [true, 10], 'doubled before: no mark added or taken away');
+}
+
+// ---- a click on a box leaves that find out ----
+const SOLID = Object.fromEntries([...DUPLEX, ...QUAD].map(([x, y]) => [x + ',' + y, 'solid']));
+{
+  const m = new Takeoff(), p = page(m);
+  await p.count();
+  eq([sorted(p.boxes()), p.rows()], [sorted(SOLID), [['3', 'E-101: 3'], ['2', 'E-101: 2']]], 'before a click: five boxes, all counted');
+  eq([p.press([5, 200]), p.tool.api.state().all], [false, 5], 'a click beside every box changes nothing');
+
+  const [x, y] = DUPLEX[1], OUT = sorted({ ...SOLID, [x + ',' + y]: 'dashed crossed' });
+  eq(p.press([x + 3, y - 2]), true, 'a click on a box is taken');
+  eq(sorted(p.boxes()), OUT, 'the box clicked is dashed and crossed out, the others are not');
+  eq([p.rows(), p.button()], [[['2', 'E-101: 2'], ['2', 'E-101: 2']], ['Add 4 marks', false]], 'the total, the sheet link and the button leave it out');
+  eq(p.part('ca-summary').textContent.startsWith('Found 4 in 1 sheet '), true, 'and so does the summary');
+  eq([p.tool.drive.summary().total, p.tool.drive.plan().map((r) => r.marks)], [4, [2, 2]], 'an assistant reads the same counts');
+
+  for (const v of [0.6, 0.9, 0.8]) { p.level(v); eq([sorted(p.boxes()), p.button()[0]], [OUT, 'Add 4 marks'], 'still left out at match level ' + v); }
+  p.tool.drive.level(0.7);
+  eq(p.tool.drive.summary().total, 4, 'still left out when an assistant moves the level');
+
+  p.press([x, y]);
+  eq([sorted(p.boxes()), p.rows(), p.button()], [sorted(SOLID), [['3', 'E-101: 3'], ['2', 'E-101: 2']], ['Add 5 marks', false]], 'a second click brings it back');
+
+  p.press([x, y]); for (const q of QUAD) p.press(q);
+  eq([p.rows(), p.button()], [[['2', 'E-101: 2'], ['0', '']], ['Add 2 marks', false]], 'a symbol with every find left out has no sheet link');
+  p.add();
+  eq([totals(m), m.undoStack.length], [{ 'Duplex receptacle': 2 }, 1], 'Add makes the two marks that are left, in one undo step');
+  eq(m.state.marks.map((k) => Math.round(k.pts[0].x) + ',' + Math.round(H - k.pts[0].y)).sort(), [DUPLEX[0], DUPLEX[2]].map(String).sort(), 'on the two symbols not clicked');
+
+  await p.count();
+  eq([p.button(), p.note()], [['Add 3 marks', false], '2 spots already have a count mark of their item. They are not added again.'], 'the next run offers the three again');
+  for (const q of [DUPLEX[1], ...QUAD]) p.press(q);
+  eq([p.button(), p.note()], [['Add 0 marks', true], '2 spots already have a count mark of their item. They are not added again.'], 'and they can be left out again');
+}
+{ // finds with their own scores, and a small symbol found inside a larger one
+  const at = (x, y, w, score, k) => ({ x: (x - w / 2) * k, y: (y - w / 2) * k, w: w * k, h: w * k, rot: 0, score });
+  fixed = (k) => ({ s1: [at(100, 100, 40, 0.95, k), at(200, 100, 40, 0.85, k)], s2: [at(105, 102, 10, 0.9, k)] });
+  const m = new Takeoff(), p = page(m);
+  await p.count();
+  p.press([200, 100]);
+  eq(p.boxes(), { '100,100': 'solid', '105,102': 'solid', '200,100': 'dashed crossed' }, 'a find of 85% left out');
+  p.level(0.88);
+  eq([p.boxes(), p.button()[0]], [{ '100,100': 'solid', '105,102': 'solid' }, 'Add 2 marks'], 'above its score it is not there at all');
+  p.level(0.8);
+  eq([p.boxes(), p.button()[0]], [{ '100,100': 'solid', '105,102': 'solid', '200,100': 'dashed crossed' }, 'Add 2 marks'], 'when the level comes down again it is still left out');
+  p.press([105, 102]);
+  eq(p.boxes(), { '100,100': 'solid', '105,102': 'dashed crossed', '200,100': 'dashed crossed' }, 'a click on the small box inside a larger one is for the small one');
+  p.press([88, 88]);
+  eq([p.boxes()['100,100'], p.button()], ['dashed crossed', ['Add 0 marks', true]], 'a click on the larger one beside it is for the larger one');
+
+  // two symbols side by side, and a mark made by hand on the left one, near the right one's edge
+  fixed = (k) => ({ s1: [at(100, 100, 16, 0.95, k), at(116, 100, 16, 0.9, k)], s2: [] });
+  const n = new Takeoff(), q = page(n);
+  n.addMark({ item: n.addItem({ name: NAMES.duplex, type: 'count' }), sheet: S0, pts: [{ x: 107.5, y: H - 100 }] });
+  await q.count();
+  const first = [q.rows()[0][0], q.button(), q.note()];
+  eq([first[0], first[1][0], first[2].slice(0, 2)], ['2', 'Add 1 mark', '1 '], 'the left one has its mark, the right one is new');
+  q.press([95, 100]);
+  eq([q.rows()[0][0], q.button(), q.note()], ['1', ['Add 1 mark', false], ''], 'the left one left out: its mark does not hide the right one');
+  q.press([95, 100]); q.press([120, 100]);
+  eq([q.rows()[0][0], q.button(), q.note()], ['1', ['Add 0 marks', true], first[2]], 'the right one left out instead: nothing is left to add');
+  q.press([120, 100]); q.press([95, 100]); q.add();
+  eq(n.state.marks.map((k) => Math.round(k.pts[0].x * 10) / 10), [107.5, 116], 'Add marks the right one and leaves the mark made by hand alone');
+  fixed = null;
 }
 
 console.log(pass + ' passed, ' + fail + ' failed'); process.exit(fail ? 1 : 0);

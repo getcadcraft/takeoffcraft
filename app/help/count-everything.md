@@ -22,7 +22,7 @@ The legend's own symbols are not counted on its sheet. A sheet drawn at another 
 ## Review the counts
 
 - Each symbol shows its total and, under it, a link per sheet that has any ("E-103: 4"). Click one to go to that sheet. The finds are boxed in the item's color.
-- **Click a box** to leave that find out. It is dashed and crossed out; click it again to bring it back.
+- **Click a box** to leave that find out. It is dashed and crossed out, and the totals, the links and the {{ui:Add N marks}} button no longer count it. It stays out when you move the match level. Click it again to bring it back. Where a small box lies inside a larger one, a click on the small box is for the small one.
 - **Move the match level** (50% to 100%, starting at your Settings level). Higher keeps only close matches. The slider only filters what was found; nothing is searched again.
 - Two symbols that look alike (a duplex and a quad outlet) can match the same spot. The better match takes it and the panel says how many spots that happened on, so you can check them.
 - A sheet too large to search at the symbol's size is skipped, and the panel says so.
@@ -31,7 +31,7 @@ The legend's own symbols are not counted on its sheet. A sheet drawn at another 
 
 Choose {{ui:Add N marks}}. Each symbol becomes a count item with a mark on every find. A name that is already a count item of yours is reused. The whole run is one step: {{key:Ctrl+Z}} takes every item and mark back.
 
-A spot that already has a count mark of that item is not added again, whether you marked it by hand or in an earlier run. The panel says how many there are, and the number on the button leaves them out. So you can count the same legend again after you open more sheets: only what is new is added.
+A spot that already has a count mark of that item is not added again, whether you marked it by hand or in an earlier run. The panel says how many there are, and the number on the button leaves them out. So you can count the same legend again after you open more sheets: only what is new is added. A find you left out is not remembered: the next run finds it again, so click its box again before you add.
 
 What you accept also feeds {{ui:Learned}}: the symbols are remembered in the takeoff's file for next time.
 
@@ -49,3 +49,4 @@ Tick {{ui:Symbols at any angle}} before you count to also find symbols drawn at 
 - A symbol with a wall or a long line drawn straight through it can be missed, because it no longer looks like the legend's picture. Check the finds on the first sheet before trusting the rest.
 - A scan with no text still works: the symbols are found by their rows, and you type the names.
 - In version 0.17 and earlier, counting the same legend again put a second mark on every spot, so the counts doubled. Marks already in your takeoff are never taken away for you: check a takeoff you counted more than once. To take an extra mark off, choose {{ui:Select}}, click the dot and press {{key:Delete}}; one mark goes, the other stays.
+- In version 0.17 and earlier, a click on a box changed nothing, and that find was added with the others. Check the counts of a takeoff where you clicked boxes to leave finds out, and take off the marks you did not want in the same way.
