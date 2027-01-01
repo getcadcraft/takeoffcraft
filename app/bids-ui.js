@@ -191,7 +191,7 @@ export function createBidsUi({ root, model, status, files, sheetLabel, divisionT
         : !people.length ? t('bids.err.nobody')
         : people.length > INVITE_MAX ? t('bids.err.max', { n: people.length, max: INVITE_MAX, over: people.length - INVITE_MAX }) : null;
       if (problem) { msg.textContent = problem; return; }
-      busy = true; sendBtn.disabled = true;
+      busy = true; sendBtn.disabled = f.people.disabled = true;
       try {
         const c = client();
         if (!created) {
@@ -227,7 +227,7 @@ export function createBidsUi({ root, model, status, files, sheetLabel, divisionT
         f.people.value = typed.people.filter((p) => !isDone(p.email)).map(inviteeText).join('\n');
         for (const k of picked) if (isDone(k.slice(37))) picked.delete(k);
         drawSubs();
-      } catch (e) { msg.textContent = say(e); } finally { busy = false; sendBtn.disabled = false; }
+      } catch (e) { msg.textContent = say(e); } finally { busy = false; sendBtn.disabled = f.people.disabled = false; }
     }
     sendBtn.addEventListener('click', send);
     const asked = ask(root, { title: t('bids.send.h'), body, buttons: [['cancel', t('btn.close'), 'btn-line']], focus: '[data-bid-title]' });

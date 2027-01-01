@@ -96,7 +96,7 @@ const sentTo = (d) => all(d).filter((n) => 'lvlReq' in n.dataset).map((n) => n.t
   w.people.value = typed;
   await w.send();
   eq(posts().length, 0, '75 people: nothing is saved on the site and nobody is invited');
-  eq(w.people.value, typed, 'the box keeps all 75');
+  eq([w.people.value, w.people.disabled], [typed, false], 'the box keeps all 75');
   ok(w.msg().includes('75') && w.msg().includes('60') && w.msg().includes('15') && w.msg().includes('Nothing was sent'), 'the dialog says how many there are, how many can go and how many to take out', w.msg());
   eq(t.state.bidreqs, undefined, 'the takeoff has no package recorded as sent');
 
@@ -109,7 +109,7 @@ const sentTo = (d) => all(d).filter((n) => 'lvlReq' in n.dataset).map((n) => n.t
   ok(!posts().length && w.msg().includes('61'), '58 typed and 3 ticked are 61 as well', w.msg());
   const cb = w.pick('c@drywall.example'); cb.checked = false; cb.fire('change');
   await w.send();
-  eq([invited().length, invited()[0]?.length, w.msg(), w.people.value, w.button.hidden], [1, 60, 'Invitations sent to 60 people.', '', false], '58 and 2 are 60: all of them are invited, the box is empty, and more people can be invited');
+  eq([invited().length, invited()[0]?.length, w.msg(), w.people.value, w.people.disabled, w.button.hidden], [1, 60, 'Invitations sent to 60 people.', '', false, false], '58 and 2 are 60: all of them are invited, the box is empty, and more people can be invited');
 
   w.people.value = list(59, 15);
   await w.send();
