@@ -18,6 +18,10 @@ export function mountShellModules(host) { return mountCore(host, { opened: () =>
 /** A calc sheet reads a quantity as @Name: an item's name with every run of other characters made one underscore. */
 const pname = (s) => String(s).replace(/[^\p{L}\p{N}]+/gu, '_').replace(/^_+|_+$/g, '');
 
+/** Drawing details with nothing in them that a person did: none, or only what the shell starts a new takeoff with (docinfo.js begin: the day and the signed-in name). */
+const STARTED = new Set(['format', 'v', 'created', 'author', 'modifiedBy']);
+const onlyStarted = (d) => !d || Object.entries(d).every(([k, v]) => !v || STARTED.has(k));
+
 /** The first lesson: steps the takeoff itself can answer (probes), so nothing is taken on trust. */
 function lessonsOf(tc) {
   const st = () => tc.model.state;
@@ -54,8 +58,9 @@ export function takeoffHost(tc) {
     file: {
       set: (key, json) => {
         seen[key] = JSON.stringify(json ?? null);
+        const started = key === 'docinfo' && !model.dirty && onlyStarted(model.state.docinfo) && onlyStarted(json);
         if (json == null) { if (!(key in model.state)) return; delete model.state[key]; } else model.state[key] = json;
-        if (!inStep) { model.version++; model.emit('change'); }   // a key set outside a step still makes the takeoff "unsaved"
+        if (!inStep && !started) { model.version++; model.emit('change'); }   // a key set outside a step still makes the takeoff "unsaved"; New and Close leave an empty one clean
       },
     },
     // a calc sheet can read each item's quantity (with waste) as @Name; quantities are measured, so nothing is driven

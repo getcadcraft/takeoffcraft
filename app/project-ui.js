@@ -14,7 +14,7 @@ export function mountProject(ctx) {
   const { ST, ui, model, files, app, view, status, busy, rebuildSheets, showSheet, host, PROJECT_TYPES, PROJECT_SAVE_TYPES, root } = ctx;   // DC.130
 
   // ---- project files ----
-  /** Ask before work is thrown away. `what`: open | new | leave (+ fills, e.g. {file}). */
+  /** Ask before work is thrown away. `what`: open | new | close | leave (+ fills, e.g. {file}). */
   async function confirmDiscard(what, fills = {}) {
     if (!model.dirty) return true;
     const choice = await ask(root, {

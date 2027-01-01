@@ -32,7 +32,7 @@ export function mountLearn(ctx) {
   // every takeoff in the app carries a learn section (not an undo step, like opening a PDF): a new one, or one opened from a file
   const ensure = () => { if (!model.state.learn) model.state.learn = emptyLearn(); };
   ensure();
-  model.on((why) => { if (why === 'load') { ensure(); offered.clear(); } renderBadge(); if (dlg?.open) renderDialog(); });
+  model.on((why) => { if (why === 'load') { ensure(); offered.clear(); bar.hidden = true; } renderBadge(); if (dlg?.open) renderDialog(); });
 
   const btn = root.querySelector('[data-act="learned"]');
   btn?.addEventListener('click', () => open());

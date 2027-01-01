@@ -161,7 +161,7 @@ export function mountSheetList(ctx) {
     const cadBtn = root.querySelector('[data-act="cad-count"]');
     if (cadBtn) cadBtn.hidden = !(ST.cur && isCad(ST.cur.file));      // 0.7 TD.3: counting from a drawing is for a drawing's sheet
     ui.preset.disabled = !ST.cur || (isCad(ST.cur.file) && ST.cur.info.cad.kind === 'model');   // a model sheet has no paper: its scale is the drawing's units, or Calibrate
-    if (!ST.cur) return;
+    if (!ST.cur) { ui.preset.value = ''; return; }   // the closed sheet's scale does not stay in the box
     ui.sheetName.textContent = ST.cur.title;
     const sc = model.scaleOf(ST.cur.key);
     ui.sheetScale.textContent = sc ? t('sheetbar.scale', { scale: scaleText(sc, ST.cur.info.userUnit) }) : t('sheetbar.noscale');

@@ -79,7 +79,7 @@ export function mountArcMode(ctx) {
 
   /** Back to the empty state (asks first when there is unsaved work). Not a page reload. */
   async function newTakeoff(closing = false) {   // closing: File › Close (0.12 FX.666, m-1711): the same way back to the empty state, its own words
-    if (!(await confirmDiscard('new'))) return;
+    if (!(await confirmDiscard(closing === true ? 'close' : 'new'))) return;
     cancelAutoCount(); discardAutoCount(); endPaste(true); closeCompare();
     for (const f of files) { try { f.doc.destroy(); } catch { /* already gone */ } }
     files.length = 0; ST.sheets = []; ST.cur = null;
