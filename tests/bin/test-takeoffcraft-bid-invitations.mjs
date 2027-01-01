@@ -222,5 +222,7 @@ for (const p of [{ email: 'a@b.example', name: '' }, { email: 'a@b.example', nam
   eq(Bs.parseInvitees(Bs.inviteeText?.(p)), { people: [p], bad: [] }, 'reads back the same: ' + (p.name || p.email));
 }
 
+eq(Bs.parseInvitees(Bs.inviteeText?.({ email: 'a@b.example', name: 'Bob "Doe, Jr" Smith' })), { people: [{ email: 'a@b.example', name: 'Bob Doe, Jr Smith' }], bad: [] }, 'quotes inside such a name are left out, so the line still reads');
+
 console.log(`${pass} passed, ${fail} failed`);
 process.exit(fail ? 1 : 0);

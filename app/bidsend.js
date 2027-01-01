@@ -79,8 +79,8 @@ export function parseInvitees(text) {
   }
   return { people, bad };
 }
-/** A person as they would be typed: a name with a comma or a semicolon in quotes. */
-export const inviteeText = ({ name, email }) => (name ? (name.includes(',') || name.includes(';') ? `"${name}"` : name) + ` <${email}>` : email);
+/** A person as they would be typed: a name with a comma or a semicolon in quotes (its own quotes, which would end them, left out). */
+export const inviteeText = ({ name, email }) => (name ? (name.includes(',') || name.includes(';') ? `"${name.replaceAll('"', '')}"` : name) + ` <${email}>` : email);
 
 export class BidsClient {
   constructor(transport) { this.transport = transport; }

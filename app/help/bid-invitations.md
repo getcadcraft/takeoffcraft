@@ -17,6 +17,7 @@ Sending is **not open to everyone yet.** While the feature is being tested it wo
 - You need a CadCraft account with a verified email address. TakeoffCraft in the browser asks you to **Connect**: a tab opens on getcadcraft.com, you press Connect, and that tab gets a sign-in that works for 30 days, for bid packages only, until you close the TakeoffCraft tab. You can remove it any time on your security page. A Studio window cannot send yet.
 - Give each item a CSI number: a package is the items of one CSI division ([Create takeoff items](topic:create-items)).
 - Scale the sheets the package's marks are on, so the quantities the bidders see are measured.
+- A takeoff that was [handed over](topic:sign-off-the-estimate) is read only and cannot send. Choose {{ui:Make a working copy}} first.
 
 ## Send a package
 
