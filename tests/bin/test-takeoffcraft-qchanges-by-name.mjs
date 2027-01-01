@@ -17,7 +17,7 @@ const load = (f) => import(pathToFileURL(path.join(APP, f)).href);
 const I18N = await load('i18n.js');
 I18N.init({ strings: JSON.parse(fs.readFileSync(path.join(APP, 'lang/en.json'), 'utf8')) });
 const { Takeoff, baseEstimate } = await load('model.js');
-const { addBid, setAward } = await load('level.js');
+const { addBid, updateBid, setAward } = await load('level.js');
 const { snapshotOf, diff } = await load('qchanges.js');
 const { mountQchanges } = await load('qchanges-ui.js');
 const { mountItemList } = await load('item-list-ui.js');
@@ -200,8 +200,12 @@ async function compare(earlier, open) {
   const want = [['Concrete bidder', 1, 1, 'same'], ['Paint bidder', 1, 1, 'same']];
   same(bids(diff(snap, snapshotOf(baseEstimate(t.state)))), want, 'nothing changed: no bid is new or gone');
   same(bids(diff(snap, snapshotOf(baseEstimate(t.state)), { byName: true })), want, 'nor against the same takeoff in a file');
-  const older = { ...snap, lines: snap.lines.map((l) => (l.kind === 'subcontract' ? { ...l, key: 'subcontract::' } : l)) };   // kept in a file by 0.17 and before
+  const older = { ...snap, lines: snap.lines.map((l) => (l.kind === 'subcontract' ? { ...l, key: 'subcontract::', rated: false } : l)) };   // kept in a file by 0.17 and before
   same(bids(diff(older, snapshotOf(baseEstimate(t.state)))), want, 'nor against the quantities an earlier version kept');
+  const later = new Takeoff(JSON.parse(JSON.stringify(t.state)));
+  updateBid(later, later.state.bids[0].id, { amount: 120000 });
+  const T = await compare(t, later);
+  ok(T.lines[2] === 'Concrete bidder | LS | 1 | 1 | 0 | 0.0% | +$200.00' && T.money === '+$200.00', 'a bid raised from $1,000.00 to $1,200.00 shows its $200.00 in the table', [T.lines, T.money]);
 }
 
 console.log(pass + ' passed, ' + fail + ' failed'); process.exit(fail ? 1 : 0);

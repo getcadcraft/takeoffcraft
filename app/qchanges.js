@@ -5,11 +5,12 @@
  *
  *   snapshotOf(est, { label, when }) → { label, when, total, lines: [{ key, name, unit, qty, total, rated, kind, item }] }
  *       est = baseEstimate(state) (model.js): one line per estimate row that has a quantity (a formula error has none). Quantities are kept to 6 decimals, money in whole cents.
+ *       `rated`: the line has a price: a rate, a crew, or an amount of its own, as a chosen bid has.
  *   diff(before, after, { hideUnchanged, byName }) → { lines, shown, totals: { money, moneyBefore, moneyAfter, added, gone, changed, same, byUnit: [{ unit, diff }] }, before, after }
  *       one takeoff before and after a revision: a line is matched by its key (item id, kind, part; a chosen bid by its package) while its unit is the same, and what is left by name and unit;
  *       `byName` (two takeoff files, whose ids say nothing about each other): by name and unit only. Lines that share a name and unit are then added together: nothing says which is which.
  *       A row's `items` are the ids of the items it stands for. A line only on one side is `new` or `gone`;
- *       `same` means the quantity and the money are both unchanged (to 6 decimals / the cent); money is null for a line with no rate on either side.
+ *       `same` means the quantity and the money are both unchanged (to 6 decimals / the cent); money is null for a line with no price on either side.
  *   cleanQchg(raw) → the record kept in the project file { at, before, old, now } | null (untrusted)
  *   changesCsv(d, info), changesRows(d, info) (worksheet rows for xlsx.js), changesPdf(PDFLib, d, info) → bytes
  *   info = { title, from: { name, date }, to: { name, date }, words }  (words = the panel's language strings by key)
@@ -21,15 +22,20 @@ const q6 = (v) => Math.round(v * 1e6) / 1e6;
 export const MAX_LINES = 8000;
 const EPS = 5e-7;
 
+/** A line with a price. A chosen bid is an amount with no rate (level.js); quantities kept by 0.17 and before say `rated: false` for it, so the line itself is asked too. */
+const hasPrice = (l) => l.rated || l.kind === 'subcontract' || l.total !== 0;
+/** 0.17 and before gave every chosen bid this key: it does not say which package the bid is for. */
+const noPackage = (l) => l.key === 'subcontract::' && !l.rated;
+
 export function snapshotOf(est, { label = '', when = new Date().toISOString() } = {}) {
   const lines = [];
   let owner = '';
   for (const r of est.rows) {
     if (r.kind === 'item') owner = r.name;
     if (r.error || !fin(r.qty)) continue;
-    const has = (r.mat || 0) !== 0 || (r.lab || 0) !== 0 || !!r.crew;
+    const has = (r.mat || 0) !== 0 || (r.lab || 0) !== 0 || !!r.crew, total = Math.round(fin(r.total) ? r.total : 0);
     lines.push({
-      key: r.kind + ':' + (r.itemId || r.pkg || '') + ':' + (r.compId || r.cond || ''), name: r.name, unit: String(r.unit || ''), qty: q6(r.qty), total: Math.round(fin(r.total) ? r.total : 0), rated: has,
+      key: r.kind + ':' + (r.itemId || r.pkg || '') + ':' + (r.compId || r.cond || ''), name: r.name, unit: String(r.unit || ''), qty: q6(r.qty), total, rated: hasPrice({ rated: has, kind: r.kind, total }),
       kind: r.kind, item: r.itemId || '', ...(r.kind === 'component' ? { owner } : {}), ...(r.kind === 'condition' ? { cond: r.cond || '' } : {}),
     });
     if (lines.length >= MAX_LINES) break;
@@ -57,7 +63,7 @@ export function diff(before, after, { hideUnchanged = false, byName = false } = 
   const out = [];
   const pairs = [];   // [before | null, after | null, place in the table]
   if (!byName) {
-    const byKey = new Map(before.lines.map((l) => [l.key, l]));
+    const byKey = new Map(before.lines.filter((l) => !noPackage(l)).map((l) => [l.key, l]));
     after.lines.forEach((a, i) => { const b = byKey.get(a.key); if (b && !used.has(b) && norm(b.unit) === norm(a.unit)) { used.add(b).add(a); pairs.push([b, a, i]); } });
   }
   const was = named(before.lines, used), now = named(after.lines, used);
@@ -69,7 +75,7 @@ export function diff(before, after, { hideUnchanged = false, byName = false } = 
   }
   const make = (b, a) => {
     const qb = b ? b.qty : null, qa = a ? a.qty : null, d = (qa || 0) - (qb || 0);
-    const rated = !!((b && b.rated) || (a && a.rated));
+    const rated = !!((b && hasPrice(b)) || (a && hasPrice(a)));
     const money = rated ? (a ? a.total : 0) - (b ? b.total : 0) : null;
     const same = !!(a && b) && Math.abs(d) <= EPS && (money === null || money === 0);
     const status = !b ? 'new' : !a ? 'gone' : same ? 'same' : 'changed';
