@@ -14,6 +14,7 @@
  *
  * A number in another text is not part of a scale: "DETAIL 1" above 1/2" = 1'-0" is 1/2" = 1'-0". Where the text leaves it
  * open (DETAIL 1 1/2" = 1'-0" on one line), `preset` is the scale with the number, `or` the one without it: a person decides.
+ * The same goes for the digits of a metric scale: 1 : 1 0 0 (letter-spaced) is 1:100, SCALE 1 : 5 0 is 1:50 or 1:5, never 1:5 alone.
  */
 
 import { PRESETS } from './units.js';
@@ -25,7 +26,8 @@ const WHOLE = String.raw`(?:(\d+)(\s*-\s*|\s+)(?=\d+\s*\/))?`;            // the
 const NUM = String.raw`\d+(?:\s*\/\s*\d+|\.\d+)?`;                       // 1/4 · 0.25 · 3
 const SP = String.raw`[^\S\n\v]*`;                                        // spaces, not on to a text that stands apart
 const IMPERIAL = new RegExp(String.raw`${WHOLE}(${NUM})\s*${IN}\s*=\s*(\d+(?:\.\d+)?)\s*${FT}(?:${SP}-?${SP}(\d+(?:\.\d+)?)\s*${IN})?`, 'gi');
-const METRIC = /(?<![\d.:/])1\s*:\s*(\d{1,5})(?![\d:/]|\.\d)/g;
+const METRIC = /(?<![\d.:/])1(\s*):(\s*)(\d{1,5})(?![\d:/]|\.\d|,(?!1\s*:)\d)/g;
+const MORE = /([^\S\n]+)(?!1\s*:)(\d+)(?![\p{L}\d:"'″′”’]|[/.,]\d)/guy;     // the numbers after it on its line; not the 1 of a next 1:50, 5", 50mm, 0.5
 const NTS = /\bN\.?\s?T\.?\s?S\.?(?![a-z])|\bNOT\s+TO\s+SCALE\b/i;
 
 /** "1/4" → 0.25, "0.25" → 0.25 */
@@ -57,6 +59,42 @@ function partOfScale(before, gap, rest) {
   return afterScale(before) || !/[\p{L}\p{N}#][^\t\n\v]*$/u.test(before) ? 'yes' : 'open';
 }
 
+/** How wide a gap is: 0 none (also: the next text starts right there), 1 spaces, 2 to a text close by, 3 to one further along the line. */
+const width = (gap) => (!gap || gap === '\t' || gap.includes('\n') ? 0 : gap.includes('\v') ? 3 : gap.includes('\t') ? 2 : 1);
+const metric = (n) => byRatio.get('m' + +n) || null;
+const SCALE_NUMBER = /^(?:[1-9]|1[25]|25|75|125)0*$/;                     // what scales are drawn at: 1:1250, 1:5000; not 1:50120
+/**
+ * What a metric scale can be read as, from `m`, its "1:" and first digits: [its number], [the longer number, the shorter] when that
+ * is open, [] when it is no preset scale, or may be none.
+ * Single digits with gaps no wider than those on both sides of the colon are one letter-spaced number: 1 : 1 0 0. It is open when
+ * other words or numbers in the same text are not letter-spaced (1 : 2 5 PLACES), or when they are far apart.
+ * A number right after the digits may belong to them if that makes a scale: 1:1 000, 1:5 0, but not SCALE 1:100 2 OF 3.
+ */
+function metricReadings(s, m) {
+  const [, left, right, first] = m, end = m.index + m[0].length;
+  const rest = [...s.slice(end, end + 80).matchAll(MORE)];
+  const spaced = first.length === 1 ? Math.min(width(left), width(right)) : 0;
+  let n = first, i = 0, stop = end, widest = spaced, far = false;
+  for (; spaced && i < rest.length && rest[i][2].length === 1 && width(rest[i][1]) <= widest; i++) {
+    n += rest[i][2];
+    stop += rest[i][0].length;
+    widest = width(rest[i][1]);                                           // in 1  :  1 0  0 the last 0 is another text
+    far ||= widest === 3;
+  }
+  const before = s.slice(Math.max(0, m.index - 80), m.index), after = s.slice(stop, stop + 80);
+  if (spaced && /^[^\S\n]+[.,:][^\S\n]*(?!1\s*:)\d/.test(after)) return [];          // 1 : 2 . 5, and the time 1 : 1 0 : 3 0
+  let longer = null, all = n;
+  for (const [, gap, more] of rest.slice(i)) {
+    if (width(gap) > spaced + 1) break;
+    all += more;
+    if (SCALE_NUMBER.test(all)) longer = all;
+  }
+  if (!metric(n) || (longer && !metric(longer))) return [];                         // 1:2 500 is not 1:2
+  if (longer) return [longer, n];
+  const words = /(?:\p{L}{2}|\d{2})[^\t\n\v]*$/u.test(before) || /^[^\t\n\v]*(?:\p{L}{2}|\d{2})/u.test(after);
+  return i && (far || words) ? [n, first] : [n];
+}
+
 export function scalesInText(text) {
   const s = String(text || '');
   const out = [];
@@ -72,9 +110,10 @@ export function scalesInText(text) {
     out.push({ preset: p.key, or: or ? or.key : null, label: p.label, index: m.index, scaleWord: afterScale(before(m.index)) });
   }
   for (const m of s.matchAll(METRIC)) {
-    const p = byRatio.get('m' + +m[1]), scaleWord = afterScale(before(m.index));
-    if (!p || (APART.test(m[0]) && !scaleWord)) continue;        // "NOTE 1:" above "50 mm" is not 1:50
-    out.push({ preset: p.key, or: null, label: p.label, index: m.index, scaleWord });
+    const scaleWord = afterScale(before(m.index));
+    if (APART.test(m[0]) && !scaleWord) continue;                // "NOTE 1:" above "50 mm" is not 1:50
+    const [p, or] = metricReadings(s, m).map(metric).filter(Boolean);
+    if (p) out.push({ preset: p.key, or: or ? or.key : null, label: p.label, index: m.index, scaleWord });
   }
   return out.sort((a, b) => a.index - b.index);
 }
@@ -107,7 +146,7 @@ function between(a, b) {
   if (!(ax * bx + ay * by > 0.9 * ea * eb)) return '\n';                    // another direction
   const along = ((x1 - x0) * ax + (y1 - y0) * ay) / ea, across = ((y1 - y0) * ax - (x1 - x0) * ay) / ea;
   if (Math.abs(across) > Math.max(ea, eb) / 2) return '\n';                 // another line
-  if (!(a.width > 0)) return along > 0 ? '\t' : '\n';                       // a drawing's text has no width: anywhere after it on its line
+  if (!(a.width > 0)) return along > 0 ? ' \t' : '\n';                      // a drawing's text has no width: anywhere after it on its line
   const space = along - a.width;                                            // a space is 0.3 to 0.6 of the type size
   return space > -0.5 * small ? (space < 1.2 * small ? '\t' : '\v') : '\n';
 }
