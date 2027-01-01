@@ -36,7 +36,7 @@ class Node {
 globalThis.document = { createElement: (tag) => new Node(tag) };
 globalThis.window = globalThis;
 globalThis.addEventListener ??= () => {};
-Object.defineProperty(globalThis, 'localStorage', { value: { getItem: () => null, setItem() {} }, configurable: true });
+Object.defineProperty(globalThis, 'localStorage', { value: { getItem: () => null }, configurable: true });
 const { mountOverlay } = await load('overlay-ui.js');
 const { mountMarkProps } = await load('mark-props-ui.js');
 
@@ -75,7 +75,7 @@ const frame = () => {
 const shown = (id) => {
   app.sel = id;
   renderMarkProps();
-  return { label: frame().join(' | '), panel: /(?:^| )Area ([\d,.]+ SF)/.exec(ui.markProps.textContent)?.[1] };
+  return { label: frame().join(' | '), panel: ui.markProps.textContent.match(/(?:^| )Area ([\d,.]+ SF)/)?.[1] };
 };
 const both = (id, want, m) => { const s = shown(id); ok(s.label === want && s.panel === want, m, s); };
 const sf = (item) => Math.round(quantities(model.state).get(item).areaSqft * 1e6) / 1e6;
