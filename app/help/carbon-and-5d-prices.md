@@ -36,6 +36,9 @@ slab-150,concrete slab,m2,43.2
 - `match`: the words to find in the item's name. The row with the longest match is used, so write the item's own name.
 - `basis`: `m`, `m2`, `m3`, `item` or `kg`. A `kg` row also needs a `density` column, in kg per cubic meter.
 - `a1a3`: the kilograms of CO2e of the product stage, per meter, square meter and so on. Columns `a4` and `a5` are optional.
+- `checked`: optional. Put `yes` once you have checked the figure against its source. Until then the line says *starter value, unchecked*, for a row of your own too.
+
+A wall line with a height can also use a factor per square meter: its wall area is counted then.
 
 The 43.2 only shows how such a figure is worked out. The starter row for concrete is 0.12 kg CO2e per kilogram at 2,400 kg per cubic meter, so a slab 0.15 m thick is 0.12 × 2,400 × 0.15 = 43.2 kg CO2e per square meter, as generic and unchecked as the starter row. Use the figure of your own source. It holds for one thickness: an item's {{ui:Depth}} is not read here.
 

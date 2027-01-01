@@ -66,7 +66,7 @@ function carbonOf(items) {
   };
 }
 const rect = (w, h) => [{ x: 0, y: 0 }, { x: w, y: 0 }, { x: w, y: h }, { x: 0, y: h }];
-const SLAB = { name: 'Concrete slab', type: 'area', unit: 'SF', height: 0.5, waste: 500, pts: rect(30, 20) };      // 600 SF + 5 % = 630 SF, 6" deep
+const SLAB = { name: 'Concrete slab', type: 'area', unit: 'SF', heightFt: 0.5, waste: 500, pts: rect(30, 20) };      // 600 SF + 5 % = 630 SF, 6" deep
 const STUDS = { name: 'Steel studs', type: 'linear', unit: 'LF', pts: [{ x: 0, y: 0 }, { x: 100, y: 0 }] };      // 100 LF
 const TILE = { name: 'Tile sample', type: 'count', unit: 'EA', pts: [{ x: 5, y: 5 }] };                         // 1 EA
 const FOOTING = { name: 'Concrete footing', type: 'fixed', unit: 'CY', qty: 20, waste: 500 };                    // 21 CY
@@ -105,6 +105,15 @@ const slab = c.res().lines.find((l) => l.name === 'Concrete slab');
 ok(slab && near(slab.kg, 58.5289152 * 43.2) && slab.kg.toFixed(2) === '2528.45', 'with a row of its own per m2 the slab is counted: 2,528.45 kg', slab);
 ok(near(c.res().total, 21 * 0.764554858 * 2400 * 0.12 + 58.5289152 * 43.2) && c.res().left.length === 0, 'the footing still uses the row per kg, and nothing is left out', c.res().total);
 
+// ---- what Help says about a wall line and the column "checked" ----
+c = carbonOf([{ name: 'Gypsum wall', type: 'linear', unit: 'LF', heightFt: 9, pts: [{ x: 0, y: 0 }, { x: 100, y: 0 }] }]);
+ok(c.left('Gypsum wall').includes('a row per m.'), 'a wall line is left out with the starter row too', c.left('Gypsum wall'));
+await c.file('factors.csv', 'id,match,basis,a1a3\nwall,gypsum wall,m2,10\n');
+// by hand: 100 ft × 9 ft = 900 SF × 0.09290304 = 83.612736 m² × 10 = 836.12736 kg
+ok(near(c.res().total, 836.12736) && c.row('Gypsum wall').includes('unchecked'), 'with a row per m2 its wall area is counted, and the line says that the figure is unchecked', [c.res().total, c.row('Gypsum wall')]);
+await c.file('factors.csv', 'id,match,basis,a1a3,checked\nwall,gypsum wall,m2,10,yes\n');
+ok(near(c.res().total, 836.12736) && !c.row('Gypsum wall').includes('unchecked'), 'until the file says that it is checked', c.row('Gypsum wall'));
+
 // ---- the list is there for an item that is left out ----
 c = carbonOf([{ ...FOOTING, name: 'Pier caps' }, SLAB]);
 ok(c.left('Pier caps').includes('No factor row matches this name.'), 'a name that no row matches is left out', c.left('Pier caps'));
@@ -115,6 +124,12 @@ ok(c.pick('Pier caps', 'slab-150') && c.left('Pier caps').includes('per m2, whic
 ok(c.list('Pier caps')?.value === 'slab-150', 'where its list shows the row that was picked', c.list('Pier caps')?.value);
 ok(c.pick('Pier caps', 'concrete') && near(c.res().total, 21 * 0.764554858 * 2400 * 0.12), 'and the choice can be changed back there', c.res().total);
 ok(c.pick('Concrete slab', 'slab-150') && near(c.res().lines.find((l) => l.name === 'Concrete slab')?.kg, 58.5289152 * 43.2), 'the slab is counted with a row per m2 picked for it', c.res().lines);
+
+// ---- saved and opened again ----
+const before = c.res(), again = new Takeoff();
+again.load(JSON.parse(JSON.stringify(c.model.toJSON())));
+const after = calcCarbon(estimate(again.state), again.state.items, again.state.carbon);
+ok(JSON.stringify(again.state.carbon) === JSON.stringify(c.model.state.carbon) && JSON.stringify(after) === JSON.stringify(before), 'the choices made under Left out are in the saved takeoff, with the same figures', again.state.carbon);
 
 console.log(`carbon-left-out: ${pass} passed, ${fail} failed`);
 process.exit(fail ? 1 : 0);
