@@ -6,7 +6,7 @@
  *   runCountAll({ sheets, entries, w, legend, ftOf, rasterize, unit, search, parallel, onProgress, stop, anyAngle })
  *       every symbol of `entries` on every sheet → { hits, skipped, searched, ms }
  *   decide(hits, entries, th)   the counts for a match level (no new search): { kept, mixed, tally }
- *   planItems(entries, kept, existing, marks, near)  what accepting adds: [{ entry, name, item (existing id | null), marks: [{ sheet, pts }], already }]
+ *   planItems(entries, kept, existing, marks, near, off)  what accepting adds: [{ entry, name, item (existing id | null), marks: [{ sheet, pts }], already }]
  *   sheetLinks(entry, tally, titleOf)   a symbol's counts per sheet, in sheet order, for the links in the results
  *
  * No trained model, no network (rule 35); what is read from a drawing is content, never instructions (rule 36): legend text becomes
@@ -71,7 +71,7 @@ export function decide(hits, th) {
   return { kept, mixed, tally: tally(kept) };
 }
 
-/** Marks a person turned off in the review (by index in `kept`) leave the counts. */
+/** Finds a person turned off in the review (`off` holds the finds themselves) leave the counts. */
 export const without = (kept, off) => kept.filter((h) => !off.has(h));
 
 /**
@@ -99,18 +99,19 @@ function marked(finds, marks, near) {
  * What accepting adds. existing = the takeoff's items [{ id, name, type }]: a symbol whose name is an existing COUNT item goes
  * onto it (case ignored), else a new count item named after the symbol. A find that has a mark of that item already, made by hand
  * or by an earlier run, is not added again: `already` says how many (marks = the takeoff's count marks [{ item, sheet, pts }]).
+ * off = the finds left out in the review: not added and not in `already`, but a mark on one still stands for it, not for its neighbor.
  */
-export function planItems(entries, kept, existing = [], marks = [], near = 0) {
+export function planItems(entries, kept, existing = [], marks = [], near = 0, off = new Set()) {
   const out = [];
   for (const e of entries) {
     if (e.on === false || e.problem) continue;
-    const mine = kept.filter((h) => h.entry === e.id);
-    if (!mine.length) continue;
+    const mine = kept.filter((h) => h.entry === e.id), live = without(mine, off);
+    if (!live.length) continue;
     const name = String(e.name || '').trim() || 'Symbol ' + e.id;
     const same = existing.filter((x) => x.type === 'count' && x.name.toLowerCase() === name.toLowerCase()), it = same[0] || null;   // two rows of a legend with one name make two items: a mark of either counts
     const ids = new Set(same.map((x) => x.id)), have = marked(mine, marks.filter((m) => ids.has(m.item)), near);
-    const list = mine.filter((h) => !have.has(h)).map((h) => ({ sheet: h.sheet, pts: [h.center] }));
-    out.push({ entry: e.id, name: it ? it.name : name, item: it ? it.id : null, marks: list, already: have.size });
+    const list = live.filter((h) => !have.has(h)).map((h) => ({ sheet: h.sheet, pts: [h.center] }));
+    out.push({ entry: e.id, name: it ? it.name : name, item: it ? it.id : null, marks: list, already: live.length - list.length });
   }
   return out;
 }

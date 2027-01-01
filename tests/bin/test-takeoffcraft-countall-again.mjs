@@ -251,6 +251,20 @@ const SOLID = Object.fromEntries([...DUPLEX, ...QUAD].map(([x, y]) => [x + ',' +
   eq(p.boxes(), { '100,100': 'solid', '105,102': 'dashed crossed', '200,100': 'dashed crossed' }, 'a click on the small box inside a larger one is for the small one');
   p.press([88, 88]);
   eq([p.boxes()['100,100'], p.button()], ['dashed crossed', ['Add 0 marks', true]], 'a click on the larger one beside it is for the larger one');
+
+  // two symbols side by side, and a mark made by hand on the left one, near the right one's edge
+  fixed = (k) => ({ s1: [at(100, 100, 16, 0.95, k), at(116, 100, 16, 0.9, k)], s2: [] });
+  const n = new Takeoff(), q = page(n);
+  n.addMark({ item: n.addItem({ name: NAMES.duplex, type: 'count' }), sheet: S0, pts: [{ x: 107.5, y: H - 100 }] });
+  await q.count();
+  const first = [q.rows()[0][0], q.button(), q.note()];
+  eq([first[0], first[1][0], first[2].slice(0, 2)], ['2', 'Add 1 mark', '1 '], 'the left one has its mark, the right one is new');
+  q.press([95, 100]);
+  eq([q.rows()[0][0], q.button(), q.note()], ['1', ['Add 1 mark', false], ''], 'the left one left out: its mark does not hide the right one');
+  q.press([95, 100]); q.press([120, 100]);
+  eq([q.rows()[0][0], q.button(), q.note()], ['1', ['Add 0 marks', true], first[2]], 'the right one left out instead: nothing is left to add');
+  q.press([120, 100]); q.press([95, 100]); q.add();
+  eq(n.state.marks.map((k) => Math.round(k.pts[0].x * 10) / 10), [107.5, 116], 'Add marks the right one and leaves the mark made by hand alone');
   fixed = null;
 }
 

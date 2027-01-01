@@ -165,7 +165,7 @@ export function mountCountAll(ctx) {
   // adding
 
   /** The marks a click on Add would make: [{ entry, name, item, marks, already }] (nothing changes). */
-  const planNow = () => planItems(st.entries, st.live, model.state.items, model.state.marks.filter((m) => m.kind === 'count'), 1);
+  const planNow = () => planItems(st.entries, st.kept, model.state.items, model.state.marks.filter((m) => m.kind === 'count'), 1, st.off);
   const alreadyIn = (plan) => plan.reduce((a, p) => a + p.already, 0);
 
   function accept(label = null) {
