@@ -170,28 +170,43 @@ export function mountCompare(mc) {
 
   // ---- flagged marks: count on the sheet bar, next, Checked ----
   function renderFlags() {
-    const n = model.state.marks.filter(toCheck).length;
+    const { n, f } = toCheck();
     cmpUi.flagBtn.hidden = !n;
     if (cmpUi.allBtn) cmpUi.allBtn.hidden = !n || model.readOnly;   // FX.1125
-    cmpUi.flagCount.textContent = n ? t('flag.count', { n }) : '';
+    cmpUi.flagCount.textContent = !n ? '' : f ? t('flag.count.flagged', { n, f }) : t('flag.count', { n });
   }
   // MW.446: a mark to check is one flagged for review, or one nobody has looked at yet (not in a handed-over file: that one is only looked at)
-  const toCheck = (m) => m.flag || (!model.readOnly && !model.isSeen(m));
+  const isFlagged = (m) => !!m.flag;
+  const isUnseen = (m) => !m.flag && !model.readOnly && !model.isSeen(m);
+  /** The marks to check, the two kinds apart, and how many: n in all, f of them flagged. */
+  function toCheck() {
+    const flagged = model.state.marks.filter(isFlagged), unseen = model.state.marks.filter(isUnseen);
+    return { flagged, unseen, n: flagged.length + unseen.length, f: flagged.length };
+  }
   /** FX.1125: Accept all: every mark still to check counts as checked, after one question that says how many. One undo step. */
   async function acceptAll() {
     if (model.readOnly) return;
-    const n = model.state.marks.filter(toCheck).length;
+    const { n, f } = toCheck();
     if (!n) { status(t('flag.none')); return; }
-    const choice = await ask(root, { title: t('flag.all.title'), text: t('flag.all.text', { n }), buttons: [['cancel', t('btn.cancel'), 'btn-line'], ['ok', t('flag.all.ok', { n }), 'btn-plot']] });
+    const choice = await ask(root, { title: t('flag.all.title'), text: t('flag.all.text', { n }) + (f ? ' ' + t('flag.all.flagged', { n: f }) : ''), buttons: [['cancel', t('btn.cancel'), 'btn-line'], ['ok', t('flag.all.ok', { n }), 'btn-plot']] });
     if (choice !== 'ok') return;
     const done = model.acceptAll();
     status(t('flag.all.done', { n: done }));
     refresh();
   }
+  let unseenAt = null;   // the mark not looked at yet that was shown last: it counts as seen by now, and the next press goes on from it
+  /** The flagged marks first, one after the other, then the ones not looked at yet, then round again. */
+  function nextToCheck({ flagged, unseen }) {
+    const marks = model.state.marks, i = marks.findIndex((m) => m.id === app.sel), sel = marks[i];
+    const after = (want) => marks.slice(i + 1).find(want);
+    if (sel?.flag) return after(isFlagged) || unseen[0] || flagged[0];
+    if (sel && (sel.id === unseenAt || !flagged.length)) return after(isUnseen) || flagged[0] || unseen[0];
+    return flagged[0] || unseen[0];
+  }
   async function nextFlag() {
-    const list = model.state.marks.filter(toCheck);
-    if (!list.length) { status(t('flag.none')); return; }
-    const m = list[(list.findIndex((x) => x.id === app.sel) + 1) % list.length];   // the one after the selected (or the first)
+    const list = toCheck();
+    if (!list.n) { status(t('flag.none')); return; }
+    const m = nextToCheck(list);
     if (m.sheet !== mc.cur?.key) await showSheet(m.sheet);
     const b = G.bounds([...m.pts, ...(m.holes || []).flat()]);
     const pad = Math.max(30, (b.maxX - b.minX + b.maxY - b.minY) * 0.3);
@@ -200,8 +215,9 @@ export function mountCompare(mc) {
     app.sel = m.id;
     setActive(m.item, false);
     renderMarkProps();
+    unseenAt = m.flag ? null : m.id;
     model.markSeen(m.id);
-    status(t('flag.at', { i: list.indexOf(m) + 1, n: list.length }));
+    status(m.flag ? t('flag.at', { i: list.flagged.indexOf(m) + 1, n: list.f }) : t('flag.at.unseen', { n: list.unseen.length - 1 }));
   }
 
   return { openCompare, startCompare, closeCompare, drawCompare, renderCmp, startAlign, alignPick, findChanges, moveTakeoff, renderFlags, nextFlag, acceptAll };

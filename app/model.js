@@ -769,13 +769,15 @@ export class Takeoff {
     });
     return n;
   }
-  /** Clear the review flag of these marks (checked). */
+  /** Checked: clear the review flag of these marks. A person looked at them as they are now, so they count as seen too (also one put right just before). */
   clearFlags(ids) {
     const set = new Set(ids);
     return this.change(t('undo.rev.checked'), (s) => {
+      const seen = { ...(s.reviewed || {}) };
       let n = 0;
-      for (const m of s.marks) if (set.has(m.id) && m.flag) { delete m.flag; n++; }
+      for (const m of s.marks) if (set.has(m.id) && m.flag) { delete m.flag; seen[m.id] = markSig(m); n++; }
       if (!n) return false;
+      s.reviewed = seen;
     });
   }
 
