@@ -4,14 +4,16 @@
  * kept in the browser and reused across takeoffs. DOM-free (tested in Node); the app stores it (localStorage
  * "takeoffcraft.library") and shows it in the Library dialog.
  *
- *   readLibraryCsv(text)          → { ok, entries, warnings, notes, noHeight: [names] } | { ok: false, error }   notes: rows read, with something to check
+ *   readLibraryCsv(text)          → { ok, entries, warnings, notes, noHeight: [names], missing } | { ok: false, error }   notes: rows read, with something to check
  *                                   noHeight: items that had, or whose assembly needs, a height or depth the file does not give
+ *                                   missing: [{ first, what }] items with a waste or rate the file does not give (on a part of theirs too), and its columns
  *   libraryCsv(entries)           → CSV text that reads back the same (the import format, with a header)
  *   mergeEntries(lib, entries)    → { lib, added, updated }   same name and type (any case) = the same entry, replaced
  *   entryFromItem(item)           an item of a takeoff as a library entry (rates, height, assembly; no marks)
  *   itemFromEntry(entry)          fields for model.addItem / the takeoff file
  *   repricePatches(items, lib)    → [{ id, patch }] the takeoff's items that have a library entry, with its rates
  *   rateUnset(entry)              true when neither the entry nor any component has a rate ("set your rate")
+ *   notGiven(entry)               which of 'waste', 'mat' and 'lab' nobody gave: 0 in the entry, but not a typed 0
  *   entryMeta(e)                  an entry's pack / source / note (0.5 TK.1), validated; trade packs themselves: packs.js
  *
  * The CSV: one row per item, then a row per component of its assembly. Columns are found by their header (any order,
@@ -21,6 +23,8 @@
  * or depth from its own). The estimate CSV TakeoffCraft exports reads in as a library, so the prices of one job seed the next.
  * Last, an item's CSI number and its crew (T18): Crew production per hour, Crew size, Crew wage per hour each. Labor per unit
  * then holds the rate the crew comes to, for a reader without those columns.
+ * A waste or a rate the file leaves empty, or has no column for, is 0 in the entry (or component) and named in its `blank`, like
+ * ['waste', 'lab']. Without that name a 0 is a 0: a typed one, and any in a library stored before the name was kept.
  */
 
 import { t } from './i18n.js';
@@ -30,6 +34,7 @@ import { UNITS_FOR, DEFAULT_UNIT, UNITS, parseRate, parsePercent, parseLength, l
 import { csvLine } from './export.js';
 
 export const LIBRARY_MAX = 5000;
+const FIGURES = ['waste', 'mat', 'lab'];
 
 /** RFC 4180 CSV → rows of strings. Takes ',' or ';' or a tab (whichever the header line has most of); a BOM is dropped. */
 export function parseCsv(text) {
@@ -153,13 +158,15 @@ export function readLibraryCsv(text) {
     // its other lines that are no items have no unit and no rates: the office layout's headings and subtotals; under the total, the bid summary and the sign-off
     if (!comp && !cell(r, 'unit') && !cell(r, 'mat') && !cell(r, 'lab') && (ended ? !tyRaw || tyRaw.endsWith('%') : !tyRaw && (groups.has(key(name)) || key(name).replace(/\d+$/, '') === subtotal))) { last = null; continue; }
     const waste = parsePercent(cell(r, 'waste').replace(/^'/, '')), mat = parseRate(cell(r, 'mat')), lab = parseRate(cell(r, 'lab'));
+    const empty = FIGURES.filter((f) => cell(r, f).search(/\d/) < 0);    // a % or $ sign alone is no figure
     if (!waste.ok || !mat.ok || !lab.ok) { warnings.push(t('lib.warn.row', { line, why: (!waste.ok ? waste : !mat.ok ? mat : lab).error })); if (!comp && ty !== 'component' && !noted(r, secondNote)) last = null; continue; }   // a skipped item's parts are not the item's above it
     if (comp || ty === 'component') {
       if (!last) { warnings.push(t('lib.warn.orphan', { line })); continue; }
       const formula = cell(r, 'formula').replace(/^'/, '') || noted(r, formulaNote);
       if (!formula) { warnings.push(t('lib.warn.formula', { line })); continue; }
       if (last.components.length >= LIMITS.components) { warnings.push(t('lib.warn.comps', { line })); continue; }
-      last.components.push(normalComponent({ id: 'c' + (last.components.length + 1), name: comp || name, unit: cell(r, 'unit') || 'EA', formula, waste: waste.bp, mat: mat.rate4, lab: lab.rate4 }));
+      const c = normalComponent({ id: 'c' + (last.components.length + 1), name: comp || name, unit: cell(r, 'unit') || 'EA', formula, waste: waste.bp, mat: mat.rate4, lab: lab.rate4 });
+      last.components.push({ ...c, ...blankOf(empty, c) });
       continue;
     }
     const { crew, error: crewError } = readCrew(cell(r, 'crewprod'), cell(r, 'crewsize'), cell(r, 'crewwage'));
@@ -179,6 +186,7 @@ export function readLibraryCsv(text) {
     const above = last;
     if (entries.length >= LIBRARY_MAX) { warnings.push(t('lib.warn.max', { n: LIBRARY_MAX })); break; }
     last = { name: name.slice(0, LIMITS.name), type: ty, unit, heightFt, waste: waste.bp, mat: mat.rate4, lab: lab.rate4, components: [] };
+    Object.assign(last, blankOf(empty, { ...last, crew }));
     entries.push(last);
     if (crew) {
       last.crew = crew;
@@ -194,7 +202,23 @@ export function readLibraryCsv(text) {
   if (!entries.length) return { ok: false, error: warnings[0] || t('lib.err.none') };
   const list = mergeEntries([], entries).lib;
   const noHeight = 'height' in cols ? [] : list.filter((e) => !(e.heightFt > 0) && (walls.has(e) || usesHeight(e))).map((e) => e.name);
-  return { ok: true, entries: list, warnings, notes, noHeight };
+  const missing = [];
+  for (const e of list) {
+    const x = [e, ...e.components].find((y) => y.blank);
+    if (x) missing.push({ first: x === e ? e.name : e.name + ' · ' + x.name, what: x.blank.map((k) => t('lib.head.' + k)).join(', ') });
+  }
+  return { ok: true, entries: list, warnings, notes, noHeight, missing };
+}
+
+/**
+ * The figures nobody gave an entry or a component of it: those its price list left empty, and a trade pack's rates until they are
+ * set (a pack brings none). One that has a value since, or labor that comes from a crew, is given.
+ */
+export const notGiven = (x, pack = x.pack) => FIGURES.filter((k) => !x[k] && !(k === 'lab' && x.crew) && (x.blank?.includes(k) || (!!pack && k !== 'waste')));
+/** { blank } for an entry or component x, from names that may be anything (storage): only figures it does not have; {} when none. */
+function blankOf(names, x) {
+  const blank = notGiven({ ...x, blank: Array.isArray(names) ? names : [] }, null);
+  return blank.length ? { blank } : {};
 }
 
 const sameEntry = (a, b) => a.type === b.type && a.name.trim().toLowerCase() === b.name.trim().toLowerCase();
@@ -254,20 +278,23 @@ export function readStored(json) {
   for (const e of list.slice(0, LIBRARY_MAX)) {
     if (!e || typeof e.name !== 'string' || !TYPES.includes(e.type)) continue;
     const it = normalItem({ id: 'x', ...e, components: (Array.isArray(e.components) ? e.components : []).map((c, i) => ({ ...c, id: 'c' + (i + 1) })) });
-    out.push({ ...entryFromItem(it), ...entryMeta(e) });
+    const entry = entryFromItem(it);
+    entry.components = entry.components.map((c, i) => ({ ...c, ...blankOf(e.components[i]?.blank, c) }));
+    out.push({ ...entry, ...blankOf(e.blank, entry), ...entryMeta(e) });
   }
   return out;
 }
 
-/** The library as CSV in the import format (reads back the same). */
+/** The library as CSV in the import format (reads back the same). A figure nobody gave is an empty cell. */
 export function libraryCsv(entries) {
   const head = ['name', 'type', 'unit', 'waste', 'mat', 'lab', 'height', 'component', 'formula', 'csi', 'crewprod', 'crewsize', 'crewwage'].map((k) => t('lib.head.' + k));
   const lines = [csvLine(head)];
   const money = (r4) => roundTo(r4 / 10000, 4);
   for (const e of entries) {
     const crew = e.crew;
-    lines.push(csvLine([e.name, t('type.' + e.type), UNITS[e.unit].label, e.waste / 100, money(e.mat), money(crew ? crewWork(crew, 0).rate : e.lab), e.heightFt > 0 ? lengthText(e.heightFt, lengthUnitOf(e.unit) === 'm') : '', '', '', e.csi || '', ...(crew ? [crew.prod, crew.size, money(crew.wage)] : ['', '', ''])]));
-    for (const c of e.components || []) lines.push(csvLine(['', t('x.component'), c.unit, c.waste / 100, money(c.mat), money(c.lab), '', c.name, c.formula, '', '', '', '']));
+    const given = (x, k, value) => (notGiven(x, e.pack).includes(k) ? '' : value);
+    lines.push(csvLine([e.name, t('type.' + e.type), UNITS[e.unit].label, given(e, 'waste', e.waste / 100), given(e, 'mat', money(e.mat)), given(e, 'lab', money(crew ? crewWork(crew, 0).rate : e.lab)), e.heightFt > 0 ? lengthText(e.heightFt, lengthUnitOf(e.unit) === 'm') : '', '', '', e.csi || '', ...(crew ? [crew.prod, crew.size, money(crew.wage)] : ['', '', ''])]));
+    for (const c of e.components || []) lines.push(csvLine(['', t('x.component'), c.unit, given(c, 'waste', c.waste / 100), given(c, 'mat', money(c.mat)), given(c, 'lab', money(c.lab)), '', c.name, c.formula, '', '', '', '']));
   }
   return lines.join('\r\n') + '\r\n';
 }
@@ -279,7 +306,8 @@ export const rateUnset = (e) => !e.mat && !e.lab && !e.crew && (e.components || 
  * assembly component of the same name. Height, unit and formulas stay as they are. → [{ id, patch }] (changed ones only)
  * A rate that is not set never replaces one in the takeoff: an entry without any rate gives nothing, and a trade pack's entry
  * gives only the rates it has been given since (a pack brings no prices; its waste, and a crew if it has one, are starting
- * figures). In any other entry a 0 beside a rate is a price: an assembly may be priced through its components alone.
+ * figures). In any other entry a 0 beside a rate is a price, unless its price list left that figure empty: an assembly may be
+ * priced through its components alone.
  */
 export function repricePatches(items, lib) {
   const out = [];
@@ -287,7 +315,8 @@ export function repricePatches(items, lib) {
     const e = lib.find((x) => sameEntry(x, it));
     if (!e || rateUnset(e)) continue;
     const news = (from, to) => {                                   // what `from` (the entry or a component of it) changes in `to`
-      const keys = e.pack ? ['mat', 'lab'].filter((k) => from[k]) : ['waste', 'mat', 'lab'];
+      const none = notGiven(from);
+      const keys = e.pack ? ['mat', 'lab'].filter((k) => from[k]) : FIGURES.filter((k) => !none.includes(k));
       return Object.fromEntries(keys.filter((k) => from[k] !== to[k]).map((k) => [k, from[k]]));
     };
     const patch = news(e, it);

@@ -903,6 +903,7 @@
     "lib.skipped": "Follows lib.imported.",
     "lib.notes": "Follows lib.imported and lib.skipped: what to look at in rows that were imported.",
     "lib.noheight": "Follows lib.imported: items that need a height or depth the imported file does not give; {first} = the first one's name.",
+    "lib.missing": "Follows lib.imported: items without a waste or a rate in the imported file. {first} = the first one's name, {what} = the file's columns for it, like \"Waste %, Labor per unit\".",
     "lib.saved": "Message.",
     "lib.save.none": "Message.",
     "lib.added": "Status.",
@@ -1150,6 +1151,7 @@
     "pack.export.samples": "Label of the sample rates in a pack exported from the library; {name} is the pack name.",
     "lib.packs": "Price library button: opens the trade packs dialog.",
     "lib.row.unset": "A library row whose rates are empty (from a trade pack).",
+    "lib.row.none": "In place of {mat} or {lab} in lib.meta: the price list gave no such rate (a typed 0 shows as $0.00).",
     "lib.row.pack": "Tag on a library row: the trade pack it came from.",
     "packs.text": "Trade packs dialog intro. CC0 is a public-domain dedication; keep \"CC0\".",
     "packs.meta": "A pack row; {license} like \"CC0-1.0\".",
@@ -2672,6 +2674,10 @@
     "one": "The file gives no height or depth for {first}. Type it in after you add the item: quantities that use it are wrong until then.",
     "other": "The file gives no height or depth for {n} items (first: {first}). Type it in after you add them: quantities that use it are wrong until then."
   },
+  "lib.missing": {
+    "one": "The file has no {what} for {first}. Update prices leaves that as it is in the takeoff.",
+    "other": "The file does not give every figure for {n} items (first: {first}, no {what}). Update prices leaves those as they are in the takeoff."
+  },
   "lib.saved": "{added} new, {updated} updated from this takeoff.",
   "lib.save.none": "This takeoff has no items yet.",
   "lib.added": {
@@ -2730,6 +2736,7 @@
   "lib.packs.title": "Add free assemblies for a trade to the library.",
   "lib.exportpack": "Export as pack…",
   "lib.row.unset": "{unit} · set your rate",
+  "lib.row.none": "not given",
   "lib.row.pack": "{pack}",
   "packs.title": "Trade packs",
   "packs.text": "Free assemblies for a trade, written from public references and shared as CC0 data. They bring items, formulas and waste, never prices: set your own rates after you install one.",
