@@ -30,7 +30,7 @@ Only a person signs. An AI assistant can read whether the estimate is signed off
 
 When the estimate is signed off, choose {{ui:Hand over}} next to the sign-off. If it is not signed off, the dialog says to sign off first.
 
-The dialog lists what was reviewed: how many marks were seen, how many lines have no rate, and how many pages have no marks. A mark counts as seen when you reach it with {{ui:Next mark to check}} (which steps through marks flagged for review and marks nobody has looked at yet); a mark whose points or cut-outs are changed later is unseen again. The list is not a gate: you can hand over anyway, and the counts are written into the file.
+The dialog lists what was reviewed: how many marks were seen, how many lines have no rate, and how many pages have no marks. A mark counts as seen when you reach it with {{ui:Next mark to check}} (which steps through the marks flagged for review first, then the marks nobody has looked at yet), or when you choose {{ui:Checked}} or {{ui:Accept all}}; a mark whose points or cut-outs are changed later is unseen again. The list is not a gate: you can hand over anyway, and the counts are written into the file.
 
 {{ui:Save the handover file}} writes a copy of the takeoff with who handed it over, when, the sign-off, the review counts and a seal. The seal is the print of the figures the sign-off covers. Tick {{ui:Also save the PDF with the takeoff inside}} to get the PDF as well. Your own takeoff stays as it is, editable.
 

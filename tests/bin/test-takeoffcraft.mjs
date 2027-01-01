@@ -4248,12 +4248,12 @@ async function browserTest() {
     ok(Math.abs(moved.scale - 1 / 18) / (1 / 18) < 0.01, 'the new sheet takes the old scale (it had none)', String(moved.scale));
     const revAfter = await T(() => window.takeoffcraft.quantities().filter((r) => r.name.startsWith('Rev')).map((r) => r.qty));
     ok(revAfter.every((q, i) => Math.abs(q - revBefore[i]) / Math.max(1, revBefore[i]) < 0.01), 'quantities are the same after the move', JSON.stringify([revBefore, revAfter]));
-    ok(await T(() => !document.querySelector('[data-act="next-flag"]').hidden && /1 to check/.test(document.querySelector('[data-act="next-flag"]').textContent)), 'the sheet bar says "1 to check"');
+    ok(await T(() => !document.querySelector('[data-act="next-flag"]').hidden && document.querySelector('[data-act="next-flag"]').textContent.includes('to check (1 flagged)')), 'the sheet bar says that one of the marks to check is flagged');
     await page.screenshot({ path: path.join(shots, 'takeoffcraft-compare-moved-paper.png') });
     await page.click('[data-act="next-flag"]');
     ok(await T((id) => window.takeoffcraft.selection()[0] === id, partId) && /changed under this mark/.test(await T(() => document.querySelector('[data-mark-props]').textContent)), 'the button selects the flagged mark and its panel says why');
     await page.click('[data-flag-checked]');
-    ok(await T(() => !window.takeoffcraft.model.state.marks.some((m) => m.flag) && document.querySelector('[data-act="next-flag"]').hidden), 'Checked clears the flag (and the sheet bar button goes)');
+    ok(await T(() => !window.takeoffcraft.model.state.marks.some((m) => m.flag) && !document.querySelector('[data-act="next-flag"]').textContent.includes('flagged')), 'Checked clears the flag (and the sheet bar names no flagged mark)');
     await page.keyboard.press('Control+z'); await page.keyboard.press('Control+z');
     ok(await T((o) => window.takeoffcraft.model.state.marks.filter((m) => m.sheet === o).length === 3, oldKey), 'Ctrl+Z (twice) puts the takeoff back on the old sheet');
     await T(() => window.takeoffcraft.model.markSaved());

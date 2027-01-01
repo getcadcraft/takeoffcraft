@@ -45,7 +45,7 @@ Sheet names come from the PDF: a page label such as `A-101` becomes the sheet na
 
 ## The sheet (middle)
 
-- The bar under the sheet shows the sheet name and its scale, or "No scale yet: pick a preset or calibrate". Its buttons: {{ui:MarkupCraft}} (when that app can take the PDF; see [Start a takeoff and open a plan set](topic:open-plan-set)), {{ui:Compare}} (an older version of the sheet over this one: [Compare a revised sheet](topic:compare-revisions)), "(n) to check" (flagged marks, when there are any) and {{ui:3D}} (the [3D check view](topic:check-in-3d)).
+- The bar under the sheet shows the sheet name and its scale, or "No scale yet: pick a preset or calibrate". Its buttons: {{ui:MarkupCraft}} (when that app can take the PDF; see [Start a takeoff and open a plan set](topic:open-plan-set)), {{ui:Compare}} (an older version of the sheet over this one: [Compare a revised sheet](topic:compare-revisions)), "(n) to check" (marks a revision flagged and marks nobody has looked at yet, when there are any) and {{ui:3D}} (the [3D check view](topic:check-in-3d)).
 - Before any PDF is open, the middle shows a short five-step guide.
 - The wheel zooms at the pointer. Drag to pan. See [Keyboard and mouse](topic:keyboard).
 - While you use {{ui:Auto count}}, a bar with its controls appears at the top of the sheet.
