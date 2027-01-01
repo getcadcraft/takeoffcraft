@@ -47,4 +47,5 @@ Click a quantity or an amount of a line to select the marks it was measured from
 ## Good to know
 
 - The sign-off records a name as typed. It is a record in the file, not an electronic signature.
+- The exports and the proposal give the day of the sign-off that the bar shows: the day on the calendar of the computer that makes them. The takeoff file keeps the exact time. In version 0.17 and earlier, this day and the proposal's own date were the day in UTC (Greenwich time), so they could be a day early or late.
 - With bid packages awarded to subcontractors or alternates in the takeoff, the total signed is the base bid shown as **Job total**.
