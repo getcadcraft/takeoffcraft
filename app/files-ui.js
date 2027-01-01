@@ -57,7 +57,11 @@ export function mountFiles(ctx) {
         // T10: a PDF saved with its takeoff inside stands for the PDF it was made from (its marks are keyed by that one)
         const emb = await readEmbedded(set.doc);
         if (emb) { set.hash = emb.standsFor; embedded ??= { ...emb, file: f.name }; }
-        if (files.some((x) => x.hash === set.hash)) { status(t('open.already', { file: f.name })); set.doc.destroy(); continue; }
+        if (files.some((x) => x.hash === set.hash)) {
+          status(t('open.already', { file: f.name }));
+          set.doc.loadingTask.destroy().catch(() => {});   // closes this second reading; in pdf.js 6 a document has no destroy() of its own
+          continue;
+        }
         files.push({ ...set, bytes: data });
         model.addFile({ hash: set.hash, name: set.name, size: set.size, pages: set.pages.length });
         // 'Takeoff' is the default name a new takeoff carries in its file (not a UI string)
