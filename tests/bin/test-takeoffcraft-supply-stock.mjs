@@ -1,7 +1,8 @@
 #!/usr/bin/env node
 /* SPDX-License-Identifier: Apache-2.0 */
 /**
- * Supplier files: what prices a Library entry, which rows a second file keeps, a SKU with marks in it, and typed quantities.
+ * Supplier files: what prices a Library entry, which rows a second file keeps, a SKU with marks in it, typed quantities, numbers that are no SKU,
+ * and rows in another unit.
  * The files go in and the Library is priced through the Supply dialog's own functions, so what the status line says is checked too.
  * Run: node bin/test-takeoffcraft-supply-stock.mjs
  */
@@ -141,6 +142,61 @@ const other = (n, what = 'Other part') => Array.from({ length: n }, (_, i) => wh
     'D1 is short by 7; 40 CY and 10% waste is 44 of the 50 in stock; tons are not compared with pounds; a lump sum is not looked for in stock');
   eq(d.res().unmatched.map((n) => n.name), ['Sealant'], 'one with no row is counted as unmatched, a lump sum and one of zero are not');
   ok(s.includes('Read 4 rows from s.csv; 3 match the takeoff.'), 'the status line counts the rows for them', s);
+}
+
+// ---- 5. an "Item #" column that numbers the lines, and a SKU that is a short number ----
+{
+  const HEADER = 'Item #,Description,In stock,Unit,Price', was = 100;
+  const d = desk({ 'Rebar #4': 25, 'Concrete 4000 psi': 5, 'Hinge 10432': 8, 'Valve 100234567': 30 }, ['Rebar #4', 'Concrete 4000 psi', 'Hinge 10432', 'Valve 100234567', 'Hook 1104'].map((n) => entry(n, 'EA', was)));
+  const read = await d.add('numbers.csv', [HEADER, '4,Paint roller,20,EA,6.75', '#4,Paint tray,15,EA,3.10', '4000,Caulk gun,3,EA,9.20', '1104,Drop cloth,9,EA,7', '10432,Brass butt,5,EA,11.25', '100234567,Ball valve,12,EA,18.40']);
+  eq(d.res().rows.map((r) => [r.name, r.row.sku, r.exact, r.short]), [['Hinge 10432', '10432', true, 3], ['Valve 100234567', '100234567', true, 18]], 'the check: 8 hinges need 3 more than the 5 in stock, 30 valves 18 more than the 12; rebar #4 is not compared with the stock of line 4, nor 4000 psi with line 4000');
+  eq(d.res().unmatched.map((n) => n.name), ['Rebar #4', 'Concrete 4000 psi'], 'they have no supplier row');
+  ok(read.includes('Read 6 rows from numbers.csv; 2 match the takeoff.'), 'the status line counts the two that match', read);
+  const s = d.price();
+  eq(d.shelf.lib.map((e) => e.mat), [was, was, 112500, 184000, was], 'the prices: a number of five digits or more is a SKU (11.25 and 18.40), a shorter one is not: rebar #4 does not take the 6.75 of the paint roller');
+  ok(s.includes('went into 2 of 5 Library entries'), 'and the status line says so', s);
+}
+{ // the number on its own in the "Item" column, or with nothing in the description: no similar name to what has that number in it
+  const d = desk({ 'Rebar #4': 25, '4': 3, 'Duct 12 in': 5, 'Valve 100234567': 30 });
+  await d.add('s.csv', ['Item,Description,In stock', '4,Paint roller,1', '12.,Paint tray,2', '100234567,Ball valve,12']);
+  eq(d.res().rows.map((r) => [r.name, r.row.name, r.exact, r.short]), [['4', '4', true, 2], ['Valve 100234567', '100234567', false, 18]], 'an item that is itself named 4 has the same name; rebar #4 and a 12 in duct are not like lines 4 and 12');
+  const e = desk({ 'Rebar #4': 25 });
+  await e.add('s.csv', ['Item #,Description,In stock', '4,,1']);
+  eq(e.res().rows, [], 'a line with a number and no description is no similar name either');
+}
+{ // a column that counts the lines past 9,999
+  const list = (from) => ['Item #,Description,In stock,Unit,Price', ...Array.from({ length: 12050 }, (_, i) => (from + i) + ',Part no' + i + ' x,1,EA,5')], lib = () => [entry('Mini split 12000 BTU', 'EA', 100)];
+  const d = desk({ 'Mini split 12000 BTU': 4 }, lib()), read = await d.add('long.csv', list(1));
+  d.price();
+  eq([d.res().rows, d.shelf.lib[0].mat], [[], 100], 'line 12000 is no SKU: a 12000 BTU unit does not take its stock or its price');
+  ok(read.includes('0 match the takeoff.'), 'and the status line counts no match', read);
+  const e = desk({ 'Mini split 12000 BTU': 4 }, lib());
+  await e.add('codes.csv', list(10001));
+  e.price();
+  eq([e.row('Mini split 12000 BTU')?.short, e.shelf.lib[0].mat], [3, 50000], 'numbers that do not start from line 1 are SKUs, also when they follow each other');
+}
+
+// ---- 6. rows that fit equally well: the one in the item's unit, then the lower price or the larger stock ----
+{
+  const HEADER = 'Item,SKU,In stock,Unit,Price', pipe = (...rows) => [HEADER, ...rows.map((r) => 'Copper pipe,' + r)];
+  const go = async (lines, unit = 'LF', name = 'Copper pipe') => {
+    const d = desk({ [name]: { type: 'fixed', unit, qty: 100 } }, [entry(name, unit, 100)]);
+    for (const [i, l] of lines.entries()) await d.add(i + '.csv', l);
+    const s = d.price(), r = d.row(name);
+    return { got: [d.shelf.lib[0].mat, r?.status, r?.stock, r?.short], s };
+  };
+  for (const [lines, what] of [[[pipe(',500,EA,2.20', ',60,LF,2.90')], 'the EA row first'], [[pipe(',60,LF,2.90', ',500,EA,2.20')], 'the LF row first'], [[pipe(',500,EA,2.20'), pipe(',60,LF,2.90')], 'in two files']]) {
+    const { got, s } = await go(lines);
+    eq(got, [29000, 'short', 60, 40], 'a run in LF takes the LF row, 2.90 and 100 − 60 = 40 short, not "Unit differs" (' + what + ')');
+    ok(s.includes('went into 1 of 1 Library entries') && !s.includes('left alone'), 'and the status line says it was priced (' + what + ')', s);
+  }
+  eq((await go([pipe(',500,EA,2.20', ',60,LF,2.90')], 'EA')).got, [22000, 'ok', 500, 0], 'the same file for pieces: the EA row');
+  eq((await go([pipe(',500,EA,2.20', ',60,LF,2.90', ',70,FT,3.10', ',5,LF,2.75')])).got, [27500, 'short', 70, 30], 'of several rows in the unit (ft is LF): the lowest price, and in the check the largest stock');
+  eq((await go([pipe(',500,EA,2.20', ',80,,2.90')])).got, [29000, 'short', 80, 20], 'a row with no unit goes before one in another unit');
+  eq((await go([pipe(',500,EA,2.20', ',900,TON,1.10')])).got, [100, 'unit', 900, undefined], 'no row in the unit: left alone and "Unit differs", as before');
+  eq((await go([[HEADER, 'Copper pipe,,500,EA,2.20', 'Copper pipe cutter,,60,LF,2.90']])).got, [100, 'unit', 500, undefined], 'a similar name in the unit does not go before the same name in another one');
+  eq((await go([[HEADER, 'Type L,CP-75,500,EA,2.20', 'Type M,CP-75,60,LF,2.90']], 'LF', 'Copper pipe CP-75')).got, [29000, 'short', 60, 40], 'two rows with the SKU: the same');
+  eq((await go([[HEADER, 'Copper pipe type L,,500,EA,2.20', 'Copper pipe type M,,60,LF,2.90']])).got, [100, 'short', 60, 40], 'two similar names: the check takes the one in LF, and the price is still left alone');
 }
 ok(readSupply({ v: 1, sources: [] }) === null, 'a takeoff with no supplier file has no supplier part');
 console.log(`${pass} passed, ${fail} failed`);
