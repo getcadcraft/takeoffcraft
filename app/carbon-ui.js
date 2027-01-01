@@ -51,19 +51,23 @@ export function mountCarbon(ctx) {
     const mods = el('div', { className: 'tc-learn-top', dataset: { carbonModules: '' } }, ...MODULES.map((m) => el('label', { className: 'tc-learn-field' }, el('input', { type: 'checkbox', checked: r.modules.includes(m), disabled: m === 'a1a3',
       onchange: (e) => edit(t('eg14.undo.modules'), (x) => ({ ...x, modules: MODULES.filter((k) => k === 'a1a3' || (k === m ? e.target.checked : x.modules.includes(k))) })) }), ' ' + t('eg14.mod.' + m))));
     const pickOf = (l) => (c?.pick?.[l.key] || '');
-    const lines = r.lines.map((l) => {
+    /** The list of factor rows on an item's line, counted or left out (an item that is left out needs no "do not count"). */
+    const picker = (l, counted) => {
       const sel = el('select', { className: 'tc-input', 'aria-label': t('eg14.factor.for', { name: l.name }), dataset: { carbonPick: l.key },
         onchange: (e) => edit(t('eg14.undo.pick', { name: l.name }), (x) => { const pick = { ...x.pick }; if (e.target.value) pick[l.key] = e.target.value; else delete pick[l.key]; return { ...x, pick }; }) },
-        el('option', { value: '' }, t('eg14.auto', { row: l.auto ? l.row : '…' })), el('option', { value: 'none' }, t('eg14.none')), ...rows.map((x) => el('option', { value: x.id }, x.id + ' (' + x.basis + ')')));
+        el('option', { value: '' }, t('eg14.auto', { row: l.auto ? l.row : '…' })), counted ? el('option', { value: 'none' }, t('eg14.none')) : null, ...rows.map((x) => el('option', { value: x.id }, x.id + ' (' + x.basis + ')')));
       sel.value = pickOf(l) || '';
-      return el('li', { className: 'tc-learn-row', dataset: { carbonRow: l.key } },
+      return sel;
+    };
+    const lines = r.lines.map((l) => el('li', { className: 'tc-learn-row', dataset: { carbonRow: l.key } },
         el('div', { className: 'tc-learn-main' }, el('span', { className: 'tc-learn-name' }, l.name, ' ', el('strong', {}, t('eg14.kg', { kg: num(l.kg) }))),
           el('span', { className: 'tc-learn-sub' }, t('eg14.row', { qty: num(l.qtyW), unit: l.unit, row: l.row }) + (l.checked ? '' : ' ' + t('eg14.unchecked')))),
-        el('div', { className: 'tc-learn-acts' }, sel, small(t('eg51.select'), () => { dlg.close(); ctx.setActive(l.itemId); }, { carbonSelect: l.key })));
-    });
+        el('div', { className: 'tc-learn-acts' }, picker(l, true), small(t('eg51.select'), () => { dlg.close(); ctx.setActive(l.itemId); }, { carbonSelect: l.key }))));
+    // a row per kg counts a volume only, and nothing measured on a sheet is one: say which row would count the item (every starter row is per kg)
+    const why = (l) => (l.why === 'noqty' && l.need === 'kg' ? t('eg14.why.volume', { row: l.row, unit: l.unit, fits: l.fits }) : t('eg14.why.' + l.why, { need: l.need || '' }));
     const left = r.left.map((l) => el('li', { className: 'tc-learn-row', dataset: { carbonLeft: l.key, carbonWhy: l.why } },
-      el('div', { className: 'tc-learn-main' }, el('span', { className: 'tc-learn-name' }, l.name), el('span', { className: 'tc-learn-sub' }, t('eg14.why.' + l.why, { need: l.need || '' }))),
-      el('div', { className: 'tc-learn-acts' }, small(t('eg51.select'), () => { dlg.close(); ctx.setActive(l.itemId); }, { carbonSelect: l.key }))));
+      el('div', { className: 'tc-learn-main' }, el('span', { className: 'tc-learn-name' }, l.name), el('span', { className: 'tc-learn-sub' }, why(l))),
+      el('div', { className: 'tc-learn-acts' }, picker(l, false), small(t('eg51.select'), () => { dlg.close(); ctx.setActive(l.itemId); }, { carbonSelect: l.key }))));
     const sec = (key, title, intro, list, empty) => el('section', { className: 'tc-learn-sec', dataset: { carbonSec: key } }, el('h3', { className: 'tc-learn-h3' }, title), intro ? el('p', { className: 'tc-learn-intro' }, intro) : null, list.length ? el('ul', { className: 'tc-learn-list' }, list) : el('p', { className: 'tc-learn-empty' }, empty));
     const pr = prices();
     dlg.replaceChildren(
@@ -73,8 +77,8 @@ export function mountCarbon(ctx) {
         el('p', { className: 'tc-learn-note', role: 'note', dataset: { carbonStarter: '' } }, STARTER_LABEL),
         mods,
         el('div', { className: 'tc-learn-top' }, small(t('eg14.import'), () => fileIn.click(), { carbonImport: '' }), fileIn),
-        el('p', { className: 'tc-learn-note', role: 'note', dataset: { carbonSummary: '' } }, r.lines.length ? t('eg14.summary', { kg: num(r.total), n: r.lines.length, left: r.left.length }) : t('eg14.summary.none')),
-        sec('lines', t('eg14.lines.h'), '', lines, t('eg14.lines.empty')),
+        el('p', { className: 'tc-learn-note', role: 'note', dataset: { carbonSummary: '' } }, r.lines.length ? t('eg14.summary', { kg: num(r.total), n: r.lines.length, left: r.left.length }) : r.left.length ? t('eg14.summary.left', { n: r.left.length }) : t('eg14.summary.none')),
+        sec('lines', t('eg14.lines.h'), '', lines, t(r.left.length ? 'eg14.lines.left' : 'eg14.lines.empty')),
         sec('left', t('eg14.left.h'), t('eg14.left.intro'), left, t('eg14.left.empty'))),
       el('div', { className: 'tc-dialog-foot dlg-foot-cc' },
         small(t('eg14.csv'), () => ctx.host.download('﻿' + carbonCsv(r, { head: [t('eg14.col.item'), t('eg14.col.qty'), t('eg14.col.unit'), t('eg14.col.factor'), t('eg14.col.kg')] }), file(t('eg14.file.carbon')) + '.csv', 'text/csv;charset=utf-8'), { carbonCsv: '' }, !r.lines.length),
