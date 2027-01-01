@@ -25,7 +25,6 @@ import { exactRound } from '../curves/ifc.js';
 import { groupOf } from './rows.js';
 
 const BOX_SOURCES = new Set(['partition_element_record_bbox', 'partition_family_instance_turned_box']);
-const PREFIX = { EXA: 1e18, PETA: 1e15, TERA: 1e12, GIGA: 1e9, MEGA: 1e6, KILO: 1e3, HECTO: 1e2, DECA: 10, DECI: 0.1, CENTI: 0.01, MILLI: 1e-3, MICRO: 1e-6, NANO: 1e-9 };
 
 const val = (v) => (v === null || v === undefined ? null : typeof v === 'object' && 'value' in v ? (v.value === '' ? null : v.value) : v);
 const num = (v) => { const x = val(v); const n = typeof x === 'number' ? x : x === null ? NaN : Number(x); return Number.isFinite(n) ? n : null; };
@@ -47,8 +46,8 @@ function unitScales(api, mid) {
       const kind = enm(g.a(u, 'UnitType'));
       const key = kind === 'AREAUNIT' ? 'area' : kind === 'VOLUMEUNIT' ? 'volume' : null;
       if (!key) continue;
-      if (f.type(u) === 'IFCSIUNIT') { const p = enm(g.a(u, 'Prefix')); const k = p ? PREFIX[p] ?? 1 : 1; out[key] = key === 'area' ? k * k : k * k * k; }
-      else { const v = g.unitFactor(u, 'METRE'); if (v) out[key] = v; }
+      const v = g.unitFactor(u, 'METRE');
+      if (v) out[key] = v;
     }
   } catch (e) { /* the SI defaults stand */ }
   return out;

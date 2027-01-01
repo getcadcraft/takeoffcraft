@@ -9,6 +9,7 @@ import { t } from './i18n.js';
 import { isQuantities, readQuantities, importQuantities, sharedText } from './fixedqty.js';
 import { matchFiles } from './pdfset.js';
 import { olderCopy } from './model.js';
+import { fixed } from './units.js';
 
 export function mountProject(ctx) {
   const { ST, ui, model, files, app, view, status, busy, rebuildSheets, showSheet, host, PROJECT_TYPES, PROJECT_SAVE_TYPES, root } = ctx;   // DC.130
@@ -50,12 +51,21 @@ export function mountProject(ctx) {
         if (ST.modelUi) { await ST.modelUi.openFile(f); return; }
         status(t('ifc43.none', { file: f.name, schema: r.schema }), 12000); return;
       }
-      importQuantityFile(I43.quantitiesFile(r, { project: f.name.replace(/\.ifc$/i, ''), app: 'IFC' }), f.name);   // i18n-ignore: the origin label
+      const done = importQuantityFile(I43.quantitiesFile(r, { project: f.name.replace(/\.ifc$/i, ''), app: 'IFC' }), f.name);   // i18n-ignore: the origin label
+      const left = I43.otherVolumes(r);
+      if (done && left.length) { busy(null); await volumesLeftOut(f.name, left); }
     } catch (err) {
       status(t('ifc43.failed', { file: f.name, error: String(err?.message || err) }), 12000);
       await opts.onRefused?.(f);   // Owner 2026-11-28: a file this app could not open leaves Recent files (host.recent.refused)
     } finally { busy(null); }
   }
+
+  /** The volumes an IFC file states that became no item, with their totals: a dialog, because the status line has room for one short line. */
+  const volumesLeftOut = (file, rows) => ask(root, {
+    title: t('ifc43.volumes.title'), text: t('ifc43.volumes.text', { file }),
+    body: el('ul', {}, ...rows.map((x) => el('li', {}, t('ifc43.volumes.row', { item: x.label, name: x.name, volume: fixed(x.volume), n: x.count, of: x.of })))),
+    buttons: [['cancel', t('btn.close'), 'btn-plot']],
+  });
 
   /** A quantities file (fixedqty.js, e.g. CivilCraft's cut and fill): its items join the takeoff as typed quantities, one undo step. */
   function importQuantityFile(json, name, more = []) {
