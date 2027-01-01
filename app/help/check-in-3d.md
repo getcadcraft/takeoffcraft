@@ -31,7 +31,7 @@ It shows the sheet on screen; change sheets in the sheets list, or with {{key:Pa
 
 The height is a linear item's {{ui:Height}} field and the depth an area item's {{ui:Depth}} field, under **Item** (see [Create takeoff items](topic:create-items)). Change it, and the 3D view updates at once. The note under the sheet name says what the sheet holds, for example "This sheet in 3D: 2 walls, 1 slab, 3 counts", and how many runs or areas have no height or depth. Clicks pass through it to the view.
 
-The numbers do not change in 3D: a wall's area is its exact length times its height, and a slab's volume is its net area (outline minus cut-outs, curves exact) times its depth. Curves are drawn as short straight pieces only on screen.
+The numbers do not change in 3D: a wall's area is its exact length times its height (less the doors and windows that a run from a BimCraft model carries, as the estimate takes them out), and a slab's volume is its net area (outline minus cut-outs, curves exact) times its depth. Curves are drawn as short straight pieces only on screen.
 
 ## Look around
 

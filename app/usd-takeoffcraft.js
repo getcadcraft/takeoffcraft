@@ -8,12 +8,27 @@
  *
  * One Xform per object (walls, slabs, plates, count posts as triangle Meshes; flat runs as linear BasisCurves), named after
  * its item and kind, each carrying its takeoff data: `cadcraft:item` (the item's name), `cadcraft:kind`, `cadcraft:mark` (the
- * mark's id) and `cadcraft:quantity` (what the view measured, as text). One material per item colour, slabs and plates see-
- * through as in the view. The scene is in feet with Z up: metres (× 0.3048), Z up. Stacked sheets' outlines are left out.
+ * mark's id) and `cadcraft:quantity` (what the view measured, as text: quantityText below). One material per item colour, slabs
+ * and plates see-through as in the view. The scene is in feet with Z up: metres (× 0.3048), Z up. Stacked sheets' outlines
+ * are left out.
  */
 import { UsdBuilder, V, hexToLinear } from './usd/index.js';
 
 const M = 0.3048;
+
+/**
+ * An object's quantity as text another program can take apart: plain numbers (a decimal point, at most four decimals, no
+ * thousands commas), each with its unit, ", " between two. Wall "20 LF, 180 SF", run "10.5 LF", slab "196 SF, 2.4198 CY",
+ * plate "196 SF", count "1 EA". In feet whatever the item's unit, as the view says it (view3d-ui.js pick3d).
+ */
+function quantityText({ kind, measure: q }) {
+  const n = (v, unit) => Number(v.toFixed(4)) + ' ' + unit;
+  if (kind === 'wall') return n(q.lengthFt, 'LF') + ', ' + n(q.wallSqft, 'SF');
+  if (kind === 'run') return n(q.lengthFt, 'LF');
+  if (kind === 'slab') return n(q.netSqft, 'SF') + ', ' + n(q.volumeCuft / 27, 'CY');
+  if (kind === 'plate') return n(q.netSqft, 'SF');
+  return n(q.count, 'EA');                                     // a count post
+}
 
 export function checkUsd(scene, { format = 'usdz', name = 'TakeoffCraft' } = {}) {
   const b = new UsdBuilder({ app: 'TakeoffCraft', source: name, doc: name });
@@ -34,7 +49,7 @@ export function checkUsd(scene, { format = 'usdz', name = 'TakeoffCraft' } = {})
       for (let i = 0; i < o.tris.length; i++) pts[i] = o.tris[i] * M;
       const g = b.group(b.root, nm, { kind: 'component', displayName: nm });
       b.mesh(g, 'Body', { points: pts, counts: new Int32Array(n / 3).fill(3), indices: Int32Array.from({ length: n }, (_, i) => i), doubleSided: true }, { material: material(o.color || '#888888', o.kind === 'slab' || o.kind === 'plate') });
-      S(g, 'cadcraft:item', o.name); S(g, 'cadcraft:kind', o.kind); S(g, 'cadcraft:mark', o.id); S(g, 'cadcraft:quantity', o.measure);
+      S(g, 'cadcraft:item', o.name); S(g, 'cadcraft:kind', o.kind); S(g, 'cadcraft:mark', o.id); S(g, 'cadcraft:quantity', quantityText(o));
       objects++;
     } else if (o.kind === 'run' && o.lines && o.lines.length >= 6) {
       const pts = new Float32Array(o.lines.length);
@@ -46,7 +61,7 @@ export function checkUsd(scene, { format = 'usdz', name = 'TakeoffCraft' } = {})
       b.attr(c, 'points', 'point3f[]', pts);
       b.attr(c, 'widths', 'float[]', [0.03], { meta: { interpolation: V('token', 'constant') } });
       b.attr(c, 'primvars:displayColor', 'color3f[]', hexToLinear(o.color || '#888888'), { meta: { interpolation: V('token', 'constant') } });
-      S(g, 'cadcraft:item', o.name); S(g, 'cadcraft:kind', o.kind); S(g, 'cadcraft:mark', o.id); S(g, 'cadcraft:quantity', o.measure);
+      S(g, 'cadcraft:item', o.name); S(g, 'cadcraft:kind', o.kind); S(g, 'cadcraft:mark', o.id); S(g, 'cadcraft:quantity', quantityText(o));
       objects++;
     }
   }
