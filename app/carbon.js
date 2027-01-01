@@ -13,7 +13,8 @@
  * the bid price the building model's tasks. The table is the item's own rates and waste; crew labour travels as the rate it comes to.
  *
  *   readCarbon(json) / writeCarbon(s)     the part kept in the file
- *   calcCarbon(est, items, carbon)        → { lines: [{ itemId, name, unit, qty, qtyW, basis, row, rowName, a1a3, a4, a5, kg, auto }], left: [{ itemId, name, why }], total, modules, unchecked }
+ *   calcCarbon(est, items, carbon)        → { lines: [{ itemId, name, unit, qty, qtyW, basis, row, rowName, a1a3, a4, a5, kg, auto }], left: [{ itemId, name, why, unit, need, row, fits, auto }], total, modules, unchecked }
+ *                                           (left: `need` is the basis of the row that matched, `fits` the basis that the item's own unit can be counted in)
  *   carbonCsv(res)                        → text (formula-looking cells guarded)
  *   priceRows(est, items)                 → { rows, skipped: [{ name, why }] } rows in the price-table shape
  *   priceTableJson(rows) / priceTableCsv(rows)
@@ -70,7 +71,7 @@ export function calcCarbon(est, items, carbon) {
     const row = pick && byId.get(pick) ? byId.get(pick) : matchRow(rows, { name: it ? it.name : r.name });
     if (!row) { left.push({ itemId: r.itemId, key, name, why: 'nofactor' }); continue; }
     const q = inBasis(r, row);
-    if (q.why) { left.push({ itemId: r.itemId, key, name, why: q.why, need: row.basis, row: row.id }); continue; }
+    if (q.why) { left.push({ itemId: r.itemId, key, name, why: q.why, unit: r.unit, need: row.basis, row: row.id, fits: BASIS_OF[r.unit]?.[0] || '', auto: !(pick && byId.get(pick)) }); continue; }
     const a1a3 = q.qty * row.a1a3, a4 = modules.includes('a4') && Number.isFinite(row.a4) ? q.qty * row.a4 : 0, a5 = modules.includes('a5') && Number.isFinite(row.a5) ? q.qty * row.a5 : 0;
     const kg = a1a3 + a4 + a5;
     total += kg;
