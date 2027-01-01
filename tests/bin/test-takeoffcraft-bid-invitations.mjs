@@ -142,7 +142,7 @@ const sentTo = (d) => all(d).filter((n) => 'lvlReq' in n.dataset).map((n) => n.t
 // ---- a handed-over takeoff is read only: what was sent could not be kept ----
 {
   const t = job();
-  t.state.handover = { by: 'Pat', at: '2026-12-01T00:00:00.000Z' };
+  t.state.handover = { by: 'Pat', at: new Date().toISOString() };
   const w = await openSend(t);
   w.people.value = list(1, 2);
   await w.send();

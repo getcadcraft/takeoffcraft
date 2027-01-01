@@ -283,7 +283,7 @@ export function createLive(model, opts = {}) {
       };
       // a bid package that went out (no undo step): the others learn of it as of an edit
       orig.recordSent = model.recordSent;
-      model.recordSent = function (fn) {
+      model.recordSent = (fn) => {
         const before = clone(model.state);
         orig.recordSent.call(model, fn);
         const ops = diff(before, model.state);
