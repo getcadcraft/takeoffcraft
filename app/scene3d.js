@@ -22,14 +22,15 @@
  *   count mark                       → 'marker': a small post on the point
  * Arcs are flattened into short chords (`step` radians, 2.5° by default) for display only. The
  * numbers each object reports are the exact ones from model.js (`measureMark`), so they agree
- * with quantities(): wall area = L × H, slab volume = net area × depth (cut-outs and arcs exact).
+ * with quantities(): wall area = L × H less the openings a run from BimCraft carries
+ * (`wallArea`), slab volume = net area × depth (cut-outs and arcs exact).
  *
  *   object = { id (mark id), item, name, kind, color, tris: [x,y,z, …] (9 per triangle),
  *              lines: [x,y,z, …] (6 per segment), anchor: [x,y,z] (a point on its surface), measure }
  */
 
 import { flatten, spans } from './geom.js';
-import { measureMark, backouts } from './model.js';
+import { measureMark, backouts, wallArea, wallRule } from './model.js';
 import { earcut } from './m3d/earcut.js';
 import { t } from './i18n.js';
 import { ringArea } from './geom2d.js';   // shared helpers (0.11 PERF.74; tools/perf/util-copies.mjs)
@@ -174,6 +175,7 @@ export function buildScene(state, sheet, opts = {}) {
   };
   let untriangulated = 0;
   const bo = backouts(state);          // back-outs (T14) take their part off a slab's area and volume (not cut out of the mesh)
+  const rule = wallRule(state);        // the measurement method: which openings come off a wall's area (null = all; not cut out of the mesh)
 
   for (const m of state.marks) {
     if (m.sheet !== sheet) continue;
@@ -181,7 +183,7 @@ export function buildScene(state, sheet, opts = {}) {
     if (!item || !m.pts?.length) continue;
     // a second condition's mark (T8) stands plainly: the height, base and thickness belong to the item's main condition
     const it = m.kind === item.type ? item : { id: item.id, name: item.name, color: item.color, type: m.kind, heightFt: 0 };
-    const r = measureMark(m, ftPerUnit, it);
+    const r = measureMark(m, ftPerUnit, it, rule);
     if (!r) continue;
     let t = byItem.get(it.id);
     if (!t) byItem.set(it.id, (t = { lengthFt: 0, wallSqft: 0, netSqft: 0, volumeCuft: 0, count: 0, marks: 0 }));
@@ -211,7 +213,7 @@ export function buildScene(state, sheet, opts = {}) {
           add(thick ? solidWall(part, thick, z0, z0 + h) : wallMesh(part, h, sp.pts.map(F.at), z0));
           anchor ??= [(part[0][0] + part[1][0]) / 2, (part[0][1] + part[1][1]) / 2, z0 + h / 2];
         }
-        const wallSqft = r.lengthFt * h + (head ? r.headSqft || 0 : 0);   // plus the wall kept above each opening head, as the quantities count it
+        const wallSqft = wallArea(it, r).net;   // as the quantities count it: with the wall kept above each opening head, less the run's own openings
         totals.wallSqft += wallSqft; t.wallSqft += wallSqft; totals.walls++;
         o = { ...base, kind: 'wall', tris, lines, anchor, measure: { lengthFt: r.lengthFt, heightFt: h, wallSqft, thickFt: thick, baseFt: z0, headFt: head } };
       } else {
