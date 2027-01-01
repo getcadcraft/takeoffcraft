@@ -9,6 +9,7 @@ import { t } from './i18n.js';
 import { isQuantities, readQuantities, importQuantities, sharedText } from './fixedqty.js';
 import { matchFiles } from './pdfset.js';
 import { olderCopy } from './model.js';
+import { fixed } from './units.js';
 
 export function mountProject(ctx) {
   const { ST, ui, model, files, app, view, status, busy, rebuildSheets, showSheet, host, PROJECT_TYPES, PROJECT_SAVE_TYPES, root } = ctx;   // DC.130
@@ -43,19 +44,41 @@ export function mountProject(ctx) {
   async function importIfcFile(f, opts = {}) {
     busy(t('open.busy', { file: f.name }));
     try {
-      const [{ IfcFile }, I43] = await Promise.all([import('./ifc/model.js'), import('./ifc/ifc43.js')]);
+      const [{ IfcFile }, I43, { compare }] = await Promise.all([import('./ifc/model.js'), import('./ifc/ifc43.js'), import('./modeltakeoff/rows.js')]);
       const r = I43.read43(IfcFile.open(new Uint8Array(await f.arrayBuffer())));
       if (!r.elements.length) {          // 0.11 MT.1: a building model (no roads, rails or bridges): its elements are measured and picked in the model takeoff panel
         busy(null);
         if (ST.modelUi) { await ST.modelUi.openFile(f); return; }
         status(t('ifc43.none', { file: f.name, schema: r.schema }), 12000); return;
       }
-      importQuantityFile(I43.quantitiesFile(r, { project: f.name.replace(/\.ifc$/i, ''), app: 'IFC' }), f.name);   // i18n-ignore: the origin label
+      const made = I43.quantitiesFile(r, { project: f.name.replace(/\.ifc$/i, ''), app: 'IFC' });   // i18n-ignore: the origin label
+      const done = importQuantityFile(made, f.name);
+      const left = I43.leftOut(r), gone = compare(model.state.items, made).gone;
+      if (done && left.length + gone.length) { busy(null); await sayLeftOut(f.name, left, gone); }
     } catch (err) {
       status(t('ifc43.failed', { file: f.name, error: String(err?.message || err) }), 12000);
       await opts.onRefused?.(f);   // Owner 2026-11-28: a file this app could not open leaves Recent files (host.recent.refused)
     } finally { busy(null); }
   }
+
+  /** What an IFC file states that became no item (ifc43.js leftOut) and the names of earlier items it no longer fills: a dialog, because the status line
+   *  has room for one short line. */
+  const sayLeftOut = (file, rows, gone) => {
+    const line = (x) => {
+      let d = 2;
+      while (d < 9 && fixed(x.value, d) === fixed(x.other || 0, d)) d++;   // enough decimals to see a small amount, and two amounts apart
+      const say = { item: x.label, name: x.part ? t('ifc43.left.part', { name: x.name, part: x.part }) : x.name, n: x.count, of: x.of,
+        amount: fixed(x.value, d) + ' ' + x.unit, other: fixed(x.other, d) + ' ' + x.unit };
+      return t({ name: 'ifc43.left.row', section: 'ifc43.left.section', unit: 'ifc43.left.unit', twice: 'ifc43.left.twice', differ: 'ifc43.left.differ' }[x.why], say);
+    };
+    const list = (lines) => el('ul', {}, ...lines.map((s) => el('li', {}, s)));
+    return ask(root, {
+      title: t('ifc43.left.title'), text: rows.length ? t('ifc43.left.text', { file }) : null,
+      body: [rows.length ? list(rows.map(line)) : null, rows.some((x) => x.part) ? el('p', { className: 'tc-ask-text' }, t('ifc43.left.parts')) : null,
+        ...(gone.length ? [el('p', { className: 'tc-ask-text' }, t('ifc43.left.gone', { file })), list(gone)] : [])],
+      buttons: [['cancel', t('btn.close'), 'btn-plot']],
+    });
+  };
 
   /** A quantities file (fixedqty.js, e.g. CivilCraft's cut and fill): its items join the takeoff as typed quantities, one undo step. */
   function importQuantityFile(json, name, more = []) {

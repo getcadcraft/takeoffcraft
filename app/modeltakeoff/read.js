@@ -13,10 +13,13 @@
  *               size: { w, h } in m for a door or window (the file's own width and height) or null,
  *               capped (bool: the mesh is only the box, the budget was spent), bbox: [x0, y0, z0, x1, y1, z1] in the drawing's metres (Y up), mesh: { v (Float32Array, x y z nx ny nz per vertex), i (Uint32Array) } or null }
  * (0.11 MT.3/MT.4: the mesh is kept so the model can be drawn and an element clicked; past `meshBudget` triangles an element keeps only its box.)
- *   each q.<kind> = { v (SI: m, m², m³), from: 'file' | 'shape', exact (bool), curve (true: from the true circle, not the facets) } or null
- *   when the element has no such number.
+ *   each q.<kind> = { v (SI: m, m², m³), from: 'file' | 'shape', exact (bool), curve (true: from the true circle, not the facets),
+ *   pitch (true: a plan area worked out from the stated surface, see slopeAreas), along (true: a surface the file states along a slope) } or null when
+ *   the element has no such number. q.slope of a slab, covering, plate or ramp that does not lie on a slope is its q.plan: one area for both.
+ *   `unread` (only when there are any) = the kinds the file also states in a unit that cannot be read: never used.
  *
- * Where a number comes from: the file's own quantity set first (IfcElementQuantity: Net before Gross), as the model's author stated it; else the
+ * Where a number comes from: the file's own quantity set first (IfcElementQuantity: Net before Gross), as the model's author stated it, in the unit
+ * the quantity names itself or else the project's; else the
  * element's shape, measured by measure.js. `box` marks an element whose shape is only a placeholder box (the lab's .rvt reader writes
  * BodySource = a bounding box when it could not decode the shape): it is counted, and its lengths, areas and volumes are left out, never guessed.
  */
@@ -25,7 +28,6 @@ import { exactRound } from '../curves/ifc.js';
 import { groupOf } from './rows.js';
 
 const BOX_SOURCES = new Set(['partition_element_record_bbox', 'partition_family_instance_turned_box']);
-const PREFIX = { EXA: 1e18, PETA: 1e15, TERA: 1e12, GIGA: 1e9, MEGA: 1e6, KILO: 1e3, HECTO: 1e2, DECA: 10, DECI: 0.1, CENTI: 0.01, MILLI: 1e-3, MICRO: 1e-6, NANO: 1e-9 };
 
 const val = (v) => (v === null || v === undefined ? null : typeof v === 'object' && 'value' in v ? (v.value === '' ? null : v.value) : v);
 const num = (v) => { const x = val(v); const n = typeof x === 'number' ? x : x === null ? NaN : Number(x); return Number.isFinite(n) ? n : null; };
@@ -47,8 +49,8 @@ function unitScales(api, mid) {
       const kind = enm(g.a(u, 'UnitType'));
       const key = kind === 'AREAUNIT' ? 'area' : kind === 'VOLUMEUNIT' ? 'volume' : null;
       if (!key) continue;
-      if (f.type(u) === 'IFCSIUNIT') { const p = enm(g.a(u, 'Prefix')); const k = p ? PREFIX[p] ?? 1 : 1; out[key] = key === 'area' ? k * k : k * k * k; }
-      else { const v = g.unitFactor(u, 'METRE'); if (v) out[key] = v; }
+      const v = g.unitFactor(u, 'METRE');
+      if (v) out[key] = v;
     }
   } catch (e) { /* the SI defaults stand */ }
   return out;
@@ -60,7 +62,11 @@ const STATED = {
   side: [['AreaValue', ['NetSideArea', 'GrossSideArea']]],
   plan: [['AreaValue', ['NetFloorArea', 'NetArea', 'NetFootprintArea', 'GrossFloorArea', 'GrossArea', 'GrossFootprintArea', 'ProjectedArea']]],
   volume: [['VolumeValue', ['NetVolume', 'GrossVolume']]],
+  // for slopeAreas: the element's own face, and the names that only ever mean its plan
+  face: [['AreaValue', ['NetArea', 'GrossArea']]],
+  seen: [['AreaValue', ['NetFloorArea', 'NetFootprintArea', 'GrossFloorArea', 'GrossFootprintArea', 'ProjectedArea']]],
 };
+const MEASURE = { LengthValue: 'length', AreaValue: 'area', VolumeValue: 'volume' };
 
 /** Triangles kept for drawing (24 bytes a vertex): past this, the rest of the elements keep only their bounding box. */
 export const MESH_BUDGET = 1500000;
@@ -124,9 +130,28 @@ function fineAreas(api, mid, geo, id) {
       const one = new Measure();
       for (const p of pieces) one.add(p.pos, 3, p.idx, api.toYupMetres(mid, p.matrix));
       const m = one.done();
-      return { plan: m?.plan || 0, side: m?.side || 0, slope: m?.slope || 0 };
+      return { plan: m?.plan || 0, side: m?.side || 0, slope: m?.slope || 0, steepPlan: m?.steep.plan || 0, steepSlope: m?.steep.slope || 0 };
     });
   } catch (e) { return null; }
+}
+
+/**
+ * The plan area and the surface of a roof, slab, covering, plate or ramp that lies on a slope. NetArea and GrossArea are the element's own face
+ * (buildingSMART's base quantities: a roof's "outer surface", a ramp's area "not the projected area"), so there they are its surface. The plan
+ * area is then the projected area the file states, else that surface laid flat by the pitch of the shape: a figure that holds when the shape is
+ * drawn in several layers or without its openings. A stated area that is the shape's plan area itself stays the plan area. Lying flat, the one
+ * figure is both; that and an upright element are left as they are.
+ * shape = { plan, slope, steep: { plan, slope } } (measure.js). Sets q.plan and q.slope → true when the element lies on a slope
+ */
+function slopeAreas(q, stated, shape) {
+  const face = stated.face?.v || 0;
+  const { plan, slope } = shape.slope < 0.9 * face ? shape.steep : shape;      // faces steeper than 60° too, when the others are not the whole of it
+  if (slope < 0.5 * face || !(plan < 0.999 * slope)) return false;             // upright (cladding: only its edges look up), or flat
+  const isPlan = (s) => Math.abs(face - s.plan) < Math.min(0.005 * s.plan, Math.abs(face - s.slope));
+  if (!face || isPlan(shape) || isPlan(shape.steep)) return true;
+  q.slope = { v: face, from: 'file', exact: true, along: true };
+  q.plan = stated.seen?.v > 0 ? { v: stated.seen.v, from: 'file', exact: true } : { v: face * plan / slope, from: 'shape', exact: true, pitch: true };
+  return true;
 }
 
 export async function readModel(WebIFC, bytes, { onProgress = () => {}, manifold = undefined, transfer = false, openAsync = null, keepMesh = true, meshBudget = MESH_BUDGET } = {}) {
@@ -141,6 +166,8 @@ export async function readModel(WebIFC, bytes, { onProgress = () => {}, manifold
     const schema = api.GetModelSchema(mid);
     const booleans = api.booleans !== false;          // false: openings were not cut out of their walls (no boolean library on this page)
     const scale = unitScales(api, mid);
+    /** SI per one of a stated quantity (a line of the file): in the unit it names itself, else in the project's. null: it names one that cannot be read. */
+    const siOf = (q, field) => { const own = api.geometry(mid).g.quantityUnit(q.expressID, MEASURE[field]); return own === undefined ? scale[MEASURE[field]] : own; };
     const notes = [];
 
     // project + who wrote the file
@@ -214,7 +241,7 @@ export async function readModel(WebIFC, bytes, { onProgress = () => {}, manifold
       let type = '';
       try { const types = await api.properties.getTypeProperties(mid, id, false); if (types && types[0]) type = text(types[0].Name); } catch (e) { /* no type */ }
       if (!type) type = isSpace ? text(line?.LongName) || text(line?.Name) : text(line?.ObjectType);
-      const stated = {};
+      const stated = {}, unread = new Set();
       let box = false, qWidth = null, qHeight = null;
       try {
         for (const s of (await api.properties.getPropertySets(mid, id, true)) || []) {
@@ -225,15 +252,17 @@ export async function readModel(WebIFC, bytes, { onProgress = () => {}, manifold
           for (const q of s?.Quantities || []) {
             if (!q) continue;
             const name = text(q.Name);
-            if (name === 'Width' && num(q.LengthValue) > 0) qWidth = num(q.LengthValue) * scale.length;
-            if (name === 'Height' && num(q.LengthValue) > 0) qHeight = num(q.LengthValue) * scale.length;
+            if (name === 'Width' && num(q.LengthValue) > 0) qWidth = num(q.LengthValue) * siOf(q, 'LengthValue') || qWidth;
+            if (name === 'Height' && num(q.LengthValue) > 0) qHeight = num(q.LengthValue) * siOf(q, 'LengthValue') || qHeight;
             for (const [kind, rules] of Object.entries(STATED)) {
               for (const [field, names] of rules) {
                 const rank = names.indexOf(name);
                 if (rank < 0 || q[field] === undefined || q[field] === null) continue;
                 const v = num(q[field]);
                 if (v === null || v < 0) continue;
-                if (!stated[kind] || rank < stated[kind].rank) stated[kind] = { rank, v: v * (field === 'LengthValue' ? scale.length : field === 'AreaValue' ? scale.area : scale.volume) };
+                const one = siOf(q, field);
+                if (one === null) { unread.add(kind); continue; }
+                if (!stated[kind] || rank < stated[kind].rank) stated[kind] = { rank, v: v * one };
               }
             }
           }
@@ -258,6 +287,14 @@ export async function readModel(WebIFC, bytes, { onProgress = () => {}, manifold
       // wall faces and floor areas with round parts or round openings: the same measure on the shape drawn finer and finer
       const fine = !box && geo ? fineAreas(api, mid, geo, id) : null;
       for (const k of ['plan', 'side', 'slope']) if (fine?.[k] > 0 && q[k] && q[k].from !== 'file' && !(k === 'plan' && round?.plan > 0)) q[k] = { ...q[k], v: fine[k], curve: true };
+      const group = groupOf(cls);
+      if (group === 'roof' || group === 'floor') {
+        const shape = { plan: fine?.plan || m.plan, slope: fine?.slope || m.slope, steep: { plan: fine?.steepPlan || m.steep.plan, slope: fine?.steepSlope || m.steep.slope } };
+        const sloped = !box && slopeAreas(q, stated, shape);
+        if (!sloped && group === 'floor') q.slope = q.plan;
+      }
+      if (unread.delete('face')) unread.add('slope');        // for the rows: an unread NetArea is a surface's too
+      unread.delete('seen');
       let mats = { materials: [], layers: [] };
       try { mats = materialsOf(mf, massoc, mtype, id, scale.length); } catch (e) { /* no materials */ }
       let size = null;
@@ -267,7 +304,7 @@ export async function readModel(WebIFC, bytes, { onProgress = () => {}, manifold
       }
       const d = drawn.get(id);
       const bbox = d && Number.isFinite(d.box[0]) ? d.box : null;
-      elements.push({ id, guid: text(line?.GlobalId), cls, name: text(line?.Name), type, storey: storeyOf.get(id) || '', box, m, q, open: m.open,
+      elements.push({ id, guid: text(line?.GlobalId), cls, name: text(line?.Name), type, storey: storeyOf.get(id) || '', box, m, q, ...(unread.size ? { unread: [...unread] } : {}), open: m.open,
         materials: mats.materials, layers: mats.layers, size, bbox, mesh: keepMesh && d ? joinChunks(d.chunks, bbox) : null, capped: !!(keepMesh && d && !d.chunks.length) });
       if (++n % 200 === 0) onProgress(n, measures.size);
     }

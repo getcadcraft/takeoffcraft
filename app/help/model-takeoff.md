@@ -36,7 +36,7 @@ If this computer cannot draw 3D, the table works as before.
 - {{ui:Category and layer}}: the same, with the layer's thickness in the row ("Insulation, 100 mm").
 - {{ui:Category, type and door or window size}}: doors and windows are split by their width and height (for example 3'-0" × 6'-8" or 914 × 2,032 mm).
 
-For a layer, the area is the wall's own face (or the floor's or roof's plan or surface area) and the volume is that area times the layer's thickness. The row's note says how many numbers came from a layer. The layers of one wall add up to the volume the model states for it.
+For a layer, the area is the wall's own face (or the floor's or roof's plan area, on a slope its surface) and the volume is that area times the layer's thickness. The row's note says how many numbers came from a layer. The layers of one wall add up to the volume the model states for it.
 
 ## Save the rows or the openings as CSV
 
@@ -47,7 +47,7 @@ For a layer, the area is the wall's own face (or the floor's or roof's plan or s
 | Category | Quantities |
 |---|---|
 | Walls | count, length, wall area (one face, openings taken out), volume |
-| Floors, slabs, ceilings and other coverings | count, plan area, volume |
+| Floors, slabs, ceilings and other coverings | count, plan area, volume; also the surface along the slope, in a row where the file states the area of something on a slope |
 | Roofs | count, plan area, roof surface, volume |
 | Footings | count, plan area, volume |
 | Columns, beams and members | count, length along the member, volume |
@@ -56,7 +56,9 @@ For a layer, the area is the wall's own face (or the floor's or roof's plan or s
 | Rooms | count, floor area, volume |
 | Doors, windows and everything else | count |
 
-Where the model's author stated a quantity in the file, that number is used. Otherwise the number is measured from the element's shape. Each quantity keeps a note that says which, and how many elements gave a number.
+Where the model's author stated a quantity in the file, that number is used, in the unit the quantity names itself or else the project's. Otherwise, or when its unit cannot be read, the number is measured from the element's shape. Each quantity keeps a note that says which, and how many elements gave a number.
+
+A plan area is the area seen from above. An IFC file states a roof's, slab's or ramp's NetArea and GrossArea along its slope, so on a slope that number is the roof surface (for a slab, covering or ramp: the surface along the slope), not the plan area. The plan area is then the ProjectedArea the file states. If the file states none, it is worked out from the stated surface and the pitch of the element's shape, and its note says so. A roof of 100 SF in plan at 30 degrees has a surface of 115.47 SF. An element lying flat has one area for both, so it counts in both numbers of its row.
 
 :::note
 A wall's length measured from its shape runs end to end, so two walls that overlap at a corner both include the corner. A volume needs a closed shape: an element whose shape is not closed is counted and gives no volume. A curved or cornered wall element is measured as half of all its upright faces, and its note says so.

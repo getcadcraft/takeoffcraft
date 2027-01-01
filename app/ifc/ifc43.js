@@ -9,12 +9,14 @@
  *     schema, is43, units: { length, area, volume, mass } (SI per file unit),
  *     facilities: [{ id, cls, name, predefined, parent (id | null), kids: [id], kind: 'road'|'railway'|'bridge'|'marine'|'facility', part: bool }],
  *     elements: [{ id, cls, group, name, predefined, tag, facility (nearest facility or part id | null), station: { distance, lateral, vertical,
- *                  longitudinal, alignment (id | null) } | null, quantities: { 'Set.Name': { kind, value (SI) } }, material, world? }],
+ *                  longitudinal, alignment (id | null) } | null, quantities: { 'Set.Name': { kind, value (SI) } },
+ *                  stated: [{ set, part, name, kind, value (SI) | null (in a unit that cannot be read) }] (see quantitiesOf), material, world? }],
  *     alignments: [{ id, name, predefined, curve (id | null), length (m) | null, referents: [{ id, name, station }] }],
  *     counts: { <group>: n }, problems: [{ code, severity, vars, text }] }
  *   classify(schemaName, cls) → group name | null   (the infrastructure groups, GROUPS below)
  *   quantitiesFile(read, { project, app }) → a 'cadcraft-quantities' document (TakeoffCraft's typed quantities, fixedqty.js)
- *   summary(read) → [{ group, cls, predefined, count, length, area, volume, counted: { length, area, volume } }]  one row per class + predefined type
+ *   summary(read) → [{ group, cls, predefined, count, length, area, volume, counted: { length, area, volume }, unread: { … } }]  one row per class + predefined type
+ *   leftOut(read) → [{ why, label, part, name, unit, count, of, value, other? }]   what the file states and summary() does not take, see there
  *   write43(spec) → { bytes, text, counts }   a new IFC4X3_ADD2 file; spec in the comment above writeSpec
  *
  * What is NOT done: IfcAlignmentHorizontal / Vertical / Cant "business logic" is read by geo-align.js and CivilCraft (ifc-civil-read.js); this file
@@ -40,12 +42,13 @@ export const GROUPS = [
 export const FACILITIES = { IFCROAD: 'road', IFCRAILWAY: 'railway', IFCBRIDGE: 'bridge', IFCMARINEFACILITY: 'marine', IFCFACILITY: 'facility' };
 export const FACILITY_PARTS = { IFCROADPART: 'road', IFCRAILWAYPART: 'railway', IFCBRIDGEPART: 'bridge', IFCMARINEPART: 'marine', IFCFACILITYPART: 'facility' };
 
-const AREA_NAMES = ['NetSurfaceArea', 'NetFootprintArea', 'NetArea', 'NetSideArea', 'GrossSurfaceArea', 'GrossFootprintArea', 'GrossArea', 'GrossSideArea', 'CrossSectionArea'];
-const VOLUME_NAMES = ['NetVolume', 'GrossVolume'];
+const AREA_NAMES = ['NetSurfaceArea', 'NetFootprintArea', 'NetArea', 'NetSideArea', 'GrossSurfaceArea', 'GrossFootprintArea', 'GrossArea', 'GrossSideArea'];
+const VOLUME_NAMES = ['NetVolume', 'GrossVolume', 'Volume'];   // the standard's quantity sets for curbs, courses, rails and reinforced soil say Volume
 const LENGTH_NAMES = ['Length'];
+const NAMES = { length: LENGTH_NAMES, area: AREA_NAMES, volume: VOLUME_NAMES };
+const SECTION_NAME = 'CrossSectionArea';                       // the size of a profile: the sum over several elements is no area of anything
 const KIND_OF = { IFCQUANTITYLENGTH: ['length', 'LengthValue'], IFCQUANTITYAREA: ['area', 'AreaValue'], IFCQUANTITYVOLUME: ['volume', 'VolumeValue'],
   IFCQUANTITYWEIGHT: ['mass', 'WeightValue'], IFCQUANTITYCOUNT: ['count', 'CountValue'], IFCQUANTITYTIME: ['time', 'TimeValue'] };
-const PREFIX = { EXA: 1e18, PETA: 1e15, TERA: 1e12, GIGA: 1e9, MEGA: 1e6, KILO: 1e3, HECTO: 1e2, DECA: 10, DECI: 0.1, CENTI: 0.01, MILLI: 1e-3, MICRO: 1e-6, NANO: 1e-9 };
 
 const ref = (v) => (v && typeof v === 'object' && v.ref !== undefined ? v.ref : null);
 const refs = (v) => (Array.isArray(v) ? v.map(ref).filter((x) => x !== null) : []);
@@ -74,15 +77,9 @@ function unitScales(g) {
     const kind = enm(g.a(u, 'UnitType'));
     const key = kind === 'AREAUNIT' ? 'area' : kind === 'VOLUMEUNIT' ? 'volume' : kind === 'MASSUNIT' ? 'mass' : null;
     if (!key) continue;
-    const t = f.type(u);
-    if (t === 'IFCSIUNIT') {
-      const p = enm(g.a(u, 'Prefix'));
-      out[key] = p ? PREFIX[p] ?? 1 : 1;
-      if (key === 'mass' && String(enm(g.a(u, 'Name'))) === 'GRAM') out.mass *= 1e-3;
-    } else {
-      const v = g.unitFactor(u, 'METRE');
-      if (v) out[key] = v;
-    }
+    const v = g.unitFactor(u, 'METRE');
+    if (v) out[key] = v;
+    if (key === 'mass' && f.type(u) === 'IFCSIUNIT' && String(enm(g.a(u, 'Name'))) === 'GRAM') out.mass *= 1e-3;
   }
   return out;
 }
@@ -151,22 +148,36 @@ export function read43(file, { world = false } = {}) {
 
   // ---- quantities and material, by element
   const psetsOf = file.inverse('IFCRELDEFINESBYPROPERTIES', 'RelatedObjects');
+  /** An element's `quantities` (the first of a name in a set), and `stated`: each length, area and volume an item could be made of, in the file's order,
+   *  with its set's id, also those of a `part` of the element (the name of the IfcPhysicalComplexQuantity around it, '' for the element itself). */
   const quantitiesOf = (id) => {
-    const q = {};
+    const q = {}, stated = [], sets = new Set();
     for (const rel of psetsOf.get(id) || []) {
       const def = ref(g.a(rel, 'RelatingPropertyDefinition'));
-      if (def === null || file.type(def) !== 'IFCELEMENTQUANTITY') continue;
+      if (def === null || sets.has(def) || file.type(def) !== 'IFCELEMENTQUANTITY') continue;
+      sets.add(def);
       const set = str(g.a(def, 'Name')) || 'Quantities';
-      for (const qid of refs(g.a(def, 'Quantities'))) {
-        const t = file.type(qid), k = KIND_OF[t];
-        if (!k) continue;
-        const v = num(g.a(qid, k[1]));
-        if (v === null || !Number.isFinite(v)) continue;
-        const si = k[0] === 'length' ? v * un.length : k[0] === 'area' ? v * un.area : k[0] === 'volume' ? v * un.volume : k[0] === 'mass' ? v * un.mass : v;
-        q[set + '.' + (str(g.a(qid, 'Name')) || k[0])] = { kind: k[0], value: si };
-      }
+      const parts = new Set();   // a quantity belongs to one part at most, so each part is read once (also one that contains itself)
+      const read = (ids, part) => {
+        for (const qid of ids) {
+          const t = file.type(qid), k = KIND_OF[t];
+          if (t === 'IFCPHYSICALCOMPLEXQUANTITY' && !parts.has(qid)) {
+            parts.add(qid);
+            read(refs(g.a(qid, 'HasQuantities')), [part, str(g.a(qid, 'Name')) || str(g.a(qid, 'Discrimination')) || '#' + qid].filter(Boolean).join(', '));
+          }
+          if (!k) continue;
+          const v = num(g.a(qid, k[1]));
+          if (v === null || !Number.isFinite(v)) continue;
+          const kind = k[0], name = str(g.a(qid, 'Name')) || kind;
+          const own = kind in un ? g.quantityUnit(qid, kind) : undefined;
+          const value = own === null && v ? null : v * (own ?? un[kind] ?? 1);
+          if (kind in NAMES && (kind !== 'length' || LENGTH_NAMES.includes(name))) stated.push({ set: def, part, name, kind, value });
+          if (!part && value !== null && !(set + '.' + name in q)) q[set + '.' + name] = { kind, value };
+        }
+      };
+      read(refs(g.a(def, 'Quantities')), '');
     }
-    return q;
+    return { quantities: q, stated };
   };
   const materialOf = new Map();
   for (const rel of file.ofType('IFCRELASSOCIATESMATERIAL')) {
@@ -237,7 +248,7 @@ export function read43(file, { world = false } = {}) {
       const lin = linearOf(g, ref(g.a(id, 'ObjectPlacement')));
       const station = lin ? { distance: lin.distance * L, lateral: lin.lateral * L, vertical: lin.vertical * L, longitudinal: lin.longitudinal * L, alignment: (curveOwner.get(lin.curve) ?? positioned.get(id) ?? null) } : null;
       const el = { id, cls: file.schema.entity(t).name, group, name: str(g.a(id, 'Name')) || '', predefined: enm(g.a(id, 'PredefinedType')) || null, tag: str(g.a(id, 'Tag')) || '',
-        facility: facilityOf(id), station, quantities: quantitiesOf(id), material: materialOf.get(id) ?? null };
+        facility: facilityOf(id), station, ...quantitiesOf(id), material: materialOf.get(id) ?? null };
       if (ref(g.a(id, 'ObjectPlacement')) === null) noPlace++;
       if (el.facility === null) noHome++;
       if (world) { try { const m = g.placement(ref(g.a(id, 'ObjectPlacement'))); el.world = [m[12] * L, m[13] * L, m[14] * L]; } catch (e) { /* no position */ } }
@@ -248,7 +259,7 @@ export function read43(file, { world = false } = {}) {
   out.elements.sort((a, b) => a.id - b.id);
   if (noPlace) problems.push(P('ifc43.noplacement', 'note', { n: noPlace }, noPlace + ' infrastructure element(s) have no placement, so their position is not known.'));
   if (noHome && out.facilities.length) problems.push(P('ifc43.nofacility', 'note', { n: noHome }, noHome + ' infrastructure element(s) are not contained in any facility or facility part.'));
-  const open = out.elements.filter((e) => e.group && !Object.keys(e.quantities).length).length;
+  const open = out.elements.filter((e) => e.group && !Object.keys(e.quantities).length && !e.stated.length).length;
   if (open && out.elements.length) problems.push(P('ifc43.noquantities', 'note', { n: open }, open + ' of ' + out.elements.length + ' infrastructure element(s) carry no quantity set (IfcElementQuantity); they are counted but have no length, area or volume.'));
   return out;
 }
@@ -270,28 +281,79 @@ function segmentLength(g, curve) {
 }
 
 const ROUND = (v) => Number(Number(v).toPrecision(12));
+const UNIT = { length: 'm', area: 'm²', volume: 'm³' };
 
-/** Totals per class and predefined type (SI: m, m², m³; a quantity is summed over the elements that have it, `counted` says how many). */
+/** The quantity that counts as an element's length, area or volume: the first of NAMES it states → its `stated` entry | null. */
+function taken(e, kind) {
+  for (const name of NAMES[kind]) {
+    const one = e.stated.find((s) => s.kind === kind && s.name === name && !s.part && s.value !== null);
+    if (one) return one;
+  }
+  return null;
+}
+
+/** Totals per class and predefined type (SI: m, m², m³; a quantity is summed over the elements that have it, `counted` says how many, and `unread`
+ *  how many state one only in a unit that cannot be read). */
 export function summary(r) {
   const rows = new Map();
   for (const e of r.elements) {
     const key = e.cls + '|' + (e.predefined || '');
     let row = rows.get(key);
-    if (!row) rows.set(key, (row = { group: e.group, cls: e.cls, predefined: e.predefined || '', count: 0, length: 0, area: 0, volume: 0, counted: { length: 0, area: 0, volume: 0 } }));
+    if (!row) rows.set(key, (row = { group: e.group, cls: e.cls, predefined: e.predefined || '', count: 0, length: 0, area: 0, volume: 0, counted: { length: 0, area: 0, volume: 0 }, unread: { length: 0, area: 0, volume: 0 } }));
     row.count++;
-    const pick = (kind, names) => {
-      for (const n of names) for (const [k, q] of Object.entries(e.quantities)) if (q.kind === kind && k.endsWith('.' + n)) return q.value;
-      return null;
-    };
-    for (const [kind, names] of [['length', LENGTH_NAMES], ['area', AREA_NAMES], ['volume', VOLUME_NAMES]]) {
-      const v = pick(kind, names);
-      if (v !== null) { row[kind] += v; row.counted[kind]++; }
+    for (const kind of Object.keys(NAMES)) {
+      const one = taken(e, kind);
+      if (one) { row[kind] += one.value; row.counted[kind]++; }
+      else if (e.stated.some((s) => s.value === null && !s.part && s.kind === kind && NAMES[kind].includes(s.name))) row.unread[kind]++;
     }
   }
   return [...rows.values()].map((x) => ({ ...x, length: ROUND(x.length), area: ROUND(x.area), volume: ROUND(x.volume) })).sort((a, b) => a.group.localeCompare(b.group) || a.cls.localeCompare(b.cls) || a.predefined.localeCompare(b.predefined));
 }
 
+/**
+ * What a file states that is in no item, and what an estimator should look at: one row per reason, class, predefined type, part and name, stated by
+ * `count` of the `of` elements; `value` is their total in `unit`. Which one to price is the estimator's choice, so nothing here is added to an item.
+ *   why 'name'     a volume or area under any other name than NAMES (an earthworks cut's UndisturbedVolume and LooseVolume), or a quantity of a `part`
+ *       'section'  a cross-section: its size is not added up (value null)
+ *       'unit'     the unit it names cannot be read (value null)
+ *       'twice'    the same name with different amounts: `value` is the first, which counts, `other` the one that does not
+ *       'differ'   the same for what is in no item: 'name' has the total of the first amounts
+ */
+export function leftOut(r) {
+  const rows = new Map(), of = new Map();
+  for (const e of r.elements) {
+    const label = labelOf(e), said = new Set(), amounts = new Map();
+    of.set(label, (of.get(label) || 0) + 1);
+    const say = (why, { kind, part, name }, value = null, other = 0) => {
+      const key = [why, label, kind, part, name].join('|'), two = why === 'twice' || why === 'differ';
+      if (!rows.has(key)) rows.set(key, { why, label, part, name, unit: UNIT[kind], count: 0, of: 0, value: null, ...(two ? { other: 0 } : {}) });
+      const row = rows.get(key);
+      if (!said.has(key)) row.count++;
+      said.add(key);
+      if (value !== null) row.value += value;
+      if (two) row.other += other;
+    };
+    for (const s of e.stated) {
+      if (s.value === null) { say('unit', s); continue; }
+      const key = [s.kind, s.part, s.name].join('|');
+      if (!amounts.has(key)) amounts.set(key, { s, by: new Map() });
+      const { by } = amounts.get(key), at = s.part ? s.set : by.size;   // parts of one name in one set (two layers of asphalt) add up
+      by.set(at, (by.get(at) || 0) + s.value);
+    }
+    for (const { s, by } of amounts.values()) {
+      const [first, ...rest] = by.values(), other = rest.find((v) => Math.abs(v - first) > 1e-3 * Math.max(Math.abs(v), Math.abs(first)));   // closer: the same amount, rounded
+      const named = !s.part && NAMES[s.kind].includes(s.name);
+      if (s.name === SECTION_NAME) { if (first) say('section', s); continue; }
+      if (other !== undefined && (!named || taken(e, s.kind)?.name === s.name)) say(named ? 'twice' : 'differ', s, first, other);
+      if (first && !named) say('name', s, first);
+    }
+  }
+  return [...rows.values()].map((x) => ({ ...x, of: of.get(x.label), value: x.value === null ? null : ROUND(x.value), ...('other' in x ? { other: ROUND(x.other) } : {}) }))
+    .sort((a, b) => a.label.localeCompare(b.label));
+}
+
 const words = (s) => String(s).replace(/^Ifc/, '').replace(/([a-z])([A-Z])/g, '$1 $2');
+const labelOf = ({ cls, predefined }) => words(cls) + (predefined && predefined !== 'NOTDEFINED' ? ' (' + predefined.toLowerCase().replace(/_/g, ' ') + ')' : '');
 const slug = (s) => String(s).toLowerCase().replace(/[^a-z0-9]+/g, '-').replace(/^-|-$/g, '');
 
 /** A 'cadcraft-quantities' document (TakeoffCraft's fixedqty.js reads it): a count per class and predefined type, and its length, area and volume when the file states them. */
@@ -299,12 +361,13 @@ export function quantitiesFile(r, { project = '', app = 'BimCraft', made = new D
   const items = [];
   for (const row of summary(r)) {
     const base = 'ifc43:' + slug(row.cls.replace(/^Ifc/, '')) + (row.predefined ? ':' + slug(row.predefined) : '');
-    const label = words(row.cls) + (row.predefined && row.predefined !== 'NOTDEFINED' ? ' (' + row.predefined.toLowerCase().replace(/_/g, ' ') + ')' : '');
+    const label = labelOf(row);
     items.push({ key: base + ':count', name: label + ': count', unit: 'EA', qty: row.count, note: row.count + ' element(s) in the IFC file.' });
     for (const [kind, unit, word] of [['length', 'm', 'length'], ['area', 'm²', 'area'], ['volume', 'm³', 'volume']]) {
       if (!row.counted[kind]) continue;
-      const gap = row.count - row.counted[kind];
-      items.push({ key: base + ':' + kind, name: label + ': ' + word, unit, qty: ROUND(row[kind]), note: gap ? gap + ' of ' + row.count + ' element(s) state no ' + word + ' and add nothing.' : 'Stated by all ' + row.count + ' element(s).' });
+      const unread = row.unread[kind], gap = row.count - row.counted[kind] - unread, of = ' of ' + row.count;
+      const note = [gap ? gap + of + ' element(s) state no ' + word + ' and add nothing.' : '', unread ? unread + of + ' state it in a unit that cannot be read and add nothing.' : ''].filter(Boolean).join(' ');
+      items.push({ key: base + ':' + kind, name: label + ': ' + word, unit, qty: ROUND(row[kind]), note: note || 'Stated by all ' + row.count + ' element(s).' });
     }
   }
   return { format: 'cadcraft-quantities', version: 1, app, project: String(project).slice(0, 200), made, items };
