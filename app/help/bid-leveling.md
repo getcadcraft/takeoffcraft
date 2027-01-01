@@ -10,7 +10,7 @@ A general contractor sends each trade's scope to subcontractors and compares wha
 
 ## Packages
 
-There is one package for each CSI division your items use (the first two digits of an item's {{ui:CSI number}}, see [Create takeoff items](topic:create-items)). Items without a number make a package of their own. A package you have bids for stays listed after its last item is deleted or moved to another division (see [When a package has no items left](topic:bid-leveling#when-a-package-has-no-items-left)). Each package shows its items, how many sheets their marks are on, and our own cost of it (material and labor before markups, from the base bid).
+There is one package for each CSI division your items use (the first two digits of an item's {{ui:CSI number}}, see [Create takeoff items](topic:create-items)). Items without a number make a package of their own. A package you have bids for, or sent for bids, stays listed after its last item is deleted or moved to another division (see [When a package has no items left](topic:bid-leveling#when-a-package-has-no-items-left)). Each package shows its items, how many sheets their marks are on, and our own cost of it (material and labor before markups, from the base bid).
 
 Choose {{ui:Scope CSV}} to download what to send a subcontractor: each item with its CSI number, quantity, unit and the sheets it is on. It has no prices. For material suppliers, the workbook's quote request has the parts list (see [Export the estimate](topic:export-estimate)).
 
@@ -39,6 +39,17 @@ Choose {{ui:Use}} on a bid and it becomes the price of the whole package in your
 In the bid summary the sub bids are one line inside the cost: overhead, profit and bond are added on top of them like any other cost; sales tax (on material only) and labor burden (on labor) are not. The workbook's Estimate sheet carries the chosen bid as its own row and the markups block adds it, with live formulas. The material list leaves out an awarded package's material, because the subcontractor supplies it.
 
 A package inside an alternate's bid area is not repriced: alternates and bid-area subtotals still use your own prices.
+
+### When an item moves to another package
+
+A chosen bid keeps its amount when you change the {{ui:CSI number}} of one of the items you chose it for. The item is then priced in its new package as well, so that work may be in the job total twice. TakeoffCraft cannot know how much of the bid was for that item, so it changes no total by itself. It names the item and the package it is in now: next to the job total in {{ui:Quantities}}, on the bid's line there, in the notes column of the workbook and the CSV, in the bid summary, and under the package in {{ui:Bid packages and leveling…}}.
+
+- If the bid still includes the work, give the item its old number back.
+- If the bidder sends a new price without it, type that price over the amount.
+
+When the bid has the right price for the items the package has now, open {{ui:Export}} › {{ui:Bid packages and leveling…}} and choose {{ui:In estimate}} and then {{ui:Use}} on it. The bid then counts for those items, and the note goes.
+
+There is no note for an item the bid leaves out, for one that has no price in its new package, or for one you added to the package after you chose the bid. An item you moved before you chose the bid is not named either: check what the bidder priced. A bid you chose in TakeoffCraft 0.17 or earlier counts for the items its package has when you open the takeoff.
 
 ### When a package has no items left
 

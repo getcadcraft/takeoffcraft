@@ -2405,7 +2405,7 @@
     "one": "{list}: still in the total, but the package has no items",
     "other": "{list}: still in the total, but the packages have no items"
   },
-  "qty.warn.moved": "{list}: that work may be in the total twice",
+  "qty.warn.moved": "Check for work counted twice: {list}",
   "qty.warn.moved.bid": "{bidder}'s bid for {pkg}, {amount}, was chosen with {items} in the package",
   "qty.warn.nopkg.bid": "{bidder}'s bid for {pkg}, {amount}",
   "qty.total": "Job total {total}",
@@ -3882,7 +3882,7 @@
   "bid.l.sub": "Subcontract bids",
   "export.sub.note": "Chosen bid for {pkg}; replaces the package's own pricing",
   "export.sub.note.empty": "Chosen bid for {pkg}; no items in the package now",
-  "export.sub.note.moved": "chosen with {items} in the package: that work may be in the total twice",
+  "export.sub.note.moved": "check for work counted twice: chosen with {items} in the package",
   "export.awarded.note": "Priced by {bidder}'s bid (our own price {own} not counted)",
   "undo.award.set": "Choose a bid",
   "undo.award.clear": "Clear the chosen bid",
