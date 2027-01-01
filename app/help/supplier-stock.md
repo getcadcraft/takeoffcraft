@@ -13,7 +13,7 @@ keywords: supplier, stock, in stock, lead time, availability, shortage, backorde
 A CSV file with a header row. It needs a name or SKU column and a stock or lead-time column. These headers are recognized (any order, any case): Item, Name, Description or Product; SKU, Part or Item #; In stock, On hand, Available or Quantity; Lead time or Delivery days; Unit or UOM; Price or Cost; Supplier or Vendor.
 
 - Stock can be a number (1,200), "In stock" or "Out of stock".
-- A SKU or Item # that is only a number is looked for when it has five digits or more ("10432"). A shorter one ("4") can be a size in an item's name or the number of a line in the list: give the item the row's name instead. A column that only numbers the lines (1, 2, 3 and so on) is never looked for.
+- A SKU or Item # that is only a number is looked for in an item's name when it has five digits or more ("10432"). A shorter one ("4") can be a size in the name or the number of a line in the list: give the item the row's name instead. A row named only with such a short number is not a similar name either. A column that only numbers the lines (1, 2, 3 and so on) is never looked for.
 - A lead time can be "5 days", "2 weeks", "2-3 weeks" (the longer is used), "3 months", "same day" or "backorder". A plain number is in the header's unit (days, unless the header says weeks or months).
 - Excel files are not read: save the sheet as CSV first.
 
