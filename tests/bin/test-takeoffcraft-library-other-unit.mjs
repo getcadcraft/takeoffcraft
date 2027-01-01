@@ -162,7 +162,7 @@ async function library(t, csv) {
 }
 {
   const t = job(), steps = t.undoStack.length, r = await library(t, file('both.csv', ASM + 'Floor tile,Area,SY,10,30,12,,\nPartition,Linear,LF,5,2.20,3.40,,\n,Component,LF,8,5,1.50,Studs,L / 4\n'));
-  eq(r.said, '"Floor tile", "Partition · Studs" stay as they were: the library has them per another unit. 1 item took the library’s prices (Undo puts them back).', 'what was left is said first, by name');
+  eq(r.said, '2 stay as they were, because the library has them per another unit: "Floor tile", "Partition · Studs". 1 item took the library’s prices (Undo puts them back).', 'what was left is said first, by name');
   eq([lines(t), t.undoStack.length - steps], [[FLOOR, 'Partition 500 22000 34000', STUDS, 160125], 1], 'and the rest is updated, in one step');
 }
 {
@@ -182,6 +182,9 @@ async function library(t, csv) {
   const same = await library(job(), file('utf8.csv', '\uFEFF' + csv));
   eq(same.lib, r.lib, 'the same list in UTF-8 reads the same');
   eq((await library(job(), file('lost.csv', csv.replace('é', '\uFFFD')))).lib.map((e) => [e.name, e.unit]), [['Dalle b\uFFFDton', 'm²']], 'a UTF-8 file that lost a letter before is still read as UTF-8');
+  // one broken byte in a UTF-8 list (here a lone B2) costs that one character, not the m² of every other row
+  const utf8 = (s) => [...new TextEncoder().encode(s)], rows = HEAD + 'Dalle béton,Area,m²,10,30,12\nTapis,Area,m²,10,20,8\n';
+  eq((await library(job(), file('broken.csv', new Uint8Array([...utf8(rows + 'Joint '), 0xB2, ...utf8(',Linear,m,0,1,1\n')])))).lib.map((e) => [e.name, e.unit]), [['Dalle béton', 'm²'], ['Tapis', 'm²'], ['Joint \uFFFD', 'm']], 'a UTF-8 list with a broken byte');
 }
 {
   const { mountSupply } = await load('supply-ui.js'), model = new Takeoff();

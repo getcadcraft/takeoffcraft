@@ -2691,7 +2691,7 @@
   },
   "lib.repriced.left": {
     "one": "{items} stays as it was: the library has it per {was}, this takeoff per {is}.",
-    "other": "{items} stay as they were: the library has them per another unit."
+    "other": "{n} stay as they were, because the library has them per another unit: {items}."
   },
   "lib.repriced.none": "No item of this takeoff has new prices in the library (it matches items by name and type).",
   "lib.file": "Price library",
