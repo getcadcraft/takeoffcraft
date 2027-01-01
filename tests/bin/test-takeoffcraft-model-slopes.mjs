@@ -117,8 +117,8 @@ const FROM_FILE = 'Stated by the model.', FROM_SHAPE = 'Measured from the shape.
   // one row of flat, pitched and upright elements: the surface is all of it, 100 + 115.47 + 20, what the row stated as plan area before; in plan 100 + 100 + 20
   const upright = { cls: 'IFCCOVERING', type: 'CLADDING', sections: [[[0, 0], [0.02, 0], [0.02, 2], [0, 2]]], q: { NetArea: 20 } };
   const mixed = items(await model([slab, { cls: 'IFCSLAB', type: 'ROOF', sections: [plate(0)], q: { NetArea: 100 } }, upright]));
-  ok(mixed['Floors and coverings: A: surface along the slope'].qty === 235.47 && mixed['Floors and coverings: A: plan area'].qty === 220, 'flat and upright elements count in the surface of their row', mixed);
-  ok(mixed['Floors and coverings: A: surface along the slope'].note.startsWith('From all 3 elements.'), 'and its note counts them', mixed['Floors and coverings: A: surface along the slope']);
+  ok(mixed['Floors and coverings: A: surface along the slope']?.qty === 235.47 && mixed['Floors and coverings: A: plan area'].qty === 220, 'flat and upright elements count in the surface of their row', mixed);
+  ok(mixed['Floors and coverings: A: surface along the slope']?.note.startsWith('From all 3 elements.'), 'and its note counts them', mixed['Floors and coverings: A: surface along the slope']);
   // a takeoff that already holds the sloped area as plan area: opening the file again corrects that item and adds the surface
   const again = compare([{ name: 'Roof deck', unit: 'm²', qty: 115.47, origin: { app: 'Model', project: 'P', key: 'mt:floor:a:07f1334ad48f:plan' } }], quantitiesFile(groupRows(m), { t: I18N.t, units: 'metric', project: 'P' }));
   ok(again.changes.length === 1 && again.changes[0].from === 115.47 && again.changes[0].to === 100 && again.gone.length === 0, 'the same quantity is updated', again);
