@@ -4,7 +4,7 @@
  * Carbon button and its dialog. The maths and the files are carbon.js (DOM-free). The person's factor rows and choices are kept in the takeoff's file
  * (optional key `carbon`); nothing is sent anywhere. Mounted by takeoffcraft.js: mountCarbon(ctx) → { open, drive }.
  */
-import { el } from './ui-util.js';
+import { el, csvText } from './ui-util.js';
 import { calcCarbon, carbonCsv, tableOf, readCarbon, writeCarbon, emptyCarbon, MODULES, STARTER_LABEL, tableJson, readTableJson, tableCsv, readTableCsv, priceRows, priceTableJson, priceTableCsv, LIMIT } from './carbon.js';
 import { safeName } from './ui-util.js';
 import { t } from './i18n.js';
@@ -35,7 +35,7 @@ export function mountCarbon(ctx) {
 
   async function importFactors(f) {
     let text;
-    try { text = await f.text(); } catch { ctx.status(t('eg14.file.bad', { file: f.name }), 10000); return; }
+    try { text = await csvText(f); } catch { ctx.status(t('eg14.file.bad', { file: f.name }), 10000); return; }
     const r = /\.csv$/i.test(f.name) ? readTableCsv(text) : readTableJson(text);
     if (!r.rows.length) { ctx.status(t('eg14.file.none', { file: f.name, why: r.errors[0]?.code || 'empty' }), 12000); return; }
     edit(t('eg14.undo.import', { file: f.name }), (c) => { const rows = new Map(c.rows.map((x) => [x.id, x])); for (const x of r.rows.slice(0, LIMIT.rows)) rows.set(x.id, x); return { ...c, rows: [...rows.values()].slice(0, LIMIT.rows) }; });

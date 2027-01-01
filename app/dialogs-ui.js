@@ -5,7 +5,7 @@
  * accessors for the variables init() assigns (read and written as ctx.<name>, exactly as the closure's own variable was).
  */
 import { t } from './i18n.js';
-import { el, ask, safeName, icon } from './ui-util.js';
+import { el, ask, safeName, icon, csvText } from './ui-util.js';
 import * as U from './units.js';
 import { bidSummary, proposalPdf, markupPct4, pctLabel } from './bid.js';
 import { alternates, baseEstimate } from './model.js';
@@ -13,11 +13,11 @@ import { createBidsUi } from './bids-ui.js';
 import { divisionTitle, signoffNote } from './export.js';
 import { pdfWithMarks } from './pdfmarks.js';
 import { bidPackages, leveling, packageCsv, updateBid, setAward, removeBid, addBid } from './level.js';
-import { readStored, readLibraryCsv, mergeEntries, entryFromItem, libraryCsv, itemFromEntry, repricePatches } from './library.js';
+import { readStored, readLibraryCsv, mergeEntries, entryFromItem, libraryCsv, itemFromEntry, repricePatches, notGiven } from './library.js';
 import { rateUnset, PACK_LIMITS, readPack, PACK_SYSTEMS, PACK_EXT, installPack, installedPacks, removePack, libraryPack } from './packs.js';
 
 export function mountDialogs(ctx) {
-  const { model, files, status, settings, fieldUnit, lenField, lenHint, sheetLabel, host, setActive, root, TYPE_ICONS } = ctx;
+  const { model, files, status, settings, fieldUnit, lenField, lenHint, sheetLabel, host, setActive, root, TYPE_ICONS, itemList } = ctx;
 
   // ---- the bid summary and proposal PDF (T19) ----
   async function bidDialog() {
@@ -189,7 +189,8 @@ export function mountDialogs(ctx) {
         const cb = el('input', { type: 'checkbox', checked: picked.has(i), dataset: { libEntry: String(i) } });
         cb.addEventListener('change', () => { if (cb.checked) picked.add(i); else picked.delete(i); });
         const unit = U.UNITS[e.unit].label;
-        const meta = rateUnset(e) ? t('lib.row.unset', { unit }) : t('lib.meta', { unit, mat: money(e.mat), lab: money(e.lab) });   // TK.1: a pack's entries start without rates
+        const none = notGiven(e), rate = (k) => (none.includes(k) ? t('lib.row.none') : money(e[k]));
+        const meta = rateUnset(e) ? t('lib.row.unset', { unit }) : t('lib.meta', { unit, mat: rate('mat'), lab: rate('lab') });   // TK.1: a pack's entries start without rates
         return el('li', {}, el('label', { className: 'tc-lib-row', title: [e.src, e.note].filter(Boolean).join('\n') || null }, cb, icon(TYPE_ICONS[e.type]),
           el('span', { className: 'tc-lib-name' }, e.name, e.pack ? el('span', { className: 'tc-lib-tag', dataset: { libPackTag: e.pack.id } }, t('lib.row.pack', { pack: e.pack.name })) : null),
           el('span', { className: 'tc-lib-meta', dataset: rateUnset(e) ? { libUnset: '' } : {} }, meta + (e.components.length ? ' · ' + t('lib.parts', { n: e.components.length }) : ''))));
@@ -203,11 +204,13 @@ export function mountDialogs(ctx) {
       file.value = '';
       if (!f) return;
       if (f.size > 20e6) { say(t('lib.err.big')); return; }
-      const r = readLibraryCsv(await f.text());
+      const r = readLibraryCsv(await csvText(f));
       if (!r.ok) { say(t('lib.err.read', { file: f.name, why: r.error })); return; }
       const m = mergeEntries(lib, r.entries);
       store(m.lib, t('lib.imported', { file: f.name, added: m.added, updated: m.updated }) + (r.warnings.length ? ' ' + t('lib.skipped', { n: r.warnings.length, first: r.warnings[0] }) : '')
-        + (r.noHeight.length ? ' ' + t('lib.noheight', { n: r.noHeight.length, first: r.noHeight[0] }) : ''));
+        + (r.noHeight.length ? ' ' + t('lib.noheight', { n: r.noHeight.length, first: r.noHeight[0] }) : '')
+        + (r.notes.length ? ' ' + t('lib.notes', { n: r.notes.length, first: r.notes[0] }) : '')
+        + (r.missing.length ? ' ' + t('lib.missing', { n: r.missing.length, ...r.missing[0] }) : ''));
     });
     const btn = (label, data, fn, ic) => { const b = el('button', { type: 'button', className: 'btn-line btn-sm-cc', dataset: data }, ic ? icon(ic) : null, ic ? ' ' + label : label); b.addEventListener('click', fn); return b; };
     const clear = btn(t('lib.clear'), { libClear: '' }, () => {
@@ -253,10 +256,11 @@ export function mountDialogs(ctx) {
         status(t('lib.added', { n: ids.length }));
       } catch (err) { status(err.message, 9000); }
     } else if (choice === 'reprice') {
-      const patches = repricePatches(model.state.items, lib);
-      if (!patches.length) { status(t('lib.repriced.none')); return; }
+      const patches = repricePatches(model.state.items, lib), { left } = patches;
+      if (!patches.length && !left.length) { status(t('lib.repriced.none')); return; }
       model.updateItems(patches);
-      status(t('lib.repriced', { n: patches.length }), 9000);
+      status([left.length ? t('lib.repriced.left', { n: left.length, items: itemList(left.map((x) => x.name)), ...left[0] }) : '',   // first: a narrow window cuts the end of the line
+        patches.length ? t('lib.repriced', { n: patches.length }) : ''].filter(Boolean).join(' '), left.length ? 12000 : 9000);
     } else if (choice === 'packs') {
       await packsDialog();
       return libraryDialog();

@@ -901,11 +901,14 @@
     "lib.err.none": "Reason.",
     "lib.imported": "Message after an import.",
     "lib.skipped": "Follows lib.imported.",
+    "lib.notes": "Follows lib.imported and lib.skipped: what to look at in rows that were imported.",
     "lib.noheight": "Follows lib.imported: items that need a height or depth the imported file does not give; {first} = the first one's name.",
+    "lib.missing": "Follows lib.imported: items without a waste or a rate in the imported file. {first} = the first one's name, {what} = the file's columns for it, like \"Waste %, Labor per unit\".",
     "lib.saved": "Message.",
     "lib.save.none": "Message.",
     "lib.added": "Status.",
     "lib.repriced": "Status.",
+    "lib.repriced.left": "Status, before lib.repriced: what Update prices did not touch. {items} = quoted item names, a part of an assembly like \"Partition · Studs\"; {was} and {is} = units like m² and SF.",
     "lib.repriced.none": "Status.",
     "lib.file": "Export file name (no extension).",
     "lib.warn.row": "Skipped-row reason.",
@@ -916,6 +919,7 @@
     "lib.warn.unit": "Note.",
     "lib.warn.height": "Note.",
     "lib.warn.max": "Note.",
+    "lib.note.crew": "Note, inside lib.notes; {rate} and {typed} like \"$4.50\".",
     "lib.head.name": "Library CSV header.",
     "lib.head.type": "Library CSV header.",
     "lib.head.unit": "Library CSV header.",
@@ -925,6 +929,10 @@
     "lib.head.height": "Library CSV header.",
     "lib.head.component": "Library CSV header.",
     "lib.head.formula": "Library CSV header.",
+    "lib.head.csi": "Library CSV header.",
+    "lib.head.crewprod": "Library CSV header: how much the whole crew puts in per hour, in the item's unit.",
+    "lib.head.crewsize": "Library CSV header: number of workers.",
+    "lib.head.crewwage": "Library CSV header: what one worker earns per hour.",
     "undo.items.add": "Undo label.",
     "undo.items.reprice": "Undo label.",
     "d3.png": "3D bar button: save the view as an image (keep \"PNG\").",
@@ -1144,6 +1152,7 @@
     "pack.export.samples": "Label of the sample rates in a pack exported from the library; {name} is the pack name.",
     "lib.packs": "Price library button: opens the trade packs dialog.",
     "lib.row.unset": "A library row whose rates are empty (from a trade pack).",
+    "lib.row.none": "In place of {mat} or {lab} in lib.meta: the price list gave no such rate (a typed 0 shows as $0.00).",
     "lib.row.pack": "Tag on a library row: the trade pack it came from.",
     "packs.text": "Trade packs dialog intro. CC0 is a public-domain dedication; keep \"CC0\".",
     "packs.meta": "A pack row; {license} like \"CC0-1.0\".",
@@ -2658,9 +2667,17 @@
     "one": "1 row skipped ({first}).",
     "other": "{n} rows skipped (first: {first})."
   },
+  "lib.notes": {
+    "one": "1 thing to check ({first}).",
+    "other": "{n} things to check (first: {first})."
+  },
   "lib.noheight": {
     "one": "The file gives no height or depth for {first}. Type it in after you add the item: quantities that use it are wrong until then.",
     "other": "The file gives no height or depth for {n} items (first: {first}). Type it in after you add them: quantities that use it are wrong until then."
+  },
+  "lib.missing": {
+    "one": "The file has no {what} for {first}. Update prices leaves that as it is in the takeoff.",
+    "other": "The file does not give every figure for {n} items (first: {first}, no {what}). Update prices leaves those as they are in the takeoff."
   },
   "lib.saved": "{added} new, {updated} updated from this takeoff.",
   "lib.save.none": "This takeoff has no items yet.",
@@ -2672,6 +2689,10 @@
     "one": "1 item took the library’s prices (Undo puts them back).",
     "other": "{n} items took the library’s prices (Undo puts them back)."
   },
+  "lib.repriced.left": {
+    "one": "{items} stays as it was: the library has it per {was}, this takeoff per {is}.",
+    "other": "{n} stay as they were, because the library has them per another unit: {items}."
+  },
   "lib.repriced.none": "No item of this takeoff has new prices in the library (it matches items by name and type).",
   "lib.file": "Price library",
   "lib.warn.row": "row {line}: {why}",
@@ -2682,6 +2703,7 @@
   "lib.warn.unit": "row {line}: unit \"{unit}\" does not fit its type; {def} used",
   "lib.warn.height": "row {line}: height not read ({why})",
   "lib.warn.max": "only the first {n} items were read",
+  "lib.note.crew": "row {line}: labor comes from its crew, {rate} per unit; the labor rate {typed} is not used",
   "lib.head.name": "Item",
   "lib.head.type": "Type",
   "lib.head.unit": "Unit",
@@ -2691,6 +2713,10 @@
   "lib.head.height": "Height",
   "lib.head.component": "Component",
   "lib.head.formula": "Formula",
+  "lib.head.csi": "CSI number",
+  "lib.head.crewprod": "Crew production per hour",
+  "lib.head.crewsize": "Crew size",
+  "lib.head.crewwage": "Crew wage per hour each",
   "pack.err.format": "this is not a TakeoffCraft trade pack",
   "pack.err.version": "the pack has no format version",
   "pack.err.newer": "the pack was made for a newer TakeoffCraft",
@@ -2715,6 +2741,7 @@
   "lib.packs.title": "Add free assemblies for a trade to the library.",
   "lib.exportpack": "Export as pack…",
   "lib.row.unset": "{unit} · set your rate",
+  "lib.row.none": "not given",
   "lib.row.pack": "{pack}",
   "packs.title": "Trade packs",
   "packs.text": "Free assemblies for a trade, written from public references and shared as CC0 data. They bring items, formulas and waste, never prices: set your own rates after you install one.",
