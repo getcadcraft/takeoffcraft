@@ -109,7 +109,7 @@ for (const [k, max] of Object.entries(LIMITS)) {
   ok(model.bid()[k] === 'Short' && !says(d.words()) && !d.box(k)?.classList.contains('is-invalid'), `${NAMES[k]}: shortened, it is taken and the message goes`, d.words().slice(-300));
   d.press('ok');
   await d.done;
-  ok(!d.open() && d.said.length === 1, `${NAMES[k]}: and the proposal is made`, d.said);
+  ok(!d.open() && d.said.length === 1, `${NAMES[k]}: and Proposal PDF goes on, the dialog closes`, d.said);     // what the proposal holds is checked below: only the page can load 'pdf-lib' by its name
 }
 
 // ---- closing the dialog with a text that is too long: said, and what was there before stays ----
