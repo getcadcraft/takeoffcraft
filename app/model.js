@@ -769,16 +769,16 @@ export class Takeoff {
     });
     return n;
   }
-  /** Checked: clear the review flag of these marks. A person looked at them as they are now, so they count as seen too (also one put right just before). */
+  /** Checked: clear the review flag of these marks. A person looked at them as they are now, so they count as seen too (also one put right just before).
+   *  The ticks are made after the undo step, by markSeen, so they are no part of it. */
   clearFlags(ids) {
-    const set = new Set(ids);
-    return this.change(t('undo.rev.checked'), (s) => {
-      const seen = { ...(s.reviewed || {}) };
-      let n = 0;
-      for (const m of s.marks) if (set.has(m.id) && m.flag) { delete m.flag; seen[m.id] = markSig(m); n++; }
-      if (!n) return false;
-      s.reviewed = seen;
+    const set = new Set(ids), done = [];
+    const r = this.change(t('undo.rev.checked'), (s) => {
+      for (const m of s.marks) if (set.has(m.id) && m.flag) { delete m.flag; done.push(m.id); }
+      if (!done.length) return false;
     });
+    if (r) for (const id of done) this.markSeen(id);
+    return r;
   }
 
   // ---- files ----
