@@ -15,6 +15,7 @@
  *   {o:'set', c, id, f, v|x:1}  one of its fields (an item's assembly travels as one field)  (p)
  *   {o:'key', c, k, v|x:1}      one entry of a keyed table: a sheet's scale and settings      key meta:<c>/<k> (p)
  *   {o:'top', f, v|x:1}         the takeoff's name, the bid…                                  key meta:<f> (p)
+ *                               (f 'bidreqs', the bid packages sent to the website: Undo leaves them, they stay sent)
  *   {o:'ord', c, v:[id…]}       the order of a list (items moved up or down)                  key meta:<c>.order (p)
  *   {o:'file', v}               a PDF listed in the takeoff (never removed while live)        key meta:file/<hash> (c)
  *   {o:'g', g}                  no effect (marks one step)
@@ -117,7 +118,7 @@ export function createLive(model, opts = {}) {
       }
       case 'set': { const x = find(op.c, op.id); if (!x) return null; return x[op.f] === undefined ? { o: 'set', c: op.c, id: op.id, f: op.f, x: 1, ...dep(op.c, x) } : { o: 'set', c: op.c, id: op.id, f: op.f, v: clone(x[op.f]), ...dep(op.c, x) }; }
       case 'key': { const v = (s[op.c] || {})[op.k]; return v === undefined ? { o: 'key', c: op.c, k: op.k, x: 1 } : { o: 'key', c: op.c, k: op.k, v: clone(v) }; }
-      case 'top': return s[op.f] === undefined ? { o: 'top', f: op.f, x: 1 } : { o: 'top', f: op.f, v: clone(s[op.f]) };
+      case 'top': if (op.f === 'bidreqs') return null; return s[op.f] === undefined ? { o: 'top', f: op.f, x: 1 } : { o: 'top', f: op.f, v: clone(s[op.f]) };
       case 'ord': return { o: 'ord', c: op.c, v: ids(op.c).slice() };
       case 'g': return { o: 'g', g: op.g };
       default: return null;
@@ -280,17 +281,28 @@ export function createLive(model, opts = {}) {
         }
         return r;
       };
+      // a bid package that went out (no undo step): the others learn of it as of an edit
+      orig.recordSent = model.recordSent;
+      model.recordSent = (fn) => {
+        const before = clone(model.state);
+        orig.recordSent.call(model, fn);
+        const ops = diff(before, model.state);
+        if (!client || !ops.length) return;
+        ops.unshift({ o: 'g', g: 's' + (++g) });
+        client.localChange({ label: t('undo.bidreq'), ops, inverse: live.invert(ops) });
+      };
       // the toolbar's Undo / Redo follow your own history in the session
       Object.defineProperty(model, 'canUndo', { configurable: true, get: () => !!client && (client.canUndo() || client.pending.some((p) => p.kind === 'do')) });
       Object.defineProperty(model, 'canRedo', { configurable: true, get: () => !!client && client.canRedo() });
       const topLabel = (st) => (st.length ? st[st.length - 1].label || '' : '');
       orig.undo = model.undo; orig.redo = model.redo;
-      model.undo = () => { if (!client) return orig.undo.call(model); const l = topLabel(client.undoStack); return client.undo() ? l : null; };
+      const nothingBack = (e) => e.inverse.every((op) => op.o === 'g');   // a sent bid package
+      model.undo = () => { if (!client) return orig.undo.call(model); while (client.undoStack.length && nothingBack(client.undoStack.at(-1))) client.undoStack.pop(); const l = topLabel(client.undoStack); return client.undo() ? l : null; };
       model.redo = () => { if (!client) return orig.redo.call(model); const l = topLabel(client.redoStack); return client.redo() ? l : null; };
       return live;
     },
     unbind() {
-      if (orig.change) { model.change = orig.change; model.undo = orig.undo; model.redo = orig.redo; }
+      if (orig.change) { model.change = orig.change; model.undo = orig.undo; model.redo = orig.redo; model.recordSent = orig.recordSent; }
       delete model.canUndo; delete model.canRedo;
       model.undoStack = []; model.redoStack = [];
       releaseIds();

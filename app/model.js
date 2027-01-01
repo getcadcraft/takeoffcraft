@@ -590,6 +590,14 @@ export class Takeoff {
     return true;
   }
 
+  /** Something went out of the takeoff and cannot be taken back (a bid package sent to the website, level.js). No undo step: fn(state) writes it into the
+   *  takeoff and into the copy kept for every step, so no Undo or Redo loses it. A live session tells the others (live.js). */
+  recordSent(fn) {
+    for (const s of [this.state, ...[...this.undoStack, ...this.redoStack].map((x) => x.before)]) fn(s);
+    this.version++;
+    this.emit('change');
+  }
+
   // ---- the bid summary and proposal (T19) ----
   bid() { return normalBid(this.state.bid); }
   setBid(patch, label = t('undo.bid')) {

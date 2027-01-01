@@ -107,7 +107,7 @@ export function mountDialogs(ctx) {
         const getBtn = el('button', { type: 'button', className: 'tc-linkbtn', dataset: { lvlGet: key }, onclick: async () => {
           say(t('lvl.get.busy'));
           const r = await bidsUi.getPrices(p.key);
-          say(r.needConnect ? t('bids.err.connect') : r.failed ? t('lvl.get.failed') : (r.added + r.updated) ? t('lvl.get.done', { added: r.added, updated: r.updated }) + (r.late ? ' ' + t('lvl.get.late', { n: r.late }) : '') : r.sealed ? t('lvl.get.sealed') : t('lvl.get.none', { waiting: r.waiting }));
+          say(r.needConnect ? t('bids.err.connect') : r.failed ? t('lvl.get.failed') : (r.added + r.updated) ? t('lvl.get.done', { added: r.added, updated: r.updated }) + (r.late ? ' ' + t('lvl.get.late', { n: r.late }) : '') : r.sealed ? t('lvl.get.sealed') : t('lvl.get.none', { n: r.waiting, waiting: r.waiting }));
           draw();
         } }, icon('arrow-repeat'), ' ' + t('lvl.get'));
         const csvBtn = el('button', { type: 'button', className: 'tc-linkbtn', dataset: { lvlCsv: key }, onclick: () => {

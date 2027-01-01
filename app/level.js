@@ -65,16 +65,20 @@ export function cleanRequests(list) {
   }
   return out;
 }
-/** Record a package sent to the site (one undo step); invitations added later bump `n`. */
+/**
+ * Record a package sent to the site; `n` is everyone invited to it so far. The invitations cannot be taken back and the package's id is
+ * the only way to its prices, so this is no undo step and Undo and Redo leave it (model.recordSent).
+ */
 export function addRequest(model, req) {
-  return model.change(t('undo.bidreq'), (s) => {
-    const c = cleanRequests([req])[0];
-    if (!c) return false;
-    s.bidreqs ??= [];
-    const i = s.bidreqs.findIndex((x) => x.uuid === c.uuid);
-    if (i >= 0) s.bidreqs[i] = { ...s.bidreqs[i], ...c, n: Math.max(s.bidreqs[i].n, c.n) };
-    else { if (s.bidreqs.length >= BID_LIMITS.requests) throw new Error(t('err.bids.many')); s.bidreqs.push(c); }
+  const c = cleanRequests([req])[0];
+  if (!c) return false;
+  const have = model.state.bidreqs || [];
+  if (have.length >= BID_LIMITS.requests && !have.some((r) => r.uuid === c.uuid)) throw new Error(t('err.bids.many'));
+  model.recordSent((s) => {
+    const list = s.bidreqs || [], was = list.find((r) => r.uuid === c.uuid);
+    s.bidreqs = was ? list.map((r) => (r === was ? { ...r, ...c, n: Math.max(r.n, c.n) } : r)) : [...list, { ...c }];
   });
+  return true;
 }
 /**
  * Pull the prices that came back for one package (the API's review: GET /api/v1/bids/packages/<uuid>) into the takeoff's bids.

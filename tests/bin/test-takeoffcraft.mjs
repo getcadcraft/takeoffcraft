@@ -2419,7 +2419,7 @@ section('Sending a package to the website and getting prices back (0.7 LC.13 B4 
   Lv.addRequest(t, { uuid: uuidA, pkg: '09', title: 'Library: 09', at: '2026-10-23T12:00:00.000Z', due: '2026-11-02T22:00:00.000Z', opens: '2026-11-02T23:00:00.000Z', n: 2 });
   Lv.addRequest(t, { uuid: uuidA, pkg: '09', title: 'Library: 09', at: '2026-10-23T12:00:00.000Z', due: '2026-11-02T22:00:00.000Z', opens: '', n: 3 });
   eq(t.state.bidreqs.length, 1, 'a request is recorded once; more invitations update it');
-  ok(t.state.bidreqs[0].n === 3 && t.undoStack.length === u0 + 2, '…its count only grows; each recording is one undo step');
+  ok(t.state.bidreqs[0].n === 3 && t.undoStack.length === u0, '…its count only grows; what was sent cannot be taken back, so it is no undo step');
   const j0 = JSON.parse(JSON.stringify(t.toJSON()));
   const rp = M.readProject({ ...j0, bidreqs: [...j0.bidreqs, { uuid: 'nope', pkg: '09' }, { uuid: uuidB, pkg: 'x' }, { ...j0.bidreqs[0] }, null, { uuid: uuidB, pkg: '', title: 'T\u0000\u0001', n: -4, due: 'soon' }] });
   eq(rp.state.bidreqs.map((r) => r.uuid + '|' + r.pkg + '|' + r.n + '|' + JSON.stringify(r.due)).join(), `${uuidA}|09|3|"2026-11-02T22:00:00.000Z",${uuidB}||0|""`, 'a tampered file: bad uuids, a bad package, a repeat and junk dropped; a negative count is 0, a bad date is empty');

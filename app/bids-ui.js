@@ -16,10 +16,11 @@
 
 import { el, icon, ask } from './ui-util.js';
 import { t } from './i18n.js';
-import { BidsClient, BidsError, CONNECT_AGAIN, browserTransport, desktopTransport, packagePayload, parseInvitees, packageSheetsPdf, requestText } from './bidsend.js';
+import { BidsClient, BidsError, CONNECT_AGAIN, INVITE_MAX, browserTransport, desktopTransport, inviteeText, packagePayload, parseInvitees, packageSheetsPdf, requestText } from './bidsend.js';
 import { addRequest, mergeReview } from './level.js';
 
 const KEY = 'takeoffcraft.bids';
+const SETTLED = new Set(['invited', 'already', 'optout']);   // results after which there is nobody left to invite; any other person can be tried again
 const CONNECT_PATH = '/account/bids-connect?app=takeoffcraft';
 const pad = (n) => String(n).padStart(2, '0');
 /** A Date as a datetime-local value, in the computer's own zone. */
@@ -117,7 +118,7 @@ export function createBidsUi({ root, model, status, files, sheetLabel, divisionT
     const conn = el('div', { className: 'tc-bids-conn', dataset: { bidConn: '' } });
     const subsBox = el('div', { className: 'tc-bids-subs', dataset: { bidSubs: '' } });
     const picked = new Set();
-    let subs = null, created = null, busy = false;
+    let subs = null, created = null, invited = 0, busy = false;
     const sendBtn = el('button', { type: 'button', className: 'btn-plot btn-sm-cc', dataset: { bidSend: '' } }, icon('send'), ' ' + t('bids.send'));
 
     const drawConn = () => {
@@ -181,20 +182,23 @@ export function createBidsUi({ root, model, status, files, sheetLabel, divisionT
         const s = (subs || []).find((x) => x.uuid === uuid), c = s && (s.contacts || []).find((x) => x.email === email);
         if (c && !people.some((p) => p.email === email)) people.push({ email, name: c.name, company: s.company, subcontractor: uuid });
       }
-      const problem = !connected() ? t('bids.err.connect')
+      const problem = model.readOnly ? t('handover.refused')      // what is sent could not be kept in it
+        : !connected() ? t('bids.err.connect')
         : !f.title.value.trim() ? t('bids.err.title')
         : !due || Number.isNaN(due.getTime()) || due.getTime() < Date.now() ? t('bids.err.due')
         : opens && (Number.isNaN(opens.getTime()) || opens.getTime() < due.getTime()) ? t('bids.err.opens')
         : typed.bad.length ? t('bids.err.bad', { list: typed.bad.slice(0, 3).join(', ') })
-        : !people.length ? t('bids.err.nobody') : null;
+        : !people.length ? t('bids.err.nobody')
+        : people.length > INVITE_MAX ? t('bids.err.max', { n: people.length, max: INVITE_MAX, over: people.length - INVITE_MAX }) : null;
       if (problem) { msg.textContent = problem; return; }
-      busy = true; sendBtn.disabled = true;
+      busy = true; sendBtn.disabled = f.people.disabled = true;
       try {
         const c = client();
         if (!created) {
           msg.textContent = t('bids.step.create');
           created = await c.createPackage(packagePayload(pkg, { title: f.title.value, project: f.project.value, message: f.message.value, due, opens, senderName: win?.cadcraftAccountName || '', takeoff: state.name || '', trade: pkg.title,
             tz: Intl.DateTimeFormat().resolvedOptions().timeZone }, sheetLabel));
+          for (const k of ['title', 'project', 'message', 'due', 'seal', 'opens']) f[k].disabled = true;   // saved with the package: whoever is invited from here on gets the same one
         }
         if (f.sheets.checked && !created.sheetsDone) {
           msg.textContent = t('bids.step.sheets');
@@ -205,19 +209,25 @@ export function createBidsUi({ root, model, status, files, sheetLabel, divisionT
           else created.sheetsDone = 0;
         }
         msg.textContent = t('bids.step.invite');
-        const results = await c.invite(created.uuid, people.slice(0, 60));
+        const results = await c.invite(created.uuid, people);
         const ok = results.filter((r) => r.state === 'invited').length;
-        addRequest(model, { uuid: created.uuid, pkg: pkg.key, title: created.title, at: now().toISOString(), due: created.due, opens: created.opens || '', n: ok });
+        invited += ok;
+        addRequest(model, { uuid: created.uuid, pkg: pkg.key, title: created.title, at: now().toISOString(), due: created.due, opens: created.opens || '', n: invited });
         const notes = [];
         for (const [st, key] of [['already', 'bids.res.already'], ['optout', 'bids.res.optout'], ['invalid', 'bids.res.invalid'], ['limit', 'bids.res.limit'], ['busy', 'bids.res.busy'], ['failed', 'bids.res.failed']]) {
           const n = results.filter((r) => r.state === st).length;
           if (n) notes.push(t(key, { n }));
         }
+        // whoever was not invited and can be stays in the box or ticked, to correct or try again
+        const done = new Set(results.filter((r) => SETTLED.has(r.state)).map((r) => String(r.email).toLowerCase()));
+        const isDone = (email) => done.has(email.toLowerCase()), left = people.filter((p) => !isDone(p.email)).length;
+        if (left) notes.push(t('bids.left', { n: left }));
         msg.textContent = t('bids.sent', { n: ok }) + (notes.length ? ' ' + notes.join(' ') : '');
         status(t('bids.sent', { n: ok }), 9000);
-        f.people.value = ''; picked.clear(); drawSubs();
-        if (ok === people.length) sendBtn.hidden = true;
-      } catch (e) { msg.textContent = say(e); } finally { busy = false; sendBtn.disabled = false; }
+        f.people.value = typed.people.filter((p) => !isDone(p.email)).map(inviteeText).join('\n');
+        for (const k of picked) if (isDone(k.slice(37))) picked.delete(k);
+        drawSubs();
+      } catch (e) { msg.textContent = say(e); } finally { busy = false; sendBtn.disabled = f.people.disabled = false; }
     }
     sendBtn.addEventListener('click', send);
     const asked = ask(root, { title: t('bids.send.h'), body, buttons: [['cancel', t('btn.close'), 'btn-line']], focus: '[data-bid-title]' });

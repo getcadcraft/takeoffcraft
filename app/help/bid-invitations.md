@@ -17,6 +17,7 @@ Sending is **not open to everyone yet.** While the feature is being tested it wo
 - You need a CadCraft account with a verified email address. TakeoffCraft in the browser asks you to **Connect**: a tab opens on getcadcraft.com, you press Connect, and that tab gets a sign-in that works for 30 days, for bid packages only, until you close the TakeoffCraft tab. You can remove it any time on your security page. A Studio window cannot send yet.
 - Give each item a CSI number: a package is the items of one CSI division ([Create takeoff items](topic:create-items)).
 - Scale the sheets the package's marks are on, so the quantities the bidders see are measured.
+- A takeoff that was [handed over](topic:sign-off-the-estimate) is read only and cannot send. Choose {{ui:Make a working copy}} first.
 
 ## Send a package
 
@@ -27,7 +28,9 @@ Sending is **not open to everyone yet.** While the feature is being tested it wo
 5. Type the people to invite, one per line, as `Name <name@company.com>` or just the address, or tick people from your subcontractor records. Up to 60 at a time, 100 per package.
 6. Choose {{ui:Send invitations}}. Each person gets one plain email with your name and email address, the due time and the link; replies go to you.
 
-The dialog tells you how many were sent and names anyone skipped: already invited to this package, asked not to get bid invitations, not a valid address, or over a sending limit.
+The dialog tells you how many were sent, and how many were skipped and why: already invited to this package, asked not to get bid invitations, not a valid address, or over a sending limit. People whose address is not valid or who were over a limit stay in the box (or ticked), so you can correct them or try again.
+
+With more than 60 people nothing is sent: the dialog says how many to take out. To invite more people to the same package, leave the dialog open, add them and choose {{ui:Send invitations}} again. The title, project, message and times stay as they were sent. {{ui:Send for bids…}} makes a new package each time you open it.
 
 ## What the bidder sees
 
@@ -40,6 +43,8 @@ Before the opening time **nobody** sees a price, a note or a file: not you, not 
 ## Get the prices
 
 {{ui:Get prices}} asks the website and adds each answer to the package as a bid, flagged **web**. TakeoffCraft also asks quietly each time you open the dialog while it is connected. A bid whose bidder saved a new version is updated in place; a bid you edited stays as you left it until they send a new version. Each pull is one step that {{key:Mod+Z}} undoes. Left-out lines come across as the scope the bid leaves out, so leveling fills them at your own cost.
+
+{{ui:Undo}} does not take back a package you sent, because the invitations have gone out. It stays in the takeoff, so you can still get its prices.
 
 ## On the website
 
