@@ -20,6 +20,16 @@ import { leveling } from './level.js';
 /** The estimate's column headers (CSV and the Estimate worksheet), in the language the page runs in. */
 export const estimateHead = () => ['item', 'type', 'unit', 'qty', 'waste', 'qtyw', 'matu', 'labu', 'mat', 'lab', 'total', 'notes'].map((k) => t('x.head.' + k));
 
+/** A package's name: its division's number and title. */
+export const pkgName = (key) => (key ? key + ' ' + divisionTitle(key) : t('csi.div.none'));
+/** The items a chosen bid's row names as priced in another package now (level.js applyAwards), in words: the first `max` of them. */
+export const movedItems = (r, max = 12) => r.moved.slice(0, max).map((m) => t('qty.sub.moved.item', { item: m.name, pkg: pkgName(m.pkg) })).join(', ') + (r.moved.length > max ? ' ' + t('signoff.missing.more', { n: r.moved.length - max }) : '');
+/** What to check about the bids chosen in an estimate, for beside its total: one text for bids whose package has no items, one for bids chosen with items that have left. */
+export function bidWarnings(est) {
+  const say = (key, rows, one) => (rows.length ? [t(key, { n: rows.length, list: rows.map((r) => t(one, { bidder: r.bidder, pkg: pkgName(r.pkg), amount: formatCents(r.total), ...(r.moved ? { items: movedItems(r, 3) } : {}) })).join('; ') })] : []);
+  return [...say('qty.warn.nopkg', est.rows.filter((r) => r.noItems), 'qty.warn.nopkg.bid'), ...say('qty.warn.moved', est.rows.filter((r) => r.moved), 'qty.warn.moved.bid')];
+}
+
 const rowNote = (r) => {
   const n = [];
   if (r.error) n.push(t('x.note.error', { error: r.error }));
@@ -32,7 +42,8 @@ const rowNote = (r) => {
   if (r.wallArea) n.push(r.wallArea.deductions > 0 ? t('x.note.wallnet', { value: roundTo(r.wallArea.value, 2), unit: r.wallArea.unit, gross: roundTo(r.wallArea.gross, 2), deductions: roundTo(r.wallArea.deductions, 2) }) : t('x.note.wall', { value: roundTo(r.wallArea.value, 2), unit: r.wallArea.unit }));
   if (r.perimeter) n.push(t('x.note.perimeter', { value: roundTo(r.perimeter.value, 2), unit: r.perimeter.unit }));
   if (r.backout) n.push(t('export.backout.note', { value: roundTo(r.backout.value, 2), unit: r.backout.unit }));
-  if (r.kind === 'subcontract') n.push(t(r.noItems ? 'export.sub.note.empty' : 'export.sub.note', { pkg: (r.pkg ? r.pkg + ' ' : '') + (r.pkg ? divisionTitle(r.pkg) : t('csi.div.none')) }));
+  if (r.kind === 'subcontract') n.push(t(r.noItems ? 'export.sub.note.empty' : 'export.sub.note', { pkg: pkgName(r.pkg) }));
+  if (r.moved) n.push(t('export.sub.note.moved', { items: movedItems(r) }));
   if (r.awarded) n.push(t('export.awarded.note', { bidder: r.awarded, own: dollars(r.ownTotal) }));
   if (r.kind === 'condition') n.push(t('export.cond.note', { type: TYPE_LABELS[r.cond].toLowerCase() }));
   if (r.kind === 'item' && r.type === 'count' && r.given !== undefined) n.push(t('x.note.given', { n: r.given }) + (r.origin ? ' ' + originText(r.origin) : '') + (r.note ? ' ' + r.note : ''));    // 0.12 CL: a count from a file, not from marks

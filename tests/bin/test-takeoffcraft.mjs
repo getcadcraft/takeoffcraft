@@ -2275,7 +2275,7 @@ section('The chosen bid in the estimate (0.7 LC.13 B3)');
   const paint = t.addItem({ name: 'Paint', type: 'fixed', unit: 'SF', qty: 1000, mat: 4000, lab: 6000, csi: '09 91 23' });
   const base = t.addItem({ name: 'Base', type: 'linear', mat: 10000, csi: '09 65 13' });
   t.addMark({ item: base, sheet: s0, pts: [{ x: 0, y: 0 }, { x: 72, y: 0 }] });
-  t.addItem({ name: 'Concrete slab', type: 'fixed', unit: 'CY', qty: 20, mat: 1500000, lab: 500000, csi: '03 30 00' });
+  const slab = t.addItem({ name: 'Concrete slab', type: 'fixed', unit: 'CY', qty: 20, mat: 1500000, lab: 500000, csi: '03 30 00' });
   t.addItem({ name: 'Mobilization', type: 'fixed', unit: 'LS', qty: 1, mat: 20000000 });
   const x = Lv.addBid(t, { pkg: '09', bidder: 'Xavier Drywall', amount: 420000 });
   const y = Lv.addBid(t, { pkg: '09', bidder: 'Yates Interiors', amount: 360000, excl: [paint] });
@@ -2319,9 +2319,9 @@ section('The chosen bid in the estimate (0.7 LC.13 B3)');
   eq(sum.lines.find((l) => l.key === 'cost').cents, matLab + 750000, 'cost = material + labor + sub bids');
   // the file
   const json = JSON.parse(JSON.stringify(t.toJSON()));
-  eq(JSON.stringify(M.readProject(json).state.awards), JSON.stringify([{ pkg: '09', bid: y }, { pkg: '03', bid: z }]), 'the choices are saved and read back');
+  eq(JSON.stringify(M.readProject(json).state.awards), JSON.stringify([{ pkg: '09', bid: y, items: [board, base] }, { pkg: '03', bid: z, items: [slab] }]), 'the choices are saved and read back, with the items each was made for (the paint is left out of Y\'s)');
   const bad = M.readProject({ ...json, awards: [{ pkg: '09', bid: z }, { pkg: '09', bid: y }, { pkg: '09', bid: x }, { pkg: '', bid: 'nope' }, null] });
-  eq(JSON.stringify(bad.state.awards), JSON.stringify([{ pkg: '09', bid: y }]), 'a tampered file: a bid of another package, an unknown bid, a repeated package and junk are dropped');
+  eq(JSON.stringify(bad.state.awards), JSON.stringify([{ pkg: '09', bid: y, items: [board, base] }]), 'a tampered file: a bid of another package, an unknown bid, a repeated package and junk are dropped');
   // removing the chosen bid takes the choice with it; undo brings both back
   Lv.removeBid(t, y);
   ok(t.state.awards.length === 1 && t.state.awards[0].pkg === '03', 'removing the chosen bid clears its choice');

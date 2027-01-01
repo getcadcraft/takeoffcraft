@@ -9,12 +9,11 @@ import * as U from './units.js';
 import { layoutQtyTable } from './estimate-layout-ui.js';
 import { sheetBreakdown, TYPE_LABELS, wallArea, methodNote } from './model.js';
 import { el, safeName, frame } from './ui-util.js';
-import { divisionTitle, estimateXlsx, estimateCsv, materialList, materialCsv, spotElevationsCsv } from './export.js';
+import { pkgName, movedItems, bidWarnings, estimateXlsx, estimateCsv, materialList, materialCsv, spotElevationsCsv } from './export.js';
 import { columnsNow } from './addons/takeoffcraft-api.js';
 import { pdfWithMarks } from './pdfmarks.js';
 import { embedTakeoff } from './embed.js';
 
-const pkgName = (key) => (key ? key + ' ' + divisionTitle(key) : t('csi.div.none'));
 
 export function mountQty(ctx) {
   const { ST, ui, model, files, isCad, app, status, busy, settings, ftIn, areaShow, sheetLabel, showSheet, host, pageSizeRows, setActive, focusItem, keepFocus, buildAreaTable, root } = ctx;
@@ -44,11 +43,10 @@ export function mountQty(ctx) {
     const warn = [];
     if (ST.est.errors) warn.push(t('qty.warn.errors', { n: ST.est.errors }));
     if (ST.est.unscaled) warn.push(t('qty.warn.unscaled', { n: ST.est.unscaled }));
-    const orphans = ST.est.rows.filter((r) => r.noItems);     // chosen bids whose package's items were all deleted or moved to another division
-    ui.qtyWarn.textContent = [warn.length ? t('qty.warn', { list: warn.join(', ') }) : '',
-      orphans.length ? t('qty.warn.nopkg', { n: orphans.length, list: orphans.map((r) => t('qty.warn.nopkg.bid', { bidder: r.bidder, pkg: pkgName(r.pkg), amount: U.formatCents(r.total) })).join('; ') }) : ''].filter(Boolean).join(' · ');
+    const orphans = ST.est.rows.some((r) => r.noItems);       // chosen bids whose package's items were all deleted or moved to another division
+    ui.qtyWarn.textContent = [...(warn.length ? [t('qty.warn', { list: warn.join(', ') })] : []), ...bidWarnings(ST.est)].join(' · ');
     ui.qtyWarn.title = ui.qtyWarn.textContent;                // the header cuts a long line off
-    ui.jobTotal.textContent = model.state.items.length || orphans.length ? t((model.state.areas || []).some((a) => a.alt) ? 'qty.total.base' : 'qty.total', { total: U.formatCents(ST.est.total) }) + (ST.est.hours > 0 ? ' · ' + t('crew.total', { wh: U.fixed(ST.est.workerHours, 1), days: U.fixed(ST.est.days, 1) }) : '') : '';
+    ui.jobTotal.textContent = model.state.items.length || orphans ? t((model.state.areas || []).some((a) => a.alt) ? 'qty.total.base' : 'qty.total', { total: U.formatCents(ST.est.total) }) + (ST.est.hours > 0 ? ' · ' + t('crew.total', { wh: U.fixed(ST.est.workerHours, 1), days: U.fixed(ST.est.days, 1) }) : '') : '';
     keepFocus(ui.qtyTable, () => (app.qtyMode === 'sheet' ? buildSheetTable() : app.qtyMode === 'area' ? buildAreaTable() : buildItemTable()));
     ST.signoffUi?.decorate();   // 0.10 BK.62 / BK.142: no-rate flags, the sign-off bar, figures that select their marks
     layoutQtyTable({ table: ui.qtyTable, mode: app.qtyMode, state: model.state, est: ST.est, sheetRows: app.qtyMode === 'sheet' ? sheetBreakdown(model.state, ST.qmap) : [], sheetLabel });   // 0.10 BK.149: after the flags, so moved rows keep them
@@ -74,7 +72,8 @@ export function mountQty(ctx) {
     const body = ST.est.rows.map((r) => {
       if (r.kind === 'subcontract') {                       // 0.7 B3: the chosen bid, standing in for its package's own pricing
         return el('tr', { className: 'is-sub', dataset: { qtySub: r.pkg } }, el('td', { colSpan: 7 }, t('qty.sub.row', { bidder: r.bidder, pkg: pkgName(r.pkg) }),
-          r.noItems ? el('span', { className: 'tc-flag', dataset: { qtySubEmpty: r.pkg }, title: t('qty.sub.empty.title') }, t('qty.sub.empty')) : null),
+          r.noItems ? el('span', { className: 'tc-flag', dataset: { qtySubEmpty: r.pkg }, title: t('qty.sub.empty.title') }, t('qty.sub.empty')) : null,
+          r.moved ? el('span', { className: 'tc-flag', dataset: { qtySubMoved: r.pkg }, title: t('qty.sub.moved.title', { items: movedItems(r) }) }, t('qty.sub.moved')) : null),
           el('td', {}), el('td', {}), el('td', {}, U.formatCents(r.total)));
       }
       const it = items.get(r.itemId);

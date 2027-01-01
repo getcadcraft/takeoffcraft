@@ -35,7 +35,8 @@
  *           (T22): a note pins a point, a cloud or a highlight spans two corners; never counted, drawn in the marked PDF
  *   bids    [{ id, pkg, bidder, amount (cents), excl: [item ids], note }]   subcontractor bids by package, for leveling (0.6 LC.13, level.js)
  *   bidreqs [{ uuid, pkg, title, at, due, opens, n }]   packages sent to the website for bids (0.7 LC.13 B4, level.js)
- *   awards  [{ pkg, bid }]   the bid chosen for a package: in the base bid it is the package's price (0.7 LC.13 B3, level.js applyAwards)
+ *   awards  [{ pkg, bid, items? }]   the bid chosen for a package: in the base bid it is the package's price (0.7 LC.13 B3, level.js applyAwards);
+ *           items: the item ids it was chosen for
  *   bid     { burden (labor burden, TK.4), tax, overhead, profit, bond (basis points), pct4? (bid.js), to, project, by, incl, excl, terms, items }   the bid summary and
  *           proposal (T19, bid.js)
  *
@@ -368,6 +369,7 @@ export class Takeoff {
       if (s.items.length === n) return false;
       s.marks = s.marks.filter((m) => m.item !== id);
       for (const b of s.bids || []) b.excl = b.excl.filter((x) => x !== id);   // LC.13: a bid can't leave out an item that's gone
+      for (const a of s.awards || []) if (a.items) a.items = a.items.filter((x) => x !== id);   // nor be the price of it
     });
   }
   moveItem(id, dir) {
@@ -792,7 +794,7 @@ export class Takeoff {
       ...(s.notes?.length ? { notes: s.notes.map((n) => ({ id: n.id, sheet: n.sheet, kind: n.kind, pts: n.pts.map((p) => [p.x, p.y]), text: n.text, status: n.status })) } : {}),
       ...(s.groups?.length ? { groups: s.groups.map((g) => ({ id: g.id, name: g.name, repeat: g.repeat })) } : {}),
       ...(s.bids?.length ? { bids: s.bids.map((b) => ({ ...b, excl: b.excl.slice() })) } : {}),
-      ...(s.awards?.length ? { awards: s.awards.map((a) => ({ pkg: a.pkg, bid: a.bid })) } : {}),
+      ...(s.awards?.length ? { awards: s.awards.map((a) => ({ pkg: a.pkg, bid: a.bid, ...(a.items ? { items: a.items.slice() } : {}) })) } : {}),
       ...(s.bidreqs?.length ? { bidreqs: s.bidreqs.map((r) => ({ ...r })) } : {}),
       ...(s.qchg ? { qchg: s.qchg } : {}),   // MW.354: the quantities before the last revision move (optional key, older builds ignore it)
       ...(s.signoff ? { signoff: { ...s.signoff } } : {}),   // 0.10 BK.62: the estimate's sign-off (optional key, older builds ignore it)
@@ -1005,7 +1007,7 @@ function readFile(json) {
   if (bids.length) state.bids = bids;
   const bidreqs = cleanRequests(json.bidreqs);                                        // 0.7 LC.13 B4
   if (bidreqs.length) state.bidreqs = bidreqs;
-  const awards = cleanAwards(json.awards, bids);                                      // 0.7 LC.13 B3
+  const awards = cleanAwards(json.awards, bids, state.items);                                 // 0.7 LC.13 B3
   if (awards.length) state.awards = awards;
   const ca = readCarbon(json.carbon);                                                // 0.8 EG.14 (carbon.js)
   if (ca) state.carbon = ca;

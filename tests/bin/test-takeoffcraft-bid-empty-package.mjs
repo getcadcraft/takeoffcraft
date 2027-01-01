@@ -4,8 +4,9 @@
  * A bid chosen for a package stays in the job total when the package's items get another CSI number or are deleted. The package was
  * then gone from "Bid packages and leveling", so nobody could see where the price came from or take it back. Now the package stays
  * listed while it has bids, the Quantities table and the exports say it holds no items, and choosing the bid again takes it back.
- * No figure changes by itself: the bid leaves the total when the person takes it back. The dialog and the table run here without a
- * browser, on stand-in page elements.
+ * No figure changes by itself: the bid leaves the total when the person takes it back. When only some of the items move, the choice
+ * keeps which items it was made for, so the same places name the ones that are now priced in another package as well. The dialog and
+ * the table run here without a browser, on stand-in page elements.
  * Run: node bin/test-takeoffcraft-bid-empty-package.mjs
  */
 import fs from 'node:fs';
@@ -184,6 +185,158 @@ const quantitiesPanel = (t) => {
   p = find(openDialog(t), 'lvlPkg', '08');
   find(p, 'lvlAward', bid).click();
   eq(total(t.state), 77000, 'with the doors in 08 again the bid can be used: $770.00');
+}
+
+// ---- one of the package's items moves to another division: the bid keeps its price, and the item is priced there as well ----
+/** Paint $170.00 (09), Doors 2 EA × $340 = $680.00 and Windows 1 EA × $500 = $500.00 (both 08). GlassCo's $1,000.00 is chosen for 08: 170 + 1,000 = $1,170.00. */
+const glass = () => {
+  const { t, doors, paint } = job();
+  const windows = t.addItem({ name: 'Windows', type: 'fixed', unit: 'EA', qty: 1, mat: 5000000, csi: '08 50 00' });
+  const bid = Lv.addBid(t, { pkg: '08', bidder: 'GlassCo', amount: 100000 });
+  Lv.setAward(t, '08', bid);
+  eq([total(t.state), moved(t.state)], [117000, undefined], 'GlassCo chosen for doors and windows: $170.00 + $1,000.00 = $1,170.00, nothing to check');
+  return { t, doors, paint, windows, bid };
+};
+const moved = (s) => bidRow(s).moved?.map((m) => m.name + '>' + m.pkg);
+const note = (t) => E.estimateCsv(t.state).split('\r\n').find((l) => l.startsWith('GlassCo'));
+{
+  const { t, windows, doors, bid } = glass();
+  const signed = JSON.stringify(t.state.awards);
+  t.updateItem(windows, { csi: '10 28 00' });
+  eq([total(t.state), moved(t.state), bidRow(t.state).noItems], [167000, ['Windows>10'], undefined], 'Windows now 10: $170.00 + $1,000.00 + our $500.00 = $1,670.00, and the bid\'s row names the windows');
+  eq(JSON.stringify(t.state.awards), signed, 'the move changes nothing about the choice');
+  let q = quantitiesPanel(t);
+  ok(q.total === 'Job total $1,670.00' && ['GlassCo', '08 Openings', '$1,000.00', 'Windows (now in 10 Specialties)', 'twice'].every((w) => q.warn.includes(w)) && !q.warn.includes('no items') && q.title === q.warn, 'beside the job total: whose bid, for which package, how much, and what has moved where', q.warn);
+  ok(find(q.table, 'qtySubMoved', '08')?.attrs.title.includes('Windows (now in 10 Specialties)') && !find(q.table, 'qtySubEmpty'), 'and a flag on the bid\'s own row', find(q.table, 'qtySub', '08').textContent);
+  ok(note(t).includes(',1000,') && note(t).includes('replaces the package\'s own pricing') && note(t).includes('Windows (now in 10 Specialties)'), 'the notes column of the CSV says it', note(t));
+  const s = reopened(t);
+  eq([total(s), moved(s), s.awards], [167000, ['Windows>10'], t.state.awards], 'saved and opened again: the same total, and it still says so');
+  t.updateItem(windows, { csi: '08 50 00' });
+  eq([total(t.state), moved(t.state)], [117000, undefined], 'moved back: $1,170.00 and nothing to check');
+  t.undo();
+  eq([total(t.state), moved(t.state)], [167000, ['Windows>10']], 'Undo of that says it again');
+
+  // the dialog says it and how to settle it
+  const d = openDialog(t);
+  let p = find(d, 'lvlPkg', '08');
+  ok(find(p, 'lvlMoved', '08')?.textContent.includes('Windows (now in 10 Specialties)') && find(p, 'lvlMoved', '08').textContent.includes('In estimate') && !find(p, 'lvlEmpty'), 'the dialog says it under the package', p.textContent);
+  ok(!find(find(d, 'lvlPkg', '10'), 'lvlMoved'), 'and not under the others');
+  const n = t.undoStack.length;
+  find(p, 'lvlAward', bid).click();
+  eq([total(t.state), t.state.bids.length], [135000, 2], 'In estimate takes the bid back: $170.00 + $680.00 + $500.00 = $1,350.00');
+  p = find(d, 'lvlPkg', '08');
+  ok(!find(p, 'lvlMoved'), 'a bid that is not in the total has nothing to check');
+  find(p, 'lvlAward', bid).click();
+  eq([total(t.state), moved(t.state), quantitiesPanel(t).warn, !!find(find(d, 'lvlPkg', '08'), 'lvlMoved'), t.undoStack.length - n], [167000, undefined, '', false, 2], 'used again it counts for the doors alone: $1,670.00, with no warning');
+  t.undo(); t.undo();
+  eq([total(t.state), moved(t.state)], [167000, ['Windows>10']], 'two Undos bring the warning back');
+
+  // the last item goes too: one warning about the bid, the one for an empty package; a new item in the package brings the other back
+  t.updateItem(doors, { csi: '10 28 00' });
+  q = quantitiesPanel(t);
+  ok(q.total === 'Job total $2,350.00' && q.warn.includes('no items') && !q.warn.includes('twice'), 'no items left: $170.00 + $680.00 + $500.00 + $1,000.00, said once', q);
+  t.addItem({ name: 'Hardware', type: 'fixed', unit: 'LS', qty: 1, mat: 1000000, csi: '08 71 00' });
+  eq([total(t.state), moved(t.state)], [235000, ['Doors>10', 'Windows>10']], 'a new item in 08 is priced by the bid, which was chosen for the doors and windows');
+}
+
+// ---- only what the bid was the price of, and only what is priced again ----
+{
+  const { t, windows, doors, bid } = glass();
+  Lv.updateBid(t, bid, { excl: [windows] });
+  eq(total(t.state), 167000, 'the bid leaves the windows out: they are at our $500.00');
+  t.updateItem(windows, { csi: '10 28 00' });
+  eq([total(t.state), moved(t.state)], [167000, undefined], 'left out, then moved: priced once before and after');
+  Lv.updateBid(t, bid, { amount: 90000 });
+  eq([total(t.state), moved(t.state), moved(reopened(t))], [157000, undefined, undefined], 'also after the bid is corrected, and after saving');
+  t.undo(); t.undo();
+  Lv.updateBid(t, bid, { excl: [] });
+  t.updateItem(windows, { csi: '10 28 00' });
+  eq(moved(t.state), ['Windows>10'], 'no longer left out, then moved: to check');
+  t.updateItem(windows, { mat: 0 });
+  eq([total(t.state), moved(t.state)], [117000, undefined], 'with no rate the windows are not in the total twice');
+  t.updateItem(windows, { mat: 5000000 });
+  t.removeItem(windows);
+  eq([total(t.state), moved(t.state), moved(reopened(t))], [117000, undefined, undefined], 'deleted: the windows are priced nowhere else');
+
+  const later = t.addItem({ name: 'Glazing', type: 'fixed', unit: 'EA', qty: 1, mat: 2000000, csi: '08 80 00' });
+  eq(total(t.state), 117000, 'an item added to the package after the choice is priced by the bid');
+  t.updateItem(later, { csi: '10 28 00' });
+  eq([total(t.state), moved(t.state)], [137000, undefined], 'moved out again it is back at our $200.00: the bid was not chosen for it');
+  eq(t.state.awards[0].items, [doors], 'the choice keeps which items it was made for');
+}
+
+// ---- the new package has a chosen bid as well ----
+{
+  const { t, windows } = glass();
+  t.addItem({ name: 'Lockers', type: 'fixed', unit: 'EA', qty: 1, mat: 3000000, csi: '10 51 00' });
+  const other = Lv.addBid(t, { pkg: '10', bidder: 'SpecCo', amount: 40000 });
+  Lv.setAward(t, '10', other);
+  t.updateItem(windows, { csi: '10 28 00' });
+  const rows = () => M.baseEstimate(t.state).rows.filter((r) => r.kind === 'subcontract').map((r) => r.bidder + ':' + (r.moved || []).map((m) => m.name));
+  eq([total(t.state), rows()], [157000, ['GlassCo:', 'SpecCo:']], 'SpecCo was chosen before the windows came: $170.00 + $1,000.00 + $400.00, the windows once');
+  Lv.setAward(t, '10', null);
+  Lv.setAward(t, '10', other);
+  eq([total(t.state), rows()], [157000, ['GlassCo:Windows', 'SpecCo:']], 'chosen again with the windows in 10, both bids are for them');
+}
+
+// ---- a bid from the website: a new price that leaves the moved item out settles it ----
+{
+  const { t, windows, doors } = glass();
+  const P = '11111111-2222-4333-8444-555555555555', R = '66666666-7777-4888-8999-aaaaaaaaaaaa';
+  const review = (revision, amount_cents, excl) => ({ sealed: false, package: { uuid: P, pkg: '08' }, invitations: [], bids: [{ response: R, revision, bidder: 'WebCo', amount_cents, excl, note: '' }] });
+  Lv.mergeReview(t, review(1, 110000, []));
+  Lv.setAward(t, '08', t.state.bids.at(-1).id);
+  t.updateItem(windows, { csi: '10 28 00' });
+  eq([total(t.state), moved(t.state)], [177000, ['Windows>10']], 'WebCo chosen, then the windows moved: $170.00 + $1,100.00 + $500.00 = $1,770.00, to check');
+  Lv.mergeReview(t, review(2, 105000, []));
+  eq([total(t.state), moved(t.state)], [172000, ['Windows>10']], 'a new price for the same lines: still to check');
+  Lv.mergeReview(t, review(3, 65000, [windows]));
+  eq([total(t.state), moved(t.state), t.state.awards[0].items], [132000, undefined, [doors]], 'a new price without the windows: $170.00 + $650.00 + $500.00 = $1,320.00, nothing to check');
+}
+
+// ---- the file: one optional field ----
+{
+  const { t, windows, doors, bid } = glass();
+  const json = JSON.parse(JSON.stringify(t.toJSON()));
+  eq(json.awards, [{ pkg: '08', bid, items: [doors, windows] }], 'the file has the items the bid was chosen for');
+  const old = M.readProject({ ...json, awards: [{ pkg: '08', bid }] });
+  ok(old.ok && total(old.state) === 117000, 'a file without the field opens with the same total');
+  eq(old.state.awards, json.awards, 'its bid counts for the items the package has when it is opened');
+  const bad = M.readProject({ ...json, awards: [{ pkg: '08', bid, items: [doors, 'gone', doors, 7, null] }] });
+  eq(bad.state.awards, [{ pkg: '08', bid, items: [doors] }], 'items that are not in the takeoff, repeats and junk are dropped');
+}
+
+// ---- the bid summary says what to check about the bids in it ----
+{
+  const { t, windows, doors } = glass();
+  const lines = () => {
+    const root = new Node('div');
+    const { bidDialog } = mountDialogs({ model: t, est: M.baseEstimate(t.state), files: [], status() {}, settings: {}, sheetLabel: () => 'A-101', host: { download() {} }, setActive() {}, root, TYPE_ICONS: {} });
+    bidDialog();
+    const d = root.kids.at(-1);
+    return [find(d, 'bidLine', 'sub').textContent, find(d, 'bidCheck')?.textContent || ''];
+  };
+  eq(lines(), ['Subcontract bids $1,000.00', ''], 'nothing to check');
+  t.updateItem(windows, { csi: '10 28 00' });
+  eq(lines(), ['Subcontract bids $1,000.00', quantitiesPanel(t).warn], 'a moved item: the words beside the job total');
+  t.updateItem(doors, { csi: '10 28 00' });
+  const [sub, check] = lines();
+  ok(sub === 'Subcontract bids $1,000.00' && check.includes('GlassCo') && check.includes('no items'), 'a package with no items left', check);
+}
+
+// ---- sent for bids, no bid back yet, no items left ----
+{
+  const t = new M.Takeoff();
+  const doors = t.addItem({ name: 'Doors', type: 'fixed', unit: 'EA', qty: 1, mat: 1000000, csi: '08 11 13' });
+  Lv.addRequest(t, { uuid: '11111111-2222-4333-8444-555555555555', pkg: '08', title: 'Openings', at: '2026-11-01T12:00:00.000Z', due: '2026-11-02T22:00:00.000Z', opens: '', n: 2 });
+  t.updateItem(doors, { csi: '10 28 00' });
+  eq(packages(t.state), ['08:0', '10:1'], 'the package that was sent is still listed');
+  let p = find(openDialog(t), 'lvlPkg', '08');
+  ok(p && find(p, 'lvlEmpty').textContent.includes('sent for bids') && find(p, 'lvlReq') && find(p, 'lvlGet') && !find(p, 'lvlSend') && !find(p, 'lvlAdd'), 'with what was sent and Get prices', p?.textContent);
+  eq(Lv.leveling(t.state, M.baseEstimate(t.state, { awards: false })).length, 0, 'there is nothing to level');
+  t.removeItem(doors);
+  p = find(openDialog(t) || new Node('div'), 'lvlPkg', '08');
+  ok(p, 'also with no items at all');
 }
 
 // ---- every item deleted: the dialog still opens for the bid that is left ----

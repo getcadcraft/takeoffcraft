@@ -10,7 +10,7 @@ import * as U from './units.js';
 import { bidSummary, proposalPdf, markupPct4, pctLabel } from './bid.js';
 import { alternates, baseEstimate } from './model.js';
 import { createBidsUi } from './bids-ui.js';
-import { divisionTitle, signoffNote } from './export.js';
+import { divisionTitle, signoffNote, movedItems, bidWarnings } from './export.js';
 import { pdfWithMarks } from './pdfmarks.js';
 import { bidPackages, leveling, packageCsv, updateBid, setAward, removeBid, addBid } from './level.js';
 import { readStored, readLibraryCsv, mergeEntries, entryFromItem, libraryCsv, itemFromEntry, repricePatches } from './library.js';
@@ -65,7 +65,7 @@ export function mountDialogs(ctx) {
       title: t('bid.h'), text: t('bid.text'),
       body: el('div', { className: 'tc-bid' },
         el('div', { className: 'tc-props' }, ...f('burden', pctIn('burden')), ...f('tax', pctIn('tax')), ...f('overhead', pctIn('overhead')), ...f('profit', pctIn('profit')), ...f('bond', pctIn('bond'))),
-        table, msg,
+        table, ...bidWarnings(ctx.est).map((w) => el('p', { className: 'tc-note', dataset: { bidCheck: '' } }, w)), msg,
         el('div', { className: 'tc-props' }, ...f('project', textIn('project')), ...f('to', textIn('to', true, 2)), ...f('by', textIn('by', true, 2)),
           ...f('incl', textIn('incl', true)), ...f('excl', textIn('excl', true)), ...f('terms', textIn('terms', true, 2))),
         el('label', { className: 'tc-check' }, items, ' ' + t('bid.f.items'))),
@@ -91,7 +91,7 @@ export function mountDialogs(ctx) {
     loadCad: async () => { const m = await import('./cadpdf.js'); return { cadSheetsPdf: m.cadSheetsPdf, remapState: m.remapState,
       pdfWithMarks: (L, bytes, hash, st, o) => pdfWithMarks(L, bytes, hash, st, { ...o, marker: settings.marker }) }; } });   // 0.9.1: a bid package's sheets draw counts at the size set in Settings too
   async function levelDialog() {
-    if (!model.state.items.length && !model.state.bids?.length) { status(t('bid.empty')); return; }
+    if (!model.state.items.length && !model.state.bids?.length && !model.state.bidreqs?.length) { status(t('bid.empty')); return; }
     const title = (k) => (k ? divisionTitle(k) : t('csi.div.none'));
     const msg = el('p', { className: 'tc-lib-msg', role: 'status', dataset: { lvlMsg: '' } });
     const say = (s2) => { msg.textContent = s2; };
@@ -100,9 +100,10 @@ export function mountDialogs(ctx) {
     const draw = () => {
       const e = baseEstimate(model.state, { awards: false }), pkgs = bidPackages(model.state, e, { title });
       const lv = new Map(leveling(model.state, e, { title }).map((p) => [p.pkg.key, p]));
+      const moved = new Map(baseEstimate(model.state).rows.filter((r) => r.moved).map((r) => [r.pkg, r]));   // chosen bids with items priced in another package now
       box.replaceChildren(...pkgs.map((p) => {
         const key = p.key || 'none', L = lv.get(p.key), reqs = bidsUi.requests(p.key);
-        const empty = !p.items.length;                        // only its bids are left: they can be seen, corrected, taken back and removed
+        const empty = !p.items.length;                        // only its bids, or what was sent, are left: bids can be seen, corrected, taken back and removed
         const sendBtn = el('button', { type: 'button', className: 'tc-linkbtn', dataset: { lvlSend: key }, onclick: async () => { await bidsUi.sendDialog(p); draw(); } }, icon('send'), ' ' + t('lvl.send'));
         const getBtn = el('button', { type: 'button', className: 'tc-linkbtn', dataset: { lvlGet: key }, onclick: async () => {
           say(t('lvl.get.busy'));
@@ -148,12 +149,13 @@ export function mountDialogs(ctx) {
         } }, t('lvl.add'));
         return el('section', { className: 'tc-lvl-pkg', dataset: { lvlPkg: key } },
           el('h3', { className: 'tc-h' }, (p.key ? p.key + ' ' : '') + p.title),
-          empty ? el('p', { className: 'tc-note', dataset: { lvlEmpty: key } }, t('lvl.pkg.empty') + (used ? ' ' + t('lvl.pkg.empty.chosen', { bidder: used.bid.bidder, button: t('lvl.award.on') }) : ''), reqs.length ? [' ', getBtn] : null)
+          empty ? el('p', { className: 'tc-note', dataset: { lvlEmpty: key } }, t(L ? 'lvl.pkg.empty' : 'lvl.pkg.empty.sent') + (used ? ' ' + t('lvl.pkg.empty.chosen', { bidder: used.bid.bidder, button: t('lvl.award.on') }) : ''), reqs.length ? [' ', getBtn] : null)
             : el('p', { className: 'tc-note' }, t('lvl.pkg.facts', { items: t('n.items', { n: p.items.length }), sheets: t('n.sheets', { n: p.sheets.length }), cost: U.formatCents(p.cost) }), ' ', csvBtn, ' ', sendBtn, reqs.length ? [' ', getBtn] : null),
+          moved.has(p.key) ? el('p', { className: 'tc-note', dataset: { lvlMoved: key } }, t('lvl.moved', { bidder: moved.get(p.key).bidder, items: movedItems(moved.get(p.key)), on: t('lvl.award.on'), use: t('lvl.award') })) : null,
           ...reqs.map((r) => el('p', { className: 'tc-note', dataset: { lvlReq: r.req.uuid } }, icon('envelope'), ' ' + r.text,
             r.info ? ' ' + (r.info.sealed ? t('lvl.req.sealed', { until: r.info.sealedUntil ? new Date(r.info.sealedUntil).toLocaleString(undefined, { dateStyle: 'medium', timeStyle: 'short' }) : '', answered: r.info.answered, invited: r.info.invited })
               : t('lvl.req.opened', { answered: r.info.answered, invited: r.info.invited })) + (r.info.status !== 'open' ? ' ' + t('lvl.req.' + r.info.status) : '') : null)),
-          el('table', { className: 'tc-qty-table tc-lvl-table' },
+          empty && !L ? null : el('table', { className: 'tc-qty-table tc-lvl-table' },
             el('thead', {}, el('tr', {}, ...['bidder', 'bid', 'left', 'plug', 'leveled', 'diff', 'low', 'award'].map((k) => el('th', { scope: 'col' }, t('lvl.head.' + k))), el('th', {}))),
             el('tbody', {}, ...rows, empty ? null : el('tr', {}, el('td', {}, nb), el('td', {}, na), el('td', { colSpan: 7 }, add)))));
       }));
