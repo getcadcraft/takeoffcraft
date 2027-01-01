@@ -2161,6 +2161,7 @@
   "discard.title": "Unsaved takeoff",
   "discard.text.open": "This takeoff has changes that are not saved. Save it first, or discard the changes and open {file}?",
   "discard.text.new": "This takeoff has changes that are not saved. Save it first, or discard the changes and start a new takeoff?",
+  "discard.text.close": "This takeoff has changes that are not saved. Save it first, or discard the changes and close the takeoff?",
   "discard.text.leave": "This takeoff has changes that are not saved. Save it first, or discard the changes and leave this page?",
   "discard.discard": "Discard changes",
   "discard.save": "Save takeoff first",

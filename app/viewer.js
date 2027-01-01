@@ -22,7 +22,7 @@ export class PageView {
     this.w = 0; this.h = 0; this.dpr = 1;
     this.full = null;     // { canvas, z, ox, oy } — last sharp render
     this.whole = null;    // { canvas, s } — whole page at low resolution
-    this.task = null; this.timer = 0; this.frameReq = 0; this.renders = 0; this.gen = 0;
+    this.task = null; this.timer = 0; this.frameReq = 0; this.baseDue = false; this.renders = 0; this.gen = 0;
     this.ro = new ResizeObserver(() => this.resize());
     this.ro.observe(base.parentElement);
     this.resize();
@@ -106,15 +106,15 @@ export class PageView {
       this.timer = setTimeout(() => this.renderSharp(), 140);
       this.onView(this.view);
     }
-    if (this.frameReq) return;
-    this.frameReq = requestAnimationFrame(() => { this.frameReq = 0; this.paint(); });
+    this.baseDue = true;   // also when the frame was asked for by overlayOnly: it then draws both
+    this.overlayOnly();
   }
   overlayOnly() {
     if (this.frameReq) return;
-    this.frameReq = requestAnimationFrame(() => { this.frameReq = 0; this.paintOverlay(); });
+    this.frameReq = requestAnimationFrame(() => { this.frameReq = 0; if (this.baseDue) this.paint(); else this.paintOverlay(); });
   }
 
-  paint() { this.paintBase(); this.paintOverlay(); }
+  paint() { this.baseDue = false; this.paintBase(); this.paintOverlay(); }
 
   paintBase() {
     const ctx = this.base.getContext('2d');
@@ -142,7 +142,7 @@ export class PageView {
     const ctx = this.over.getContext('2d');
     ctx.setTransform(1, 0, 0, 1, 0, 0);
     ctx.clearRect(0, 0, this.over.width, this.over.height);
-    if (!this.info) return;
+    if (!this.info) { this.panes?.draw(); return; }   // no sheet any more: the other panes go blank too
     ctx.setTransform(this.dpr, 0, 0, this.dpr, 0, 0);
     this.onOverlay(ctx, this);
     this.panes?.draw();   // 0.12 FX.306: the other panes of a split sheet (viewports-takeoffcraft.js)
