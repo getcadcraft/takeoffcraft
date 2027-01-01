@@ -6,7 +6,7 @@
  * Mounted by takeoffcraft.js: mountSupply(ctx) → { open, drive }.
  */
 
-import { el, icon } from './ui-util.js';
+import { el, icon, csvText } from './ui-util.js';
 import { readSupplyCsv, readSupplyRows, addSource, check, problemsOf, emptySupply, readSupply, writeSupply, libraryPrices } from './supply.js';
 import { readXlsxRows } from './xlsx-read.js';   // 0.8 takeoff_PART_3: Excel supplier files
 import { csvLine } from './export.js';
@@ -65,7 +65,7 @@ export function mountSupply(ctx) {
         const x = await readXlsxRows(new Uint8Array(await file.arrayBuffer()));
         if (!x.ok) { ctx.status(t('eg51.file.err', { file: file.name, why: t('eg51.xlsx.' + x.code) }), 12000); return; }
         r = readSupplyRows(x.rows);
-      } else r = readSupplyCsv(await file.text());
+      } else r = readSupplyCsv(await csvText(file));
     } catch { ctx.status(t('eg51.file.bad', { file: file.name }), 10000); return; }
     if (!r.ok) { ctx.status(t('eg51.file.err', { file: file.name, why: r.error }), 12000); return; }
     let info;

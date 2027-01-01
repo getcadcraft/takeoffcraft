@@ -908,6 +908,7 @@
     "lib.save.none": "Message.",
     "lib.added": "Status.",
     "lib.repriced": "Status.",
+    "lib.repriced.left": "Status, before lib.repriced: what Update prices did not touch. {items} = quoted item names, a part of an assembly like \"Partition · Studs\"; {was} and {is} = units like m² and SF.",
     "lib.repriced.none": "Status.",
     "lib.file": "Export file name (no extension).",
     "lib.warn.row": "Skipped-row reason.",
@@ -2687,6 +2688,10 @@
   "lib.repriced": {
     "one": "1 item took the library’s prices (Undo puts them back).",
     "other": "{n} items took the library’s prices (Undo puts them back)."
+  },
+  "lib.repriced.left": {
+    "one": "{items} stays as it was: the library has it per {was}, this takeoff per {is}.",
+    "other": "{items} stay as they were: the library has them per another unit."
   },
   "lib.repriced.none": "No item of this takeoff has new prices in the library (it matches items by name and type).",
   "lib.file": "Price library",

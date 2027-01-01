@@ -516,7 +516,7 @@ function init(root) {
   // Measure from geometry (0.7 TD.4): pick the drawing's own lines, arcs, polylines and hatches, take them as a linear or area item
 
   const { bidDialog, levelDialog, loadLib, saveLib, libraryDialog, packsDialog, levelsDialog } = mountDialogs({
-    model, files, status, settings, fieldUnit, lenField, lenHint, sheetLabel, host, setActive, root, TYPE_ICONS,
+    model, files, status, settings, fieldUnit, lenField, lenHint, sheetLabel, host, setActive, root, TYPE_ICONS, itemList,
     get est() { return ST.est; },
     get sheets() { return ST.sheets; },
   });

@@ -5,7 +5,7 @@
  * accessors for the variables init() assigns (read and written as ctx.<name>, exactly as the closure's own variable was).
  */
 import { t } from './i18n.js';
-import { el, ask, safeName, icon } from './ui-util.js';
+import { el, ask, safeName, icon, csvText } from './ui-util.js';
 import * as U from './units.js';
 import { bidSummary, proposalPdf, markupPct4, pctLabel } from './bid.js';
 import { alternates, baseEstimate } from './model.js';
@@ -17,7 +17,7 @@ import { readStored, readLibraryCsv, mergeEntries, entryFromItem, libraryCsv, it
 import { rateUnset, PACK_LIMITS, readPack, PACK_SYSTEMS, PACK_EXT, installPack, installedPacks, removePack, libraryPack } from './packs.js';
 
 export function mountDialogs(ctx) {
-  const { model, files, status, settings, fieldUnit, lenField, lenHint, sheetLabel, host, setActive, root, TYPE_ICONS } = ctx;
+  const { model, files, status, settings, fieldUnit, lenField, lenHint, sheetLabel, host, setActive, root, TYPE_ICONS, itemList } = ctx;
 
   // ---- the bid summary and proposal PDF (T19) ----
   async function bidDialog() {
@@ -204,7 +204,7 @@ export function mountDialogs(ctx) {
       file.value = '';
       if (!f) return;
       if (f.size > 20e6) { say(t('lib.err.big')); return; }
-      const r = readLibraryCsv(await f.text());
+      const r = readLibraryCsv(await csvText(f));
       if (!r.ok) { say(t('lib.err.read', { file: f.name, why: r.error })); return; }
       const m = mergeEntries(lib, r.entries);
       store(m.lib, t('lib.imported', { file: f.name, added: m.added, updated: m.updated }) + (r.warnings.length ? ' ' + t('lib.skipped', { n: r.warnings.length, first: r.warnings[0] }) : '')
@@ -256,10 +256,11 @@ export function mountDialogs(ctx) {
         status(t('lib.added', { n: ids.length }));
       } catch (err) { status(err.message, 9000); }
     } else if (choice === 'reprice') {
-      const patches = repricePatches(model.state.items, lib);
-      if (!patches.length) { status(t('lib.repriced.none')); return; }
+      const patches = repricePatches(model.state.items, lib), { left } = patches;
+      if (!patches.length && !left.length) { status(t('lib.repriced.none')); return; }
       model.updateItems(patches);
-      status(t('lib.repriced', { n: patches.length }), 9000);
+      status([left.length ? t('lib.repriced.left', { n: left.length, items: itemList(left.map((x) => x.name)), ...left[0] }) : '',   // first: a narrow window cuts the end of the line
+        patches.length ? t('lib.repriced', { n: patches.length }) : ''].filter(Boolean).join(' '), left.length ? 12000 : 9000);
     } else if (choice === 'packs') {
       await packsDialog();
       return libraryDialog();

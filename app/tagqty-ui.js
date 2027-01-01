@@ -9,6 +9,7 @@ import { readSchedule, guess, build, MAX_ROWS } from './tagqty.js';
 import { QTY_MAX_ITEMS, sharedBefore, sharedText } from './fixedqty.js';
 import { UNITS_FOR } from './units.js';
 import { t } from './i18n.js';
+import { csvText } from './ui-util.js';
 
 /** ctx: { root, model, status(text, ms), importFile(json, name, more: sentences for the status line), itemList(names) } */
 export function mountTagQty(ctx) {
@@ -24,7 +25,7 @@ export function mountTagQty(ctx) {
   }
   async function load(file) {
     let text;
-    try { text = await file.text(); } catch { ctx.status(t('eg915.file.bad', { file: file.name }), 10000); return; }
+    try { text = await csvText(file); } catch { ctx.status(t('eg915.file.bad', { file: file.name }), 10000); return; }
     const s = readSchedule(text);
     if (!s.ok) { ctx.status(t('eg915.file.err', { file: file.name, why: t('eg915.err.' + s.error) }), 12000); return; }
     sched = s; name = file.name; pick = guess(s); label = '';

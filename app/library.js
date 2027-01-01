@@ -11,7 +11,8 @@
  *   mergeEntries(lib, entries)    → { lib, added, updated }   same name and type (any case) = the same entry, replaced
  *   entryFromItem(item)           an item of a takeoff as a library entry (rates, height, assembly; no marks)
  *   itemFromEntry(entry)          fields for model.addItem / the takeoff file
- *   repricePatches(items, lib)    → [{ id, patch }] the takeoff's items that have a library entry, with its rates
+ *   repricePatches(items, lib)    → [{ id, patch }] the takeoff's items that have a library entry, with its rates; its .left: [{ name, was, is }]
+ *                                   the items and parts not touched, because the library has them per another unit
  *   rateUnset(entry)              true when neither the entry nor any component has a rate ("set your rate")
  *   notGiven(entry)               which of 'waste', 'mat' and 'lab' nobody gave: 0 in the entry, but not a typed 0
  *   entryMeta(e)                  an entry's pack / source / note (0.5 TK.1), validated; trade packs themselves: packs.js
@@ -222,6 +223,12 @@ function blankOf(names, x) {
 }
 
 const sameEntry = (a, b) => a.type === b.type && a.name.trim().toLowerCase() === b.name.trim().toLowerCase();
+const SPELLED = [['ea', 'each', 'pc', 'piece', 'unit'], ['lf', 'ft', 'linearfeet', 'linearfoot'], ['sf', 'sqft', 'ft2', 'squarefeet', 'squarefoot'], ['sy', 'sqyd', 'yd2'], ['cy', 'cuyd', 'yd3'], ['m2', 'sqm'], ['m3', 'cum'], ['gal', 'gallon']];
+/** A part's unit, which is free text, without its spelling: "pcs" is EA, "sq. ft." is SF, m2 is m² and boxes are a box, but "1.5 gal" is not "15 gal". */
+const partUnit = (u) => {
+  const k = u.normalize('NFKC').toLowerCase().replace(/\s|\.(?!\d)/g, '').replace(/(..)s$/, '$1').replace(/(x|ch)e$/, '$1');
+  return SPELLED.find((same) => same.includes(k))?.[0] ?? k;
+};
 
 /** Add entries to a library: one with the same name and type replaces it (in its place), the others go at the end. */
 export function mergeEntries(lib, entries) {
@@ -308,12 +315,15 @@ export const rateUnset = (e) => !e.mat && !e.lab && !e.crew && (e.components || 
  * gives only the rates it has been given since (a pack brings no prices; its waste, and a crew if it has one, are starting
  * figures). In any other entry a 0 beside a rate is a price, unless its price list left that figure empty: an assembly may be
  * priced through its components alone.
+ * A rate per one unit never goes on a quantity in another: such an item or component is left as it is, as Price memory leaves it, and
+ * named in `left`. An item's components stay with it: one says EA until someone changes that, also where its formula gives the item's SF or m².
  */
 export function repricePatches(items, lib) {
-  const out = [];
+  const out = [], left = [];
   for (const it of items) {
     const e = lib.find((x) => sameEntry(x, it));
     if (!e || rateUnset(e)) continue;
+    if (e.unit !== it.unit) { left.push({ name: it.name, was: UNITS[e.unit].label, is: UNITS[it.unit].label }); continue; }
     const news = (from, to) => {                                   // what `from` (the entry or a component of it) changes in `to`
       const none = notGiven(from);
       const keys = e.pack ? ['mat', 'lab'].filter((k) => from[k]) : FIGURES.filter((k) => !none.includes(k));
@@ -323,14 +333,20 @@ export function repricePatches(items, lib) {
     if (e.crew && !e.pack && JSON.stringify(e.crew) !== JSON.stringify(it.crew)) patch.crew = { ...e.crew };
     let compChanged = false;
     const components = it.components.map((c) => {
-      const ec = (e.components || []).find((x) => x.name.trim().toLowerCase() === c.name.trim().toLowerCase());
-      const change = ec ? news(ec, c) : {};
-      if (!Object.keys(change).length) return c;
+      const named = (e.components || []).filter((x) => x.name.trim().toLowerCase() === c.name.trim().toLowerCase());
+      const ec = named.find((x) => partUnit(x.unit) === partUnit(c.unit)) || named[0];
+      const change = ec ? news(ec, c) : {}, changes = Object.keys(change).length > 0;
+      if (ec && partUnit(ec.unit) !== partUnit(c.unit)) {
+        if (changes || ec.mat || ec.lab) left.push({ name: it.name + ' · ' + c.name, was: ec.unit, is: c.unit });
+        return c;
+      }
+      if (!changes) return c;
       compChanged = true;
       return { ...c, ...change };
     });
     if (compChanged) patch.components = components;
     if (Object.keys(patch).length) out.push({ id: it.id, patch });
   }
+  out.left = left;
   return out;
 }

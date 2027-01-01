@@ -21,6 +21,14 @@ export function drawAll(draws) {
   }
 }
 
+/** The text of a CSV file. One that is not UTF-8 is in the older Windows encoding some spreadsheet programs save in: read as UTF-8, its ² and é are lost. */
+export async function csvText(file) {
+  const text = await file.text();
+  if (!text.includes('\uFFFD')) return text;
+  const bytes = await file.arrayBuffer();
+  try { return new TextDecoder('utf-8', { fatal: true }).decode(bytes); } catch { return new TextDecoder('windows-1252').decode(bytes); }
+}
+
 /** Download bytes or text as a file (nothing leaves the computer). */
 export function download(data, name, type) {
   const blob = data instanceof Blob ? data : new Blob([data], { type });
