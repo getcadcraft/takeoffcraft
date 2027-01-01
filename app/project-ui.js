@@ -69,7 +69,7 @@ export function mountProject(ctx) {
       while (d < 9 && fixed(x.value, d) === fixed(x.other || 0, d)) d++;   // enough decimals to see a small amount, and two amounts apart
       const say = { item: x.label, name: x.part ? t('ifc43.left.part', { name: x.name, part: x.part }) : x.name, n: x.count, of: x.of,
         amount: fixed(x.value, d) + ' ' + x.unit, other: fixed(x.other, d) + ' ' + x.unit };
-      return t({ name: 'ifc43.left.row', section: 'ifc43.left.section', unit: 'ifc43.left.unit', twice: 'ifc43.left.twice' }[x.why], say);
+      return t({ name: 'ifc43.left.row', section: 'ifc43.left.section', unit: 'ifc43.left.unit', twice: 'ifc43.left.twice', differ: 'ifc43.left.differ' }[x.why], say);
     };
     const list = (lines) => el('ul', {}, ...lines.map((s) => el('li', {}, s)));
     return ask(root, {

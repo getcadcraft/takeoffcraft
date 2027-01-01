@@ -157,11 +157,13 @@ export function read43(file, { world = false } = {}) {
       if (def === null || sets.has(def) || file.type(def) !== 'IFCELEMENTQUANTITY') continue;
       sets.add(def);
       const set = str(g.a(def, 'Name')) || 'Quantities';
-      const read = (ids, part, inside) => {
+      const parts = new Set();   // a quantity belongs to one part at most, so each part is read once (also one that contains itself)
+      const read = (ids, part) => {
         for (const qid of ids) {
           const t = file.type(qid), k = KIND_OF[t];
-          if (t === 'IFCPHYSICALCOMPLEXQUANTITY' && !inside.includes(qid)) {
-            read(refs(g.a(qid, 'HasQuantities')), [part, str(g.a(qid, 'Name')) || str(g.a(qid, 'Discrimination')) || '#' + qid].filter(Boolean).join(', '), [...inside, qid]);
+          if (t === 'IFCPHYSICALCOMPLEXQUANTITY' && !parts.has(qid)) {
+            parts.add(qid);
+            read(refs(g.a(qid, 'HasQuantities')), [part, str(g.a(qid, 'Name')) || str(g.a(qid, 'Discrimination')) || '#' + qid].filter(Boolean).join(', '));
           }
           if (!k) continue;
           const v = num(g.a(qid, k[1]));
@@ -173,7 +175,7 @@ export function read43(file, { world = false } = {}) {
           if (!part && value !== null && !(set + '.' + name in q)) q[set + '.' + name] = { kind, value };
         }
       };
-      read(refs(g.a(def, 'Quantities')), '', []);
+      read(refs(g.a(def, 'Quantities')), '');
     }
     return { quantities: q, stated };
   };
@@ -281,9 +283,12 @@ function segmentLength(g, curve) {
 const ROUND = (v) => Number(Number(v).toPrecision(12));
 const UNIT = { length: 'm', area: 'm²', volume: 'm³' };
 
-/** The quantity that counts as an element's length, area or volume: the first of NAMES it states → { name, value } | null. */
+/** The quantity that counts as an element's length, area or volume: the first of NAMES it states → its `stated` entry | null. */
 function taken(e, kind) {
-  for (const name of NAMES[kind]) for (const [k, q] of Object.entries(e.quantities)) if (q.kind === kind && k.endsWith('.' + name)) return { name, value: q.value };
+  for (const name of NAMES[kind]) {
+    const one = e.stated.find((s) => s.kind === kind && s.name === name && !s.part && s.value !== null);
+    if (one) return one;
+  }
   return null;
 }
 
@@ -312,6 +317,7 @@ export function summary(r) {
  *       'section'  a cross-section: its size is not added up (value null)
  *       'unit'     the unit it names cannot be read (value null)
  *       'twice'    the same name with different amounts: `value` is the first, which counts, `other` the one that does not
+ *       'differ'   the same for what is in no item: 'name' has the total of the first amounts
  */
 export function leftOut(r) {
   const rows = new Map(), of = new Map();
@@ -319,13 +325,13 @@ export function leftOut(r) {
     const label = labelOf(e), said = new Set(), amounts = new Map();
     of.set(label, (of.get(label) || 0) + 1);
     const say = (why, { kind, part, name }, value = null, other = 0) => {
-      const key = [why, label, kind, part, name].join('|');
-      if (!rows.has(key)) rows.set(key, { why, label, part, name, unit: UNIT[kind], count: 0, of: 0, value: null, ...(why === 'twice' ? { other: 0 } : {}) });
+      const key = [why, label, kind, part, name].join('|'), two = why === 'twice' || why === 'differ';
+      if (!rows.has(key)) rows.set(key, { why, label, part, name, unit: UNIT[kind], count: 0, of: 0, value: null, ...(two ? { other: 0 } : {}) });
       const row = rows.get(key);
       if (!said.has(key)) row.count++;
       said.add(key);
       if (value !== null) row.value += value;
-      if (why === 'twice') row.other += other;
+      if (two) row.other += other;
     };
     for (const s of e.stated) {
       if (s.value === null) { say('unit', s); continue; }
@@ -338,11 +344,11 @@ export function leftOut(r) {
       const [first, ...rest] = by.values(), other = rest.find((v) => Math.abs(v - first) > 1e-3 * Math.max(Math.abs(v), Math.abs(first)));   // closer: the same amount, rounded
       const named = !s.part && NAMES[s.kind].includes(s.name);
       if (s.name === SECTION_NAME) { if (first) say('section', s); continue; }
-      if (other !== undefined && (!named || taken(e, s.kind)?.name === s.name)) say('twice', s, first, other);
+      if (other !== undefined && (!named || taken(e, s.kind)?.name === s.name)) say(named ? 'twice' : 'differ', s, first, other);
       if (first && !named) say('name', s, first);
     }
   }
-  return [...rows.values()].map((x) => ({ ...x, of: of.get(x.label), value: x.value === null ? null : ROUND(x.value), ...(x.why === 'twice' ? { other: ROUND(x.other) } : {}) }))
+  return [...rows.values()].map((x) => ({ ...x, of: of.get(x.label), value: x.value === null ? null : ROUND(x.value), ...('other' in x ? { other: ROUND(x.other) } : {}) }))
     .sort((a, b) => a.label.localeCompare(b.label));
 }
 

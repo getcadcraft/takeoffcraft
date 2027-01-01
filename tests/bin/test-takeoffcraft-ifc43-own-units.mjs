@@ -43,6 +43,7 @@ const UNREADABLE = {
   'a square foot without its factor': ['IFCDIMENSIONALEXPONENTS(2,0,0,0,0,0,0)', "IFCCONVERSIONBASEDUNIT(%1,.AREAUNIT.,'SQUARE FOOT',$)"],
   'a square foot with the factor 0': by('AREAUNIT', 'SQUARE FOOT', '0.', M2),
   'a unit that is not in the file': ['#99999'],
+  "the project's own unit of length on an area": ['#11'],   // the first line ifc() writes
 };
 const real = (v) => { const [m, e] = v.toExponential().split('e'); return (m.includes('.') ? m : m + '.') + 'E' + e.replace('+', ''); };
 /** Makes an IFC4X3 file. `units` = the project's [length, area, volume]. elements = [[class, predefined type, set, set …]]; a set = { quantity: amount |
@@ -83,7 +84,7 @@ const items = (bytes) => {
   return Object.fromEntries(t.state.items.filter((i) => i.unit !== 'EA').map((i) => [i.name, i.qty + ' ' + i.unit]));
 };
 /** What is listed as left out, short: 'why | element | part | name | amount unit | count of'. */
-const left = (bytes) => (I43.leftOut?.(read(bytes)) || []).map((x) => [x.why, x.label, x.part, x.name, x.value === null ? '' : x.value + (x.why === 'twice' ? ' not ' + x.other : '') + ' ' + x.unit, x.count + ' of ' + x.of].join(' | '));
+const left = (bytes) => (I43.leftOut?.(read(bytes)) || []).map((x) => [x.why, x.label, x.part, x.name, x.value === null ? '' : x.value + ('other' in x ? (x.why === 'twice' ? ' not ' : ' and ') + x.other : '') + ' ' + x.unit, x.count + ' of ' + x.of].join(' | '));
 const METRIC = [M, M2, M3], MILLI = [MM, MM2, MM3];
 
 // ---- a quantity's own unit, in the IFC 4.3 import
@@ -163,6 +164,11 @@ for (const [what, unit] of Object.entries(UNREADABLE)) {
 same(left(ifc(MILLI, [['IFCREINFORCEDSOIL', '', { Area: 30e6, Volume: 9e9, Width: 3000 }], ['IFCREINFORCEDSOIL', '', { Area: [10, M2], NetArea: 5e6 }], ['IFCREINFORCEDSOIL', '', { Area: 0 }]])),
   ['name | Reinforced Soil |  | Area | 40 m² | 2 of 3'], 'an area under a name that is not taken is listed in m²');
 
+{
+  const bytes = ifc(METRIC, [['IFCPAVEMENT', '', { 'Base.NetVolume': 8 }]]);
+  same([items(bytes), left(bytes)], [{}, ['name | Pavement |  | Base.NetVolume | 8 m³ | 1 of 1']], 'a name that only ends like one that is taken is listed, and is in no item');
+}
+
 // ---- quantities of a part of the element
 {
   const bytes = ifc(METRIC, [
@@ -187,7 +193,7 @@ same(left(ifc(MILLI, [['IFCREINFORCEDSOIL', '', { Area: 30e6, Volume: 9e9, Width
   same(left(two({ GrossArea: 5 }, { GrossArea: [5e6, MM2] })), [], 'the same area in two units is the same');
   same(left(two({ GrossArea: 5.23 }, { GrossArea: 5.2345 })), [], 'so is the same area, rounded');
   same(left(two({ NetArea: 4, GrossArea: 5 }, { GrossArea: 7 })), [], 'a name that is not used is not a question');
-  same(left(two({ LooseVolume: 5 }, { LooseVolume: 7 })), ['twice | Pavement |  | LooseVolume | 5 not 7 m³ | 1 of 2', 'name | Pavement |  | LooseVolume | 5 m³ | 1 of 2'], 'a volume that is only listed');
+  same(left(two({ LooseVolume: 5 }, { LooseVolume: 7 })), ['differ | Pavement |  | LooseVolume | 5 and 7 m³ | 1 of 2', 'name | Pavement |  | LooseVolume | 5 m³ | 1 of 2'], 'a volume that is only listed: neither amount is called the one that is used');
   same(left(two({ Sand: { NetVolume: 2 } }, { Sand: { NetVolume: 2 } })), ['name | Pavement | Sand | NetVolume | 2 m³ | 1 of 2'], 'a part stated in two sets is listed once');
 }
 
@@ -224,12 +230,14 @@ same(left(ifc(MILLI, [['IFCREINFORCEDSOIL', '', { Area: 30e6, Volume: 9e9, Width
   const unit = UNREADABLE['a unit that only has a name'];
   const said = await open('road.ifc', METRIC, [
     ['IFCKERB', '', { CrossSectionArea: 0.05 }], ['IFCKERB', '', { CrossSectionArea: 0.05 }],
-    ['IFCPAVEMENT', 'FLEXIBLE', { GrossArea: 1200, Area: 0.004, Asphalt: { NetVolume: 60 } }, { GrossArea: 1250 }], ['IFCPAVEMENT', 'FLEXIBLE', { NetVolume: [5, unit] }],
+    ['IFCPAVEMENT', 'FLEXIBLE', { GrossArea: 1200, Area: 0.004, Asphalt: { NetVolume: 60 } }, { GrossArea: 1250 }], ['IFCPAVEMENT', 'FLEXIBLE', { NetVolume: [5, unit], LooseVolume: 5 }, { LooseVolume: 7 }],
   ]);
   same(said?.lines, ['Kerb: CrossSectionArea is the size of a section, so it is not added up (elements: 2 of 2)',
     'Pavement (flexible): GrossArea is stated more than once with different amounts: the first, 1,200.00 m², is used, not 1,250.00 m² (elements: 1 of 2)',
     'Pavement (flexible): Area 0.004 m² (elements: 1 of 2)', 'Pavement (flexible): NetVolume of Asphalt 60.00 m³ (elements: 1 of 2)',
-    'Pavement (flexible): NetVolume has a unit that cannot be read, so its amount is not known (elements: 1 of 2)'], 'the dialog says what was left out and why');
+    'Pavement (flexible): NetVolume has a unit that cannot be read, so its amount is not known (elements: 1 of 2)',
+    'Pavement (flexible): LooseVolume is stated more than once with different amounts: 5.00 m³ and 7.00 m³ (elements: 1 of 2)',
+    'Pavement (flexible): LooseVolume 5.00 m³ (elements: 1 of 2)'], 'the dialog says what was left out and why');
   ok(said?.text.includes('road.ifc') && said.text.includes('already be in the total'), 'it names the file, and warns that a part may already be counted', said?.text);
   ok(await open('plain.ifc', METRIC, [['IFCPAVEMENT', '', { NetArea: 1, NetVolume: 1 }]]) === null, 'no dialog when there is nothing to say');
 

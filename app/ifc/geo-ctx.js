@@ -119,7 +119,7 @@ export class GeoCtx {
       return one === null ? null : v * one;
     };
     const u = this.ref(own);
-    return factor(u, 0) ?? (this.projectUnits.includes(u) ? undefined : null);
+    return factor(u, 0) ?? (this.projectUnits.includes(u) && this.enm(this.a(u, 'UnitType')) === type ? undefined : null);
   }
 
   // ---- points and directions ----
