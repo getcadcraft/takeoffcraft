@@ -1213,6 +1213,7 @@
     "bids.err.opens": "Validation.",
     "bids.err.bad": "Validation: {list} is the first few entries.",
     "bids.err.nobody": "Validation.",
+    "bids.err.max": "Validation: {n} people typed and ticked, {max} is how many can go at a time, {over} = {n} less {max}.",
     "bids.step.create": "Progress.",
     "bids.step.sheets": "Progress.",
     "bids.step.invite": "Progress.",
@@ -1223,6 +1224,7 @@
     "bids.res.limit": "Result note.",
     "bids.res.busy": "Result note.",
     "bids.res.failed": "Result note.",
+    "bids.left": "Result note, the last one; \"Who to invite\" is bids.f.people.",
     "bids.req.sealed": "Line under a package: a request that was sent.",
     "bids.req.open": "Line under a package: a request that was sent, no sealing.",
     "lvl.send": "Button under a package.",
@@ -3922,6 +3924,7 @@
   "bids.err.opens": "The opening time cannot be before the due time.",
   "bids.err.bad": "These are not email addresses: {list}",
   "bids.err.nobody": "Type or choose at least one person to invite.",
+  "bids.err.max": "These are {n} people, and {max} can be invited at a time. Nothing was sent. Take {over} out, send, then type them here and send again.",
   "bids.step.create": "Saving the package on getcadcraft.com…",
   "bids.step.sheets": "Making the sheets PDF and uploading it…",
   "bids.step.invite": "Sending the invitations…",
@@ -3936,6 +3939,10 @@
   "bids.res.limit": "{n} skipped: the daily limit for sending was reached.",
   "bids.res.busy": "{n} skipped: invitations are going out too fast site-wide; try again later.",
   "bids.res.failed": "{n} could not be sent.",
+  "bids.left": {
+    "one": "1 person who was not invited is still under Who to invite.",
+    "other": "{n} people who were not invited are still under Who to invite."
+  },
   "bids.req.sealed": {
     "one": "Sent to 1 person. Due {due}, sealed until {opens}.",
     "other": "Sent to {n} people. Due {due}, sealed until {opens}."

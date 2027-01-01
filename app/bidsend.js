@@ -7,6 +7,7 @@
  *   scopeLines(pkg, sheetLabel)            → the package's lines as the site wants them: [{ key, name, csi, qty, unit, sheets }] — no prices
  *   packagePayload(pkg, form)              → the body of POST /api/v1/bids/packages (title, project, due, opens, tz, message, lines …)
  *   parseInvitees(text)                    → { people: [{ email, name }], bad: [text] } from "Name <a@b.c>", "a@b.c", commas, semicolons, lines
+ *   inviteeText(person)                    → a person as parseInvitees() reads them
  *   BidsClient(transport)                  → status() · subcontractors() · createPackage(body) · invite(uuid, people) · uploadSheets(uuid, bytes)
  *                                            · review(uuid) · setStatus(uuid, status) · remind(uuid, invitation)  — each throws BidsError
  *   browserTransport({ token, fetchFn })   → a transport for a tab on the website (Bearer from /account/bids-connect)
@@ -46,6 +47,8 @@ export function packagePayload(pkg, form, sheetLabel) {
   };
 }
 
+/** How many people the site takes in one invite call. */
+export const INVITE_MAX = 60;
 const EMAIL_RE = /^[^\s@<>(),;:"]+@[^\s@<>(),;:"]+\.[^\s@<>(),;:"]{2,}$/;
 /**
  * "Sam Sub <sam@sub.example>", "sam@sub.example", several per line or separated by commas / semicolons (a name with a comma goes in
@@ -76,6 +79,8 @@ export function parseInvitees(text) {
   }
   return { people, bad };
 }
+/** A person as they would be typed: a name with a comma or a semicolon in quotes. */
+export const inviteeText = ({ name, email }) => (!name ? email : (/[,;]/.test(name) ? `"${name}"` : name) + ` <${email}>`);
 
 export class BidsClient {
   constructor(transport) { this.transport = transport; }
