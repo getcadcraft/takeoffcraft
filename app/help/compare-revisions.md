@@ -39,15 +39,19 @@ It also looks at every mark on the old sheet and counts the ones that sit where 
 
 ## Move the takeoff
 
-Choose **Move takeoff here**. Every mark on the old sheet moves to the new one, through the alignment, in one undo step. The ones next to a change are flagged: they are drawn with an orange halo, and the sheet bar shows "(n) to check".
+Choose **Move takeoff here**. Every mark on the old sheet moves to the new one, through the alignment, in one undo step. The ones next to a change are flagged: they are drawn with an orange halo, and the sheet bar says how many there are, such as "10 to check (2 flagged)". The other marks in that count are ones nobody has looked at yet. A mark you had looked at is one of those again when lining up the sheets moved it on the page.
 
 If the new sheet had no scale, it takes the old sheet's scale (adjusted when the drawings had to be scaled to line up). If it already had a different scale, TakeoffCraft asks first: moved marks are measured at the new sheet's scale.
 
 ## Check the flagged marks
 
-1. Choose "(n) to check" on the sheet bar. It zooms to the next flagged mark and selects it; its panel says why it is flagged.
+1. Choose "(n) to check" on the sheet bar. It zooms to the next flagged mark and selects it; the status bar says which one it is ("Flagged mark 1 of 2"), and its panel says why it is flagged.
 2. Fix the mark if the drawing changed under it (drag its corners, add or delete marks, or take it off again).
 3. Choose **Checked** in its panel. The flag goes, and the count on the sheet bar drops.
+
+After the last flagged mark, the same button goes on to the marks nobody has looked at yet. They have no orange halo and no {{ui:Checked}} button: a mark counts as seen once the button has shown it to you, and the status bar says how many are left. Flagged marks you passed without choosing {{ui:Checked}} come round again after that.
+
+{{ui:Accept all}} beside the button counts all these marks as checked at once, the flagged ones too. It asks first and says how many are flagged, because their flags go. One Undo brings them back.
 
 The flags are saved with the takeoff, so you can check them later.
 

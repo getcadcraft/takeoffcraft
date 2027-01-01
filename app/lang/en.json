@@ -373,10 +373,13 @@
     "cmp.same_sheet": "Status bar: the two chosen sheets are the same.",
     "flag.next.title": "Tooltip of the sheet bar button that goes to the next mark flagged for review.",
     "flag.count": "Label on that button; {n} marks to check.",
+    "flag.count.flagged": "Label on that button when a revision flagged some of them; {n} marks to check in all, {f} of them flagged.",
     "flag.note": "Selected mark panel: why it is flagged.",
     "flag.checked": "Button: the user checked the flagged mark.",
     "flag.none": "Status bar: no flagged marks are left.",
     "flag.at": "Status bar when the next flagged mark is shown; {i} of {n}.",
+    "flag.at.unseen": "Status bar when the next mark to check is one that is not flagged, only not looked at yet; {n} more of these are left. Seen is the word of the Hand over dialog (Marks seen).",
+    "flag.all.flagged": "Follows flag.all.text in the Accept all question when a revision flagged some of the marks; {n} of them are flagged.",
     "cmp.flagged": "Follows cmp.moved; {n} is how many moved marks are flagged.",
     "cmp.flagged.found": "Follows cmp.found; {n} marks on the old sheet next to changed ink.",
     "file.saved": "Status bar after Save takeoff downloaded the project; {file} its file name.",
@@ -1617,6 +1620,10 @@
     "one": "1 to check",
     "other": "{n} to check"
   },
+  "flag.count.flagged": {
+    "one": "1 to check ({f} flagged)",
+    "other": "{n} to check ({f} flagged)"
+  },
   "flag.note": "The drawing changed under this mark in the revision. Check it against the new drawing, then choose Checked.",
   "flag.checked": "Checked",
   "flag.all.btn": "Accept all",
@@ -1625,6 +1632,10 @@
   "flag.all.text": {
     "one": "1 mark is still to check. Accepting it counts it as checked. One Undo takes it back.",
     "other": "{n} marks are still to check. Accepting them counts them all as checked. One Undo takes them back."
+  },
+  "flag.all.flagged": {
+    "one": "1 is flagged (orange) because the drawing changed under it in a revision. Its flag goes too; Undo brings it back.",
+    "other": "{n} are flagged (orange) because the drawing changed under them in a revision. Their flags go too; Undo brings them back."
   },
   "flag.all.ok": {
     "one": "Accept 1 mark",
@@ -1637,6 +1648,11 @@
   "undo.accept.all": "Accept all marks",
   "flag.none": "No flagged marks left.",
   "flag.at": "Flagged mark {i} of {n}.",
+  "flag.at.unseen": {
+    "=0": "This mark is not flagged, only not looked at until now. It counts as seen, and it was the last one.",
+    "one": "This mark is not flagged, only not looked at until now. It counts as seen; 1 more to look at.",
+    "other": "This mark is not flagged, only not looked at until now. It counts as seen; {n} more to look at."
+  },
   "cmp.flagged": {
     "=0": "None sits where the drawing changed.",
     "one": "1 is flagged (orange): the drawing changed under it, so check it.",
