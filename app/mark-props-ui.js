@@ -71,7 +71,7 @@ export function mountMarkProps(ctx) {
         return el('li', { className: ded.has(i) ? 'is-deduct' : '' }, el('span', {}, len + (m.pts[i].b ? ' ' + t('mark.arc') : '')), kind, el('label', { className: 'tc-ded' }, box, ' ', t('props.deduct')));
       })));
     } else if (m.kind === 'area') {
-      const cut = it.backout ? 0 : backouts(model.state).cut(m, sc.ftPerUnit) * r.factor;
+      const cut = it.backout || it.type !== m.kind ? 0 : backouts(model.state).cut(m, sc.ftPerUnit) * r.factor;   // not off a second condition's marks (T8), as quantities() counts them
       rows.push(...kv(t('mark.f.area'), areaShow(Math.max(0, r.areaSqft - cut), it)));
       if (cut > 0) rows.push(...kv(t('props.backouts'), '−' + areaShow(cut, it)));
       if (r.factor > 1) rows.push(...kv(t('props.plan_area'), areaShow(Math.max(0, r.planSqft - cut / r.factor), it)), ...kv(t('props.slope_factor'), U.fixed(r.factor, 4)));

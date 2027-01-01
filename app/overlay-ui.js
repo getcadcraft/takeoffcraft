@@ -7,7 +7,7 @@
 import * as G from './geom.js';
 import * as CMK from './countmarker.js';
 import { t } from './i18n.js';
-import { measureMark } from './model.js';
+import { measureMark, backouts } from './model.js';
 import { readHandlesSetting, markHandleColor } from './handles-item-to.js';   // 0.15 VX.9: handles in the item's color, under the Global switch
 
 export function mountOverlay(mc) {
@@ -72,6 +72,15 @@ export function mountOverlay(mc) {
     // the context state the marks loop leaves behind (later layers may lean on it)
     ctx.globalAlpha = 1; ctx.setLineDash([]); ctx.lineWidth = c.left.lineWidth; ctx.strokeStyle = c.left.strokeStyle; ctx.fillStyle = c.left.fillStyle;
     P81.timer = setTimeout(() => { P81.last = null; mc.view.overlayOnly(); }, 600);   // the pan has stopped: draw in full (the sharp re-render's repaint usually comes first and cancels this)
+  }
+
+  // What the back-outs take out of the selected area, kept between frames: the takeoff is gone through again only after an edit, and the
+  // overlaps again only then, at another scale, or while a corner is dragged (the mark is then a new shape on every frame).
+  const cuts = { version: -1, state: null, bo: null, m: null, ftPerUnit: 0, sqft: 0 };
+  function cutOf(m, ftPerUnit) {
+    if (cuts.version !== model.version || cuts.state !== model.state) Object.assign(cuts, { version: model.version, state: model.state, bo: backouts(model.state), m: null });
+    if (cuts.m !== m || cuts.ftPerUnit !== ftPerUnit) Object.assign(cuts, { m, ftPerUnit, sqft: cuts.bo.cut(m, ftPerUnit) });
+    return cuts.sqft;
   }
 
   function drawOverlay(ctx) {
@@ -187,7 +196,11 @@ export function mountOverlay(mc) {
           label(ctx, S(m.pts[i - 1]), S(m.pts[i]), mc.ftIn(r.slopedFt[i - 1]), at);
         }
       }
-      if (sc && m.kind === 'area') { const r = measureMark(m, sc.ftPerUnit, model.item(m.item)); tag(ctx, S(G.centroid(m.pts)), mc.areaShow(r.areaSqft, model.item(m.item))); }
+      if (sc && m.kind === 'area') {                       // the area it counts, as the Selected mark panel has it: less the back-outs (T14), on the slope
+        const it = model.item(m.item), r = measureMark(m, sc.ftPerUnit, it);
+        const cut = it.backout || it.type !== m.kind ? 0 : cutOf(m, sc.ftPerUnit) * r.factor;
+        tag(ctx, S(G.centroid(m.pts)), mc.areaShow(Math.max(0, r.areaSqft - cut), it));
+      }
       // T11: a round handle in the middle of each arc (drag to bend), over the labels
       ctx.lineWidth = 1.5; ctx.strokeStyle = hc; ctx.fillStyle = ST.colors.sheet;
       for (const h of arcHandles(m)) { const s = S(h.at); ctx.beginPath(); ctx.arc(s.x, s.y, hs + 1, 0, Math.PI * 2); ctx.fill(); ctx.stroke(); }
