@@ -23,7 +23,7 @@ export const estimateHead = () => ['item', 'type', 'unit', 'qty', 'waste', 'qtyw
 /** A package's name: its division's number and title. */
 export const pkgName = (key) => (key ? key + ' ' + divisionTitle(key) : t('csi.div.none'));
 /** The items a chosen bid's row names as priced in another package now (level.js applyAwards), in words: the first `max` of them. */
-export const movedItems = (r, max = 12) => r.moved.slice(0, max).map((m) => t('qty.sub.moved.item', { item: m.name, pkg: pkgName(m.pkg) })).join(', ') + (r.moved.length > max ? ' ' + t('signoff.missing.more', { n: r.moved.length - max }) : '');
+export const movedItems = (r, max = 12) => r.moved.slice(0, max).map((m) => (m.pkg ? t('qty.sub.moved.item', { item: m.name, pkg: pkgName(m.pkg) }) : t('qty.sub.moved.item.none', { item: m.name }))).join(', ') + (r.moved.length > max ? ' ' + t('signoff.missing.more', { n: r.moved.length - max }) : '');
 /** What to check about the bids chosen in an estimate, for beside its total: one text for bids whose package has no items, one for bids chosen with items that have left. */
 export function bidWarnings(est) {
   const say = (key, rows, one) => (rows.length ? [t(key, { n: rows.length, list: rows.map((r) => t(one, { bidder: r.bidder, pkg: pkgName(r.pkg), amount: formatCents(r.total), ...(r.moved ? { items: movedItems(r, 3) } : {}) })).join('; ') })] : []);

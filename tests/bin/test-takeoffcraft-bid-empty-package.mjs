@@ -239,6 +239,24 @@ const note = (t) => E.estimateCsv(t.state).split('\r\n').find((l) => l.startsWit
   eq([total(t.state), moved(t.state)], [235000, ['Doors>10', 'Windows>10']], 'a new item in 08 is priced by the bid, which was chosen for the doors and windows');
 }
 
+// ---- an item whose CSI number is taken off, and more items than fit beside the total ----
+{
+  const { t, windows } = glass();
+  t.updateItem(windows, { csi: '' });
+  eq([total(t.state), moved(t.state)], [167000, ['Windows>']], 'no CSI number now: priced in the package of items without one');
+  ok(quantitiesPanel(t).warn.includes('Windows (no CSI number now)') && note(t).includes('Windows (no CSI number now)'), 'said in words', quantitiesPanel(t).warn);
+  const more = ['A', 'B', 'C', 'D'].map((name) => t.addItem({ name, type: 'fixed', unit: 'EA', qty: 1, mat: 1000000, csi: '08 80 00' }));
+  const bid = t.state.awards[0].bid;
+  Lv.setAward(t, '08', null);
+  Lv.setAward(t, '08', bid);
+  for (const id of more) t.updateItem(id, { csi: '10 28 00' });
+  eq(total(t.state), 207000, 'four more, chosen again and then moved: $170.00 + $1,000.00 + $500.00 + 4 × $100.00 = $2,070.00');
+  const q = quantitiesPanel(t);
+  ok(q.warn.includes('C (now in 10 Specialties) and 1 more') && !q.warn.includes('D (now') && note(t).includes('D (now in 10 Specialties)'), 'beside the total the first three, in the notes column all four', q.warn);
+  const book = JSON.stringify(E.estimateSheets(t.state, () => 'A-101'));
+  ok(book.includes('D (now in 10 Specialties)'), 'the workbook too');
+}
+
 // ---- only what the bid was the price of, and only what is priced again ----
 {
   const { t, windows, doors, bid } = glass();
