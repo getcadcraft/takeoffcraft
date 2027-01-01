@@ -4,7 +4,7 @@
  * "From the sheets' text": a number in a text of its own before a scale (a detail, view or sheet number) is not read as the
  * whole part of the scale. "DETAIL 1" above 1/2" = 1'-0" is 1/2" = 1'-0", not 1 1/2" = 1'-0" (three times too large: every
  * length one third, every area one ninth). Where the text leaves both readings open, the dialog names both and does not
- * tick the sheet.
+ * tick the sheet. The same for the digits of a metric scale: a letter-spaced 1 : 1 0 0 is 1:100, never 1:1.
  * The text items are what pdf.js gives for pages drawn in Helvetica (positions, sizes and widths in points).
  * Run: node bin/test-takeoffcraft-scale-text.mjs
  */
@@ -99,6 +99,65 @@ eq(text('A-101 ' + EIGHTH), 'a1/8', 'only one reading is a preset scale: A-101 1
 eq(page({ ...item('1/4" = 1\'', 144, 306, 12, 43.58), hasEOL: true }, item('4" CONC. SLAB', 144, 290, 12, 86.95)), 'a1/4', '1/4" = 1\' above 4" CONC. SLAB (1\'-4" would be 3/16")');
 eq(page({ ...item('NOTE 1:', 144, 306, 12, 46.68), hasEOL: true }, item('50 mm INSULATION', 144, 290, 12, 112.02)), 'none', 'NOTE 1: above 50 mm INSULATION');
 
+// a metric scale in letter-spaced text: all its digits, never only the first
+/** Characters with a gap after each, as pdf.js gives them from 0.6 of the type size on: [text, width, gap after it]. */
+const apart = (...parts) => {
+  let x = 144;
+  return parts.flatMap(([str, width, after]) => {
+    const it = item(str, x, 306, 12, width), sp = gap(x + width, 306, 12, after);
+    x += width + after;
+    return after ? [it, sp] : [it];
+  });
+};
+eq(page(item('1 : 1 0 0', 144, 306, 12, 39.62)), 'm100', '1:100 with 0.2 of the type size between the characters');
+eq(page(item('1 : 5 0', 144, 306, 12, 30.55)), 'm50', '1:50, the same');
+eq(page(item('S C A L E 1 : 1 0 0', 144, 306, 12, 90.71)), 'm100', 'SCALE 1:100 with 0.15');
+eq(page(...apart(['S C A L E', 48.95, 8.14], ['1 : 1 0 0', 39.62, 0])), 'm100', 'SCALE 1:100 with 0.2');
+eq(page(...apart(['1', 6.67, 8.14], [':', 3.34, 8.14], ['2 0 0', 24.82, 0])), 'm200', '1 : 200 with 0.2');
+eq(page(...apart(['S', 8, 9.6], ['C', 8.66, 9.6], ['A', 8, 9.6], ['L', 6.67, 9.6], ['E', 8, 22.54], ['1', 6.67, 9.6], [':', 3.34, 9.6], ['1', 6.67, 9.6], ['0', 6.67, 9.6], ['0', 6.67, 0])), 'm100', 'SCALE 1:100 with 0.8');
+for (const [s, want] of [['1 : 1', 'm1'], ['1 : 5', 'm5'], ['1 : 1 0', 'm10'], ['1 : 2 5', 'm25'], ['1 : 7 5', 'm75'], ['1 : 2 5 0', 'm250'], ['1 : 1 0 0 0', 'm1000'], ['( 1 : 5 0 )', 'm50'], ['1 : 5 0 @ A 1', 'm50'], ['1 : 5 0 / A 1', 'm50']]) eq(text(s), want, s);
+for (const s of ['1 : 1 5', '1 : 1 2 5 0', '1 : 5 0 0 0', '1 : 2 . 5', '1 : 1 2 . 5', '1 : 2 , 5', '1 : 1 0 : 3 0']) eq(text(s), 'none', s + ' is no preset scale: nothing is made of its first digits');
+{
+  const r = sheetScale('1 : 1 0 0 1 : 5 0');
+  ok(r.preset === 'm100' && !r.or && r.others.join() === 'm50', 'two letter-spaced scales in a row', r);
+}
+eq(text('1 : 5 , 1 : 1 0 0'), 'm5', 'a list: 1 : 5 , 1 : 1 0 0');
+// where the digits after it may be another number, both are named
+eq(text('SCALE 1 : 5 0'), 'm50 or m5', 'SCALE 1 : 5 0: the word beside it is not letter-spaced');
+eq(text('SCALE 1 : 2 5 PLACES'), 'm25 or m2', 'SCALE 1 : 2 5 PLACES');
+eq(text('1 : 2 5 PLACES'), 'm25 or m2', '1 : 2 5 PLACES');
+eq(text('PLAN 2 1 : 5 0'), 'm50 or m5', 'PLAN 2 1 : 5 0');
+eq(text('SCALE 1:1 000'), 'm1000 or m1', '1:1 000, a space for the thousands');
+eq(text('SCALE 1:5 0'), 'm50 or m5', 'SCALE 1:5 0');
+eq(text('SC ALE 1:1 00'), 'm100 or m1', 'spacing just at the limit: pdf.js sees only some of the gaps');
+eq(page(...apart(['S C', 20.1, 7.2], ['A L', 18.1, 7.2], ['E', 8, 20.14], ['1 :', 17.2, 7.2], ['1', 6.67, 7.2], ['0', 6.67, 7.2], ['0', 6.67, 0])), 'm100 or m1', 'the same at 0.6 of the type size');
+eq(page(...apart(['1 : 1 0', 30.55, 7.2], ['0', 6.67, 0])), 'm100 or m10', 'its last digit in a text of its own close by');
+eq(page(item('SCALE', 144, 306, 12, 39.34), ...[['1', 260], [':', 285], ['5', 310], ['0', 335]].map(([s, x]) => item(s, x, 306, 12, 6.67))), 'm50 or m5', 'its characters far apart, after the word SCALE');
+eq(page(...apart(['1', 6.67, 8.14], [':', 3.34, 8.14], ['1 0', 15.74, 8.14], ['0', 6.67, 0])), 'm100 or m10', 'a letter-spaced 1 : 10 and a 0 close by');
+eq(page(item('1:5', 144, 306, 12, 16.68), item('0', 160.68, 306, 12, 6.67)), 'm50 or m5', '1:50 in two typefaces');
+eq(page(item('1:1', 144, 306, 12, 16.68), item('25', 160.68, 306, 12, 13.34)), 'none', '1:125 in two typefaces is not 1:1');
+for (const s of ['SCALE 1:15 0', '1 : 75 0', '1:1 25', '1:2 5 00', 'SCALE 1:2 500', 'SCALE 1:1 250', 'SCALE 1 : 5 000', 'SCALE 1:10 000', 'SCALE 1:1,000', 'SCALE 1:2,5', "SCALE 1:1'000", 'SCALE 1:2’500']) eq(text(s), 'none', s + ' is no preset scale, or may be none');
+// a scale that is no preset, on a sheet that says a preset too: it is named, and the preset is not ticked when it is the sheet's main scale
+for (const [s, want, others, unread] of [
+  ['SCALE 1:2 500\nDETAIL A 1:50', 'm50', '1:2 500', true], ['SCALE 1:200 0\n1:50', 'm50', '1:200 0', true], ['SCALE 1:5 000\n1 : 5 0', 'm50', '1:5 000', true],
+  ['SCALE 1 : 2 . 5\n1:10', 'm10', '1 : 2 . 5', true], ["SCALE 1:1'000\n1:20", 'm20', "1:1'000", true], ['SCALE 1:1,000\n1:20\n1:10', 'm20', '1:1,000,m10', true],
+  ['SCALE 1:100\nKEY PLAN 1:1 250', 'm100', '1:1 250', false], ['SCALE 1:100\nSLOPE 1:1,5', 'm100', '1:1,5', false], ['SCALE 1:100\n1:2500', 'm100', '', false],
+]) {
+  const r = sheetScale(s);
+  ok(r.preset === want && !r.or && r.others.join() === others && r.unread === unread, JSON.stringify(s) + ' → ' + want + ', also ' + others + (unread ? ', not ticked' : ''), r);
+}
+// another number after it is not part of it
+eq(page(item('1 : 1', 144, 306, 12, 21.48), gap(165.48, 306, 12, 30), item('0', 195.48, 306, 12, 6.67)), 'm1', '1 : 1 and a 0 further along the line');
+eq(page({ ...item('1 : 1', 144, 306, 12, 21.48), hasEOL: true }, item('0', 144, 290, 12, 6.67)), 'm1', '1 : 1 above a 0');
+eq(page(item('1 : 1', 144, 306, 12, 21.48), gap(165.48, 306, 12, 10), item('3', 175.48, 306, 12, 6.67)), 'm1', '1 : 1 and a 3 close by (1:13 is no preset)');
+eq(page(...apart(['S C A L E', 48.95, 8.14], ['1 : 1 0 0', 39.62, 8.14], ['2 N D', 29.1, 8.14], ['F L O O R', 52, 0])), 'm100', 'a letter-spaced SCALE 1:100 2ND FLOOR');
+for (const [s, want] of [['SCALE 1:100 2ND FLOOR', 'm100'], ['SCALE 1:100 2 OF 3', 'm100'], ['1 : 100 3', 'm100'], ['1:50 120 THK', 'm50'], ['1:10 150 x 150 POST', 'm10'], ['1:2 5mm GAP', 'm2'], ['1:1 0.5 SHIM', 'm1'], ['1:2 5" PIPE', 'm2'], ['1:50, 1:100', 'm50'], ['1:50,1:100', 'm50'], ['1:50 1:100', 'm50'], ['1:50 / A1', 'm50'], ['1:5. 3 PLACES', 'm5'], ['1 : 5. 3 PLACES', 'm5'], ['1 : 5, 3 PLACES', 'm5'], ["1:5'", 'm5']]) eq(text(s), want, s);
+{
+  const cad = (str, x) => ({ str, transform: [1, 0, 0, 1, x, 1440], width: 0, height: 0.125 });
+  eq(page(cad('1:50', 720), cad('0', 790)), 'm50', 'a drawing sheet: 1:50 and revision 0 on one line');
+  eq(page(cad('1 : 1 0 0', 720)), 'm100', 'a drawing sheet: 1 : 1 0 0 as one text');
+}
+
 // what was read before is read the same
 eq(page(item('1/4"', 144, 306, 12, 17.5), item('=', 165, 306, 12, 7), item('1\'-0"', 175.4, 306, 12, 23.4)), 'a1/4', 'a notation in three texts');
 eq(page({ ...item('SCALE 1:', 144, 306, 12, 50), hasEOL: true }, item('100', 144, 290, 12, 20.02)), 'm100', 'SCALE 1: above 100');
@@ -133,6 +192,10 @@ ok(pageText({ items: [] }) === '' && pageText(null) === '' && page() === 'none',
     'above': [item('DETAIL 1', 144, 330, 18, 78.03), item(HALF, 144, 306, 12, 58.51)],
     'one line': [item('DETAIL ' + ONE_AND_HALF, 144, 306, 12, 112.39)],
     'one text': [item(ONE_AND_HALF, 144, 306, 12, 68.52)],
+    'letter-spaced': [item('1 : 1 0 0', 144, 306, 12, 39.62)],
+    'word beside': [item('SCALE 1 : 5 0', 144, 306, 12, 75.9)],
+    'site plan': [item('SCALE 1:2 500', 144, 306, 12, 79.24), item('1:50', 144, 100, 12, 23.35)],
+    'key plan': [item('SCALE 1:100', 144, 306, 12, 69.23), item('1:1 250', 144, 100, 12, 36.69)],
   };
   const sheets = Object.entries(texts).map(([title, items], index) => ({ key: 's' + index, title, file: { doc: { getPage: async () => ({ getTextContent: async () => ({ items }) }) } }, info: { index, userUnit: 1 } }));
   const ui = { preset: new Node('select') }, root = new Node('div');
@@ -145,10 +208,16 @@ ok(pageText({ items: [] }) === '' && pageText(null) === '' && page() === 'none',
   ok(rows[0].ticked && rows[0].text.includes('Says 1/2" = 1\'-0".'), 'DETAIL 1 above 1/2" = 1\'-0": ticked, says 1/2"', rows[0]);
   ok(!rows[1].ticked && !rows[1].off && rows[1].text.includes('1 1/2" = 1\'-0", or 1/2" = 1\'-0"'), 'DETAIL 1 1/2" = 1\'-0" on one line: both named, not ticked', rows[1]);
   ok(rows[2].ticked && rows[2].text.includes('Says 1 1/2" = 1\'-0".'), '1 1/2" = 1\'-0" as one text: ticked', rows[2]);
+  ok(rows[3].ticked && rows[3].text.includes('Says 1:100.'), '1 : 1 0 0: ticked, says 1:100', rows[3]);
+  ok(!rows[4].ticked && !rows[4].off && rows[4].text.includes('Says 1:50, or 1:5 if the last digits are another number'), 'SCALE 1 : 5 0: both named, not ticked', rows[4]);
+  ok(!rows[5].ticked && !rows[5].off && rows[5].text.includes('Says 1:50. Also says 1:2 500: check it'), 'SCALE 1:2 500 and a detail at 1:50: both named, not ticked', rows[5]);
+  ok(rows[6].ticked && rows[6].text.includes('Says 1:100. Also says 1:1 250: check it'), 'SCALE 1:100 and a key plan at 1:1 250: ticked, both named', rows[6]);
   await dlg.fire('submit');
   await done;
   const got = set && Object.fromEntries(Object.entries(set).map(([k, v]) => [k, v.preset]));
-  eq(JSON.stringify(got), '{"s0":"a1/2","s2":"a1-1/2"}', '"Set the ticked scales" leaves the open sheet without a scale');
+  eq(JSON.stringify(got), '{"s0":"a1/2","s2":"a1-1/2","s3":"m100","s6":"m100"}', '"Set the ticked scales" leaves the open sheets without a scale');
+  // by hand: 7.2 in on paper (518.4 pt) at 1:100 is 720 in = 60 ft; read as 1:1 it would be 0.6 ft
+  ok(set && Math.abs(set.s3?.ftPerUnit * 518.4 - 60) < 1e-9, 'a 7.2 in line on the 1:100 sheet is 60 ft', set?.s3);
   ok(set && Math.abs(set.s0?.ftPerUnit * 864 - 24) < 1e-9, 'a 12 in line on the first sheet is 24 ft', set?.s0);
 }
 
