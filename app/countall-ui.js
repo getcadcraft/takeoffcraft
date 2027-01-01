@@ -277,18 +277,21 @@ export function mountCountAll(ctx) {
       const corners = [[h.x, h.y], [h.x + h.w, h.y], [h.x + h.w, h.y + h.h], [h.x, h.y + h.h]].map(([x, y]) => ({ x, y }));
       line(corners, true);
       if (st.off.has(h)) {
-        c.strokeStyle = ctx.color(); c.globalAlpha = 0.5; c.lineWidth = 1.5; c.setLineDash([4, 3]); c.stroke(); c.setLineDash([]); c.globalAlpha = 1;
+        c.strokeStyle = ctx.color(); c.globalAlpha = 0.5; c.lineWidth = 1.5; c.setLineDash([4, 3]); c.stroke(); c.setLineDash([]);
+        const q = corners.map(S);                  // crossed out, as in Auto count
+        c.beginPath(); c.moveTo(q[0].x, q[0].y); c.lineTo(q[2].x, q[2].y); c.moveTo(q[1].x, q[1].y); c.lineTo(q[3].x, q[3].y); c.stroke();
+        c.globalAlpha = 1;
       } else {
         const col = colorOf(h.entry);
         c.fillStyle = col; c.globalAlpha = 0.15; c.fill(); c.globalAlpha = 1; c.strokeStyle = col; c.lineWidth = 2; c.stroke();
       }
     }
   }
-  /** A click on a find turns it off (or on again). */
+  /** A click on a find turns it off (or on again); where boxes lie over each other, the smallest: a large one has room beside it to click. */
   function toggleAt(p) {
     if (!st || st.phase !== 'results') return false;
     const cur = ctx.cur();
-    const h = st.kept.find((k) => k.sheet === cur?.key && p.x >= k.x && p.x <= k.x + k.w && p.y >= k.y && p.y <= k.y + k.h);
+    const h = st.kept.filter((k) => k.sheet === cur?.key && p.x >= k.x && p.x <= k.x + k.w && p.y >= k.y && p.y <= k.y + k.h).sort((a, b) => a.w * a.h - b.w * b.h)[0];
     if (!h) return false;
     if (st.off.has(h)) st.off.delete(h); else st.off.add(h);
     decideNow(); render(); ctx.overlay();

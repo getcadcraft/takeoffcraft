@@ -230,13 +230,14 @@ const iou = (a, b) => {
 /**
  * Hits (one per find, in sheet units): { entry, sheet, x, y, w, h, score, … }. Within one symbol, finds that overlap are one find (match.js
  * suppress, at that symbol's threshold); between symbols, a spot two of them match goes to the higher score.
- * `th(entry)` = that symbol's threshold. → { kept, mixed: Map("a|b" → count) }
+ * `th(entry)` = that symbol's threshold. → { kept, mixed: Map("a|b" → count) }; kept holds the very objects of `hits`, not
+ * copies: the review knows by them which finds a person left out, also after the match level moves.
  */
 export function keepBest(hits, th) {
   const bySymbol = new Map();
   for (const h of hits) { const k = h.entry + '|' + h.sheet; (bySymbol.get(k) || bySymbol.set(k, []).get(k)).push(h); }
   let first = [];
-  for (const list of bySymbol.values()) first = first.concat(suppress(list.map((h) => ({ ...h, sheet: h.sheet })), th(list[0].entry), 0.25));
+  for (const list of bySymbol.values()) first = first.concat(suppress(list, th(list[0].entry), 0.25));
   first.sort((a, b) => b.score - a.score);
   const kept = [], mixed = new Map(), bySheet = new Map();
   for (const h of first) {
