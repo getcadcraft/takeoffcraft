@@ -13,8 +13,9 @@
  *               size: { w, h } in m for a door or window (the file's own width and height) or null,
  *               capped (bool: the mesh is only the box, the budget was spent), bbox: [x0, y0, z0, x1, y1, z1] in the drawing's metres (Y up), mesh: { v (Float32Array, x y z nx ny nz per vertex), i (Uint32Array) } or null }
  * (0.11 MT.3/MT.4: the mesh is kept so the model can be drawn and an element clicked; past `meshBudget` triangles an element keeps only its box.)
- *   each q.<kind> = { v (SI: m, m², m³), from: 'file' | 'shape', exact (bool), curve (true: from the true circle, not the facets) } or null
- *   when the element has no such number.
+ *   each q.<kind> = { v (SI: m, m², m³), from: 'file' | 'shape', exact (bool), curve (true: from the true circle, not the facets),
+ *   pitch (true: a plan area worked out from the stated surface, see slopeAreas), along (true: a surface the file states along a slope) } or null when
+ *   the element has no such number. q.slope of a slab, covering, plate or ramp that does not lie on a slope is its q.plan: one area for both.
  *
  * Where a number comes from: the file's own quantity set first (IfcElementQuantity: Net before Gross), as the model's author stated it; else the
  * element's shape, measured by measure.js. `box` marks an element whose shape is only a placeholder box (the lab's .rvt reader writes
@@ -60,6 +61,9 @@ const STATED = {
   side: [['AreaValue', ['NetSideArea', 'GrossSideArea']]],
   plan: [['AreaValue', ['NetFloorArea', 'NetArea', 'NetFootprintArea', 'GrossFloorArea', 'GrossArea', 'GrossFootprintArea', 'ProjectedArea']]],
   volume: [['VolumeValue', ['NetVolume', 'GrossVolume']]],
+  // for slopeAreas: the element's own face, and the names that only ever mean its plan
+  face: [['AreaValue', ['NetArea', 'GrossArea']]],
+  seen: [['AreaValue', ['NetFloorArea', 'NetFootprintArea', 'GrossFloorArea', 'GrossFootprintArea', 'ProjectedArea']]],
 };
 
 /** Triangles kept for drawing (24 bytes a vertex): past this, the rest of the elements keep only their bounding box. */
@@ -124,9 +128,28 @@ function fineAreas(api, mid, geo, id) {
       const one = new Measure();
       for (const p of pieces) one.add(p.pos, 3, p.idx, api.toYupMetres(mid, p.matrix));
       const m = one.done();
-      return { plan: m?.plan || 0, side: m?.side || 0, slope: m?.slope || 0 };
+      return { plan: m?.plan || 0, side: m?.side || 0, slope: m?.slope || 0, steepPlan: m?.steep.plan || 0, steepSlope: m?.steep.slope || 0 };
     });
   } catch (e) { return null; }
+}
+
+/**
+ * The plan area and the surface of a roof, slab, covering, plate or ramp that lies on a slope. NetArea and GrossArea are the element's own face
+ * (buildingSMART's base quantities: a roof's "outer surface", a ramp's area "not the projected area"), so there they are its surface. The plan
+ * area is then the projected area the file states, else that surface laid flat by the pitch of the shape: a figure that holds when the shape is
+ * drawn in several layers or without its openings. A stated area that is the shape's plan area itself stays the plan area. Lying flat, the one
+ * figure is both; that and an upright element are left as they are.
+ * shape = { plan, slope, steep: { plan, slope } } (measure.js). Sets q.plan and q.slope → true when the element lies on a slope
+ */
+function slopeAreas(q, stated, shape) {
+  const face = stated.face?.v || 0;
+  const { plan, slope } = shape.slope < 0.9 * face ? shape.steep : shape;      // faces steeper than 60° too, when the others are not the whole of it
+  if (slope < 0.5 * face || !(plan < 0.999 * slope)) return false;             // upright (cladding: only its edges look up), or flat
+  const isPlan = (s) => Math.abs(face - s.plan) < Math.min(0.005 * s.plan, Math.abs(face - s.slope));
+  if (!face || isPlan(shape) || isPlan(shape.steep)) return true;
+  q.slope = { v: face, from: 'file', exact: true, along: true };
+  q.plan = stated.seen?.v > 0 ? { v: stated.seen.v, from: 'file', exact: true } : { v: face * plan / slope, from: 'shape', exact: true, pitch: true };
+  return true;
 }
 
 export async function readModel(WebIFC, bytes, { onProgress = () => {}, manifold = undefined, transfer = false, openAsync = null, keepMesh = true, meshBudget = MESH_BUDGET } = {}) {
@@ -258,6 +281,12 @@ export async function readModel(WebIFC, bytes, { onProgress = () => {}, manifold
       // wall faces and floor areas with round parts or round openings: the same measure on the shape drawn finer and finer
       const fine = !box && geo ? fineAreas(api, mid, geo, id) : null;
       for (const k of ['plan', 'side', 'slope']) if (fine?.[k] > 0 && q[k] && q[k].from !== 'file' && !(k === 'plan' && round?.plan > 0)) q[k] = { ...q[k], v: fine[k], curve: true };
+      const group = groupOf(cls);
+      if (group === 'roof' || group === 'floor') {
+        const shape = { plan: fine?.plan || m.plan, slope: fine?.slope || m.slope, steep: { plan: fine?.steepPlan || m.steep.plan, slope: fine?.steepSlope || m.steep.slope } };
+        const sloped = !box && slopeAreas(q, stated, shape);
+        if (!sloped && group === 'floor') q.slope = q.plan;
+      }
       let mats = { materials: [], layers: [] };
       try { mats = materialsOf(mf, massoc, mtype, id, scale.length); } catch (e) { /* no materials */ }
       let size = null;
