@@ -136,13 +136,22 @@ eq(page(item('SCALE', 144, 306, 12, 39.34), ...[['1', 260], [':', 285], ['5', 31
 eq(page(...apart(['1', 6.67, 8.14], [':', 3.34, 8.14], ['1 0', 15.74, 8.14], ['0', 6.67, 0])), 'm100 or m10', 'a letter-spaced 1 : 10 and a 0 close by');
 eq(page(item('1:5', 144, 306, 12, 16.68), item('0', 160.68, 306, 12, 6.67)), 'm50 or m5', '1:50 in two typefaces');
 eq(page(item('1:1', 144, 306, 12, 16.68), item('25', 160.68, 306, 12, 13.34)), 'none', '1:125 in two typefaces is not 1:1');
-for (const s of ['SCALE 1:15 0', '1 : 75 0', '1:1 25', '1:2 5 00', 'SCALE 1:2 500', 'SCALE 1:1 250', 'SCALE 1 : 5 000', 'SCALE 1:10 000', 'SCALE 1:1,000', 'SCALE 1:2,5']) eq(text(s), 'none', s + ' is no preset scale, or may be none');
+for (const s of ['SCALE 1:15 0', '1 : 75 0', '1:1 25', '1:2 5 00', 'SCALE 1:2 500', 'SCALE 1:1 250', 'SCALE 1 : 5 000', 'SCALE 1:10 000', 'SCALE 1:1,000', 'SCALE 1:2,5', "SCALE 1:1'000", 'SCALE 1:2’500']) eq(text(s), 'none', s + ' is no preset scale, or may be none');
+// a scale that is no preset, on a sheet that says a preset too: it is named, and the preset is not ticked when it is the sheet's main scale
+for (const [s, want, others, unread] of [
+  ['SCALE 1:2 500\nDETAIL A 1:50', 'm50', '1:2 500', true], ['SCALE 1:200 0\n1:50', 'm50', '1:200 0', true], ['SCALE 1:5 000\n1 : 5 0', 'm50', '1:5 000', true],
+  ['SCALE 1 : 2 . 5\n1:10', 'm10', '1 : 2 . 5', true], ["SCALE 1:1'000\n1:20", 'm20', "1:1'000", true], ['SCALE 1:1,000\n1:20\n1:10', 'm20', '1:1,000,m10', true],
+  ['SCALE 1:100\nKEY PLAN 1:1 250', 'm100', '1:1 250', false], ['SCALE 1:100\nSLOPE 1:1,5', 'm100', '1:1,5', false], ['SCALE 1:100\n1:2500', 'm100', '', false],
+]) {
+  const r = sheetScale(s);
+  ok(r.preset === want && !r.or && r.others.join() === others && r.unread === unread, JSON.stringify(s) + ' → ' + want + ', also ' + others + (unread ? ', not ticked' : ''), r);
+}
 // another number after it is not part of it
 eq(page(item('1 : 1', 144, 306, 12, 21.48), gap(165.48, 306, 12, 30), item('0', 195.48, 306, 12, 6.67)), 'm1', '1 : 1 and a 0 further along the line');
 eq(page({ ...item('1 : 1', 144, 306, 12, 21.48), hasEOL: true }, item('0', 144, 290, 12, 6.67)), 'm1', '1 : 1 above a 0');
 eq(page(item('1 : 1', 144, 306, 12, 21.48), gap(165.48, 306, 12, 10), item('3', 175.48, 306, 12, 6.67)), 'm1', '1 : 1 and a 3 close by (1:13 is no preset)');
 eq(page(...apart(['S C A L E', 48.95, 8.14], ['1 : 1 0 0', 39.62, 8.14], ['2 N D', 29.1, 8.14], ['F L O O R', 52, 0])), 'm100', 'a letter-spaced SCALE 1:100 2ND FLOOR');
-for (const [s, want] of [['SCALE 1:100 2ND FLOOR', 'm100'], ['SCALE 1:100 2 OF 3', 'm100'], ['1 : 100 3', 'm100'], ['1:50 120 THK', 'm50'], ['1:10 150 x 150 POST', 'm10'], ['1:2 5mm GAP', 'm2'], ['1:1 0.5 SHIM', 'm1'], ['1:2 5" PIPE', 'm2'], ['1:50, 1:100', 'm50'], ['1:50,1:100', 'm50'], ['1:50 1:100', 'm50'], ['1:50 / A1', 'm50'], ['1:5. 3 PLACES', 'm5']]) eq(text(s), want, s);
+for (const [s, want] of [['SCALE 1:100 2ND FLOOR', 'm100'], ['SCALE 1:100 2 OF 3', 'm100'], ['1 : 100 3', 'm100'], ['1:50 120 THK', 'm50'], ['1:10 150 x 150 POST', 'm10'], ['1:2 5mm GAP', 'm2'], ['1:1 0.5 SHIM', 'm1'], ['1:2 5" PIPE', 'm2'], ['1:50, 1:100', 'm50'], ['1:50,1:100', 'm50'], ['1:50 1:100', 'm50'], ['1:50 / A1', 'm50'], ['1:5. 3 PLACES', 'm5'], ['1 : 5. 3 PLACES', 'm5'], ['1 : 5, 3 PLACES', 'm5'], ["1:5'", 'm5']]) eq(text(s), want, s);
 {
   const cad = (str, x) => ({ str, transform: [1, 0, 0, 1, x, 1440], width: 0, height: 0.125 });
   eq(page(cad('1:50', 720), cad('0', 790)), 'm50', 'a drawing sheet: 1:50 and revision 0 on one line');
@@ -185,6 +194,8 @@ ok(pageText({ items: [] }) === '' && pageText(null) === '' && page() === 'none',
     'one text': [item(ONE_AND_HALF, 144, 306, 12, 68.52)],
     'letter-spaced': [item('1 : 1 0 0', 144, 306, 12, 39.62)],
     'word beside': [item('SCALE 1 : 5 0', 144, 306, 12, 75.9)],
+    'site plan': [item('SCALE 1:2 500', 144, 306, 12, 79.24), item('1:50', 144, 100, 12, 23.35)],
+    'key plan': [item('SCALE 1:100', 144, 306, 12, 69.23), item('1:1 250', 144, 100, 12, 36.69)],
   };
   const sheets = Object.entries(texts).map(([title, items], index) => ({ key: 's' + index, title, file: { doc: { getPage: async () => ({ getTextContent: async () => ({ items }) }) } }, info: { index, userUnit: 1 } }));
   const ui = { preset: new Node('select') }, root = new Node('div');
@@ -199,10 +210,12 @@ ok(pageText({ items: [] }) === '' && pageText(null) === '' && page() === 'none',
   ok(rows[2].ticked && rows[2].text.includes('Says 1 1/2" = 1\'-0".'), '1 1/2" = 1\'-0" as one text: ticked', rows[2]);
   ok(rows[3].ticked && rows[3].text.includes('Says 1:100.'), '1 : 1 0 0: ticked, says 1:100', rows[3]);
   ok(!rows[4].ticked && !rows[4].off && rows[4].text.includes('Says 1:50, or 1:5 if the last digits are another number'), 'SCALE 1 : 5 0: both named, not ticked', rows[4]);
+  ok(!rows[5].ticked && !rows[5].off && rows[5].text.includes('Says 1:50. Also says 1:2 500: check it'), 'SCALE 1:2 500 and a detail at 1:50: both named, not ticked', rows[5]);
+  ok(rows[6].ticked && rows[6].text.includes('Says 1:100. Also says 1:1 250: check it'), 'SCALE 1:100 and a key plan at 1:1 250: ticked, both named', rows[6]);
   await dlg.fire('submit');
   await done;
   const got = set && Object.fromEntries(Object.entries(set).map(([k, v]) => [k, v.preset]));
-  eq(JSON.stringify(got), '{"s0":"a1/2","s2":"a1-1/2","s3":"m100"}', '"Set the ticked scales" leaves the open sheets without a scale');
+  eq(JSON.stringify(got), '{"s0":"a1/2","s2":"a1-1/2","s3":"m100","s6":"m100"}', '"Set the ticked scales" leaves the open sheets without a scale');
   // by hand: 7.2 in on paper (518.4 pt) at 1:100 is 720 in = 60 ft; read as 1:1 it would be 0.6 ft
   ok(set && Math.abs(set.s3?.ftPerUnit * 518.4 - 60) < 1e-9, 'a 7.2 in line on the 1:100 sheet is 60 ft', set?.s3);
   ok(set && Math.abs(set.s0?.ftPerUnit * 864 - 24) < 1e-9, 'a 12 in line on the first sheet is 24 ft', set?.s0);

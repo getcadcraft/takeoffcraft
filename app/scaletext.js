@@ -2,8 +2,8 @@
 /**
  * scaletext.js — find a sheet's scale in its own text (0.4 item T20). DOM-free (tested in Node).
  *
- *   scalesInText(text)       → [{ preset, or, label, index, scaleWord }]   every scale notation, in order
- *   sheetScale(text)         → { preset, or, label, n, others: [preset], nts, why }   what to apply to a sheet, or why not
+ *   scalesInText(text)       → [{ preset, or, label, index, scaleWord }]   every scale notation, in order; `preset` null: 1:2 500, `label` its text
+ *   sheetScale(text)         → { preset, or, label, n, others: [preset or text], unread, nts, why }   what to apply to a sheet, or why not
  *   pageText(content)        → a page's texts as one string: "\t" before a text that goes on right after the last; "\v" before one further along
  *                              its line and "\n" before one elsewhere: those stand apart
  *
@@ -15,6 +15,7 @@
  * A number in another text is not part of a scale: "DETAIL 1" above 1/2" = 1'-0" is 1/2" = 1'-0". Where the text leaves it
  * open (DETAIL 1 1/2" = 1'-0" on one line), `preset` is the scale with the number, `or` the one without it: a person decides.
  * The same goes for the digits of a metric scale: 1 : 1 0 0 (letter-spaced) is 1:100, SCALE 1 : 5 0 is 1:50 or 1:5, never 1:5 alone.
+ * 1:2 500 is no preset: it is named in `others` beside a detail's 1:50, and `unread` says that it, not the 1:50, is the sheet's main scale.
  */
 
 import { PRESETS } from './units.js';
@@ -26,7 +27,7 @@ const WHOLE = String.raw`(?:(\d+)(\s*-\s*|\s+)(?=\d+\s*\/))?`;            // the
 const NUM = String.raw`\d+(?:\s*\/\s*\d+|\.\d+)?`;                       // 1/4 · 0.25 · 3
 const SP = String.raw`[^\S\n\v]*`;                                        // spaces, not on to a text that stands apart
 const IMPERIAL = new RegExp(String.raw`${WHOLE}(${NUM})\s*${IN}\s*=\s*(\d+(?:\.\d+)?)\s*${FT}(?:${SP}-?${SP}(\d+(?:\.\d+)?)\s*${IN})?`, 'gi');
-const METRIC = /(?<![\d.:/])1(\s*):(\s*)(\d{1,5})(?![\d:/]|\.\d|,(?!1\s*:)\d)/g;
+const METRIC = /(?<![\d.:/])1(\s*):(\s*)(\d{1,5})(?![\d:/]|\.\d)/g;
 const MORE = /([^\S\n]+)(?!1\s*:)(\d+)(?![\p{L}\d:"'″′”’]|[/.,]\d)/guy;     // the numbers after it on its line; not the 1 of a next 1:50, 5", 50mm, 0.5
 const NTS = /\bN\.?\s?T\.?\s?S\.?(?![a-z])|\bNOT\s+TO\s+SCALE\b/i;
 
@@ -64,8 +65,8 @@ const width = (gap) => (!gap || gap === '\t' || gap.includes('\n') ? 0 : gap.inc
 const metric = (n) => byRatio.get('m' + +n) || null;
 const SCALE_NUMBER = /^(?:[1-9]|1[25]|25|75|125)0*$/;                     // what scales are drawn at: 1:1250, 1:5000; not 1:50120
 /**
- * What a metric scale can be read as, from `m`, its "1:" and first digits: [its number], [the longer number, the shorter] when that
- * is open, [] when it is no preset scale, or may be none.
+ * What a metric scale can be read as, from `m`, its "1:" and first digits: `read` is [its number], [the longer number, the shorter] when
+ * that is open, [] when it is no preset scale, or may be none; `to` is where its digits end.
  * Single digits with gaps no wider than those on both sides of the colon are one letter-spaced number: 1 : 1 0 0. It is open when
  * other words or numbers in the same text are not letter-spaced (1 : 2 5 PLACES), or when they are far apart.
  * A number right after the digits may belong to them if that makes a scale: 1:1 000, 1:5 0, but not SCALE 1:100 2 OF 3.
@@ -82,17 +83,20 @@ function metricReadings(s, m) {
     far ||= widest === 3;
   }
   const before = s.slice(Math.max(0, m.index - 80), m.index), after = s.slice(stop, stop + 80);
-  if (spaced && /^[^\S\n]+[.,:][^\S\n]*(?!1\s*:)\d/.test(after)) return [];          // 1 : 2 . 5, and the time 1 : 1 0 : 3 0
-  let longer = null, all = n;
-  for (const [, gap, more] of rest.slice(i)) {
+  // 1:2,5 and 1:1,000 and 1:1'000, 1 : 2 . 5, and the time 1 : 1 0 : 3 0
+  const goesOn = /^[,'’](?!1\s*:)\d+/.exec(after) || (spaced && /^[^\S\n]+[.,:'’][^\S\n]*(?!1\s*:)\d+/.exec(after));
+  if (goesOn) return { read: [], to: stop + goesOn[0].length };
+  let longer = null, all = n, at = stop, to = stop;
+  for (const [whole, gap, more] of rest.slice(i)) {
     if (width(gap) > spaced + 1) break;
     all += more;
-    if (SCALE_NUMBER.test(all)) longer = all;
+    at += whole.length;
+    if (SCALE_NUMBER.test(all)) [longer, to] = [all, at];
   }
-  if (!metric(n) || (longer && !metric(longer))) return [];                         // 1:2 500 is not 1:2
-  if (longer) return [longer, n];
+  if (!metric(n) || (longer && !metric(longer))) return { read: [], to };           // 1:2 500 is not 1:2
+  if (longer) return { read: [longer, n], to };
   const words = /(?:\p{L}{2}|\d{2})[^\t\n\v]*$/u.test(before) || /^[^\t\n\v]*(?:\p{L}{2}|\d{2})/u.test(after);
-  return i && (far || words) ? [n, first] : [n];
+  return { read: i && (far || words) ? [n, first] : [n], to };
 }
 
 export function scalesInText(text) {
@@ -112,8 +116,9 @@ export function scalesInText(text) {
   for (const m of s.matchAll(METRIC)) {
     const scaleWord = afterScale(before(m.index));
     if (APART.test(m[0]) && !scaleWord) continue;                // "NOTE 1:" above "50 mm" is not 1:50
-    const [p, or] = metricReadings(s, m).map(metric).filter(Boolean);
+    const { read, to } = metricReadings(s, m), [p, or] = read.map(metric).filter(Boolean);
     if (p) out.push({ preset: p.key, or: or ? or.key : null, label: p.label, index: m.index, scaleWord });
+    else if (metric(m[3])) out.push({ preset: null, or: null, label: s.slice(m.index, to).replace(/\s+/g, ' '), index: m.index, scaleWord });   // its first digits alone would be a preset
   }
   return out.sort((a, b) => a.index - b.index);
 }
@@ -121,18 +126,19 @@ export function scalesInText(text) {
 export function sheetScale(text) {
   const found = scalesInText(text);
   const nts = NTS.test(String(text || ''));
-  if (!found.length) return { preset: null, or: null, n: 0, others: [], nts, why: nts ? 'nts' : 'none' };
-  /** The presets in one reading, the one said most first (said as often: the first on the sheet). */
+  if (!found.some((f) => f.preset)) return { preset: null, or: null, n: 0, others: [], unread: false, nts, why: nts ? 'nts' : 'none' };
+  /** The scales in one reading, the one said most first (said as often: the first on the sheet). */
   const ranked = (read) => {
     const score = new Map();
     for (const f of found) score.set(read(f), (score.get(read(f)) || 0) + (f.scaleWord ? 2 : 1));
     return [...score].sort((a, b) => b[1] - a[1]).map(([k]) => k);
   };
   // the open numbers read as part of their scale, and left out: the sheet's scale is only sure when both come to the same
-  const withThem = ranked((f) => f.preset), without = ranked((f) => f.or || f.preset);
-  const preset = withThem[0], or = without[0] === preset ? null : without[0];
+  const withThem = ranked((f) => f.preset || f.label), without = ranked((f) => f.or || f.preset || f.label);
+  const isPreset = (k) => PRESETS.has(k), preset = withThem.find(isPreset), second = without.find(isPreset), or = second === preset ? null : second;
+  const unread = !isPreset(withThem[0]) || !isPreset(without[0]);
   const others = [...new Set([...withThem, ...without])].filter((k) => k !== preset && k !== or);
-  return { preset, or, label: PRESETS.get(preset).label, n: found.filter((f) => f.preset === preset).length, others, nts, why: or ? 'open' : others.length ? 'several' : 'one' };
+  return { preset, or, label: PRESETS.get(preset).label, n: found.filter((f) => f.preset === preset).length, others, unread, nts, why: or ? 'open' : others.length ? 'several' : 'one' };
 }
 
 /**
