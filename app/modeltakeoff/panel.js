@@ -151,7 +151,7 @@ export function mountModelPanel(root, host) {
     if (a.layered) why.push(t('mt.note.layer', { n: a.layered }));
     if (k === 'volume' && r.open) why.push(t('mt.note.open', { n: r.open }));
     const td = el('td', { 'data-mt-kind': k }, why.length ? el('span', { className: 'mt-part', title: why.join(' ') }, text + ' *') : text);
-    if (a.curve && !why.length) td.title = t('mt.note.curve', { n: a.curve });
+    if ((a.curve || a.pitch) && !why.length) td.title = t(a.pitch ? 'mt.note.pitch' : 'mt.note.curve', { n: a.pitch || a.curve });
     return td;
   }
 

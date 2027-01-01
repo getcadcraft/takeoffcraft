@@ -14,6 +14,7 @@
  *     open      how many pieces were not closed
  *     plan      m²  the faces that look up (within 60° of straight up), projected on the ground: a floor's or a roof's plan area
  *     slope     m²  the same faces at their true size: a roof's surface
+ *     steep     { plan, slope } m²  the same two with every face that looks up at all, however steep (a mansard, a vault)
  *     side      m²  one side of a wall-like element: the upright faces measured square to its main face, halved (ends and opening reveals add nothing)
  *     sideExact false when a good part of the upright faces is neither along nor across the main face (a curved or cornered element):
  *               `side` is then half of all upright faces, ends and reveals included
@@ -29,12 +30,13 @@
 
 export const WELD = 1e-5;          // m: vertices nearer than this are one (cc-ifc repeats a vertex per face for its normal)
 const UP_COS = 0.5;                // a face within 60° of straight up counts as looking up
+const LOOKS_UP = 0.01;             // less than this (within 0.6° of vertical) does not look up at all
 const UPRIGHT = 0.5;               // |ny| below this: an upright face (within 30° of vertical)
 const OBLIQUE_SHARE = 0.1;         // more than this share of the upright faces neither along nor across the main face → not a straight wall
 
 export class Measure {
   constructor() {
-    this.tris = 0; this.surface = 0; this.vol = 0; this.open = 0; this.plan = 0; this.slope = 0;
+    this.tris = 0; this.surface = 0; this.vol = 0; this.open = 0; this.plan = 0; this.slope = 0; this.steepPlan = 0; this.steepSlope = 0;
     this.min = [Infinity, Infinity, Infinity]; this.max = [-Infinity, -Infinity, -Infinity];
     this.cxx = 0; this.cxz = 0; this.czz = 0;            // area-weighted covariance of the upright faces' horizontal normals
     this.up = [];                                        // upright faces: hx, hz (unit horizontal normal × its length), area
@@ -73,6 +75,7 @@ export class Measure {
       this.surface += A;
       vol += (ax * (by * cz - bz * cy) + ay * (bz * cx - bx * cz) + az * (bx * cy - by * cx)) / 6;
       if (uy1 > UP_COS) { this.plan += A * uy1; this.slope += A; }
+      if (uy1 > LOOKS_UP) { this.steepPlan += A * uy1; this.steepSlope += A; }
       if (Math.abs(uy1) < UPRIGHT) {
         const h = Math.hypot(ux1, uz1), hx = ux1 / h, hz = uz1 / h;
         this.cxx += A * hx * hx; this.cxz += A * hx * hz; this.czz += A * hz * hz;
@@ -136,7 +139,7 @@ export class Measure {
     return {
       tris: this.tris, bbox: { min: [...this.min], max: [...this.max] },
       surface: this.surface, volume: this.open ? null : this.vol, open: this.open,
-      plan: this.plan, slope: this.slope, side, sideExact,
+      plan: this.plan, slope: this.slope, steep: { plan: this.steepPlan, slope: this.steepSlope }, side, sideExact,
       run: rmax - rmin, thick: tmax - tmin, height: this.max[1] - this.min[1], long: lmax - lmin,
     };
   }
