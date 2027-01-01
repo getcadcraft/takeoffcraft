@@ -56,7 +56,7 @@ For a layer, the area is the wall's own face (or the floor's or roof's plan or s
 | Rooms | count, floor area, volume |
 | Doors, windows and everything else | count |
 
-Where the model's author stated a quantity in the file, that number is used. Otherwise the number is measured from the element's shape. Each quantity keeps a note that says which, and how many elements gave a number.
+Where the model's author stated a quantity in the file, that number is used, in the unit the quantity names itself or else the project's. Otherwise, or when its unit cannot be read, the number is measured from the element's shape. Each quantity keeps a note that says which, and how many elements gave a number.
 
 :::note
 A wall's length measured from its shape runs end to end, so two walls that overlap at a corner both include the corner. A volume needs a closed shape: an element whose shape is not closed is counted and gives no volume. A curved or cornered wall element is measured as half of all its upright faces, and its note says so.

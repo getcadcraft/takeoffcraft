@@ -141,11 +141,11 @@ export function mountModelPanel(root, host) {
 
   function cell(r, k) {
     if (!r.kinds.includes(k)) return el('td', {}, '');
-    const a = r.q[k];
-    if (!a.counted) return el('td', { title: t('mt.cell.none') }, '—');
+    const a = r.q[k], unread = a.unread ? [t('mt.note.unit', { n: a.unread })] : [];
+    if (!a.counted) return el('td', { title: [t('mt.cell.none'), ...unread].join(' ') }, '—');
     const [unit, f] = KIND_UNITS[state.units][k];
     const text = fmt(a.sum * f) + ' ' + unit;
-    const why = [];
+    const why = unread;
     if (Math.min(a.counted, r.count) < r.count) why.push(t('mt.note.some', { n: Math.min(a.counted, r.count), of: r.count }));
     if (a.rough) why.push(t('mt.note.rough', { n: a.rough }));
     if (a.layered) why.push(t('mt.note.layer', { n: a.layered }));

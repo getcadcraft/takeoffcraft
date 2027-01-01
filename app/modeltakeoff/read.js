@@ -14,9 +14,10 @@
  *               capped (bool: the mesh is only the box, the budget was spent), bbox: [x0, y0, z0, x1, y1, z1] in the drawing's metres (Y up), mesh: { v (Float32Array, x y z nx ny nz per vertex), i (Uint32Array) } or null }
  * (0.11 MT.3/MT.4: the mesh is kept so the model can be drawn and an element clicked; past `meshBudget` triangles an element keeps only its box.)
  *   each q.<kind> = { v (SI: m, m², m³), from: 'file' | 'shape', exact (bool), curve (true: from the true circle, not the facets) } or null
- *   when the element has no such number.
+ *   when the element has no such number. `unread` (only when there are any) = the kinds the file also states in a unit that cannot be read: never used.
  *
- * Where a number comes from: the file's own quantity set first (IfcElementQuantity: Net before Gross), as the model's author stated it; else the
+ * Where a number comes from: the file's own quantity set first (IfcElementQuantity: Net before Gross), as the model's author stated it, in the unit
+ * the quantity names itself or else the project's; else the
  * element's shape, measured by measure.js. `box` marks an element whose shape is only a placeholder box (the lab's .rvt reader writes
  * BodySource = a bounding box when it could not decode the shape): it is counted, and its lengths, areas and volumes are left out, never guessed.
  */
@@ -60,6 +61,7 @@ const STATED = {
   plan: [['AreaValue', ['NetFloorArea', 'NetArea', 'NetFootprintArea', 'GrossFloorArea', 'GrossArea', 'GrossFootprintArea', 'ProjectedArea']]],
   volume: [['VolumeValue', ['NetVolume', 'GrossVolume']]],
 };
+const MEASURE = { LengthValue: 'length', AreaValue: 'area', VolumeValue: 'volume' };
 
 /** Triangles kept for drawing (24 bytes a vertex): past this, the rest of the elements keep only their bounding box. */
 export const MESH_BUDGET = 1500000;
@@ -140,6 +142,8 @@ export async function readModel(WebIFC, bytes, { onProgress = () => {}, manifold
     const schema = api.GetModelSchema(mid);
     const booleans = api.booleans !== false;          // false: openings were not cut out of their walls (no boolean library on this page)
     const scale = unitScales(api, mid);
+    /** SI per one of a stated quantity (a line of the file): in the unit it names itself, else in the project's. null: it names one that cannot be read. */
+    const siOf = (q, field) => { const own = api.geometry(mid).g.quantityUnit(q.expressID, MEASURE[field]); return own === undefined ? scale[MEASURE[field]] : own; };
     const notes = [];
 
     // project + who wrote the file
@@ -213,7 +217,7 @@ export async function readModel(WebIFC, bytes, { onProgress = () => {}, manifold
       let type = '';
       try { const types = await api.properties.getTypeProperties(mid, id, false); if (types && types[0]) type = text(types[0].Name); } catch (e) { /* no type */ }
       if (!type) type = isSpace ? text(line?.LongName) || text(line?.Name) : text(line?.ObjectType);
-      const stated = {};
+      const stated = {}, unread = new Set();
       let box = false, qWidth = null, qHeight = null;
       try {
         for (const s of (await api.properties.getPropertySets(mid, id, true)) || []) {
@@ -224,15 +228,17 @@ export async function readModel(WebIFC, bytes, { onProgress = () => {}, manifold
           for (const q of s?.Quantities || []) {
             if (!q) continue;
             const name = text(q.Name);
-            if (name === 'Width' && num(q.LengthValue) > 0) qWidth = num(q.LengthValue) * scale.length;
-            if (name === 'Height' && num(q.LengthValue) > 0) qHeight = num(q.LengthValue) * scale.length;
+            if (name === 'Width' && num(q.LengthValue) > 0) qWidth = num(q.LengthValue) * siOf(q, 'LengthValue') || qWidth;
+            if (name === 'Height' && num(q.LengthValue) > 0) qHeight = num(q.LengthValue) * siOf(q, 'LengthValue') || qHeight;
             for (const [kind, rules] of Object.entries(STATED)) {
               for (const [field, names] of rules) {
                 const rank = names.indexOf(name);
                 if (rank < 0 || q[field] === undefined || q[field] === null) continue;
                 const v = num(q[field]);
                 if (v === null || v < 0) continue;
-                if (!stated[kind] || rank < stated[kind].rank) stated[kind] = { rank, v: v * (field === 'LengthValue' ? scale.length : field === 'AreaValue' ? scale.area : scale.volume) };
+                const one = siOf(q, field);
+                if (one === null) { unread.add(kind); continue; }
+                if (!stated[kind] || rank < stated[kind].rank) stated[kind] = { rank, v: v * one };
               }
             }
           }
@@ -266,7 +272,7 @@ export async function readModel(WebIFC, bytes, { onProgress = () => {}, manifold
       }
       const d = drawn.get(id);
       const bbox = d && Number.isFinite(d.box[0]) ? d.box : null;
-      elements.push({ id, guid: text(line?.GlobalId), cls, name: text(line?.Name), type, storey: storeyOf.get(id) || '', box, m, q, open: m.open,
+      elements.push({ id, guid: text(line?.GlobalId), cls, name: text(line?.Name), type, storey: storeyOf.get(id) || '', box, m, q, ...(unread.size ? { unread: [...unread] } : {}), open: m.open,
         materials: mats.materials, layers: mats.layers, size, bbox, mesh: keepMesh && d ? joinChunks(d.chunks, bbox) : null, capped: !!(keepMesh && d && !d.chunks.length) });
       if (++n % 200 === 0) onProgress(n, measures.size);
     }

@@ -9,6 +9,7 @@
  *   const g = new GeoCtx(file)
  *   g.t(id) 'IFCWALL'   g.a(id, 'Name') raw   g.num(v)   g.ref(v)   g.refs(v)   g.str(v)   g.isA(id, 'IFCPROFILEDEF')
  *   g.lengthUnit  metres per file length unit      g.angleUnit  radians per file plane angle unit
+ *   g.quantityUnit(id, 'area')  the unit an IfcPhysicalSimpleQuantity names itself: SI per one of it | undefined (the project's counts) | null (cannot be read)
  *   g.placement(id)  world matrix of an IfcObjectPlacement (cached; IFC4X3 IfcLinearPlacement through geo-align.js)
  *   g.axis2(id) / g.axis2d(id) / g.operator(id)    matrices of the placement entities
  *   g.note(text)  a note for the report (each text once)
@@ -62,13 +63,15 @@ export class GeoCtx {
   units() {
     this.lengthUnit = 1;      // metres per file unit (IFC's default length unit is the metre)
     this.angleUnit = 1;       // radians per file unit (IFC's default plane angle unit is the radian)
+    this.projectUnits = [];   // the ids of the project's units
     const f = this.f;
     let ua = null;
     const proj = f.ofType('IFCPROJECT', true)[0] ?? f.ofType('IFCCONTEXT', true)[0];
     if (proj !== undefined) ua = this.ref(this.a(proj, 'UnitsInContext'));
     if (ua === null) ua = f.ofType('IFCUNITASSIGNMENT')[0] ?? null;
     if (ua === null) return;
-    for (const u of this.refs(this.a(ua, 'Units'))) {
+    this.projectUnits = this.refs(this.a(ua, 'Units'));
+    for (const u of this.projectUnits) {
       const kind = this.enm(this.a(u, 'UnitType'));
       if (kind === 'LENGTHUNIT') this.lengthUnit = this.unitFactor(u, 'METRE') ?? 1;
       if (kind === 'PLANEANGLEUNIT') this.angleUnit = this.unitFactor(u, 'RADIAN') ?? 1;
@@ -96,6 +99,27 @@ export class GeoCtx {
       if (n.includes('FOOT') || n.includes('FEET')) return 0.3048;
     }
     return null;
+  }
+
+  /**
+   * SI per one of the unit a quantity names itself (IfcPhysicalSimpleQuantity.Unit), `measure` = 'length' | 'area' | 'volume' | 'mass'. → undefined when
+   * the project's unit counts (it names none, or that one and only unitFactor() can make something of it), null when it names one that cannot be
+   * read as a unit of that measure. Nothing is assumed here, where unitFactor() falls back on 1 or on the unit's name.
+   */
+  quantityUnit(id, measure) {
+    const own = this.a(id, 'Unit');
+    if (own === null || own === undefined) return undefined;
+    const [type, name, si] = SI_OF[measure];
+    const factor = (u, depth) => {
+      if (u === null || depth > 8 || this.enm(this.a(u, 'UnitType')) !== type) return null;
+      if (this.t(u) === 'IFCSIUNIT') return this.enm(this.a(u, 'Name')) === name ? this.unitFactor(u, name) * si : null;
+      const m = this.t(u) === 'IFCCONVERSIONBASEDUNIT' ? this.ref(this.a(u, 'ConversionFactor')) : null;
+      const v = m === null ? null : this.num(this.a(m, 'ValueComponent'));
+      const one = Number.isFinite(v) && v > 0 ? factor(this.ref(this.a(m, 'UnitComponent')), depth + 1) : null;
+      return one === null ? null : v * one;
+    };
+    const u = this.ref(own);
+    return factor(u, 0) ?? (this.projectUnits.includes(u) ? undefined : null);
   }
 
   // ---- points and directions ----
@@ -291,3 +315,5 @@ export function firstProjAxis(z, x) {
 }
 
 const PREFIX = { EXA: 1e18, PETA: 1e15, TERA: 1e12, GIGA: 1e9, MEGA: 1e6, KILO: 1e3, HECTO: 1e2, DECA: 1e1, DECI: 1e-1, CENTI: 1e-2, MILLI: 1e-3, MICRO: 1e-6, NANO: 1e-9, PICO: 1e-12, FEMTO: 1e-15, ATTO: 1e-18 };
+/** The SI unit of each measure a quantity can have: [IfcUnitEnum, IfcSIUnitName, kg, m, m² or m³ in one]. */
+const SI_OF = { length: ['LENGTHUNIT', 'METRE', 1], area: ['AREAUNIT', 'SQUARE_METRE', 1], volume: ['VOLUMEUNIT', 'CUBIC_METRE', 1], mass: ['MASSUNIT', 'GRAM', 1e-3] };

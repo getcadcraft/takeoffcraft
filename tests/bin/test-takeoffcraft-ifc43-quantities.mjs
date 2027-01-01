@@ -58,6 +58,8 @@ function ifc(units, elements, { use = units.map((_, i) => i), cube = null } = {}
   return new TextEncoder().encode("ISO-10303-21;\nHEADER;\nFILE_DESCRIPTION((''),'2;1');\nFILE_NAME('a.ifc','',(''),(''),'','','');\nFILE_SCHEMA(('IFC4X3_ADD2'));\nENDSEC;\nDATA;\n" + lines.join('\n') + '\nENDSEC;\nEND-ISO-10303-21;\n');
 }
 const read = (bytes) => I43.read43(IfcFile.open(bytes));
+/** The volumes left out, each with its label, name, count and total (what else leftOut() says is in test-takeoffcraft-ifc43-own-units.mjs). */
+const otherVolumes = (r) => I43.leftOut?.(r).filter((x) => x.why === 'name' && x.unit === 'm³').map(({ label, name, count, of, value }) => ({ label, name, count, of, volume: value }));
 /** The items a takeoff holds after the file is opened: { name: 'quantity unit' }. */
 const opened = (t, bytes) => {
   importQuantities(t, readQuantities(I43.quantitiesFile(read(bytes), { project: 'road', app: 'IFC' })));
@@ -103,17 +105,18 @@ for (const [p, n] of Object.entries(POWER)) {
   ok(items['Kerb: volume'] === '7.5 m³' && items['Kerb: length'] === '200 m', 'a volume the file calls Volume is brought in', items);
   ok(items['Course: volume'] === '10 m³', 'GrossVolume still goes before Volume', items);
   ok(items['Earthworks Fill: volume'] === '40 m³' && !('Earthworks Cut (cut): volume' in items), 'no other name is taken for the volume', items);
-  const left = I43.otherVolumes?.(read(bytes));
+  const left = otherVolumes(read(bytes));
   ok(JSON.stringify(left) === JSON.stringify([
     { label: 'Earthworks Cut (cut)', name: 'UndisturbedVolume', count: 2, of: 3, volume: 1000 },
     { label: 'Earthworks Cut (cut)', name: 'LooseVolume', count: 1, of: 3, volume: 1020 },
     { label: 'Earthworks Fill', name: 'CompactedVolume', count: 1, of: 1, volume: 38 },
   ]), 'the volumes left out, with their names and totals', left);
-  const mm = I43.otherVolumes?.(read(ifc(prefixed('MILLI'), [['IFCEARTHWORKSCUT', 'CUT', { UndisturbedVolume: 8.5e11 }]])));
+  const mm = otherVolumes(read(ifc(prefixed('MILLI'), [['IFCEARTHWORKSCUT', 'CUT', { UndisturbedVolume: 8.5e11 }]])));
   ok(mm?.length === 1 && mm[0].volume === 850, 'their totals are in m³ too', mm);
-  const twice = I43.otherVolumes?.({ elements: [{ cls: 'IfcEarthworksCut', predefined: null, quantities: { 'A.LooseVolume': { kind: 'volume', value: 5 }, 'B.LooseVolume': { kind: 'volume', value: 5 } } }] });
+  const loose = { part: '', name: 'LooseVolume', kind: 'volume', value: 5 };
+  const twice = otherVolumes({ elements: [{ cls: 'IfcEarthworksCut', predefined: null, quantities: {}, stated: [{ set: 1, ...loose }, { set: 2, ...loose }] }] });
   ok(twice?.length === 1 && twice[0].volume === 5 && twice[0].count === 1, 'a volume stated in two sets of one element counts once', twice);
-  ok(I43.otherVolumes?.(read(ifc(METERS, [['IFCPAVEMENT', '', { NetVolume: 1, GrossVolume: 2 }]]))).length === 0, 'nothing to list when every volume has a name that is taken');
+  ok(otherVolumes(read(ifc(METERS, [['IFCPAVEMENT', '', { NetVolume: 1, GrossVolume: 2 }]])))?.length === 0, 'nothing to list when every volume has a name that is taken');
 }
 
 // a takeoff that already holds the wrong figures: opening the file again puts them right, and adds nothing
@@ -151,7 +154,7 @@ for (const [p, n] of Object.entries(POWER)) {
   for (let i = 0; i < 200 && !root.kids.length; i++) await new Promise((r) => setTimeout(r, 10));
   const dlg = root.kids[0];
   ok(dlg?.open && busy === null && model.state.items.some((i) => i.name === 'Earthworks Cut (cut): count' && i.qty === 2), 'the dialog opens once the items are in', said);
-  ok(dlg?.textContent.includes('cut.ifc states these volumes'), 'it names the file', dlg?.textContent);
+  ok(dlg?.textContent.includes('cut.ifc also states these quantities'), 'it names the file', dlg?.textContent);
   const lines = find(dlg, 'li').map((n) => n.textContent);
   ok(lines.join('; ') === 'Earthworks Cut (cut): UndisturbedVolume 1,000.00 m³ (elements: 2 of 2); Earthworks Cut (cut): LooseVolume 1,020.00 m³ (elements: 1 of 2)', 'it lists each volume with its total', lines);
   dlg?.close();

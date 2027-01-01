@@ -12,7 +12,8 @@
  *             q: { <kind>: { sum (SI), counted, file, shape, rough } } }
  *       layered = how many of those came from a layer's thickness (not the element's own volume);
  *       counted = elements that gave a number; file / shape = how many of those the file stated / the shape gave; rough = how many were measured
- *       as "half the upright faces" (curved or cornered: see measure.js). A box (read.js) is counted in `count` and `boxes` and gives no number.
+ *       as "half the upright faces" (curved or cornered: see measure.js). A box (read.js) is counted in `count` and `boxes` and gives no number;
+ *       unread = how many state one in a unit that cannot be read (read.js): that amount is not in `sum`.
  *   quantityItems(rows, { t, units: 'imperial' | 'metric', pick: Set<row id> | null }) → [{ key, name, unit, qty, note }]   (fixedqty.js items)
  *   quantitiesFile(rows, { t, units, pick, project, app, made }) → a 'cadcraft-quantities' document
  *   rowsCsv(rows, { t, units }) → CSV text of the rows · openingsSchedule(model) → [{ kind, cls, type, storey, size, count }] · openingsCsv(list, { t, units })
@@ -91,7 +92,7 @@ export function groupRows(model, { by = 'type' } = {}) {
         const kinds = KINDS_OF[group] || [];
         r = { id: 'mt:' + (slug(head.replace(/^Ifc/, ''), 14) || 'x') + ':' + (slug([type, level, size ? mmOf(size.w) + 'x' + mmOf(size.h) : ''].filter(Boolean).join(' '), 30) || 'all') + ':' + fnv(ident, 0x811c9dc5) + fnv(ident, 0x9e3779b9).slice(0, 4),
           ids: [], group, other: group === 'other' ? e.cls : '', cls: [], type, storey: level, size, layer: 0, count: 0, boxes: 0, open: 0, kinds,
-          q: Object.fromEntries(kinds.map((k) => [k, { sum: 0, counted: 0, file: 0, shape: 0, rough: 0, layered: 0, curve: 0 }])) };
+          q: Object.fromEntries(kinds.map((k) => [k, { sum: 0, counted: 0, file: 0, shape: 0, rough: 0, layered: 0, curve: 0, unread: 0 }])) };
         rows.set(ident, r);
       }
       if (!r.cls.includes(e.cls)) r.cls.push(e.cls);
@@ -101,6 +102,7 @@ export function groupRows(model, { by = 'type' } = {}) {
       const face = part.layer ? (LAYERED[group].map((k) => e.q[k]).find(Boolean) || null) : null;
       for (const k of r.kinds) {
         let v = e.q[k];
+        if (e.unread?.includes(k) && !(part.layer && k === 'volume')) r.q[k].unread = Math.min(r.q[k].unread + 1, r.count);
         if (part.layer && k === 'volume') v = face && part.layer.thickness > 0 ? { v: face.v * part.layer.thickness, from: 'shape', exact: true, layer: true } : null;
         if (!v) continue;
         const a = r.q[k];
@@ -157,6 +159,7 @@ export function quantityItems(rows, { t, units = 'imperial', pick = null } = {})
       const parts = [have === r.count ? t('mt.note.all', { n: r.count }) : t('mt.note.some', { n: have, of: r.count })];
       if (a.file && a.shape) parts.push(t('mt.note.mixed', { file: a.file, shape: a.shape }));
       else parts.push(t(a.file ? 'mt.note.file' : 'mt.note.shape'));
+      if (a.unread) parts.push(t('mt.note.unit', { n: a.unread }));
       if (a.rough) parts.push(t('mt.note.rough', { n: a.rough }));
       if (a.curve) parts.push(t('mt.note.curve', { n: a.curve }));
       if (a.layered) parts.push(t('mt.note.layer', { n: a.layered }));
