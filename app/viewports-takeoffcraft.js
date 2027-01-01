@@ -151,7 +151,7 @@ export function createViewports({ stage, base, over, view, t = (k) => k }) {
       stage.classList.remove('tc-mv');
       for (const n of [base, over]) for (const k of SIDES) n.style.removeProperty(k);
       view.resize();
-      if (home && view.info === home.ref) { view.z = home.z; view.ox = home.ox; view.oy = home.oy; view.invalidate(true); } else if (view.info) view.fit('page');
+      if (home && view.info === home.key) { view.z = home.z; view.ox = home.ox; view.oy = home.oy; view.invalidate(true); } else if (view.info) view.fit('page');
       home = null;
     }
   }
