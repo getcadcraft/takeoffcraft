@@ -28,7 +28,7 @@ class Node {
   closest() { return null; }
   getContext() { return this.pen; }
   getBoundingClientRect() {   // a canvas fills the stage until it is given a pane's size
-    const px = (v, whole) => (v ? parseFloat(v) : whole), width = px(this.style.width, W), height = px(this.style.height, H), left = px(this.style.left, 0), top = px(this.style.top, 0);
+    const px = (k, none) => parseFloat(this.style[k] ?? none), [left, top, width, height] = [px('left', 0), px('top', 0), px('width', W), px('height', H)];
     return { left, top, width, height, right: left + width, bottom: top + height };
   }
 }
@@ -96,7 +96,7 @@ const whole = ({ width, height }) => { const z = Math.min((W - 32) / width, (H -
   panes.set('four'); view.setPage(PAGE, PLAN); panes.set('single');
   ok(near(view.view, whole(PLAN)), 'a sheet opened in Multi-view is shown whole', view.view);
   panes.set('four'); view.clear(); panes.set('single');
-  ok(view.info === null, 'no sheet left: nothing to bring back');
+  ok(!view.page && panes.count === 1, 'no sheet left: nothing to bring back');
 }
 
 console.log(`test-takeoffcraft-multi-view-back: ${pass} passed, ${fail} failed`);
