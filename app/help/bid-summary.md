@@ -36,7 +36,9 @@ Fill in what the proposal should say:
 - **Project** (the takeoff's name when empty), **To** (the client) and **From** (your company).
 - **Inclusions** and **Exclusions**: one per line; a leading dash or bullet is fine.
 - **Terms**: free text, such as "Valid for 30 days."
-- **List the items and quantities**: the scope, item by item, with quantities and no prices. Untick it for a lump-sum proposal.
+- **List the items and quantities**: the scope, item by item, with quantities and no prices. [Typed quantities](topic:create-items#typed-quantities-no-drawing) and counts that came from a file are in it like what you measured. Untick it for a lump-sum proposal.
+
+**Project** holds up to 200 characters, **To** and **From** 400 each, and **Inclusions**, **Exclusions** and **Terms** 4,000 each. A longer text is never cut: a message under the box says how long it is, and until you shorten it, it is not saved and no proposal is made. Send longer conditions as a document of their own, and name it under **Terms**.
 
 Choose {{ui:Proposal PDF}}. The PDF (`<takeoff> - proposal.pdf`) has the date, the price block with each markup and the bid, the alternates, the scope, the inclusions and exclusions, the terms, and lines to sign and date. If some quantities could not be measured (a sheet without a scale), it says so under the price.
 
@@ -46,4 +48,6 @@ Once the takeoff has a bid summary, the CSV ends with it and the workbook gets a
 
 ## In older versions
 
-TakeoffCraft 0.17 and earlier keep two decimals. A takeoff with a sales tax of 8.875% opens there with 8.88%, so its bid is a little different, and a takeoff saved there keeps 8.88%. Percents with up to two decimals are the same in every version.
+TakeoffCraft 0.17 and earlier cut a proposal text that was too long without saying so: if the **Terms** of a takeoff saved there stop in the middle of a sentence, type the rest again. Their **Scope** leaves out typed quantities and counts that came from a file.
+
+They also keep two decimals of a percent. A takeoff with a sales tax of 8.875% opens there with 8.88%, so its bid is a little different, and a takeoff saved there keeps 8.88%. Percents with up to two decimals are the same in every version.

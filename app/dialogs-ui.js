@@ -7,7 +7,7 @@
 import { t } from './i18n.js';
 import { el, ask, safeName, icon } from './ui-util.js';
 import * as U from './units.js';
-import { bidSummary, proposalPdf, markupPct4, pctLabel } from './bid.js';
+import { bidSummary, proposalPdf, markupPct4, pctLabel, longText } from './bid.js';
 import { alternates, baseEstimate } from './model.js';
 import { createBidsUi } from './bids-ui.js';
 import { divisionTitle, signoffNote } from './export.js';
@@ -41,13 +41,26 @@ export function mountDialogs(ctx) {
       n.addEventListener('keydown', (e) => { if (e.key === 'Enter') { e.preventDefault(); taken = null; n.dispatchEvent(new Event('change')); } });   // Enter: take it, don't make the PDF
       return n;
     };
+    const texts = [];                                           // the proposal's text boxes: { n, long(key) → why its text cannot be kept, or '' }
     const textIn = (k, area = false, rows = 3) => {
       const n = area ? el('textarea', { className: 'tc-input', id: 'tc-bid-' + k, rows, dataset: { bid: k }, placeholder: t('bid.f.' + k + '.ph') }) : el('input', { type: 'text', className: 'tc-input', id: 'tc-bid-' + k, dataset: { bid: k }, placeholder: t('bid.f.' + k + '.ph') });
       n.value = b[k];
-      n.addEventListener('change', () => { model.setBid({ [k]: n.value }); });
+      const long = (key = 'bid.text.long') => { const r = longText(k, n.value); return r ? t(key, { field: t('bid.f.' + k), max: U.fixed(r.max, 0), n: U.fixed(r.n, 0) }) : ''; };
+      const note = el('p', { className: 'tc-ask-err span', id: 'tc-bid-' + k + '-note', role: 'status', hidden: true, dataset: { bidNote: k } });
+      const check = () => {                                     // a text that is too long is refused and stays in the box: never stored without its end
+        const why = long();
+        note.textContent = why; note.hidden = !why;
+        if (why) { n.classList.add('is-invalid'); n.setAttribute('aria-invalid', 'true'); } else { n.classList.remove('is-invalid'); n.setAttribute('aria-invalid', 'false'); }
+        return !why;
+      };
+      n.setAttribute('aria-describedby', note.id);
+      n.addEventListener('input', check);
+      n.addEventListener('change', () => { if (check()) model.setBid({ [k]: n.value }); });
       if (!area) n.addEventListener('keydown', (e) => { if (e.key === 'Enter') { e.preventDefault(); n.dispatchEvent(new Event('change')); } });
-      return n;
+      texts.push({ n, long });
+      return [n, note];
     };
+    const tooLong = (key) => texts.map((x) => x.long(key)).filter(Boolean).join(' ');
     const msg = el('p', { className: 'tc-lib-msg', role: 'status' });
     const say = (s2) => { msg.textContent = s2; };
     const table = el('table', { className: 'tc-bid-sum', dataset: { bidSum: '' } });
@@ -60,7 +73,7 @@ export function mountDialogs(ctx) {
     draw();
     const items = el('input', { type: 'checkbox', id: 'tc-bid-items', checked: b.items, dataset: { bid: 'items' } });
     items.addEventListener('change', () => model.setBid({ items: items.checked }));
-    const f = (k, input) => [el('label', { for: input.id }, t('bid.f.' + k)), input];
+    const f = (k, input) => { const row = [input].flat(); return [el('label', { for: row[0].id }, t('bid.f.' + k)), ...row]; };
     const asked = ask(root, {
       title: t('bid.h'), text: t('bid.text'),
       body: el('div', { className: 'tc-bid' },
@@ -71,10 +84,13 @@ export function mountDialogs(ctx) {
         el('label', { className: 'tc-check' }, items, ' ' + t('bid.f.items'))),
       buttons: [['cancel', t('btn.close'), 'btn-line'], ['ok', t('bid.pdf.btn'), 'btn-plot']],
       focus: '#tc-bid-overhead',
+      onOk: () => { texts.find((x) => x.long())?.n.focus(); return tooLong(); },
     });
-    root.querySelector('dialog.tc-dialog[open]')?.classList.add('is-wide');
+    const dlg = root.querySelector('dialog.tc-dialog[open]');
+    dlg?.classList.add('is-wide');
+    dlg?.addEventListener('input', () => { const err = dlg.querySelector('[role="alert"]'); if (err) err.hidden = true; });   // why there is no PDF yet goes with the next edit
     const choice = await asked;
-    if (choice !== 'ok') return;
+    if (choice !== 'ok') { const left = tooLong('bid.text.left'); if (left) status(left, 12000); return; }
     for (const n of root.querySelectorAll('dialog [data-bid]')) n.dispatchEvent(new Event('change'));   // a field still being typed in
     try {
       const PDFLib = await import('pdf-lib');
