@@ -77,6 +77,8 @@ const FROM_FILE = 'Stated by the model.', FROM_SHAPE = 'Measured from the shape.
   ok(i['Roofs: A: plan area'].qty === 100 && !i['Roofs: A: plan area'].note.includes(FROM_FILE), 'the plan area comes from the pitch', i['Roofs: A: plan area']);
   ok(i['Roofs: A: roof surface'].qty === 115.47, 'and the surface from the file', i['Roofs: A: roof surface']);
   ok(m.elements[0].q.plan.from === 'shape' && m.elements[0].q.slope.from === 'file', 'each number says where it came from', m.elements[0].q);
+  const zero = (await model([{ cls: 'IFCROOF', sections: [plate(TAN30)], q: { NetArea: SURFACE, ProjectedArea: 0 } }])).elements[0].q;
+  ok(near(zero.plan.v, 100) && zero.plan.pitch, 'a ProjectedArea of 0 (not worked out by the program that wrote the file) is no plan area', zero.plan);
 }
 
 // what the shape alone does not get right: two layers drawn as two solids, a surface with a tenth out for skylights the shape does not show
@@ -109,9 +111,14 @@ const FROM_FILE = 'Stated by the model.', FROM_SHAPE = 'Measured from the shape.
   const m = await model([slab, { cls: 'IFCSLAB', type: 'FLOOR', name: 'B', sections: [plate(0)], q: { NetArea: 100 } }]);
   const i = items(m);
   ok(i['Floors and coverings: A: plan area'].qty === 100, 'a pitched slab: plan area', i['Floors and coverings: A: plan area']);
-  ok(i['Floors and coverings: A: sloped surface']?.qty === 115.47 && i['Floors and coverings: A: sloped surface'].note.includes(FROM_FILE), 'a pitched slab: sloped surface', Object.keys(i));
-  ok(i['Floors and coverings: B: plan area'].qty === 100 && i['Floors and coverings: B: plan area'].note.includes(FROM_FILE) && !('Floors and coverings: B: sloped surface' in i), 'a flat slab gets no such line', Object.keys(i));
+  ok(i['Floors and coverings: A: surface along the slope']?.qty === 115.47 && i['Floors and coverings: A: surface along the slope'].note.includes(FROM_FILE), 'a pitched slab: surface along the slope', Object.keys(i));
+  ok(i['Floors and coverings: B: plan area'].qty === 100 && i['Floors and coverings: B: plan area'].note.includes(FROM_FILE) && !('Floors and coverings: B: surface along the slope' in i), 'a flat slab gets no such line', Object.keys(i));
   ok(rowsCsv(groupRows(m), { t: I18N.t, units: 'metric' }).includes('A,,,1,,,100,115.47,20\r\n'), 'and the CSV has both', rowsCsv(groupRows(m), { t: I18N.t, units: 'metric' }));
+  // one row of flat, pitched and upright elements: the surface is all of it, 100 + 115.47 + 20, what the row stated as plan area before; in plan 100 + 100 + 20
+  const upright = { cls: 'IFCCOVERING', type: 'CLADDING', sections: [[[0, 0], [0.02, 0], [0.02, 2], [0, 2]]], q: { NetArea: 20 } };
+  const mixed = items(await model([slab, { cls: 'IFCSLAB', type: 'ROOF', sections: [plate(0)], q: { NetArea: 100 } }, upright]));
+  ok(mixed['Floors and coverings: A: surface along the slope'].qty === 235.47 && mixed['Floors and coverings: A: plan area'].qty === 220, 'flat and upright elements count in the surface of their row', mixed);
+  ok(mixed['Floors and coverings: A: surface along the slope'].note.startsWith('From all 3 elements.'), 'and its note counts them', mixed['Floors and coverings: A: surface along the slope']);
   // a takeoff that already holds the sloped area as plan area: opening the file again corrects that item and adds the surface
   const again = compare([{ name: 'Roof deck', unit: 'm²', qty: 115.47, origin: { app: 'Model', project: 'P', key: 'mt:floor:a:07f1334ad48f:plan' } }], quantitiesFile(groupRows(m), { t: I18N.t, units: 'metric', project: 'P' }));
   ok(again.changes.length === 1 && again.changes[0].from === 115.47 && again.changes[0].to === 100 && again.gone.length === 0, 'the same quantity is updated', again);
@@ -136,16 +143,16 @@ const FROM_FILE = 'Stated by the model.', FROM_SHAPE = 'Measured from the shape.
   const flat = items(await model([{ cls: 'IFCROOF', sections: [plate(0)], q: { NetArea: 90, GrossArea: 100, ProjectedArea: 100 } }]));
   ok(flat['Roofs: A: plan area'].qty === 90 && flat['Roofs: A: plan area'].note.includes(FROM_FILE), 'a flat roof: NetArea, openings out', flat['Roofs: A: plan area']);
   const falls = items(await model([{ cls: 'IFCSLAB', type: 'ROOF', sections: [plate(0.02)], q: { NetArea: 99 } }]));
-  ok(falls['Floors and coverings: A: plan area'].qty === 99 && !('Floors and coverings: A: sloped surface' in falls), 'a flat roof laid to falls of 2 in 100', falls);
+  ok(falls['Floors and coverings: A: plan area'].qty === 99 && !('Floors and coverings: A: surface along the slope' in falls), 'a flat roof laid to falls of 2 in 100', falls);
   const silent = items(await model([{ cls: 'IFCROOF', sections: [plate(TAN30)] }, { cls: 'IFCSLAB', type: 'ROOF', sections: [plate(TAN30)] }]));
   ok(silent['Roofs: A: plan area'].qty === 100 && silent['Roofs: A: roof surface'].qty === 115.47 && silent['Roofs: A: plan area'].note.includes(FROM_SHAPE), 'a file that states nothing is measured', silent['Roofs: A: plan area']);
-  ok(silent['Floors and coverings: A: plan area'].qty === 100 && !('Floors and coverings: A: sloped surface' in silent), 'and its slabs keep their lines', Object.keys(silent));
+  ok(silent['Floors and coverings: A: plan area'].qty === 100 && !('Floors and coverings: A: surface along the slope' in silent), 'and its slabs keep their lines', Object.keys(silent));
   const plan = items(await model([{ cls: 'IFCROOF', sections: [plate(TAN30)], q: { NetArea: 100 } }]));
   ok(plan['Roofs: A: plan area'].qty === 100 && plan['Roofs: A: plan area'].note.includes(FROM_FILE) && plan['Roofs: A: roof surface'].qty === 115.47, 'a NetArea that is the plan area stays the plan area', plan);
   const tile = items(await model([{ cls: 'IFCCOVERING', type: 'CLADDING', sections: [[[0, 0], [0.02, 0], [0.02, 2], [0, 2]]], q: { NetArea: 20 } }]));
-  ok(tile['Floors and coverings: A: plan area'].qty === 20 && !('Floors and coverings: A: sloped surface' in tile), 'tiles on a wall keep the stated area', tile);
+  ok(tile['Floors and coverings: A: plan area'].qty === 20 && !('Floors and coverings: A: surface along the slope' in tile), 'tiles on a wall keep the stated area', tile);
   const boards = items(await model([{ cls: 'IFCCOVERING', type: 'CLADDING', sections: [[[0, 0], [0.04, 0], [0.04, 1], [0.02, 1.02], [0.02, 2], [0, 2]]], q: { NetArea: 20 } }]));
-  ok(boards['Floors and coverings: A: plan area'].qty === 20 && !('Floors and coverings: A: sloped surface' in boards), 'and so does cladding with a sloping ledge', boards);
+  ok(boards['Floors and coverings: A: plan area'].qty === 20 && !('Floors and coverings: A: surface along the slope' in boards), 'and so does cladding with a sloping ledge', boards);
   const room = items(await model([{ cls: 'IFCSPACE', type: 'INTERNAL', sections: [[[0, 0], [10, 0], [10, 8], [0, 2.5]]], q: { NetArea: 105 } }]));
   ok(Object.entries(room).some(([k, v]) => k.startsWith('Rooms') && k.endsWith('plan area') && v.qty === 105), 'a room under a sloping ceiling keeps its stated floor area', room);
 }

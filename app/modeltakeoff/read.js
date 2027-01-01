@@ -14,8 +14,8 @@
  *               capped (bool: the mesh is only the box, the budget was spent), bbox: [x0, y0, z0, x1, y1, z1] in the drawing's metres (Y up), mesh: { v (Float32Array, x y z nx ny nz per vertex), i (Uint32Array) } or null }
  * (0.11 MT.3/MT.4: the mesh is kept so the model can be drawn and an element clicked; past `meshBudget` triangles an element keeps only its box.)
  *   each q.<kind> = { v (SI: m, m², m³), from: 'file' | 'shape', exact (bool), curve (true: from the true circle, not the facets),
- *   pitch (true: a plan area worked out from the stated surface, see slopeAreas) } or null when the element has no such number. q.slope of a slab,
- *   covering, plate or ramp is null when it lies flat: its plan area says it all.
+ *   pitch (true: a plan area worked out from the stated surface, see slopeAreas), along (true: a surface the file states along a slope) } or null when
+ *   the element has no such number. q.slope of a slab, covering, plate or ramp that does not lie on a slope is its q.plan: one area for both.
  *
  * Where a number comes from: the file's own quantity set first (IfcElementQuantity: Net before Gross), as the model's author stated it; else the
  * element's shape, measured by measure.js. `box` marks an element whose shape is only a placeholder box (the lab's .rvt reader writes
@@ -147,8 +147,8 @@ function slopeAreas(q, stated, shape) {
   if (slope < 0.5 * face || !(plan < 0.999 * slope)) return false;             // upright (cladding: only its edges look up), or flat
   const isPlan = (s) => Math.abs(face - s.plan) < Math.min(0.005 * s.plan, Math.abs(face - s.slope));
   if (!face || isPlan(shape) || isPlan(shape.steep)) return true;
-  q.slope = { v: face, from: 'file', exact: true };
-  q.plan = stated.seen ? { v: stated.seen.v, from: 'file', exact: true } : { v: face * plan / slope, from: 'shape', exact: true, pitch: true };
+  q.slope = { v: face, from: 'file', exact: true, along: true };
+  q.plan = stated.seen?.v > 0 ? { v: stated.seen.v, from: 'file', exact: true } : { v: face * plan / slope, from: 'shape', exact: true, pitch: true };
   return true;
 }
 
@@ -282,9 +282,10 @@ export async function readModel(WebIFC, bytes, { onProgress = () => {}, manifold
       const fine = !box && geo ? fineAreas(api, mid, geo, id) : null;
       for (const k of ['plan', 'side', 'slope']) if (fine?.[k] > 0 && q[k] && q[k].from !== 'file' && !(k === 'plan' && round?.plan > 0)) q[k] = { ...q[k], v: fine[k], curve: true };
       const group = groupOf(cls);
-      if (!box && (group === 'roof' || group === 'floor')) {
+      if (group === 'roof' || group === 'floor') {
         const shape = { plan: fine?.plan || m.plan, slope: fine?.slope || m.slope, steep: { plan: fine?.steepPlan || m.steep.plan, slope: fine?.steepSlope || m.steep.slope } };
-        if (!slopeAreas(q, stated, shape) && group === 'floor') q.slope = null;
+        const sloped = !box && slopeAreas(q, stated, shape);
+        if (!sloped && group === 'floor') q.slope = q.plan;
       }
       let mats = { materials: [], layers: [] };
       try { mats = materialsOf(mf, massoc, mtype, id, scale.length); } catch (e) { /* no materials */ }
