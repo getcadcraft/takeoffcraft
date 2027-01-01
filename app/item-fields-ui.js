@@ -7,7 +7,7 @@
 import * as U from './units.js';
 import { el } from './ui-util.js';
 import { t } from './i18n.js';
-import { TYPES, TYPE_LABELS, backouts, VARS } from './model.js';
+import { MARK_KINDS, TYPE_LABELS, backouts, VARS } from './model.js';
 import { originText } from './fixedqty.js';
 import { parse, evaluate } from './formula.js';
 
@@ -35,7 +35,7 @@ export function mountItemFields(ctx) {
   /** T8: the item's second conditions — a check box per other kind of mark, and its unit when on. */
   function condFields(it) {
     const box = el('div', { className: 'tc-also', role: 'group', 'aria-labelledby': 'tc-i-also-l' });
-    for (const k of TYPES.filter((x) => x !== it.type)) {
+    for (const k of MARK_KINDS.filter((x) => x !== it.type)) {
       const c = it.conds?.find((x) => x.kind === k);
       const n = c ? model.state.marks.filter((m) => m.item === it.id && m.kind === k).length : 0;
       const cb = el('input', { type: 'checkbox', id: 'tc-i-also-' + k, dataset: { field: 'cond:' + k }, checked: !!c, disabled: n > 0 });

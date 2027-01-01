@@ -347,10 +347,12 @@ export class Takeoff {
       Object.assign(it, next);
     });
   }
-  /** Turn a second condition (T8) on or off for an item; off fails while the item has marks of that kind. */
+  /** Turn a second condition (T8) on or off for an item; off fails while the item has marks of that kind. False, with no undo step,
+   *  when that changes nothing: a kind that is on already keeps its unit, waste and rates, and a typed quantity is not a kind of mark. */
   setCond(id, kind, on) {
     const it = this.item(id);
-    if (!it || kind === it.type) return false;
+    if (!it || (on && !normalCond({ kind }, it.type))) return false;
+    if (!!it.conds?.some((c) => c.kind === kind) === !!on) return false;
     const list = (it.conds || []).filter((c) => c.kind !== kind);
     if (on) list.push({ kind, unit: DEFAULT_UNIT[kind] });
     return this.updateItem(id, { conds: list }, t(on ? 'undo.cond.add' : 'undo.cond.remove'));
