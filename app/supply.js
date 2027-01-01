@@ -93,9 +93,11 @@ export function readSupplyRows(all) {
   if (col.name === undefined && col.sku === undefined) return { ok: false, error: msg('supply.err.noname') };
   if (col.stock === undefined && col.lead === undefined) return { ok: false, error: msg('supply.err.nostock') };
   const leadBare = /week|wk/i.test(head[col.lead] || '') ? 'week' : /month/i.test(head[col.lead] || '') ? 'month' : 'day';
-  const rows = [], warnings = [];
+  const rows = [], warnings = [], body = all.slice(hi + 1);
+  // An "Item #" column that only numbers the lines (1, 2, 3 …) has no SKUs in it, however far it counts.
+  const numbered = col.sku !== undefined && body.map((r) => clean(r[col.sku], 60)).filter(Boolean).every((no, i) => Number(no) === i + 1);
   let skipped = 0;
-  for (const r of all.slice(hi + 1)) {
+  for (const r of body) {
     if (!r.some((c) => c && c.trim())) continue;
     const g = (k) => (col[k] === undefined ? '' : r[col[k]] ?? '');
     const name = clean(g('name')), sku = clean(g('sku'), 60);
@@ -103,7 +105,7 @@ export function readSupplyRows(all) {
     const st = parseStock(g('stock')), ld = parseLead(g('lead'), leadBare);
     if (st.stock === null && st.inStock === null && ld.lead === null && !ld.backorder) { skipped++; continue; }
     if (rows.length >= 20000) { warnings.push(msg('supply.warn.limit')); break; }
-    rows.push({ name: name || sku, sku, unit: clean(g('unit'), 12), ...st, ...ld, price: col.price === undefined ? null : money(g('price')), supplier: clean(g('supplier'), 80), eta: clean(g('eta'), 40) });
+    rows.push({ name: name || sku, sku: numbered ? '' : sku, unit: clean(g('unit'), 12), ...st, ...ld, price: col.price === undefined ? null : money(g('price')), supplier: clean(g('supplier'), 80), eta: clean(g('eta'), 40) });
   }
   if (skipped) warnings.push(msg('supply.warn.skipped', { n: skipped }));
   if (!rows.length) return { ok: false, error: msg('supply.err.norows') };
@@ -140,18 +142,22 @@ export function needsOf(est) {
   return out;
 }
 
-const words = (k) => new Set(k.split(' ').filter(Boolean));
+/** The words of a name, each with how often it is there. */
+const words = (k) => { const m = new Map(); for (const w of k.split(' ')) if (w) m.set(w, (m.get(w) || 0) + 1); return m; };
 /** A name or SKU as it is written, less its case, accents, kind of dash and spacing (keyOf also drops the marks, which are part of a SKU: "A-1" is not "type A 1-hour"). */
 const written = (s) => String(s ?? '').normalize('NFKD').toLowerCase().replace(/[\u0300-\u036f]/g, '').replace(/[\u2010-\u2015\u2212]/g, '-').replace(/\s+/g, ' ').trim();
 /** What a name in the takeoff or the Library, and a supplier row, are compared by (worked out once: a file can hold 20,000 rows). */
 const wanted = (name) => { const key = keyOf(name); return { key, parts: words(key), text: written(name) }; };
+/** A number of fewer than five digits and no letter: in a name it is a size, a grade or a strength ("4", "3/4", "4000"), and in a list it is often only the number of the line. */
+const shortNumber = (s) => !s.match(/\p{L}/u) && s.replace(/\D/g, '').length < 5;
 const offered = (row) => {
   const key = keyOf(row.name), sku = written(row.sku).replace(/^[^\p{L}\p{N}]+|[^\p{L}\p{N}]+$/gu, ''), oneWord = sku === keyOf(sku) && !sku.includes(' ');
-  // Not looked for in a name: words ("Part" can be a column of names, and "Duplex outlet" is not the SKU of "Duplex outlet cover plate"), and what reads as a size there ("3/4", "1.5", "2-1").
-  const digits = sku.replace(/\D/g, '').length, not = oneWord ? !digits && sku === key : !digits || sku.includes(' ') || (digits < 5 && !sku.match(/\p{L}/u));
-  return { row, key, parts: words(key), sku: not ? '' : sku, oneWord };
+  // Not looked for in a name: a short number, and words ("Part" can be a column of names, and "Duplex outlet" is not the SKU of "Duplex outlet cover plate").
+  const digits = sku.match(/\d/), not = shortNumber(sku) || (oneWord ? !digits && sku === key : !digits || sku.includes(' '));
+  return { row, key, parts: words(key), number: shortNumber(written(row.name)), sku: not ? '' : sku, oneWord };
 };
-const allIn = (a, b) => { for (const x of a) if (!b.has(x)) return false; return true; };
+/** Is all of one name in the other, each word as often: "studs 3-5/8 in, 8 ft" has two 8s, so it is not in "studs 3-5/8 in, 9 ft". */
+const allIn = (a, b) => { for (const [w, n] of a) if (!(b.get(w) >= n)) return false; return true; };
 /** Is this SKU in the text, whole: "dws-114" is in "screw dws-114, coarse" and not in "screw dws-114-b" or "dws-1145". */
 function skuIn(text, sku) {
   for (let i = text.indexOf(sku); i >= 0; i = text.indexOf(sku, i + 1)) {
@@ -160,20 +166,22 @@ function skuIn(text, sku) {
   }
   return false;
 }
-/** How well a row fits a name: 4 the same name · 3 a SKU with marks in it ("DWS-114"), whole, in the name · 2 a SKU of letters and digits that is a word of the name · 1 one name inside the other (a similar name, never `exact`) · 0 not at all. */
+/** How well a row fits a name: 4 the same name · 3 a SKU with marks in it ("DWS-114"), whole, in the name · 2 a SKU of letters and digits that is a word of the name · 1 one name inside the other (a similar name, never `exact`; a row named with a short number only is in no other name) · 0 not at all. */
 const EXACT = 2;
 function rankOf(n, o) {
   if (o.key && o.key === n.key) return 4;
   if (o.sku && (o.oneWord ? n.parts.has(o.sku) : skuIn(n.text, o.sku))) return o.oneWord ? 2 : 3;
-  return o.key && n.key && (allIn(n.parts, o.parts) || allIn(o.parts, n.parts)) ? 1 : 0;
+  return o.key && n.key && !o.number && (allIn(n.parts, o.parts) || allIn(o.parts, n.parts)) ? 1 : 0;
 }
-/** The best of these rows (`offered`) for a name; `better(a, b)` picks between two that fit as well. */
-function bestRow(name, rows, better) {
+/** The best of these rows (`offered`) for what has this name and unit. Of rows that fit the name as well, one in the unit (or with none said) goes before one in another unit; `better(a, b)` picks between two that are equal in that too. */
+function bestRow({ name, unit }, rows, better) {
   const n = wanted(name);
   let best = null;
   for (const o of rows) {
     const rank = rankOf(n, o);
-    if (rank && (!best || rank > best.rank || (rank === best.rank && better(o.row, best.row)))) best = { row: o.row, rank };
+    if (!rank) continue;
+    const inUnit = sameUnit(unit, o.row.unit), ahead = best ? rank - best.rank || inUnit - best.inUnit : 1;
+    if (ahead > 0 || (ahead === 0 && better(o.row, best.row))) best = { row: o.row, rank, inUnit };
   }
   return best;
 }
@@ -214,7 +222,7 @@ export function check(est, supply) {
   const rows = [], unmatched = [];
   for (const n of needsOf(est)) {
     if (ignore.has(n.id)) continue;
-    const m = bestRow(n.name, all, betterRow);
+    const m = bestRow(n, all, betterRow);
     if (!m) { unmatched.push(n); continue; }
     const r = m.row;
     const base = { ...n, row: r, exact: m.rank >= EXACT, stock: r.stock, lead: r.lead, backorder: r.backorder, supplier: r.supplier || r.source, price: r.price };
@@ -252,14 +260,14 @@ export function problemsOf(res, { t = (k) => k, fmt = (n) => String(Math.round(n
  * said), or one whose SKU is in the entry's name, the entry's material rate becomes the supplier's price; labour, waste, height and assembly stay.
  * Components are not priced (a supplier lists products, not formulas). The entry's note says where the price came from. Nothing is changed that the file did not name.
  * → { lib (a new list), updated: [{ name, from, to, supplier, file, exact }], skipped: [{ name, why: 'noprice' | 'unit' | 'similar' }] }
- * `only` = 'exact' (what the Supply dialog asks for) leaves a similar-name match out. Only rows with a price are looked at, and the cheaper wins a tie.
+ * `only` = 'exact' (what the Supply dialog asks for) leaves a similar-name match out. Only rows with a price are looked at; of two that fit as well, one in the entry's unit goes first, then the cheaper.
  * Rates are in the model's units (1/10000 of a dollar).
  */
 export function libraryPrices(lib, supply, { only = 'any', at = new Date().toISOString().slice(0, 10) } = {}) {
   const all = (supply?.sources || []).flatMap((s) => s.rows.filter((r) => r.price !== null && r.price !== undefined).map((r) => offered({ ...r, file: s.name })));
   const updated = [], skipped = [];
   const out = (lib || []).map((e) => {
-    const m = bestRow(e.name, all, (a, b) => a.price < b.price);
+    const m = bestRow(e, all, (a, b) => a.price < b.price);
     if (!m) { skipped.push({ name: e.name, why: 'noprice' }); return e; }
     if (only === 'exact' && m.rank < EXACT) { skipped.push({ name: e.name, why: 'similar' }); return e; }
     if (!sameUnit(e.unit, m.row.unit)) { skipped.push({ name: e.name, why: 'unit' }); return e; }
