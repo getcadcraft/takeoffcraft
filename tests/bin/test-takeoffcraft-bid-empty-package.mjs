@@ -294,7 +294,7 @@ const note = (t) => E.estimateCsv(t.state).split('\r\n').find((l) => l.startsWit
   eq([total(t.state), moved(t.state), t.state.awards[0].items], [132000, undefined, [doors]], 'a new price without the windows: $170.00 + $650.00 + $500.00 = $1,320.00, nothing to check');
 }
 
-// ---- the file: one optional field ----
+// ---- what is saved, one optional field ----
 {
   const { t, windows, doors, bid } = glass();
   const json = JSON.parse(JSON.stringify(t.toJSON()));

@@ -27,8 +27,8 @@
  * drops out, except the items the bid leaves out, which stay at our own cost (the leveling's plugs). One subcontract row per
  * award carries the bid's amount. Choosing another bid, or none, is one undo step. `items` are the ids the bid was the price of when
  * it was chosen: the package's items without the ones it leaves out. An item among them that has another package now is priced there
- * while the bid's amount is unchanged, so it may be in the total twice. An optional field of the file: a file without it gets the
- * items of the package as it is opened, older builds ignore it.
+ * while the bid's amount is unchanged, so it may be in the total twice. The field is optional: an award read without it gets the items
+ * its package has then, and older builds ignore it.
  *
  *   applyAwards(state, est) → est with the awarded packages' rows at zero + a `kind: 'subcontract'` row each (`noItems`: its
  *                             package holds no item now; `moved`: [{ itemId, name, pkg }] the bid was chosen for these and
