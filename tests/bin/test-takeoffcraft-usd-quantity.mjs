@@ -5,14 +5,12 @@
  * reader. Figures worked out by hand at 1/4" = 1'-0" (18 PDF units to the foot).
  * Run: node bin/test-takeoffcraft-usd-quantity.mjs
  */
-import fs from 'node:fs';
 import path from 'node:path';
 import { fileURLToPath, pathToFileURL } from 'node:url';
 const REPO = path.resolve(path.dirname(fileURLToPath(import.meta.url)), '..');
 const APP = path.join(REPO, 'public_html/assets/apps/takeoffcraft/dev');
 const load = (f) => import(pathToFileURL(path.join(APP, f)).href);
-const M = await load('model.js'), S3 = await load('scene3d.js'), { checkUsd } = await load('usd-takeoffcraft.js'), USD = await load('usd/index.js'), I18N = await load('i18n.js');
-I18N.init({ strings: JSON.parse(fs.readFileSync(path.join(APP, 'lang/en.json'), 'utf8')) });
+const M = await load('model.js'), S3 = await load('scene3d.js'), { checkUsd } = await load('usd-takeoffcraft.js'), USD = await load('usd/index.js');
 let pass = 0, fail = 0;
 const eq = (a, b, m) => { if (Object.is(a, b) || JSON.stringify(a) === JSON.stringify(b)) pass++; else { fail++; console.log('FAIL ' + m + ' — got ' + JSON.stringify(a) + ', want ' + JSON.stringify(b)); } };
 
@@ -28,7 +26,7 @@ const takeoff = () => {
 };
 const PAGE = { width: 1296, height: 1728 };
 const scene = (t) => S3.buildScene(t.state, S0, PAGE);
-/** Every object of the written file: [[item, kind, quantity], …], in the order of the marks. */
+/** What the written USD says of each object, in the order of the marks: [[item, kind, quantity], …] */
 const written = (sc, format = 'usdz') => {
   const { data } = checkUsd(sc, { format, name: 'Test' });
   const bytes = typeof data === 'string' ? new TextEncoder().encode(data) : data;
