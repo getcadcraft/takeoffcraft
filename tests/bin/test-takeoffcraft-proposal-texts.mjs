@@ -4,7 +4,7 @@
  * The proposal says all that was typed and lists what the price covers. Terms, Inclusions and Exclusions over 4,000 characters
  * (To and From over 400, Project over 200) were cut when they were stored, without a word: the proposal and the saved file held
  * terms that stopped in the middle of a sentence. And Scope left out typed quantities and counts from a file, whose cost is in the
- * price. Checked here: the dialog's own code on stand-in page elements, the saved file, and the words of a PDF drawn by pdf-lib.
+ * price. Checked here: the dialog's own code on stand-in page elements, the saved file, and the words of the proposal, set in pdf-lib's own fonts.
  * Run: node bin/test-takeoffcraft-proposal-texts.mjs
  */
 import fs from 'node:fs';
@@ -64,12 +64,16 @@ function openDialog(model) {
   };
 }
 const saved = (model) => JSON.parse(JSON.stringify(model.toJSON()));
-/** The proposal PDF as it is drawn: [{ s, x, y, page }] in order, from pdf-lib's own pages and fonts. */
+/** The proposal's words as they are drawn: [{ s, x, y, page }] in order, measured with pdf-lib's own fonts. */
 async function drawn(model) {
-  const out = [], pages = [], P = PDFLib.PDFPage.prototype, was = P.drawText;
-  P.drawText = function (s, o) { if (!pages.includes(this)) pages.push(this); out.push({ s, x: o.x, y: o.y, page: pages.indexOf(this) }); return was.call(this, s, o); };
-  try { await proposalPdf(PDFLib, { state: model.state, est: baseEstimate(model.state), alts: alternates(model.state), date: new Date('2026-12-31T12:00:00Z') }); } finally { P.drawText = was; }
-  return out;
+  const out = [], real = await PDFLib.PDFDocument.create();
+  let pages = 0;
+  const doc = {
+    setTitle() {}, setCreator() {}, setProducer() {}, save: async () => null, embedFont: (name) => real.embedFont(name),
+    addPage() { const page = pages++; return { drawText: (words, o) => out.push({ s: words, x: o.x, y: o.y, page }), drawLine() {} }; },
+  };
+  await proposalPdf({ PDFDocument: { create: async () => doc }, StandardFonts: PDFLib.StandardFonts, rgb: PDFLib.rgb }, { state: model.state, est: baseEstimate(model.state), alts: alternates(model.state) });
+  return out.filter((w) => !w.s.startsWith('Page '));
 }
 /** The lines of one section: from its heading to the next one. */
 const section = (d, from, to) => d.slice(d.findIndex((w) => w.s === from) + 1, d.findIndex((w) => w.s === to));
@@ -152,10 +156,10 @@ for (const [k, max] of Object.entries(LIMITS)) {
   const model = job();
   model.setBid({ terms: clauses(4000), incl: 'TAPING AND FINISHING WITH ALL WORK '.repeat(114).trim(), excl: 'Paint', to: Array.from({ length: 130 }, (_, i) => i + 1).join('\n') });
   const d = await drawn(model);
-  eq(section(d, 'Terms', 'Acceptance').filter((w) => !/^Page \d+$/.test(w.s)).map((w) => w.s).join(' ').split(/\s+/), clauses(4000).split(/\s+/), 'the proposal has the terms to the last word');
-  const incl = section(d, 'Inclusions', 'Exclusions').filter((w) => w.s !== '•' && !/^Page \d+$/.test(w.s));
+  eq(section(d, 'Terms', 'Acceptance').map((w) => w.s).join(' ').split(/\s+/), clauses(4000).split(/\s+/), 'the proposal has the terms to the last word');
+  const incl = section(d, 'Inclusions', 'Exclusions').filter((w) => w.s !== '•');
   eq(incl.map((w) => w.s).join(' '), model.bid().incl, 'and a long inclusion in capitals, whole');
-  const low = d.filter((w) => w.y < 54 && !/^Page \d+$/.test(w.s));
+  const low = d.filter((w) => w.y < 54);
   eq(low.map((w) => w.s), [], 'nothing runs off the bottom of a page');
 }
 
