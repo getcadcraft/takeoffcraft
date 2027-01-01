@@ -8,6 +8,7 @@
  *   bidSummary(est, bid, alts)          → { lines: [{ key, label, pct?, cents }], total, alts: [{ name, alt, amount, withMarkup }] }
  *                                         pct: basis points, with two decimals when the percent has more than two
  *   proposalPdf(PDFLib, input)          → Promise<Uint8Array>   input = { state, est, alts, date, items? }
+ *   localDay(time)                      → '2026-12-30', the day a moment falls on where this computer is
  *
  * The summary, on the base bid's cost (est: model.baseEstimate):
  *   material + labor + labor burden (burden % × labor: payroll taxes, insurance; 0.5 TK.4) + chosen sub bids (0.7 B3) = cost
@@ -122,6 +123,15 @@ function wrap(str, font, size, w) {
   return out;
 }
 
+/**
+ * The day a moment (a Date or an ISO time) falls on, on this computer's calendar: '2026-12-30'. Not the first ten characters of the
+ * ISO time: those are the day in Greenwich, which is tomorrow in an American evening and yesterday in an Australian morning.
+ */
+export function localDay(time) {
+  const d = new Date(time), pad = (n, w = 2) => String(n).padStart(w, '0');
+  return pad(d.getFullYear(), 4) + '-' + pad(d.getMonth() + 1) + '-' + pad(d.getDate());
+}
+
 export async function proposalPdf(PDFLib, { state, est, alts = [], date = new Date(), items = null, notes = [] }) {   // notes (0.11 BK.144): lines under the price, e.g. who signed the estimate off or that nobody did
   const { PDFDocument, StandardFonts, rgb } = PDFLib;
   const b = normalBid(state.bid);
@@ -143,7 +153,7 @@ export async function proposalPdf(PDFLib, { state, est, alts = [], date = new Da
 
   // head
   textAt(t('bid.pdf.h'), M, 22, bold); y -= 30;
-  const when = date.toISOString().slice(0, 10);
+  const when = localDay(date);
   const meta = [[t('bid.pdf.project'), b.project || state.name || ''], [t('bid.pdf.to'), b.to], [t('bid.pdf.from'), b.by], [t('bid.pdf.date'), when]];
   for (const [k, v] of meta) {
     if (!v) continue;

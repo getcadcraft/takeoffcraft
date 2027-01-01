@@ -13,7 +13,7 @@ import { estimate, baseEstimate, alternates, quantities, sheetBreakdown, measure
 import { UNITS, formatFtIn, describeScale, roundTo, formatPitch, formatCents } from './units.js';
 import { estimateLayout } from './estimate-layout.js';   // 0.10 BK.149: the office standard's grouping, subtotals and heading case (nothing set = the export as it always was)
 import { t } from './i18n.js';
-import { bidSummary, bidUsed, normalBid, pctLabel } from './bid.js';
+import { bidSummary, bidUsed, normalBid, pctLabel, localDay } from './bid.js';
 import { originText } from './fixedqty.js';
 import { leveling } from './level.js';
 
@@ -76,7 +76,7 @@ function colCells(columns, r, state) {
 export function signoffNote(state, est = baseEstimate(state)) {
   const so = state.signoff && signoffHolds(state) ? state.signoff : null;
   if (!so) return t('signoff.unsigned');   // 0.11 BK.144: an output nobody signed off says so, every time (0.10 said it only when a rate was missing)
-  return t('signoff.line', { by: so.by + (so.role ? ', ' + so.role : ''), when: so.at.slice(0, 10), total: formatCents(so.total) }) + (so.missing ? ' ' + t('signoff.line.missing', { n: so.missing }) : '');
+  return t('signoff.line', { by: so.by + (so.role ? ', ' + so.role : ''), when: localDay(so.at), total: formatCents(so.total) }) + (so.missing ? ' ' + t('signoff.line.missing', { n: so.missing }) : '');
 }
 export function signoffLines(state, est = baseEstimate(state)) {
   const out = [], n = est.rows.filter((r) => r.noRate).length;

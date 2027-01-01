@@ -1916,7 +1916,7 @@ section('Bid summary and proposal PDF (T19)');
   const bs = E.estimateSheets(t.state, (k) => k).find((sh) => sh.name === 'Bid summary');
   ok(bs && JSON.stringify(bs.rows).includes('1943.55'), 'the workbook has a Bid summary sheet');
   // the proposal PDF: text read back with pdftotext
-  const bytes = await Bd.proposalPdf(PDFLib, { state: t.state, est, alts: M.alternates(t.state), date: new Date('2026-10-13T12:00:00Z') });
+  const bytes = await Bd.proposalPdf(PDFLib, { state: t.state, est, alts: M.alternates(t.state), date: new Date(2026, 9, 13, 12) });   // noon here: the proposal has this computer's day
   const pf = path.join(os.tmpdir(), 'tc-proposal-' + process.pid + '.pdf');
   fs.writeFileSync(pf, bytes);
   const txt = execFileSync('pdftotext', ['-layout', pf, '-'], { encoding: 'utf8' });
