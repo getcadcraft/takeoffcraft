@@ -13,7 +13,7 @@ import { createBidsUi } from './bids-ui.js';
 import { divisionTitle, signoffNote } from './export.js';
 import { pdfWithMarks } from './pdfmarks.js';
 import { bidPackages, leveling, packageCsv, updateBid, setAward, removeBid, addBid } from './level.js';
-import { readStored, readLibraryCsv, mergeEntries, entryFromItem, libraryCsv, itemFromEntry, repricePatches } from './library.js';
+import { readStored, readLibraryCsv, mergeEntries, entryFromItem, libraryCsv, itemFromEntry, repricePatches, notGiven } from './library.js';
 import { rateUnset, PACK_LIMITS, readPack, PACK_SYSTEMS, PACK_EXT, installPack, installedPacks, removePack, libraryPack } from './packs.js';
 
 export function mountDialogs(ctx) {
@@ -189,7 +189,8 @@ export function mountDialogs(ctx) {
         const cb = el('input', { type: 'checkbox', checked: picked.has(i), dataset: { libEntry: String(i) } });
         cb.addEventListener('change', () => { if (cb.checked) picked.add(i); else picked.delete(i); });
         const unit = U.UNITS[e.unit].label;
-        const meta = rateUnset(e) ? t('lib.row.unset', { unit }) : t('lib.meta', { unit, mat: money(e.mat), lab: money(e.lab) });   // TK.1: a pack's entries start without rates
+        const none = notGiven(e), rate = (k) => (none.includes(k) ? t('lib.row.none') : money(e[k]));
+        const meta = rateUnset(e) ? t('lib.row.unset', { unit }) : t('lib.meta', { unit, mat: rate('mat'), lab: rate('lab') });   // TK.1: a pack's entries start without rates
         return el('li', {}, el('label', { className: 'tc-lib-row', title: [e.src, e.note].filter(Boolean).join('\n') || null }, cb, icon(TYPE_ICONS[e.type]),
           el('span', { className: 'tc-lib-name' }, e.name, e.pack ? el('span', { className: 'tc-lib-tag', dataset: { libPackTag: e.pack.id } }, t('lib.row.pack', { pack: e.pack.name })) : null),
           el('span', { className: 'tc-lib-meta', dataset: rateUnset(e) ? { libUnset: '' } : {} }, meta + (e.components.length ? ' · ' + t('lib.parts', { n: e.components.length }) : ''))));
@@ -207,7 +208,9 @@ export function mountDialogs(ctx) {
       if (!r.ok) { say(t('lib.err.read', { file: f.name, why: r.error })); return; }
       const m = mergeEntries(lib, r.entries);
       store(m.lib, t('lib.imported', { file: f.name, added: m.added, updated: m.updated }) + (r.warnings.length ? ' ' + t('lib.skipped', { n: r.warnings.length, first: r.warnings[0] }) : '')
-        + (r.noHeight.length ? ' ' + t('lib.noheight', { n: r.noHeight.length, first: r.noHeight[0] }) : ''));
+        + (r.noHeight.length ? ' ' + t('lib.noheight', { n: r.noHeight.length, first: r.noHeight[0] }) : '')
+        + (r.notes.length ? ' ' + t('lib.notes', { n: r.notes.length, first: r.notes[0] }) : '')
+        + (r.missing.length ? ' ' + t('lib.missing', { n: r.missing.length, ...r.missing[0] }) : ''));
     });
     const btn = (label, data, fn, ic) => { const b = el('button', { type: 'button', className: 'btn-line btn-sm-cc', dataset: data }, ic ? icon(ic) : null, ic ? ' ' + label : label); b.addEventListener('click', fn); return b; };
     const clear = btn(t('lib.clear'), { libClear: '' }, () => {
