@@ -560,7 +560,7 @@ function init(root) {
   function renderToolbar() {
     const st = model.state;
     const hasPdf = files.length > 0;
-    const hasWork = hasPdf || st.items.length > 0 || !!st.bids?.length;
+    const hasWork = hasPdf || st.items.length > 0 || !!st.bids?.length || !!st.bidreqs?.length;
     const hasSel = !!app.sel || selMore.size > 0;
     for (const b of root.querySelectorAll('[data-act]')) {
       const a = b.dataset.act;

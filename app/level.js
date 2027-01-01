@@ -17,19 +17,23 @@
  *   leveling(state, est, { title }) → [{ pkg, ours, bids: [{ bid, plugs: [{ itemId, name, cost }], plug, leveled, diff }], low }]
  *   packageCsv(pkg, sheetLabel) → CSV text (no prices): what to send a subcontractor
  *   cleanBid(raw, items) · cleanBids(list, items) · addBid(model, fields) · updateBid(model, id, patch) · removeBid(model, id)
- * A package whose items were all deleted or given another CSI number is still listed (items: []) while it has bids, so they can be
- * seen and a chosen one taken back.
+ * A package whose items were all deleted or given another CSI number is still listed (items: []) while it has bids or was sent for
+ * bids, so they can be seen and a chosen one taken back.
  * est is model.baseEstimate(state, { awards: false }) (the base bid without the awards: add alternates left out, every item at our
  * own price), so a package's "ours" never moves when a bid is chosen.
  *
- * Awards (0.7 LC.13 B3): state.awards = [{ pkg, bid }] — the bid chosen for a package. In the base bid the chosen bid is the
+ * Awards (0.7 LC.13 B3): state.awards = [{ pkg, bid, items }] — the bid chosen for a package. In the base bid the chosen bid is the
  * package's price: the package's items stay as quantities but their own pricing (item, second conditions, assembly parts)
  * drops out, except the items the bid leaves out, which stay at our own cost (the leveling's plugs). One subcontract row per
- * award carries the bid's amount. Choosing another bid, or none, is one undo step.
+ * award carries the bid's amount. Choosing another bid, or none, is one undo step. `items` are the ids the bid was the price of when
+ * it was chosen: the package's items without the ones it leaves out. An item among them that has another package now is priced there
+ * while the bid's amount is unchanged, so it may be in the total twice. The field is optional: an award read without it gets the items
+ * its package has then, and older builds ignore it.
  *
  *   applyAwards(state, est) → est with the awarded packages' rows at zero + a `kind: 'subcontract'` row each (`noItems`: its
- *                             package holds no item now), `subTotal`
- *   setAward(model, pkg, bidId | null) · cleanAwards(list, bids)
+ *                             package holds no item now; `moved`: [{ itemId, name, pkg }] the bid was chosen for these and
+ *                             another package prices them now as well), `subTotal`
+ *   setAward(model, pkg, bidId | null) · cleanAwards(list, bids, items)
  */
 
 import { t } from './i18n.js';
@@ -38,6 +42,16 @@ import { csvCell as cell } from './util.js';   // shared helpers (0.11 PERF.74; 
 export const BID_LIMITS = { bids: 500, bidder: 120, note: 400, requests: 200 };
 const UUID_RE = /^[0-9a-f]{8}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{12}$/;
 export const pkgOf = (it) => (it?.csi ? it.csi.slice(0, 2) : '');
+/** The items a bid is the price of when it is chosen: its package's items without the ones it leaves out. */
+const pricedBy = (items, b) => [...items].filter((it) => pkgOf(it) === b.pkg && !b.excl.includes(it.id)).map((it) => it.id);
+/** Put a changed bid in place of bid `i`. A chosen bid's items follow its left-out list (`excl` as it came: it may name an item that has left the package). */
+function putBid(s, i, b, excl = b.excl) {
+  const was = s.bids[i], a = (s.awards || []).find((x) => x.bid === b.id);
+  s.bids[i] = b;
+  if (!a?.items) return;
+  const left = new Set(Array.isArray(excl) ? excl : []), now = pricedBy(s.items, b);
+  a.items = [...a.items.filter((id) => !left.has(id)), ...was.excl.filter((id) => now.includes(id) && !a.items.includes(id))];
+}
 const str = (v, max) => String(v ?? '').replace(/[\u0000-\u001f\u007f]/g, ' ').trim().slice(0, max);
 
 /** A bid, clean, or null. `items`: Map(id → item) of the takeoff (left-out items must be in the bid's package). */
@@ -102,7 +116,7 @@ export function mergeReview(model, review) {
       if (i >= 0) {
         if (src.v <= s.bids[i].src.v) continue;
         const c = cleanBid({ ...fields, id: s.bids[i].id }, items);
-        if (c) { s.bids[i] = c; out.updated++; }
+        if (c) { putBid(s, i, c, b.excl); out.updated++; }
       } else {
         if (s.bids.length >= BID_LIMITS.bids) break;
         const c = cleanBid({ ...fields, id: 'x' }, items);
@@ -145,7 +159,7 @@ export function bidPackages(state, est, { title = (k) => k } = {}) {
     for (const s of sheets.get(it.id) || []) p.sheets.add(s);
     by.set(k, p);
   }
-  for (const b of state.bids || []) if (!by.has(b.pkg)) by.set(b.pkg, { key: b.pkg, title: title(b.pkg), items: [], sheets: new Set(), cost: 0 });
+  for (const b of [...(state.bids || []), ...(state.bidreqs || [])]) if (!by.has(b.pkg)) by.set(b.pkg, { key: b.pkg, title: title(b.pkg), items: [], sheets: new Set(), cost: 0 });
   return [...by.values()].sort((a, b) => (a.key || '99').localeCompare(b.key || '99')).map((p) => ({ ...p, sheets: [...p.sheets] }));
 }
 
@@ -176,15 +190,17 @@ export function packageCsv(pkg, sheetLabel = (k) => k) {
   return lines.map((l) => l.map(cell).join(',')).join('\r\n') + '\r\n';
 }
 
-/** The awards, clean: one per package, the bid must exist and belong to the package. */
-export function cleanAwards(list, bids) {
+/** The awards, clean: one per package, the bid must exist and belong to the package. `items` (a file being opened): the takeoff's items. */
+export function cleanAwards(list, bids, items = null) {
+  const known = items && new Set(items.map((it) => it.id));
   const out = [], seen = new Set();
   for (const a of Array.isArray(list) ? list : []) {
     if (!a || typeof a.pkg !== 'string' || typeof a.bid !== 'string' || seen.has(a.pkg)) continue;
     const b = (bids || []).find((x) => x.id === a.bid);
     if (!b || b.pkg !== a.pkg) continue;
     seen.add(a.pkg);
-    out.push({ pkg: a.pkg, bid: a.bid });
+    const ids = Array.isArray(a.items) ? [...new Set(a.items)].filter((id) => (known ? known.has(id) : typeof id === 'string')) : items && pricedBy(items, b);
+    out.push({ pkg: a.pkg, bid: a.bid, ...(ids ? { items: ids } : {}) });
   }
   return out;
 }
@@ -206,11 +222,16 @@ export function applyAwards(state, est) {
     const { work, ...rest } = r;                              // our rates stay (the table shows them); only the extensions drop out
     return { ...rest, matExt: 0, labExt: 0, total: 0, awarded: bidder, ownTotal: r.total };
   });
-  const held = new Set(state.items.map(pkgOf));
+  const held = new Set(state.items.map(pkgOf)), own = itemCosts({ rows });
+  const chosenFor = new Map(awards.map((a) => [a.pkg, a.items || []]));
+  /** The items a bid was chosen for that are in the total again: at our own price, or in a bid chosen for them in their new package. */
+  const movedOut = (pkg) => chosenFor.get(pkg).map((id) => items.get(id)).filter((it) => it && pkgOf(it) !== pkg && (own.get(it.id) || chosenFor.get(pkgOf(it))?.includes(it.id)))
+    .map((it) => ({ itemId: it.id, name: it.name, pkg: pkgOf(it) }));
   let sub = 0;
   for (const [pkg, b] of [...byPkg].sort((x, y) => (x[0] || '99').localeCompare(y[0] || '99'))) {
     sub += b.amount;
-    rows.push({ kind: 'subcontract', itemId: null, pkg, bidId: b.id, bidder: b.bidder, name: b.bidder, unit: 'LS', qty: 1, qtyW: 1, waste: 0, mat: 0, lab: 0, matExt: 0, labExt: 0, subExt: b.amount, total: b.amount, type: 'sub', marks: 0, ...(held.has(pkg) ? {} : { noItems: true }) });
+    const moved = held.has(pkg) ? movedOut(pkg) : [];
+    rows.push({ kind: 'subcontract', itemId: null, pkg, bidId: b.id, bidder: b.bidder, name: b.bidder, unit: 'LS', qty: 1, qtyW: 1, waste: 0, mat: 0, lab: 0, matExt: 0, labExt: 0, subExt: b.amount, total: b.amount, type: 'sub', marks: 0, ...(held.has(pkg) ? {} : { noItems: true }), ...(moved.length ? { moved } : {}) });
   }
   let mat = 0, lab = 0, errors = 0, hours = 0, workerHours = 0;
   for (const r of rows) {
@@ -241,7 +262,7 @@ export function updateBid(model, id, patch, label = t('undo.bid.edit')) {
     if (i < 0) return false;
     const b = cleanBid({ ...s.bids[i], ...patch, id, pkg: s.bids[i].pkg }, itemsMap(s));
     if (!b || JSON.stringify(b) === JSON.stringify(s.bids[i])) return false;
-    s.bids[i] = b;
+    putBid(s, i, b);
   });
 }
 export function removeBid(model, id) {
@@ -255,8 +276,9 @@ export function removeBid(model, id) {
 /** Choose the bid for a package (or none): replaces any earlier choice for that package, one undo step. */
 export function setAward(model, pkg, bidId, label = bidId ? t('undo.award.set') : t('undo.award.clear')) {
   return model.change(label, (s) => {
-    const cur = s.awards || [];
-    const next = !bidId ? cur.filter((a) => a.pkg !== pkg) : cur.some((a) => a.pkg === pkg) ? cur.map((a) => (a.pkg === pkg ? { pkg, bid: bidId } : a)) : [...cur, { pkg, bid: bidId }];   // a switch keeps its place
+    const cur = s.awards || [], b = (s.bids || []).find((x) => x.id === bidId);
+    const now = { pkg, bid: bidId, items: b ? pricedBy(s.items, b) : [] };
+    const next = !bidId ? cur.filter((a) => a.pkg !== pkg) : cur.some((a) => a.pkg === pkg) ? cur.map((a) => (a.pkg === pkg ? now : a)) : [...cur, now];   // a switch keeps its place
     if (bidId && cleanAwards(next, s.bids).length !== next.length) return false;      // not a bid of that package
     if (JSON.stringify(next) === JSON.stringify(s.awards || [])) return false;
     if (next.length) s.awards = next; else delete s.awards;

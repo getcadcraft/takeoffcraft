@@ -29,6 +29,8 @@ A percent can have up to four decimals: a sales tax of 8.875% is worked out as 8
 
 Each line is rounded to the cent. The workbook shows the same lines under the Estimate worksheet's total, with live formulas. The summary updates as you type: {{key:Enter}} takes a percent. Each alternate is shown with the same markups on its own cost, so the owner sees what taking it really changes.
 
+When a bid you chose for a package needs a look, the summary says so under the lines, in the same words as next to the job total: the package has no items left, or some of its items are priced in another package now. The proposal PDF does not say it, so settle it before you send one. See [When an item moves to another package](topic:bid-leveling#when-an-item-moves-to-another-package).
+
 ## The proposal
 
 Fill in what the proposal should say:
