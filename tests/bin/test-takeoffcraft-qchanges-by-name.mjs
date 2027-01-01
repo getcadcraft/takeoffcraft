@@ -200,7 +200,7 @@ async function compare(earlier, open) {
   const want = [['Concrete bidder', 1, 1, 'same'], ['Paint bidder', 1, 1, 'same']];
   same(bids(diff(snap, snapshotOf(baseEstimate(t.state)))), want, 'nothing changed: no bid is new or gone');
   same(bids(diff(snap, snapshotOf(baseEstimate(t.state)), { byName: true })), want, 'nor against the same takeoff in a file');
-  const older = { ...snap, lines: snap.lines.map((l) => (l.kind === 'subcontract' ? { ...l, key: 'subcontract::' } : l)) };   // kept in a file by 0.17 and before
+  const older = { ...snap, lines: snap.lines.map((l) => (l.kind === 'subcontract' ? { ...l, key: 'subcontract::', rated: false } : l)) };   // kept in a file by 0.17 and before
   same(bids(diff(older, snapshotOf(baseEstimate(t.state)))), want, 'nor against the quantities an earlier version kept');
   const later = new Takeoff(JSON.parse(JSON.stringify(t.state)));
   updateBid(later, later.state.bids[0].id, { amount: 120000 });
