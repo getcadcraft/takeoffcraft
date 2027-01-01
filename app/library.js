@@ -64,10 +64,15 @@ export function parseCsv(text) {
 const key = (s) => String(s).toLowerCase().replace(/[^a-z0-9\u00c0-\uffff]+/g, '');
 /** The key of a unit: key() drops a superscript, so it is made a digit first (m² = m2, m³ = m3, and neither is m). */
 const unitKey = (s) => key(String(s).replace(/[²³㎡㎥]/g, (c) => c.normalize('NFKC')));
-/** Header names → field. English names, then the app's export headers (in the language it runs in). */
+/**
+ * Header names → their fields. English names, then the app's export headers (in the language it runs in), which go before those.
+ * A language may have one word for two of its headers, as Tajik has for the estimate's Item and the library's Component: that word
+ * has both fields, in this order.
+ */
 function headerMap() {
-  const m = new Map();
-  const add = (field, ...names) => { for (const n of names) if (n) m.set(key(n), field); };
+  const m = new Map(), own = new Map();
+  const add = (field, ...names) => { for (const n of names) if (n) m.set(key(n), [field]); };
+  const addOwn = (field, name) => { const k = key(name), had = own.get(k) || []; if (k && !had.includes(field)) own.set(k, [...had, field]); };
   add('name', 'item', 'name', 'description', 'itemname', 'condition');
   add('type', 'type', 'kind', 'measure');
   add('unit', 'unit', 'uom', 'units');
@@ -83,9 +88,22 @@ function headerMap() {
   add('crewsize', 'crewsize');
   add('crewwage', 'crewwageperhoureach');
   // the estimate CSV's own headers (x.head.*), so an export reads back
-  for (const [k, f] of [['item', 'name'], ['type', 'type'], ['unit', 'unit'], ['waste', 'waste'], ['matu', 'mat'], ['labu', 'lab'], ['notes', 'notes']]) add(f, t('x.head.' + k));
-  for (const [k, f] of [['name', 'name'], ['type', 'type'], ['unit', 'unit'], ['waste', 'waste'], ['mat', 'mat'], ['lab', 'lab'], ['height', 'height'], ['component', 'component'], ['formula', 'formula'], ['csi', 'csi'], ['crewprod', 'crewprod'], ['crewsize', 'crewsize'], ['crewwage', 'crewwage']]) add(f, t('lib.head.' + k));
-  return m;
+  for (const [k, f] of [['item', 'name'], ['type', 'type'], ['unit', 'unit'], ['waste', 'waste'], ['matu', 'mat'], ['labu', 'lab'], ['notes', 'notes']]) addOwn(f, t('x.head.' + k));
+  for (const [k, f] of [['name', 'name'], ['type', 'type'], ['unit', 'unit'], ['waste', 'waste'], ['mat', 'mat'], ['lab', 'lab'], ['height', 'height'], ['component', 'component'], ['formula', 'formula'], ['csi', 'csi'], ['crewprod', 'crewprod'], ['crewsize', 'crewsize'], ['crewwage', 'crewwage']]) addOwn(f, t('lib.head.' + k));
+  return new Map([...m, ...own]);
+}
+/** A header row → { field: column }, the first column of each. A word for both is the item, unless another column is that: a word of its own, or the same word before it. */
+function columnsOf(head) {
+  const hm = headerMap(), cols = {};
+  const fields = head.map((h) => hm.get(key(h)) || []);
+  const named = new Set(fields.filter((fs) => fs.length === 1).flat());
+  fields.forEach((fs, i) => {
+    const f = fs.find((x, n) => !(x in cols) && (n === fs.length - 1 || !named.has(x)));
+    if (f) cols[f] = i;
+  });
+  // alone beside a Formula column the word is the component: such a list names its items in a word the app does not know
+  if (fields[cols.name]?.includes('component') && 'formula' in cols && !('component' in cols)) delete cols.name;
+  return cols;
 }
 
 /** "Linear", "LF", "area", "SF", "Count", "EA", the app's own type names … → 'linear' | 'area' | 'count' | 'component' | null */
@@ -135,9 +153,7 @@ const usesHeight = (e) => e.components.some((c) => parse(c.formula, VARS[e.type]
 export function readLibraryCsv(text) {
   const rows = parseCsv(text);
   if (rows.length < 2) return { ok: false, error: t('lib.err.empty') };
-  const hm = headerMap();
-  const cols = {};
-  rows[0].forEach((h, i) => { const f = hm.get(key(h)); if (f && !(f in cols)) cols[f] = i; });
+  const cols = columnsOf(rows[0]);
   if (!('name' in cols)) return { ok: false, error: t('lib.err.head') };
   const formulaNote = [notePattern('x.note.formula', 'formula')];
   const heightNote = { linear: [notePattern('x.note.height', 'value'), /^Height (.+)$/], area: [notePattern('x.note.depth', 'value'), /^Depth (.+)$/] };   // the English words too: a language writes them until it has its own
